@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.csv
+# All run artifacts (timestamped dirs + temp YAMLs from exploration scripts)
+runs/*
+!runs/.gitkeep
+.pytest_cache/
+.DS_Store
+*.egg-info/

@@ -1,0 +1,60 @@
+strategy_identity:
+  name: "Micro-Timeframe Liquidity Sweep (MTLS)"
+  version: "1.0.0"
+
+market_data:
+  ticker: "QQQ"
+  timeframe: "5m"
+  tick_size: 0.01
+
+backtest:
+  start_date: "2025-05-26"
+  end_date: "2026-05-26"
+  initial_cash: 100000
+
+session:
+  trading_hours: "RTH"                  # RTH | RTH_EXT | 24H — v1 supports RTH only
+  timezone: "America/New_York"
+  flatten_before_close_minutes: 5
+  cold_start_each_session: true
+
+setup_parameters:
+  min_consecutive_candles: 1            # N — lookback window for sweep detection
+  breakout_source: "BOTH"               # CLOSE | OPEN | BOTH | HIGHLOW (wick-based)
+
+setup_invalidation:
+  max_age_bars: 10                      # 0 disables time-based invalidation
+  close_penetration_enabled: true       # close back through setup low (long) / high (short) kills setup
+
+concurrency:
+  allow_position_overlap: false
+  on_new_setup_with_pending_limit: "cancel_and_replace"   # | keep_pending
+  on_opposite_direction_setup: "replace_active"           # | ignore
+
+risk_management:
+  sizing_mode: "fixed_dollars"          # fixed_dollars (v1) | risk_dollars | risk_pct (v2)
+  trade_size_dollars: 10000             # used by fixed_dollars: shares = floor(dollars / entry_price)
+  risk_per_trade_dollars: 100           # used by risk_dollars: shares = floor(risk_dollars / risk_distance)
+  risk_per_trade_pct: 0.2               # used by risk_pct: risk = equity * pct / 100, then floor(risk / risk_distance)
+  risk_reward_ratio: 1.0
+  stop_loss_buffer_ticks: 1
+  max_stoploss_pct: 0.3                 # reject trade if structural SL distance exceeds this % of entry
+
+order_management:
+  order_type_entry: "LIMIT"
+  cancel_after_bars: 5                  # bars after breakout candle close (0 disables — limit waits indefinitely)
+  bracket_orders: true                  # entry + SL-stop + TP-limit as OCO bracket
+
+costs:
+  commission_per_share: 0.0
+  commission_per_trade: 0.0
+  limit_fill_haircut_ticks: 1           # require Low <= LimitPrice - 1 tick (long) for fill
+  stop_loss_slippage_ticks: 2
+  take_profit_slippage_ticks: 0
+
+fill_model:
+  intra_bar_resolution: "pessimistic"   # v1: same-bar entry+SL → SL wins; TP+SL → SL wins
+
+logging:
+  level: "normal"                       # quiet | normal | verbose
+  output_dir: "runs/<timestamp>/"
