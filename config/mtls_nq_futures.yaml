@@ -1,0 +1,70 @@
+# MTLS for NQ E-mini Nasdaq-100 futures (24h trading)
+# Used to validate strategy detection logic against user-provided trade list.
+
+strategy_identity:
+  name: "MTLS NQ futures (validation)"
+  version: "1.0.0-nq"
+
+market_data:
+  ticker: "NQ=F"
+  timeframe: "1m"
+  tick_size: 0.25                       # NQ tick size
+
+backtest:
+  start_date: "2026-05-26"
+  end_date: "2026-05-28"
+  initial_cash: 100000
+
+session:
+  trading_hours: "24H"
+  timezone: "America/New_York"
+  flatten_before_close_minutes: 0       # no forced flatten — 24h trading
+  cold_start_each_session: false        # don't reset lookback at midnight
+  session_start: "00:00"
+  session_end_time: "23:59"
+
+setup_parameters:
+  min_consecutive_candles: 1
+  breakout_source: "BOTH"
+
+setup_invalidation:
+  max_age_bars: 10
+  close_penetration_enabled: true
+
+concurrency:
+  allow_position_overlap: false
+  on_new_setup_with_pending_limit: "cancel_and_replace"
+  on_opposite_direction_setup: "replace_active"
+
+risk_management:
+  sizing_mode: "fixed_dollars"
+  trade_size_dollars: 50000             # bumped so >= 1 "share" at NQ price ~30k
+  risk_per_trade_dollars: 100
+  risk_per_trade_pct: 0.2
+  risk_reward_ratio: 1.0
+  stop_loss_buffer_ticks: 1
+  max_stoploss_pct: 100.0                # disabled — NQ moves big
+
+order_management:
+  order_type_entry: "LIMIT"
+  cancel_after_bars: 10                 # more time for retest
+  bracket_orders: true
+
+costs:
+  commission_per_share: 0.0
+  commission_per_trade: 0.0
+  limit_fill_haircut_ticks: 1
+  stop_loss_slippage_ticks: 2
+  take_profit_slippage_ticks: 0
+
+fill_model:
+  intra_bar_resolution: "pessimistic"
+
+indicators:
+  volume_filter_enabled: false           # no filters — we want raw detection
+  volume_lookback_bars: 20
+  volume_multiplier: 1.5
+
+logging:
+  level: "verbose"
+  output_dir: "runs/<timestamp>/"

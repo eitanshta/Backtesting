@@ -17,10 +17,17 @@ from pathlib import Path
 import backtrader as bt
 
 
-def load_csv_feed(path: str | Path, compression: int = 1) -> bt.feeds.GenericCSVData:
+def load_csv_feed(
+    path: str | Path,
+    compression: int = 1,
+    sessionstart: dt.time = dt.time(9, 30),
+    sessionend: dt.time = dt.time(16, 0),
+) -> bt.feeds.GenericCSVData:
     """Construct a configured GenericCSVData feed for a spec-compliant CSV.
 
     `compression` = number of minutes per bar (1 for 1m, 5 for 5m, 15 for 15m).
+    `sessionstart`/`sessionend` default to RTH for stocks. For 24h futures, set
+    sessionstart=time(0,0), sessionend=time(23,59).
     """
     # NOTE: we intentionally do NOT set tzinput here. backtrader's tzinput converts
     # input timestamps to internal UTC, which makes .datetime(0) return UTC values —
@@ -40,6 +47,6 @@ def load_csv_feed(path: str | Path, compression: int = 1) -> bt.feeds.GenericCSV
         volume=5,
         openinterest=-1,
         headers=True,
-        sessionstart=dt.time(9, 30),
-        sessionend=dt.time(16, 0),
+        sessionstart=sessionstart,
+        sessionend=sessionend,
     )

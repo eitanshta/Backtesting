@@ -78,6 +78,7 @@ class MTLSStrategy(bt.Strategy):
         # session
         ("flatten_before_close_minutes", 5),
         ("session_end", dt.time(16, 0)),
+        ("cold_start_each_session", True),
         # logging
         ("log_level", "normal"),            # quiet | normal | verbose
         # callback: invoked once per closed trade with a dict (see _close_trade_record)
@@ -265,8 +266,9 @@ class MTLSStrategy(bt.Strategy):
             self.session_date = today
             return
         if today != self.session_date:
-            self._log("verbose", f"session change → {today}, resetting lookback")
-            self._reset_session_state()
+            if self.p.cold_start_each_session:
+                self._log("verbose", f"session change → {today}, resetting lookback")
+                self._reset_session_state()
             self.session_date = today
 
     # ----------------------------------------------------- order construction

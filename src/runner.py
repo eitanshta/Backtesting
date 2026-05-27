@@ -76,7 +76,16 @@ def run(config_path: str, data_path: str, output_base: str = "runs") -> Path:
     if not timeframe_str.endswith("m"):
         raise ValueError(f"market_data.timeframe must end with 'm' (got {timeframe_str!r})")
     compression = int(timeframe_str[:-1])
-    feed = load_csv_feed(data_path, compression=compression)
+    # Session hours: default to RTH stocks; override via session.session_start/session_end strings
+    session_start_str = config["session"].get("session_start", "09:30")
+    session_end_str = config["session"].get("session_end_time", "16:00")
+    ss_h, ss_m = map(int, session_start_str.split(":"))
+    se_h, se_m = map(int, session_end_str.split(":"))
+    feed = load_csv_feed(
+        data_path, compression=compression,
+        sessionstart=dt.time(ss_h, ss_m),
+        sessionend=dt.time(se_h, se_m),
+    )
     # Date filter
     start = dt.datetime.strptime(config["backtest"]["start_date"], "%Y-%m-%d")
     end = dt.datetime.strptime(config["backtest"]["end_date"], "%Y-%m-%d") + dt.timedelta(days=1)
@@ -124,6 +133,8 @@ def run(config_path: str, data_path: str, output_base: str = "runs") -> Path:
         limit_fill_haircut_ticks=int(config["costs"]["limit_fill_haircut_ticks"]),
         stop_loss_slippage_ticks=sl_slip_ticks,
         flatten_before_close_minutes=int(config["session"]["flatten_before_close_minutes"]),
+        cold_start_each_session=bool(config["session"].get("cold_start_each_session", True)),
+        session_end=dt.time(se_h, se_m),
         log_level=str(config["logging"]["level"]),
         trade_recorder=record_trade,
         disable_sl=bool(config.get("experimental", {}).get("disable_sl", False)),
