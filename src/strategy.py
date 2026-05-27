@@ -92,6 +92,28 @@ class MTLSStrategy(bt.Strategy):
         ("volume_filter_enabled", False),
         ("volume_lookback_bars", 20),
         ("volume_multiplier", 1.5),
+        # Trend filter (indicator layer): only install setups aligned with the
+        # EMA-defined trend. Mode "with_trend": LONG when close>EMA, SHORT when
+        # close<EMA. Mode "against_trend": opposite. EMA is cross-session.
+        ("trend_filter_enabled", False),
+        ("trend_ema_period", 50),
+        ("trend_filter_mode", "with_trend"),  # with_trend | against_trend
+        # ATR volatility regime filter: only install setups when ATR sits in a
+        # specified range. Useful to filter for low-vol (mean-reversion friendly)
+        # or high-vol (trend-friendly) conditions.
+        ("atr_filter_enabled", False),
+        ("atr_period", 14),
+        # Setup fires only if current ATR is between [atr_min_pct, atr_max_pct]
+        # expressed as percent of current close. None disables that side.
+        ("atr_min_pct", 0.0),    # 0 = no lower bound
+        ("atr_max_pct", 100.0),  # 100 = no upper bound (effectively disabled)
+        # RSI mean-reversion confluence: LONG only when RSI < long_threshold (oversold),
+        # SHORT only when RSI > short_threshold (overbought). Naturally aligns with
+        # the strategy's "fade the sweep" thesis. Use thresholds like 30/70 classic.
+        ("rsi_filter_enabled", False),
+        ("rsi_period", 14),
+        ("rsi_long_max", 30.0),     # long setup rejected if RSI > this
+        ("rsi_short_min", 70.0),    # short setup rejected if RSI < this
     )
 
     # -------------------------------------------------------------------- init
@@ -133,6 +155,27 @@ class MTLSStrategy(bt.Strategy):
         self.volume_history: deque[float] = deque(maxlen=int(self.p.volume_lookback_bars))
         # Funnel counter for volume-rejected setups (separate from invalidation bucket)
         self.fc_setups_rejected_volume: int = 0
+        # Trend filter EMA: computed by backtrader on the data feed's close line.
+        # Cross-session: backtrader doesn't reset indicators at our cold-start boundary.
+        if self.p.trend_filter_enabled:
+            self.trend_ema = bt.indicators.EMA(
+                self.data.close, period=int(self.p.trend_ema_period)
+            )
+        else:
+            self.trend_ema = None
+        self.fc_setups_rejected_trend: int = 0
+        # ATR volatility regime filter
+        if self.p.atr_filter_enabled:
+            self.atr = bt.indicators.ATR(self.data, period=int(self.p.atr_period))
+        else:
+            self.atr = None
+        self.fc_setups_rejected_atr: int = 0
+        # RSI mean-reversion filter
+        if self.p.rsi_filter_enabled:
+            self.rsi = bt.indicators.RSI(self.data.close, period=int(self.p.rsi_period))
+        else:
+            self.rsi = None
+        self.fc_setups_rejected_rsi: int = 0
         # Funnel counters (spec §8.3)
         self.fc_setups_formed = 0
         self.fc_setups_invalidated_pre_breakout = 0
@@ -397,6 +440,21 @@ class MTLSStrategy(bt.Strategy):
         if not self._volume_filter_passes():
             self.fc_setups_rejected_volume += 1
             self._log("verbose", f"setup rejected by volume filter ({new_side})")
+            return
+
+        if not self._trend_filter_passes(new_side):
+            self.fc_setups_rejected_trend += 1
+            self._log("verbose", f"setup rejected by trend filter ({new_side})")
+            return
+
+        if not self._atr_filter_passes():
+            self.fc_setups_rejected_atr += 1
+            self._log("verbose", f"setup rejected by ATR filter ({new_side})")
+            return
+
+        if not self._rsi_filter_passes(new_side):
+            self.fc_setups_rejected_rsi += 1
+            self._log("verbose", f"setup rejected by RSI filter ({new_side})")
             return
 
         if self.state == "S0":
@@ -769,11 +827,59 @@ class MTLSStrategy(bt.Strategy):
         current_vol = float(self.data.volume[0])
         return current_vol > avg * float(self.p.volume_multiplier)
 
+    def _rsi_filter_passes(self, side: str) -> bool:
+        """LONG requires RSI < rsi_long_max (oversold). SHORT requires RSI > rsi_short_min (overbought)."""
+        if not self.p.rsi_filter_enabled or self.rsi is None:
+            return True
+        if len(self.data) < int(self.p.rsi_period):
+            return True
+        rsi_val = float(self.rsi[0])
+        if side == "long":
+            return rsi_val < float(self.p.rsi_long_max)
+        return rsi_val > float(self.p.rsi_short_min)
+
+    def _atr_filter_passes(self) -> bool:
+        """True if current ATR (as % of close) is within [min, max] range."""
+        if not self.p.atr_filter_enabled or self.atr is None:
+            return True
+        if len(self.data) < int(self.p.atr_period):
+            return True
+        close = float(self.data.close[0])
+        if close <= 0:
+            return True
+        atr_pct = float(self.atr[0]) / close * 100
+        return float(self.p.atr_min_pct) <= atr_pct <= float(self.p.atr_max_pct)
+
+    def _trend_filter_passes(self, side: str) -> bool:
+        """True if the setup side is aligned with the EMA trend per configured mode.
+
+        Returns True (passes through) before EMA has enough warm-up bars.
+        """
+        if not self.p.trend_filter_enabled or self.trend_ema is None:
+            return True
+        # Indicators return NaN until they have enough data; check len(data)
+        if len(self.data) < int(self.p.trend_ema_period):
+            return True
+        ema_val = float(self.trend_ema[0])
+        close = float(self.data.close[0])
+        if self.p.trend_filter_mode == "with_trend":
+            # LONG only above EMA, SHORT only below
+            return (side == "long" and close > ema_val) or (
+                side == "short" and close < ema_val
+            )
+        # against_trend
+        return (side == "long" and close < ema_val) or (
+            side == "short" and close > ema_val
+        )
+
     # ------------------------------------------------------- run-end hook
     def get_funnel(self) -> dict:
         return {
             "setups_formed": self.fc_setups_formed,
             "setups_rejected_volume": self.fc_setups_rejected_volume,
+            "setups_rejected_trend": self.fc_setups_rejected_trend,
+            "setups_rejected_atr": self.fc_setups_rejected_atr,
+            "setups_rejected_rsi": self.fc_setups_rejected_rsi,
             "setups_invalidated_pre_breakout": self.fc_setups_invalidated_pre_breakout,
             "breakouts": self.fc_breakouts,
             "brackets_submitted": self.fc_brackets_submitted,

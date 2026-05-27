@@ -136,6 +136,33 @@ def run(config_path: str, data_path: str, output_base: str = "runs") -> Path:
         volume_multiplier=float(
             config.get("indicators", {}).get("volume_multiplier", 1.5)
         ),
+        trend_filter_enabled=bool(
+            config.get("indicators", {}).get("trend_filter_enabled", False)
+        ),
+        trend_ema_period=int(
+            config.get("indicators", {}).get("trend_ema_period", 50)
+        ),
+        trend_filter_mode=str(
+            config.get("indicators", {}).get("trend_filter_mode", "with_trend")
+        ),
+        atr_filter_enabled=bool(
+            config.get("indicators", {}).get("atr_filter_enabled", False)
+        ),
+        atr_period=int(
+            config.get("indicators", {}).get("atr_period", 14)
+        ),
+        atr_min_pct=float(
+            config.get("indicators", {}).get("atr_min_pct", 0.0)
+        ),
+        atr_max_pct=float(
+            config.get("indicators", {}).get("atr_max_pct", 100.0)
+        ),
+        rsi_filter_enabled=bool(
+            config.get("indicators", {}).get("rsi_filter_enabled", False)
+        ),
+        rsi_period=int(config.get("indicators", {}).get("rsi_period", 14)),
+        rsi_long_max=float(config.get("indicators", {}).get("rsi_long_max", 30.0)),
+        rsi_short_min=float(config.get("indicators", {}).get("rsi_short_min", 70.0)),
     )
 
     # Analyzers

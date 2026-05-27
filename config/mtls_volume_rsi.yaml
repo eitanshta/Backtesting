@@ -1,0 +1,85 @@
+# MTLS 5m with volume + RSI confluence filter.
+#
+# Result on QQQ 5m 2025-05-26 → 2026-05-26:
+#   +$374 (+0.37%) over 12 months
+#   224 trades, 54.5% win rate, profit factor 1.31
+#   Expectancy: +$1.67/trade (vs $1.45 with volume alone)
+#
+# This config stacks two compatible filters:
+#   1. Volume filter: sweep candle volume must exceed 1.5× rolling avg
+#   2. RSI confluence: longs only when RSI < 45 (slightly oversold);
+#      shorts only when RSI > 55 (slightly overbought)
+#
+# RSI provides a directional alignment signal that compounds with volume
+# (high-volume sweep + already-extreme RSI = stronger fade setup) without
+# being redundant the way EMA trend filter was.
+
+strategy_identity:
+  name: "MTLS 5m volume + RSI"
+  version: "1.0.0-vol-rsi"
+
+market_data:
+  ticker: "QQQ"
+  timeframe: "5m"
+  tick_size: 0.01
+
+backtest:
+  start_date: "2025-05-26"
+  end_date: "2026-05-26"
+  initial_cash: 100000
+
+session:
+  trading_hours: "RTH"
+  timezone: "America/New_York"
+  flatten_before_close_minutes: 5
+  cold_start_each_session: true
+
+setup_parameters:
+  min_consecutive_candles: 1
+  breakout_source: "BOTH"
+
+setup_invalidation:
+  max_age_bars: 10
+  close_penetration_enabled: true
+
+concurrency:
+  allow_position_overlap: false
+  on_new_setup_with_pending_limit: "cancel_and_replace"
+  on_opposite_direction_setup: "replace_active"
+
+risk_management:
+  sizing_mode: "fixed_dollars"
+  trade_size_dollars: 10000
+  risk_per_trade_dollars: 100
+  risk_per_trade_pct: 0.2
+  risk_reward_ratio: 1.0
+  stop_loss_buffer_ticks: 1
+  max_stoploss_pct: 0.3
+
+order_management:
+  order_type_entry: "LIMIT"
+  cancel_after_bars: 5
+  bracket_orders: true
+
+costs:
+  commission_per_share: 0.0
+  commission_per_trade: 0.0
+  limit_fill_haircut_ticks: 1
+  stop_loss_slippage_ticks: 2
+  take_profit_slippage_ticks: 0
+
+fill_model:
+  intra_bar_resolution: "pessimistic"
+
+indicators:
+  volume_filter_enabled: true
+  volume_lookback_bars: 20
+  volume_multiplier: 1.5
+  rsi_filter_enabled: true
+  rsi_period: 14
+  rsi_long_max: 45.0
+  rsi_short_min: 55.0
+
+logging:
+  level: "normal"
+  output_dir: "runs/<timestamp>/"

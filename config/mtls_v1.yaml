@@ -59,6 +59,9 @@ indicators:
   volume_filter_enabled: false          # toggle: only install setup if sweep candle has high volume
   volume_lookback_bars: 20              # rolling-avg window (bars)
   volume_multiplier: 1.5                # sweep volume must exceed multiplier × rolling-avg
+  trend_filter_enabled: false           # toggle: only trade with/against EMA-defined trend
+  trend_ema_period: 50                  # EMA lookback (bars)
+  trend_filter_mode: "with_trend"       # with_trend (long above EMA, short below) | against_trend
 
 logging:
   level: "normal"                       # quiet | normal | verbose
