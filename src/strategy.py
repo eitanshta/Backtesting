@@ -376,6 +376,18 @@ class MTLSStrategy(bt.Strategy):
             self._session_bar_index += 1
             return
 
+        # ALWAYS clean up open state at end-of-session, regardless of the configured
+        # flatten window. For larger timeframes (e.g. 15m), the last bar of the
+        # session (15:45) may not fall inside the configured flatten window
+        # (15:55-16:00), which would otherwise let positions/brackets carry across
+        # session boundaries indefinitely. Handles S2 (cancel pending bracket) and
+        # S3 (force-flatten open position).
+        if self._is_last_bar_of_session():
+            if self.state == "S2":
+                self._handle_flatten_window()  # cancels S2 bracket + records as cancelled
+            elif self.state == "S3":
+                self._maybe_force_flatten_at_eod()
+
         # Step 2 — S2 cancel_after_bars expiry
         if self.state == "S2":
             self._check_cancel_after_bars()
