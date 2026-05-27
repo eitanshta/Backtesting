@@ -163,6 +163,15 @@ def run(config_path: str, data_path: str, output_base: str = "runs") -> Path:
         rsi_period=int(config.get("indicators", {}).get("rsi_period", 14)),
         rsi_long_max=float(config.get("indicators", {}).get("rsi_long_max", 30.0)),
         rsi_short_min=float(config.get("indicators", {}).get("rsi_short_min", 70.0)),
+        prior_trend_filter_enabled=bool(
+            config.get("indicators", {}).get("prior_trend_filter_enabled", False)
+        ),
+        prior_trend_lookback=int(
+            config.get("indicators", {}).get("prior_trend_lookback", 20)
+        ),
+        prior_trend_min_pct=float(
+            config.get("indicators", {}).get("prior_trend_min_pct", 0.0)
+        ),
     )
 
     # Analyzers

@@ -114,6 +114,14 @@ class MTLSStrategy(bt.Strategy):
         ("rsi_period", 14),
         ("rsi_long_max", 30.0),     # long setup rejected if RSI > this
         ("rsi_short_min", 70.0),    # short setup rejected if RSI < this
+        # Rolling-return trend filter (cleaner than EMA-distance for short windows).
+        # Long setup only if prior_trend > +trend_min_pct (prior bars trended up);
+        # Short setup only if prior_trend < -trend_min_pct (prior bars trended down).
+        # Found via statistical feature analysis: prior_trend had AUC 0.59 separating
+        # wins from losses, the strongest signal in the data.
+        ("prior_trend_filter_enabled", False),
+        ("prior_trend_lookback", 20),
+        ("prior_trend_min_pct", 0.0),   # cumulative return threshold (0 = sign only)
     )
 
     # -------------------------------------------------------------------- init
@@ -176,6 +184,13 @@ class MTLSStrategy(bt.Strategy):
         else:
             self.rsi = None
         self.fc_setups_rejected_rsi: int = 0
+        # Prior-trend filter — cumulative return over N bars before setup
+        if self.p.prior_trend_filter_enabled:
+            n = int(self.p.prior_trend_lookback)
+            self.prior_trend_close_ago = self.data.close(-n)  # close n bars ago
+        else:
+            self.prior_trend_close_ago = None
+        self.fc_setups_rejected_prior_trend: int = 0
         # Funnel counters (spec §8.3)
         self.fc_setups_formed = 0
         self.fc_setups_invalidated_pre_breakout = 0
@@ -467,6 +482,11 @@ class MTLSStrategy(bt.Strategy):
         if not self._rsi_filter_passes(new_side):
             self.fc_setups_rejected_rsi += 1
             self._log("verbose", f"setup rejected by RSI filter ({new_side})")
+            return
+
+        if not self._prior_trend_filter_passes(new_side):
+            self.fc_setups_rejected_prior_trend += 1
+            self._log("verbose", f"setup rejected by prior-trend filter ({new_side})")
             return
 
         if self.state == "S0":
@@ -839,6 +859,23 @@ class MTLSStrategy(bt.Strategy):
         current_vol = float(self.data.volume[0])
         return current_vol > avg * float(self.p.volume_multiplier)
 
+    def _prior_trend_filter_passes(self, side: str) -> bool:
+        """Long needs prior-N-bar return > +min; short needs return < -min."""
+        if not self.p.prior_trend_filter_enabled:
+            return True
+        n = int(self.p.prior_trend_lookback)
+        if len(self.data) < n + 1:
+            return True
+        close_now = float(self.data.close[0])
+        close_then = float(self.data.close[-n])
+        if close_then <= 0:
+            return True
+        prior_return_pct = (close_now - close_then) / close_then * 100
+        threshold = float(self.p.prior_trend_min_pct)
+        if side == "long":
+            return prior_return_pct > threshold
+        return prior_return_pct < -threshold
+
     def _rsi_filter_passes(self, side: str) -> bool:
         """LONG requires RSI < rsi_long_max (oversold). SHORT requires RSI > rsi_short_min (overbought)."""
         if not self.p.rsi_filter_enabled or self.rsi is None:
@@ -892,6 +929,7 @@ class MTLSStrategy(bt.Strategy):
             "setups_rejected_trend": self.fc_setups_rejected_trend,
             "setups_rejected_atr": self.fc_setups_rejected_atr,
             "setups_rejected_rsi": self.fc_setups_rejected_rsi,
+            "setups_rejected_prior_trend": self.fc_setups_rejected_prior_trend,
             "setups_invalidated_pre_breakout": self.fc_setups_invalidated_pre_breakout,
             "breakouts": self.fc_breakouts,
             "brackets_submitted": self.fc_brackets_submitted,
