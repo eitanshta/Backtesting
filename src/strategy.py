@@ -123,6 +123,11 @@ class MTLSStrategy(bt.Strategy):
         ("prior_trend_filter_enabled", False),
         ("prior_trend_lookback", 20),
         ("prior_trend_min_pct", 0.0),   # cumulative return threshold (0 = sign only)
+        # Experimental: flip the trade direction. The strategy's spec says
+        # close<min_low → LONG (mean-reversion). Setting reverse_signals=true
+        # makes it close<min_low → SHORT (momentum continuation). Trigger price
+        # changes to the opposite extreme of the setup candle.
+        ("reverse_signals", False),
     )
 
     # -------------------------------------------------------------------- init
@@ -465,7 +470,19 @@ class MTLSStrategy(bt.Strategy):
         NOT gate trailing re-sweeps within S1 — those just update the trigger of
         an already-validated setup. If the volume filter rejects, the signal is
         silently dropped (no state change).
+
+        If `reverse_signals=true`, flip the trade direction at signal time.
+        Long-detected sweep (close<min_low) becomes a SHORT trade and vice versa.
+        Trigger price uses the opposite extreme of the setup candle.
         """
+        if self.p.reverse_signals:
+            if new_side == "long":
+                new_side = "short"
+                new_trigger = current.low
+            else:
+                new_side = "long"
+                new_trigger = current.high
+
         if not self._volume_filter_passes():
             self.fc_setups_rejected_volume += 1
             self._log("verbose", f"setup rejected by volume filter ({new_side})")

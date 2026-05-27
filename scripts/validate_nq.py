@@ -79,42 +79,45 @@ def main() -> None:
             })
     print(f"\nOur strategy generated {len(trades)} setups (some may have been rejected)")
 
-    # For each user entry, find closest match within +/-5 min and matching side
-    print(f"\n{'User entry':>20} | {'side':>5} | {'price':>10} || {'Our match':>30}")
+    # For each user entry, find ALL setups within +/-5 min, then highlight
+    # any same-side match (not just closest)
+    print(f"\n{'User entry':>20} | {'side':>5} | {'price':>10} || {'Best same-side match':>40}")
     print("-" * 100)
     user_matches = 0
-    user_partial = 0
+    no_match = 0
     for d, t, price, side in USER_ENTRIES:
         user_dt = datetime.fromisoformat(f"{d}T{t}:00")
-        # Find trades whose entry_time or setup_time is within window
-        best = None
-        best_dist = timedelta(minutes=10)
+        # Collect all setups within +/-5 min
+        nearby = []
         for tr in trades:
-            for candidate_time in (tr["entry_time"], tr["breakout_time"], tr["setup_time"]):
-                if candidate_time is None:
+            for ct in (tr["entry_time"], tr["breakout_time"], tr["setup_time"]):
+                if ct is None:
                     continue
-                dist = abs(candidate_time - user_dt)
-                if dist < best_dist:
-                    best = (tr, candidate_time, dist)
-                    best_dist = dist
-        marker = ""
-        match_str = "(no match)"
-        if best:
-            tr, ct, dist = best
-            side_match = tr["side"] == side
-            price_diff = abs((tr["entry_price"] or tr["trigger_line"]) - price)
-            close_in_price = price_diff < 20  # within $20 of NQ price
-            match_str = (f"{tr['side']:>5} @ {tr['trigger_line']:.2f} ({ct.strftime('%H:%M')}, "
-                         f"Δ{int(dist.total_seconds()/60):+d}m)")
-            if side_match and close_in_price:
-                marker = " ✓ HIT"
-                user_matches += 1
-            elif side_match or close_in_price:
-                marker = " ~ partial"
-                user_partial += 1
-        print(f"{user_dt.strftime('%m-%d %H:%M'):>20} | {side:>5} | {price:>10.2f} || {match_str}{marker}")
-    print(f"\n=== Validation: {user_matches}/{len(USER_ENTRIES)} matches "
-          f"({user_partial} partial) ===")
+                dist = abs(ct - user_dt)
+                if dist <= timedelta(minutes=5):
+                    nearby.append((tr, ct, dist))
+        # Find best SAME-SIDE match
+        same_side = [(tr, ct, dist) for tr, ct, dist in nearby if tr["side"] == side]
+        same_side.sort(key=lambda x: x[2])
+        opposite = [(tr, ct, dist) for tr, ct, dist in nearby if tr["side"] != side]
+        opposite.sort(key=lambda x: x[2])
+        match_str = ""
+        if same_side:
+            tr, ct, dist = same_side[0]
+            match_str = (f"{tr['side']:>5} @ {tr['trigger_line']:8.2f} ({ct.strftime('%H:%M')}, "
+                         f"Δ{int(dist.total_seconds()/60):+d}m) ✓ {len(same_side)} same-side / "
+                         f"{len(opposite)} opp")
+            user_matches += 1
+        elif opposite:
+            tr, ct, dist = opposite[0]
+            match_str = (f"{tr['side']:>5} @ {tr['trigger_line']:8.2f} ({ct.strftime('%H:%M')}, "
+                         f"Δ{int(dist.total_seconds()/60):+d}m) ⨯ ONLY opp-side ({len(opposite)})")
+        else:
+            match_str = "(no setup within 5 min)"
+            no_match += 1
+        print(f"{user_dt.strftime('%m-%d %H:%M'):>20} | {side:>5} | {price:>10.2f} || {match_str}")
+    print(f"\n=== {user_matches}/{len(USER_ENTRIES)} have same-side setup within 5min. "
+          f"{no_match} have no setup at all ===")
 
 
 if __name__ == "__main__":

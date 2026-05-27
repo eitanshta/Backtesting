@@ -183,6 +183,9 @@ def run(config_path: str, data_path: str, output_base: str = "runs") -> Path:
         prior_trend_min_pct=float(
             config.get("indicators", {}).get("prior_trend_min_pct", 0.0)
         ),
+        reverse_signals=bool(
+            config.get("experimental", {}).get("reverse_signals", False)
+        ),
     )
 
     # Analyzers
