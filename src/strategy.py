@@ -85,6 +85,13 @@ class MTLSStrategy(bt.Strategy):
         # Experimental: send the SL bracket child to an unreachable price so it never
         # fires. TP placement is unchanged. Trades exit via TP or session flatten only.
         ("disable_sl", False),
+        # Volume confirmation filter (indicator layer): only install a setup if the
+        # sweep candle's volume exceeds `multiplier × avg(last N bars volume)`.
+        # Rolling volume is tracked across session boundaries (volume regime is
+        # a market-wide signal, not session-local).
+        ("volume_filter_enabled", False),
+        ("volume_lookback_bars", 20),
+        ("volume_multiplier", 1.5),
     )
 
     # -------------------------------------------------------------------- init
@@ -122,6 +129,10 @@ class MTLSStrategy(bt.Strategy):
         # Guard: once a manual close is queued during same-bar resolution, ignore
         # any subsequent bracket-child completions to avoid double-closing.
         self._manual_close_pending: bool = False
+        # Rolling volume buffer for volume_filter (cross-session, doesn't reset).
+        self.volume_history: deque[float] = deque(maxlen=int(self.p.volume_lookback_bars))
+        # Funnel counter for volume-rejected setups (separate from invalidation bucket)
+        self.fc_setups_rejected_volume: int = 0
         # Funnel counters (spec §8.3)
         self.fc_setups_formed = 0
         self.fc_setups_invalidated_pre_breakout = 0
@@ -376,7 +387,18 @@ class MTLSStrategy(bt.Strategy):
 
     # ----------------------------------------------- new-signal dispatch
     def _handle_new_signal(self, new_side: str, new_trigger: float, current: Candle) -> None:
-        """Apply §3.2 trailing, §3.3 opposite-direction + pending-limit policy."""
+        """Apply §3.2 trailing, §3.3 opposite-direction + pending-limit policy.
+
+        Volume filter (indicator layer) gates *new* setup installations. It does
+        NOT gate trailing re-sweeps within S1 — those just update the trigger of
+        an already-validated setup. If the volume filter rejects, the signal is
+        silently dropped (no state change).
+        """
+        if not self._volume_filter_passes():
+            self.fc_setups_rejected_volume += 1
+            self._log("verbose", f"setup rejected by volume filter ({new_side})")
+            return
+
         if self.state == "S0":
             self._install_setup(new_side, current, new_trigger)
             return
@@ -727,11 +749,31 @@ class MTLSStrategy(bt.Strategy):
         max_keep = max(self.p.min_consecutive_candles * 4, 16)
         while len(self.lookback) > max_keep:
             self.lookback.popleft()
+        # Rolling volume buffer is cross-session — push every bar regardless of cold start
+        self.volume_history.append(float(self.data.volume[0]))
+
+    def _volume_filter_passes(self) -> bool:
+        """True if current bar's volume exceeds multiplier × rolling average.
+
+        Returns True (passes through) when history is insufficient — we don't want
+        to silently reject all early-session setups before the buffer fills.
+        """
+        if not self.p.volume_filter_enabled:
+            return True
+        n = int(self.p.volume_lookback_bars)
+        if len(self.volume_history) < n:
+            return True
+        avg = sum(self.volume_history) / len(self.volume_history)
+        if avg <= 0:
+            return True
+        current_vol = float(self.data.volume[0])
+        return current_vol > avg * float(self.p.volume_multiplier)
 
     # ------------------------------------------------------- run-end hook
     def get_funnel(self) -> dict:
         return {
             "setups_formed": self.fc_setups_formed,
+            "setups_rejected_volume": self.fc_setups_rejected_volume,
             "setups_invalidated_pre_breakout": self.fc_setups_invalidated_pre_breakout,
             "breakouts": self.fc_breakouts,
             "brackets_submitted": self.fc_brackets_submitted,

@@ -55,6 +55,11 @@ costs:
 fill_model:
   intra_bar_resolution: "pessimistic"   # v1: same-bar entry+SL → SL wins; TP+SL → SL wins
 
+indicators:
+  volume_filter_enabled: false          # toggle: only install setup if sweep candle has high volume
+  volume_lookback_bars: 20              # rolling-avg window (bars)
+  volume_multiplier: 1.5                # sweep volume must exceed multiplier × rolling-avg
+
 logging:
   level: "normal"                       # quiet | normal | verbose
   output_dir: "runs/<timestamp>/"

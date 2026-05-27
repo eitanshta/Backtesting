@@ -127,6 +127,15 @@ def run(config_path: str, data_path: str, output_base: str = "runs") -> Path:
         log_level=str(config["logging"]["level"]),
         trade_recorder=record_trade,
         disable_sl=bool(config.get("experimental", {}).get("disable_sl", False)),
+        volume_filter_enabled=bool(
+            config.get("indicators", {}).get("volume_filter_enabled", False)
+        ),
+        volume_lookback_bars=int(
+            config.get("indicators", {}).get("volume_lookback_bars", 20)
+        ),
+        volume_multiplier=float(
+            config.get("indicators", {}).get("volume_multiplier", 1.5)
+        ),
     )
 
     # Analyzers
