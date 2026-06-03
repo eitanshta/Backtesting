@@ -25,11 +25,11 @@ session:
 
 setup_parameters:
   min_consecutive_candles: 1
-  breakout_source: "BOTH"
+  breakout_source: "CLOSE"            # trader-confirmed: breakout only on candle CLOSE
 
 setup_invalidation:
-  max_age_bars: 10
-  close_penetration_enabled: true
+  max_age_bars: 0                       # trader rule 6: setups die only by replacement
+  close_penetration_enabled: false      # not in trader's rules
 
 concurrency:
   allow_position_overlap: false
@@ -47,13 +47,13 @@ risk_management:
 
 order_management:
   order_type_entry: "LIMIT"
-  cancel_after_bars: 10                 # more time for retest
+  cancel_after_bars: 0                  # trader-confirmed: no expiry; limit waits until replaced
   bracket_orders: true
 
 costs:
   commission_per_share: 0.0
   commission_per_trade: 0.0
-  limit_fill_haircut_ticks: 1
+  limit_fill_haircut_ticks: 0           # trader-confirmed: a TOUCH of the line fills
   stop_loss_slippage_ticks: 2
   take_profit_slippage_ticks: 0
 
@@ -66,7 +66,7 @@ indicators:
   volume_multiplier: 1.5
 
 experimental:
-  reverse_signals: true                  # MOMENTUM: validated against 20/24 of user's manual trades
+  reverse_signals: false                 # trader-confirmed: REVERSION (down-sweep -> LONG, never opposite)
 
 logging:
   level: "verbose"

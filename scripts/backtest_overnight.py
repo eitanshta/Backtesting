@@ -1,17 +1,23 @@
-"""Overnight-only backtest of the reverse-engineered momentum rule, "as is".
+"""Overnight-only backtest of the TRADER-CONFIRMED rules (reversion, single-track).
 
-Rules (exactly what we reverse-engineered from the 77 manual trades):
-  - Signal: N=1 sweep. Candle CLOSES below previous candle's low -> SHORT;
-    closes above previous high -> LONG (fixed momentum rule).
-  - Session: signal candle must close OUTSIDE NY RTH, i.e. in [16:00, 09:30).
-  - Entry: limit at the sweep candle's CLOSE (retest entry), wait up to
-    RETEST_BARS bars; no retest -> no trade.
-  - Bracket: SL = sweep extreme +/- 1 tick; TP = 1R. Pessimistic same-bar (SL first).
-  - Force-flat at the 09:30 ET bar open, and at session breaks (gap > 90 min).
+The trader's rules (confirmed in conversation, 2026-06-03):
+  1. Sweep: candle CLOSES below the previous candle's low -> LONG setup;
+     closes above the previous high -> SHORT setup. Never the opposite.
+  2. Setup line = the sweep candle's HIGH (long) / LOW (short).
+  3. Breakout: ONLY a candle CLOSE through the line (long: close > line).
+  4. After breakout, wait for price to TOUCH the line again -> enter at the line.
+  5. A newer sweep before entry REPLACES the setup (incl. cancelling a pending entry).
+
+Not specified by the trader (our spec defaults, flagged as assumptions):
+  - Stop: structural extreme over [setup..breakout] (min low for long) - 1 tick.
+  - Target: 1R (CSV title "1R Candle").
+  - Session: overnight only (all 77 manual trades are 18:30-09:30 ET);
+    state cleared and positions flattened at the 09:30 NY open & session gaps.
 
 Two execution models:
-  A) per-signal independent (statistical edge; overlaps allowed)
-  B) single-position (deployable bot; skip signals while a trade is open/pending)
+  A) per-fill independent (statistical edge; overlapping positions allowed —
+     matches how the trader actually fires rapid sequential entries)
+  B) single-position (deployable single-contract bot)
 """
 from __future__ import annotations
 
@@ -23,11 +29,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.signal_scanner import load_bars
 
-PAD = 0.25
-RETEST_BARS = 10
+TICK = 0.25
 RTH_START = time(9, 30)
 RTH_END = time(16, 0)
 SESSION_GAP_MIN = 90
+MAX_HOLD_BARS = 480
 
 
 def outside_rth(dt) -> bool:
@@ -48,119 +54,136 @@ def session_bucket(dt) -> str:
     return "08-09:30 preNY"
 
 
-def gen_signals(bars):
-    """All momentum N=1 signals with sweep candle closing outside RTH."""
-    out = []
+def sweep_of(prev, cur):
+    """Trader rule 1+2: close below prev low -> LONG; close above prev high -> SHORT."""
+    if cur.c < prev.l:
+        return "long"
+    if cur.c > prev.h:
+        return "short"
+    return None
+
+
+def gen_fills(bars):
+    """Single-track state machine -> list of fill events.
+
+    state: None | ("SETUP", st) | ("PENDING", st)
+    st = {side, line, ext (running structural extreme), setup_dt, breakout_dt}
+    Eval order per bar (matches engine spec §2): touch-fill -> breakout -> new sweep.
+    """
+    fills = []
+    state = None
     for i in range(1, len(bars)):
         prev, cur = bars[i - 1], bars[i]
-        # skip across session gaps (no cross-gap sweep comparison)
-        if (cur.dt - prev.dt) > timedelta(minutes=SESSION_GAP_MIN):
+        # session boundaries reset everything
+        if (cur.dt - prev.dt) > timedelta(minutes=SESSION_GAP_MIN) or not outside_rth(cur.dt):
+            state = None
             continue
-        if not outside_rth(cur.dt):
-            continue
-        if cur.c < prev.l:
-            side = "short"
-        elif cur.c > prev.h:
-            side = "long"
-        else:
-            continue
-        entry = cur.c
-        sl = cur.h + PAD if side == "short" else cur.l - PAD
-        r = abs(sl - entry)
-        if r <= 0:
-            continue
-        tp = entry - r if side == "short" else entry + r
-        out.append({"i": i, "dt": cur.dt, "side": side, "entry": entry,
-                    "sl": sl, "tp": tp, "r": r})
-    return out
+
+        consumed = False  # bar used by a breakout (engine: breakout bar returns early)
+
+        # 1) PENDING: check touch-fill
+        if state and state[0] == "PENDING":
+            st = state[1]
+            touched = (cur.l <= st["line"]) if st["side"] == "long" else (cur.h >= st["line"])
+            if touched:
+                if st["side"] == "long":
+                    stop = st["ext"] - TICK
+                    r = st["line"] - stop
+                    tp = st["line"] + r
+                else:
+                    stop = st["ext"] + TICK
+                    r = stop - st["line"]
+                    tp = st["line"] - r
+                if r > 0:
+                    fills.append({"fill_idx": i, "dt": cur.dt, "side": st["side"],
+                                  "entry": st["line"], "stop": stop, "tp": tp, "r": r,
+                                  "setup_dt": st["setup_dt"], "breakout_dt": st["breakout_dt"]})
+                state = None  # consumed; same bar may still install a new setup below
+
+        # 2) SETUP: check breakout (CLOSE through the line only)
+        if state and state[0] == "SETUP":
+            st = state[1]
+            # track structural extreme across setup..current (incl. breakout bar)
+            if st["side"] == "long":
+                st["ext"] = min(st["ext"], cur.l)
+            else:
+                st["ext"] = max(st["ext"], cur.h)
+            broke = (cur.c > st["line"]) if st["side"] == "long" else (cur.c < st["line"])
+            if broke:
+                st["breakout_dt"] = cur.dt
+                state = ("PENDING", st)
+                consumed = True   # engine: breakout bar is not re-used for new setups
+
+        # 3) new sweep -> install/replace (rule 6: replaces SETUP or PENDING alike)
+        if not consumed:
+            side = sweep_of(prev, cur)
+            if side is not None:
+                st = {"side": side, "line": cur.h if side == "long" else cur.l,
+                      "ext": cur.l if side == "long" else cur.h,
+                      "setup_dt": cur.dt, "breakout_dt": None}
+                state = ("SETUP", st)
+
+    return fills
 
 
-def walk_trade(bars, sig):
-    """Simulate one signal: retest fill, then bracket. Returns dict or None (no fill).
-    R-result: +1 win, -1 loss, else marked-to-flatten price in R units."""
-    i, side, entry, sl, tp, r = sig["i"], sig["side"], sig["entry"], sig["sl"], sig["tp"], sig["r"]
-    # 1) wait for retest fill
-    fill_idx = None
-    for k in range(i + 1, min(i + 1 + RETEST_BARS, len(bars))):
+def walk(bars, f):
+    """Walk a fill's bracket. Pessimistic same-bar (SL first). Flat at NY open,
+    session gaps, or data end (marked-to-market in R)."""
+    side, entry, stop, tp, r = f["side"], f["entry"], f["stop"], f["tp"], f["r"]
+    for k in range(f["fill_idx"], min(f["fill_idx"] + MAX_HOLD_BARS, len(bars))):
         b = bars[k]
-        if (b.dt - bars[k - 1].dt) > timedelta(minutes=SESSION_GAP_MIN):
-            return None  # session ended before fill
-        if not outside_rth(b.dt):
-            return None  # NY opened before fill
-        touched = (b.h >= entry) if side == "short" else (b.l <= entry)
-        if touched:
-            fill_idx = k
-            break
-    if fill_idx is None:
-        return None
-
-    # 2) bracket walk (incl. fill bar itself, pessimistic SL-first)
-    for k in range(fill_idx, len(bars)):
-        b = bars[k]
-        if k > fill_idx and (b.dt - bars[k - 1].dt) > timedelta(minutes=SESSION_GAP_MIN):
-            # session break: exit at previous close
-            px = bars[k - 1].c
-            rr = ((entry - px) if side == "short" else (px - entry)) / r
-            return {"sig": sig, "fill_idx": fill_idx, "exit_idx": k - 1,
-                    "outcome": "flatten", "rr": rr}
-        if not outside_rth(b.dt):
-            # NY open: exit at this bar's open
-            px = b.o
-            rr = ((entry - px) if side == "short" else (px - entry)) / r
-            return {"sig": sig, "fill_idx": fill_idx, "exit_idx": k,
-                    "outcome": "flatten", "rr": rr}
-        sl_hit = (b.h >= sl) if side == "short" else (b.l <= sl)
-        tp_hit = (b.l <= tp) if side == "short" else (b.h >= tp)
+        if k > f["fill_idx"]:
+            if (b.dt - bars[k - 1].dt) > timedelta(minutes=SESSION_GAP_MIN):
+                px = bars[k - 1].c
+                rr = ((px - entry) if side == "long" else (entry - px)) / r
+                return {"outcome": "flatten", "rr": rr, "exit_idx": k - 1}
+            if not outside_rth(b.dt):
+                px = b.o
+                rr = ((px - entry) if side == "long" else (entry - px)) / r
+                return {"outcome": "flatten", "rr": rr, "exit_idx": k}
+        sl_hit = (b.l <= stop) if side == "long" else (b.h >= stop)
+        tp_hit = (b.h >= tp) if side == "long" else (b.l <= tp)
         if sl_hit:
-            return {"sig": sig, "fill_idx": fill_idx, "exit_idx": k,
-                    "outcome": "loss", "rr": -1.0}
+            return {"outcome": "loss", "rr": -1.0, "exit_idx": k}
         if tp_hit:
-            return {"sig": sig, "fill_idx": fill_idx, "exit_idx": k,
-                    "outcome": "win", "rr": +1.0}
-    # data end
-    px = bars[-1].c
-    rr = ((entry - px) if side == "short" else (px - entry)) / r
-    return {"sig": sig, "fill_idx": fill_idx, "exit_idx": len(bars) - 1,
-            "outcome": "flatten", "rr": rr}
+            return {"outcome": "win", "rr": +1.0, "exit_idx": k}
+    px = bars[min(f["fill_idx"] + MAX_HOLD_BARS, len(bars)) - 1].c
+    rr = ((px - entry) if side == "long" else (entry - px)) / r
+    return {"outcome": "flatten", "rr": rr, "exit_idx": min(f["fill_idx"] + MAX_HOLD_BARS, len(bars)) - 1}
 
 
 def report(trades, label):
     if not trades:
         print(f"\n=== {label}: no trades ===")
         return
-    w = sum(1 for t in trades if t["outcome"] == "win")
-    l = sum(1 for t in trades if t["outcome"] == "loss")
-    f = sum(1 for t in trades if t["outcome"] == "flatten")
-    net = sum(t["rr"] for t in trades)
+    w = sum(1 for t in trades if t["res"]["outcome"] == "win")
+    l = sum(1 for t in trades if t["res"]["outcome"] == "loss")
+    fl = sum(1 for t in trades if t["res"]["outcome"] == "flatten")
+    net = sum(t["res"]["rr"] for t in trades)
     wr = w / (w + l) * 100 if (w + l) else 0
-    rs = sorted(t["sig"]["r"] for t in trades)
-    med_r = rs[len(rs) // 2]
+    rs = sorted(t["f"]["r"] for t in trades)
     print(f"\n=== {label} ===")
-    print(f"  trades {len(trades)}  |  {w}W / {l}L / {f}flat  |  "
-          f"win-rate {wr:.1f}%  |  net {net:+.1f}R  |  avg {net/len(trades):+.3f}R/trade  "
-          f"|  median R {med_r:.2f}pt")
-    # by month
+    print(f"  trades {len(trades)}  |  {w}W / {l}L / {fl}flat  |  win-rate {wr:.1f}%  |  "
+          f"net {net:+.1f}R  |  avg {net/len(trades):+.3f}R/trade  |  median R {rs[len(rs)//2]:.2f}pt")
     by_m = defaultdict(list)
     for t in trades:
-        by_m[t["sig"]["dt"].strftime("%Y-%m")].append(t["rr"])
+        by_m[t["f"]["dt"].strftime("%Y-%m")].append(t["res"]["rr"])
     print(f"  {'month':>9} | {'n':>5} | {'netR':>8} | {'avg':>7}")
     for m in sorted(by_m):
         v = by_m[m]
         print(f"  {m:>9} | {len(v):>5} | {sum(v):>+8.1f} | {sum(v)/len(v):>+7.3f}")
-    # by session bucket
     by_s = defaultdict(list)
     for t in trades:
-        by_s[session_bucket(t["sig"]["dt"])].append(t["rr"])
+        by_s[session_bucket(t["f"]["dt"])].append(t["res"]["rr"])
     print(f"  {'session':>15} | {'n':>5} | {'netR':>8} | {'avg':>7}")
     for s in ["16-20 postNY", "20-00 Asia", "00-02 late", "02-08 London", "08-09:30 preNY"]:
         if s in by_s:
             v = by_s[s]
             print(f"  {s:>15} | {len(v):>5} | {sum(v):>+8.1f} | {sum(v)/len(v):>+7.3f}")
-    # by side
     by_d = defaultdict(list)
     for t in trades:
-        by_d[t["sig"]["side"]].append(t["rr"])
-    for d, v in by_d.items():
+        by_d[t["f"]["side"]].append(t["res"]["rr"])
+    for d, v in sorted(by_d.items()):
         print(f"  side {d:>5}: n={len(v)}, net {sum(v):+.1f}R, avg {sum(v)/len(v):+.3f}R")
 
 
@@ -168,25 +191,23 @@ def main() -> None:
     data = sys.argv[1] if len(sys.argv) > 1 else "data/NQ_1m_3mo.csv"
     bars = load_bars(data)
     print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}")
-    signals = gen_signals(bars)
-    print(f"{len(signals)} overnight momentum signals")
+    fills = gen_fills(bars)
+    print(f"{len(fills)} fills under trader-confirmed rules "
+          f"(reversion, CLOSE breakout, touch entry, replace-on-new-sweep)")
 
-    # A) per-signal independent
-    trades_a = [t for t in (walk_trade(bars, s) for s in signals) if t]
-    report(trades_a, "A) PER-SIGNAL INDEPENDENT (statistical edge)")
+    # A) per-fill independent
+    trades_a = [{"f": f, "res": walk(bars, f)} for f in fills]
+    report(trades_a, "A) PER-FILL INDEPENDENT (statistical edge)")
 
     # B) single-position
     trades_b = []
     busy_until = -1
-    for s in signals:
-        if s["i"] <= busy_until:
+    for f in fills:
+        if f["fill_idx"] <= busy_until:
             continue
-        t = walk_trade(bars, s)
-        if t:
-            trades_b.append(t)
-            busy_until = t["exit_idx"]
-        else:
-            busy_until = max(busy_until, s["i"] + RETEST_BARS)  # pending window blocks
+        res = walk(bars, f)
+        trades_b.append({"f": f, "res": res})
+        busy_until = res["exit_idx"]
     report(trades_b, "B) SINGLE-POSITION (deployable bot)")
 
 

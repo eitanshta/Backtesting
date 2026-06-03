@@ -88,10 +88,10 @@ def scan(
     bars: list[Bar],
     *,
     n: int = 1,
-    breakout_source: str = "BOTH",
+    breakout_source: str = "CLOSE",   # trader-confirmed: breakout on CLOSE only
     max_age_bars: int = 10,
     close_penetration: bool = True,
-    direction: str = "momentum",
+    direction: str = "reversion",     # trader-confirmed: down-sweep -> LONG, never opposite
     fill_window_bars: int = 20,
     session_reset_hour: int | None = None,   # e.g. 18 to reset at 18:00 ET (futures open)
 ) -> list[Signal]:

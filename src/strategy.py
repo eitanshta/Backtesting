@@ -449,8 +449,11 @@ class MTLSStrategy(bt.Strategy):
             if invalidated:
                 pass
 
-        # Step 4 — new setup detection (S0, or S1 with possible re-sweep / opposite)
-        if self.state in ("S0", "S1") and len(self.lookback) >= self.p.min_consecutive_candles:
+        # Step 4 — new setup detection. S0 (fresh), S1 (trailing re-sweep / opposite
+        # replacement), and S2 (pending limit): trader-confirmed rule 6 — a newer
+        # sweep occurring before entry REPLACES the setup, including cancelling a
+        # pending unfilled limit (policy on_new_setup_with_pending_limit).
+        if self.state in ("S0", "S1", "S2") and len(self.lookback) >= self.p.min_consecutive_candles:
             lookback_window = list(self.lookback)[-self.p.min_consecutive_candles:]
             new_side, new_trigger = detect_setup(current, lookback_window)
             if new_side is not None:
@@ -509,6 +512,19 @@ class MTLSStrategy(bt.Strategy):
             return
 
         if self.state == "S0":
+            self._install_setup(new_side, current, new_trigger)
+            return
+
+        if self.state == "S2":
+            # Trader-confirmed rule 6: a newer sweep before entry replaces the setup.
+            if self.p.on_new_setup_with_pending_limit == "keep_pending":
+                self._log("verbose", "S2 new-signal: keep_pending → ignored")
+                return
+            # cancel_and_replace (default)
+            self._log("verbose", "S2 new-signal: cancel_and_replace")
+            self.fc_limits_cancelled_timeout += 1
+            self._cancel_bracket()
+            self._record_cancelled_trade()
             self._install_setup(new_side, current, new_trigger)
             return
 
@@ -627,6 +643,10 @@ class MTLSStrategy(bt.Strategy):
 
     # ----------------------------------------------------- S2 expiry handling
     def _check_cancel_after_bars(self) -> None:
+        # 0 disables the timeout entirely — the pending limit waits until filled or
+        # replaced by a newer sweep (trader-confirmed rule 5/6: no time expiry).
+        if self.p.cancel_after_bars == 0:
+            return
         bars_since_breakout = self._session_bar_index - self.breakout_bar_index
         # Spec §5.5: "Nth bar gets a chance to fill, cancellation happens after."
         # So the Nth post-breakout bar can still fill; cancel evaluated at close of bar N.
