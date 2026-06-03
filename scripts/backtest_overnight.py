@@ -36,9 +36,21 @@ SESSION_GAP_MIN = 90
 MAX_HOLD_BARS = 480
 
 
+SESSION_MODE = "overnight"   # overnight | rth | all
+
+
 def outside_rth(dt) -> bool:
+    """Session membership predicate (name kept for backward compat).
+    overnight: trade only outside 09:30-16:00 ET (original behavior)
+    rth:       trade only inside  09:30-16:00 ET
+    all:       trade the full 23h session"""
     t = dt.time()
-    return not (RTH_START <= t < RTH_END)
+    in_rth = RTH_START <= t < RTH_END
+    if SESSION_MODE == "overnight":
+        return not in_rth
+    if SESSION_MODE == "rth":
+        return in_rth
+    return True
 
 
 def session_bucket(dt) -> str:
