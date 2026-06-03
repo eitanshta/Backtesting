@@ -23,7 +23,7 @@ COMM_PT = 0.20
 SLIP_STOP_PT = 0.25
 SLIP_FLAT_PT = 0.25
 
-DATA = "data/NQ_1m_3mo.csv"
+DATA = sys.argv[1] if len(sys.argv) > 1 else "data/NQ_1m_3mo.csv"
 
 
 def run_cell(bars, atr, min_successive, min_r_pts, min_r_atr):
