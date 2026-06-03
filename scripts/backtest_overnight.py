@@ -63,20 +63,45 @@ def sweep_of(prev, cur):
     return None
 
 
-def gen_fills(bars):
+def compute_atr(bars, period: int = 14) -> list[float]:
+    """Wilder-smoothed ATR per bar (uses prior close; index-aligned with bars)."""
+    atr = [0.0] * len(bars)
+    prev_close = bars[0].c
+    smoothed = bars[0].h - bars[0].l
+    for i in range(1, len(bars)):
+        b = bars[i]
+        tr = max(b.h - b.l, abs(b.h - prev_close), abs(b.l - prev_close))
+        smoothed = (smoothed * (period - 1) + tr) / period
+        atr[i] = smoothed
+        prev_close = b.c
+    return atr
+
+
+def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
+              min_r_atr: float = 0.0, atr: list[float] | None = None):
     """Single-track state machine -> list of fill events.
 
     state: None | ("SETUP", st) | ("PENDING", st)
     st = {side, line, ext (running structural extreme), setup_dt, breakout_dt}
     Eval order per bar (matches engine spec §2): touch-fill -> breakout -> new sweep.
+
+    Config sweeps:
+      min_successive : require M consecutive same-direction sweep candles before a
+                       setup is (re)installed (1 = every sweep candle, current rule).
+      min_r_pts      : reject the trade at breakout if stop distance R < this (points).
+      min_r_atr      : reject if R < this multiple of ATR(14) at the breakout bar.
     """
+    if min_r_atr > 0 and atr is None:
+        atr = compute_atr(bars)
     fills = []
     state = None
+    run_side, run_len = None, 0     # consecutive same-direction sweep tracker
     for i in range(1, len(bars)):
         prev, cur = bars[i - 1], bars[i]
         # session boundaries reset everything
         if (cur.dt - prev.dt) > timedelta(minutes=SESSION_GAP_MIN) or not outside_rth(cur.dt):
             state = None
+            run_side, run_len = None, 0
             continue
 
         consumed = False  # bar used by a breakout (engine: breakout bar returns early)
@@ -86,18 +111,10 @@ def gen_fills(bars):
             st = state[1]
             touched = (cur.l <= st["line"]) if st["side"] == "long" else (cur.h >= st["line"])
             if touched:
-                if st["side"] == "long":
-                    stop = st["ext"] - TICK
-                    r = st["line"] - stop
-                    tp = st["line"] + r
-                else:
-                    stop = st["ext"] + TICK
-                    r = stop - st["line"]
-                    tp = st["line"] - r
-                if r > 0:
-                    fills.append({"fill_idx": i, "dt": cur.dt, "side": st["side"],
-                                  "entry": st["line"], "stop": stop, "tp": tp, "r": r,
-                                  "setup_dt": st["setup_dt"], "breakout_dt": st["breakout_dt"]})
+                fills.append({"fill_idx": i, "dt": cur.dt, "side": st["side"],
+                              "entry": st["line"], "stop": st["stop"], "tp": st["tp"],
+                              "r": st["r"], "setup_dt": st["setup_dt"],
+                              "breakout_dt": st["breakout_dt"]})
                 state = None  # consumed; same bar may still install a new setup below
 
         # 2) SETUP: check breakout (CLOSE through the line only)
@@ -110,18 +127,37 @@ def gen_fills(bars):
                 st["ext"] = max(st["ext"], cur.h)
             broke = (cur.c > st["line"]) if st["side"] == "long" else (cur.c < st["line"])
             if broke:
-                st["breakout_dt"] = cur.dt
-                state = ("PENDING", st)
+                # fix the bracket at breakout (spec §4) and apply min-R filters
+                if st["side"] == "long":
+                    stop = st["ext"] - TICK
+                    r = st["line"] - stop
+                    tp = st["line"] + r
+                else:
+                    stop = st["ext"] + TICK
+                    r = stop - st["line"]
+                    tp = st["line"] - r
+                ok = r > 0 and r >= min_r_pts
+                if ok and min_r_atr > 0:
+                    ok = r >= min_r_atr * atr[i]
+                if ok:
+                    st.update(stop=stop, r=r, tp=tp, breakout_dt=cur.dt)
+                    state = ("PENDING", st)
+                else:
+                    state = None        # rejected: too-tight stop -> drop setup
                 consumed = True   # engine: breakout bar is not re-used for new setups
 
-        # 3) new sweep -> install/replace (rule 6: replaces SETUP or PENDING alike)
-        if not consumed:
-            side = sweep_of(prev, cur)
-            if side is not None:
-                st = {"side": side, "line": cur.h if side == "long" else cur.l,
-                      "ext": cur.l if side == "long" else cur.h,
-                      "setup_dt": cur.dt, "breakout_dt": None}
-                state = ("SETUP", st)
+        # 3) sweep run tracking + install/replace (rule 6: replaces SETUP or PENDING)
+        side = sweep_of(prev, cur)
+        if side is not None:
+            run_len = run_len + 1 if side == run_side else 1
+            run_side = side
+        else:
+            run_side, run_len = None, 0
+        if not consumed and side is not None and run_len >= min_successive:
+            st = {"side": side, "line": cur.h if side == "long" else cur.l,
+                  "ext": cur.l if side == "long" else cur.h,
+                  "setup_dt": cur.dt, "breakout_dt": None}
+            state = ("SETUP", st)
 
     return fills
 
