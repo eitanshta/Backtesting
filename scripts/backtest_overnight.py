@@ -78,7 +78,8 @@ def compute_atr(bars, period: int = 14) -> list[float]:
 
 
 def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
-              min_r_atr: float = 0.0, atr: list[float] | None = None):
+              min_r_atr: float = 0.0, atr: list[float] | None = None,
+              tick: float = TICK):
     """Single-track state machine -> list of fill events.
 
     state: None | ("SETUP", st) | ("PENDING", st)
@@ -129,11 +130,11 @@ def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
             if broke:
                 # fix the bracket at breakout (spec §4) and apply min-R filters
                 if st["side"] == "long":
-                    stop = st["ext"] - TICK
+                    stop = st["ext"] - tick
                     r = st["line"] - stop
                     tp = st["line"] + r
                 else:
-                    stop = st["ext"] + TICK
+                    stop = st["ext"] + tick
                     r = stop - st["line"]
                     tp = st["line"] - r
                 ok = r > 0 and r >= min_r_pts
