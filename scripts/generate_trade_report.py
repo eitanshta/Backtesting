@@ -16,9 +16,11 @@ from scripts.signal_scanner import load_bars
 from scripts.manual_trades import load_manual_entries
 from scripts.simulate_direction_rule import find_sweeps, simulate, PAD
 
+# Single exchange-complete Databento feed for both batches (the earlier yfinance
+# May file was missing low-volume minutes, e.g. 2026-05-27 00:03-00:07).
 DATASETS = {
-    "may": "data/NQ_1m_may.csv",
-    "march": "data/NQ_1m_march.csv",
+    "may": "data/NQ_1m_3mo.csv",
+    "march": "data/NQ_1m_3mo.csv",
 }
 
 

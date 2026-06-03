@@ -56,11 +56,11 @@
 
 <div class="cards">
   <div class="card"><div class="v">77</div><div class="k">trades analyzed</div></div>
-  <div class="card"><div class="v" style="color:var(--mom)">52</div>
+  <div class="card"><div class="v" style="color:var(--mom)">51</div>
     <div class="k">MOMENTUM (with the sweep)</div></div>
-  <div class="card"><div class="v" style="color:var(--rev)">25</div>
+  <div class="card"><div class="v" style="color:var(--rev)">26</div>
     <div class="k">REVERSION (faded the sweep)</div></div>
-  <div class="card"><div class="v">63W / 11L</div>
+  <div class="card"><div class="v">64W / 11L</div>
     <div class="k">re-simulated on candles (1R bracket)</div></div>
 </div>
 
@@ -70,9 +70,9 @@
 <li><b>Every trade anchors to a 1-minute liquidity sweep candle</b> — a candle closing
  beyond the previous candle's high/low. Entry price &asymp; the sweep candle's <b>close</b>
  (validated against CME Globex data: 74/77 entries sit in the exact entry-minute bar).</li>
-<li><b>Direction is NOT a fixed rule.</b> 52 trades (67%) went <b>WITH</b>
- the sweep direction (we call this <span class="chip mom">MOMENTUM</span>) and 25
- (32%) <b>FADED</b> it (<span class="chip rev">REVERSION</span>).
+<li><b>Direction is NOT a fixed rule.</b> 51 trades (66%) went <b>WITH</b>
+ the sweep direction (we call this <span class="chip mom">MOMENTUM</span>) and 26
+ (33%) <b>FADED</b> it (<span class="chip rev">REVERSION</span>).
  <b>Both groups win &asymp;85%</b> when re-simulated — so the direction call comes from
  context (trend, levels?) that we want to learn from you.</li>
 <li><b>The raw sweep signal alone has no edge:</b> trading every overnight sweep
@@ -93,8 +93,8 @@ MOMENTUM = traded in the sweep's direction &nbsp;|&nbsp; REVERSION = traded agai
   <button class="fbtn active" onclick="filt(this,'all','')">All (77)</button>
   <button class="fbtn" onclick="filt(this,'batch','may')">May session</button>
   <button class="fbtn" onclick="filt(this,'batch','march')">March session</button>
-  <button class="fbtn" onclick="filt(this,'cls','momentum')">Momentum (52)</button>
-  <button class="fbtn" onclick="filt(this,'cls','reversion')">Reversion (25)</button>
+  <button class="fbtn" onclick="filt(this,'cls','momentum')">Momentum (51)</button>
+  <button class="fbtn" onclick="filt(this,'cls','reversion')">Reversion (26)</button>
   <button class="fbtn" onclick="filt(this,'side','long')">Longs</button>
   <button class="fbtn" onclick="filt(this,'side','short')">Shorts</button>
 </div>
@@ -296,21 +296,21 @@ MOMENTUM = traded in the sweep's direction &nbsp;|&nbsp; REVERSION = traded agai
           <td class="num">2.6</td>
           <td>23:55 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30102.25 (&Delta;+0.75 vs entry)</span></td>
           <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
-          <td><span class="dim">n/a</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
           <td class="confirm">
             <button class="cbtn yes" onclick="mark(13, this, 'CONFIRMED')">&#10003;</button>
             <button class="cbtn no" onclick="mark(13, this, 'WRONG')">&#10007;</button>
           </td>
         </tr>
-        <tr data-batch="may" data-cls="momentum" data-side="short" id="row14">
+        <tr data-batch="may" data-cls="reversion" data-side="short" id="row14">
           <td class="num">14</td>
           <td>May 27<br><span class="dim">2026-05-27 00:14 ET</span></td>
           <td>No Session</td>
           <td><span class="chip short">SHORT</span></td>
           <td class="num">30,115.75</td>
           <td class="num">3</td>
-          <td>00:13 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30114.50 (&Delta;-1.25 vs entry)</span></td>
-          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td>00:07 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30117.00 (&Delta;+1.25 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
           <td><span class="ok">&#10003; hit 1R</span></td>
           <td class="confirm">
             <button class="cbtn yes" onclick="mark(14, this, 'CONFIRMED')">&#10003;</button>
