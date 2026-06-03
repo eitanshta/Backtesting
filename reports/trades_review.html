@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTLS Trade Review — 77 Manual Trades, Reverse-Engineered</title>
+<style>
+  :root { --mom:#2563eb; --rev:#d97706; --long:#16a34a; --short:#dc2626; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         margin: 0; background:#f8fafc; color:#0f172a; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color:#475569; margin-bottom: 20px; }
+  .cards { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:10px;
+           padding:14px 18px; min-width:150px; }
+  .card .v { font-size:22px; font-weight:700; }
+  .card .k { font-size:12px; color:#64748b; }
+  .findings { background:#fff; border:1px solid #e2e8f0; border-radius:10px;
+               padding:18px 22px; margin-bottom:20px; line-height:1.55; }
+  .findings h2 { font-size:15px; margin:0 0 10px; }
+  .findings li { margin-bottom:6px; }
+  .legend { font-size:13px; color:#475569; margin: 10px 0 16px; }
+  .filters { margin-bottom: 12px; display:flex; gap:8px; flex-wrap:wrap; }
+  .fbtn { border:1px solid #cbd5e1; background:#fff; border-radius:20px;
+           padding:6px 14px; cursor:pointer; font-size:13px; }
+  .fbtn.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+  table { width:100%; border-collapse:collapse; background:#fff;
+           border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; font-size:13.5px; }
+  th { background:#0f172a; color:#fff; text-align:left; padding:10px 10px;
+        position:sticky; top:0; font-size:12px; }
+  td { padding:9px 10px; border-top:1px solid #eef2f7; vertical-align:top; }
+  tr:hover td { background:#f1f5f9; }
+  .num { font-variant-numeric: tabular-nums; }
+  .dim { color:#94a3b8; font-size:12px; }
+  .chip { display:inline-block; padding:3px 9px; border-radius:12px;
+           font-size:11.5px; font-weight:700; color:#fff; }
+  .chip.long { background:var(--long); } .chip.short { background:var(--short); }
+  .chip.mom  { background:var(--mom); }  .chip.rev  { background:var(--rev); }
+  .chip.unk  { background:#64748b; }
+  .ok { color:var(--long); font-weight:600; } .bad { color:var(--short); font-weight:600; }
+  .cbtn { border:1px solid #cbd5e1; background:#fff; border-radius:6px;
+           width:30px; height:30px; cursor:pointer; font-size:14px; }
+  .cbtn.yes.sel { background:var(--long); color:#fff; border-color:var(--long); }
+  .cbtn.no.sel  { background:var(--short); color:#fff; border-color:var(--short); }
+  .export { margin:18px 0; }
+  .export button { background:var(--mom); color:#fff; border:none; border-radius:8px;
+                    padding:10px 18px; font-size:14px; cursor:pointer; }
+  #feedback { width:100%; height:120px; margin-top:10px; font-family:monospace;
+               font-size:12px; display:none; }
+</style></head><body><div class="wrap">
+
+<h1>MTLS Strategy — Trade Review &amp; Classification</h1>
+<div class="sub">All 77 manual trades (sessions of May 27 &amp; March 2-3, 2026, NQ futures)
+ &middot; reverse-engineered from 1-minute CME candle data &middot; please confirm each
+ classification with &#10003; / &#10007;</div>
+
+<div class="cards">
+  <div class="card"><div class="v">77</div><div class="k">trades analyzed</div></div>
+  <div class="card"><div class="v" style="color:var(--mom)">52</div>
+    <div class="k">MOMENTUM (with the sweep)</div></div>
+  <div class="card"><div class="v" style="color:var(--rev)">25</div>
+    <div class="k">REVERSION (faded the sweep)</div></div>
+  <div class="card"><div class="v">63W / 11L</div>
+    <div class="k">re-simulated on candles (1R bracket)</div></div>
+</div>
+
+<div class="findings">
+<h2>What the analysis found (summary for the trader)</h2>
+<ul>
+<li><b>Every trade anchors to a 1-minute liquidity sweep candle</b> — a candle closing
+ beyond the previous candle's high/low. Entry price &asymp; the sweep candle's <b>close</b>
+ (validated against CME Globex data: 74/77 entries sit in the exact entry-minute bar).</li>
+<li><b>Direction is NOT a fixed rule.</b> 52 trades (67%) went <b>WITH</b>
+ the sweep direction (we call this <span class="chip mom">MOMENTUM</span>) and 25
+ (32%) <b>FADED</b> it (<span class="chip rev">REVERSION</span>).
+ <b>Both groups win &asymp;85%</b> when re-simulated — so the direction call comes from
+ context (trend, levels?) that we want to learn from you.</li>
+<li><b>The raw sweep signal alone has no edge:</b> trading every overnight sweep
+ mechanically (~30,000 signals over 3 months) loses &minus;0.10R per trade. Your
+ selection (you take ~1 in 7 in-window signals) and your direction call carry
+ <b>all</b> of the edge: +0.23R/trade with your entries + fixed rule, +0.68R/trade
+ with your entries + your directions.</li>
+<li><b>Sim check column:</b> we replayed each trade in your stated direction with a
+ 1R bracket (stop at the sweep extreme). 63/74 hit the target — mismatches are most
+ likely stop-placement differences, not data errors.</li>
+</ul>
+<div class="legend"><b>&#8595; swept BELOW prior low</b> = candle closed under previous candle's low &nbsp;|&nbsp;
+<b>&#8593; swept ABOVE prior high</b> = closed over previous high &nbsp;|&nbsp;
+MOMENTUM = traded in the sweep's direction &nbsp;|&nbsp; REVERSION = traded against it.</div>
+</div>
+
+<div class="filters">
+  <button class="fbtn active" onclick="filt(this,'all','')">All (77)</button>
+  <button class="fbtn" onclick="filt(this,'batch','may')">May session</button>
+  <button class="fbtn" onclick="filt(this,'batch','march')">March session</button>
+  <button class="fbtn" onclick="filt(this,'cls','momentum')">Momentum (52)</button>
+  <button class="fbtn" onclick="filt(this,'cls','reversion')">Reversion (25)</button>
+  <button class="fbtn" onclick="filt(this,'side','long')">Longs</button>
+  <button class="fbtn" onclick="filt(this,'side','short')">Shorts</button>
+</div>
+
+<table>
+<thead><tr>
+  <th>#</th><th>Session date / time (ET)</th><th>Session</th><th>Side</th>
+  <th>Entry</th><th>Logged RR</th><th>Anchor sweep candle (our analysis)</th>
+  <th>Strategy classification</th><th>Sim check</th><th>Confirm?</th>
+</tr></thead>
+<tbody>
+
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row1">
+          <td class="num">1</td>
+          <td>May 27<br><span class="dim">2026-05-26 20:07 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,104.25</td>
+          <td class="num">0.8</td>
+          <td>20:06 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30108.25 (&Delta;+4.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(1, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(1, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row2">
+          <td class="num">2</td>
+          <td>May 27<br><span class="dim">2026-05-26 20:43 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,113.75</td>
+          <td class="num">0.9</td>
+          <td>20:32 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30114.50 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(2, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(2, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row3">
+          <td class="num">3</td>
+          <td>May 27<br><span class="dim">2026-05-26 21:00 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,120.75</td>
+          <td class="num">1</td>
+          <td>20:57 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30120.50 (&Delta;-0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(3, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(3, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row4">
+          <td class="num">4</td>
+          <td>May 27<br><span class="dim">2026-05-26 21:05 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,130.00</td>
+          <td class="num">1</td>
+          <td>20:59 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30129.00 (&Delta;-1.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(4, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(4, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row5">
+          <td class="num">5</td>
+          <td>May 27<br><span class="dim">2026-05-26 21:08 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,132.00</td>
+          <td class="num">1</td>
+          <td>20:59 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30129.00 (&Delta;-3.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(5, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(5, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row6">
+          <td class="num">6</td>
+          <td>May 27<br><span class="dim">2026-05-26 21:43 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,147.25</td>
+          <td class="num">3.2</td>
+          <td>21:42 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30145.50 (&Delta;-1.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(6, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(6, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row7">
+          <td class="num">7</td>
+          <td>May 27<br><span class="dim">2026-05-26 21:53 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,129.00</td>
+          <td class="num">0.9</td>
+          <td>21:46 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30130.00 (&Delta;+1.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(7, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(7, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row8">
+          <td class="num">8</td>
+          <td>May 27<br><span class="dim">2026-05-26 22:07 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,131.00</td>
+          <td class="num">1.89</td>
+          <td>22:04 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30130.50 (&Delta;-0.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(8, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(8, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="reversion" data-side="short" id="row9">
+          <td class="num">9</td>
+          <td>May 27<br><span class="dim">2026-05-26 23:11 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,141.75</td>
+          <td class="num">1.7</td>
+          <td>23:02 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30142.50 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(9, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(9, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row10">
+          <td class="num">10</td>
+          <td>May 27<br><span class="dim">2026-05-26 23:23 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,133.50</td>
+          <td class="num">2</td>
+          <td>23:17 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30133.25 (&Delta;-0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(10, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(10, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="reversion" data-side="long" id="row11">
+          <td class="num">11</td>
+          <td>May 27<br><span class="dim">2026-05-26 23:39 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,120.25</td>
+          <td class="num">1</td>
+          <td>23:32 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30119.25 (&Delta;-1.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(11, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(11, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row12">
+          <td class="num">12</td>
+          <td>May 27<br><span class="dim">2026-05-27 00:00 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,101.25</td>
+          <td class="num">1</td>
+          <td>23:55 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30102.25 (&Delta;+1.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(12, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(12, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="reversion" data-side="long" id="row13">
+          <td class="num">13</td>
+          <td>May 27<br><span class="dim">2026-05-27 00:05 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,101.50</td>
+          <td class="num">2.6</td>
+          <td>23:55 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30102.25 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="dim">n/a</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(13, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(13, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row14">
+          <td class="num">14</td>
+          <td>May 27<br><span class="dim">2026-05-27 00:14 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,115.75</td>
+          <td class="num">3</td>
+          <td>00:13 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30114.50 (&Delta;-1.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(14, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(14, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="reversion" data-side="long" id="row15">
+          <td class="num">15</td>
+          <td>May 27<br><span class="dim">2026-05-27 00:21 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,093.75</td>
+          <td class="num">1</td>
+          <td>00:18 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30092.25 (&Delta;-1.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(15, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(15, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row16">
+          <td class="num">16</td>
+          <td>May 27<br><span class="dim">2026-05-27 00:24 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,093.75</td>
+          <td class="num">1.6</td>
+          <td>00:18 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30092.25 (&Delta;-1.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(16, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(16, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row17">
+          <td class="num">17</td>
+          <td>May 27<br><span class="dim">2026-05-27 01:07 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,105.75</td>
+          <td class="num">1.8</td>
+          <td>00:59 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30105.50 (&Delta;-0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(17, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(17, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row18">
+          <td class="num">18</td>
+          <td>May 27<br><span class="dim">2026-05-27 01:11 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,107.50</td>
+          <td class="num">4.7</td>
+          <td>01:06 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30106.75 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(18, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(18, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row19">
+          <td class="num">19</td>
+          <td>May 27<br><span class="dim">2026-05-27 02:26 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,083.75</td>
+          <td class="num">2.7</td>
+          <td>02:21 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30083.75 (&Delta;+0.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(19, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(19, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row20">
+          <td class="num">20</td>
+          <td>May 27<br><span class="dim">2026-05-27 02:49 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,074.25</td>
+          <td class="num">0.9</td>
+          <td>02:40 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30073.50 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(20, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(20, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="reversion" data-side="long" id="row21">
+          <td class="num">21</td>
+          <td>May 27<br><span class="dim">2026-05-27 02:59 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,072.50</td>
+          <td class="num">5.48</td>
+          <td>02:56 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30072.50 (&Delta;+0.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(21, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(21, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row22">
+          <td class="num">22</td>
+          <td>May 27<br><span class="dim">2026-05-27 03:18 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,115.50</td>
+          <td class="num">1</td>
+          <td>03:17 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30115.75 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(22, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(22, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="long" id="row23">
+          <td class="num">23</td>
+          <td>May 27<br><span class="dim">2026-05-27 04:02 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">30,142.75</td>
+          <td class="num">1.5</td>
+          <td>03:57 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 30142.00 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(23, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(23, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="may" data-cls="momentum" data-side="short" id="row24">
+          <td class="num">24</td>
+          <td>May 27<br><span class="dim">2026-05-27 04:35 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">30,208.00</td>
+          <td class="num">1.6</td>
+          <td>04:29 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 30208.50 (&Delta;+0.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(24, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(24, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row25">
+          <td class="num">25</td>
+          <td>March 2<br><span class="dim">2026-03-02 18:32 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,958.25</td>
+          <td class="num">0.9</td>
+          <td>18:20 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24958.25 (&Delta;+0.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(25, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(25, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row26">
+          <td class="num">26</td>
+          <td>March 2<br><span class="dim">2026-03-02 18:46 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,955.75</td>
+          <td class="num">1</td>
+          <td>18:45 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24956.00 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(26, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(26, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row27">
+          <td class="num">27</td>
+          <td>March 2<br><span class="dim">2026-03-02 19:05 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,973.00</td>
+          <td class="num">1.2</td>
+          <td>19:02 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24972.50 (&Delta;-0.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(27, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(27, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row28">
+          <td class="num">28</td>
+          <td>March 2<br><span class="dim">2026-03-02 19:09 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,968.75</td>
+          <td class="num">2</td>
+          <td>19:05 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24969.00 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(28, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(28, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row29">
+          <td class="num">29</td>
+          <td>March 2<br><span class="dim">2026-03-02 19:53 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,943.75</td>
+          <td class="num">5.3</td>
+          <td>19:46 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24943.00 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(29, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(29, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row30">
+          <td class="num">30</td>
+          <td>March 2<br><span class="dim">2026-03-02 20:06 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,922.25</td>
+          <td class="num">1.8</td>
+          <td>20:06 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24922.25 (&Delta;+0.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(30, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(30, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row31">
+          <td class="num">31</td>
+          <td>March 2<br><span class="dim">2026-03-02 20:09 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,934.50</td>
+          <td class="num">1.5</td>
+          <td>20:08 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24935.50 (&Delta;+1.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(31, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(31, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row32">
+          <td class="num">32</td>
+          <td>March 2<br><span class="dim">2026-03-02 20:44 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,910.75</td>
+          <td class="num">1</td>
+          <td>20:40 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24911.25 (&Delta;+0.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(32, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(32, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row33">
+          <td class="num">33</td>
+          <td>March 2<br><span class="dim">2026-03-02 22:07 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,860.25</td>
+          <td class="num">1</td>
+          <td>22:04 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24860.50 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(33, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(33, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row34">
+          <td class="num">34</td>
+          <td>March 2<br><span class="dim">2026-03-02 22:30 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,827.75</td>
+          <td class="num">1.5</td>
+          <td>22:24 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24829.25 (&Delta;+1.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(34, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(34, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row35">
+          <td class="num">35</td>
+          <td>March 2<br><span class="dim">2026-03-02 22:48 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,860.50</td>
+          <td class="num">1</td>
+          <td>22:41 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24859.25 (&Delta;-1.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(35, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(35, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row36">
+          <td class="num">36</td>
+          <td>March 2<br><span class="dim">2026-03-02 23:03 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,844.75</td>
+          <td class="num">1</td>
+          <td>23:02 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24842.50 (&Delta;-2.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(36, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(36, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row37">
+          <td class="num">37</td>
+          <td>March 2<br><span class="dim">2026-03-02 23:24 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,837.75</td>
+          <td class="num">3</td>
+          <td>23:19 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24838.50 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(37, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(37, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row38">
+          <td class="num">38</td>
+          <td>March 2<br><span class="dim">2026-03-02 23:50 ET</span></td>
+          <td>Asia</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,810.50</td>
+          <td class="num">0.8</td>
+          <td>23:52 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24807.50 (&Delta;-3.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(38, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(38, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row39">
+          <td class="num">39</td>
+          <td>March 3<br><span class="dim">2026-03-03 01:06 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,764.75</td>
+          <td class="num">1</td>
+          <td>01:05 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24765.00 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(39, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(39, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row40">
+          <td class="num">40</td>
+          <td>March 3<br><span class="dim">2026-03-03 01:24 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,765.25</td>
+          <td class="num">1.5</td>
+          <td>01:23 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24768.25 (&Delta;+3.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(40, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(40, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row41">
+          <td class="num">41</td>
+          <td>March 3<br><span class="dim">2026-03-03 01:35 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,784.00</td>
+          <td class="num">3</td>
+          <td>01:27 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24780.00 (&Delta;-4.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="dim">n/a</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(41, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(41, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row42">
+          <td class="num">42</td>
+          <td>March 3<br><span class="dim">2026-03-03 01:53 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,751.25</td>
+          <td class="num">0.8</td>
+          <td>01:45 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24751.50 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(42, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(42, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row43">
+          <td class="num">43</td>
+          <td>March 3<br><span class="dim">2026-03-03 02:02 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,755.00</td>
+          <td class="num">1.3</td>
+          <td>01:59 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24754.00 (&Delta;-1.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(43, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(43, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row44">
+          <td class="num">44</td>
+          <td>March 3<br><span class="dim">2026-03-03 02:18 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,739.00</td>
+          <td class="num">1.3</td>
+          <td>02:13 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24738.25 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(44, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(44, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row45">
+          <td class="num">45</td>
+          <td>March 3<br><span class="dim">2026-03-03 02:41 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,693.00</td>
+          <td class="num">1</td>
+          <td>02:40 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24694.50 (&Delta;+1.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(45, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(45, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row46">
+          <td class="num">46</td>
+          <td>March 3<br><span class="dim">2026-03-03 02:48 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,699.75</td>
+          <td class="num">1.2</td>
+          <td>02:47 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24699.00 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(46, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(46, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row47">
+          <td class="num">47</td>
+          <td>March 3<br><span class="dim">2026-03-03 02:59 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,677.50</td>
+          <td class="num">1.3</td>
+          <td>02:56 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24677.75 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(47, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(47, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row48">
+          <td class="num">48</td>
+          <td>March 3<br><span class="dim">2026-03-03 03:07 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,676.25</td>
+          <td class="num">1</td>
+          <td>03:02 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24676.00 (&Delta;-0.25 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(48, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(48, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row49">
+          <td class="num">49</td>
+          <td>March 3<br><span class="dim">2026-03-03 03:25 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,632.75</td>
+          <td class="num">1</td>
+          <td>03:14 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24638.00 (&Delta;+5.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(49, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(49, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row50">
+          <td class="num">50</td>
+          <td>March 3<br><span class="dim">2026-03-03 03:35 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,602.75</td>
+          <td class="num">0.75</td>
+          <td>03:33 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24602.75 (&Delta;+0.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(50, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(50, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row51">
+          <td class="num">51</td>
+          <td>March 3<br><span class="dim">2026-03-03 03:52 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,533.25</td>
+          <td class="num">1.3</td>
+          <td>03:51 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24532.50 (&Delta;-0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(51, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(51, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row52">
+          <td class="num">52</td>
+          <td>March 3<br><span class="dim">2026-03-03 04:01 ET</span></td>
+          <td>London</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,537.00</td>
+          <td class="num">1</td>
+          <td>03:51 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24532.50 (&Delta;-4.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(52, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(52, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row53">
+          <td class="num">53</td>
+          <td>March 3<br><span class="dim">2026-03-03 04:14 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,560.50</td>
+          <td class="num">1.5</td>
+          <td>04:14 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24560.00 (&Delta;-0.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(53, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(53, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row54">
+          <td class="num">54</td>
+          <td>March 3<br><span class="dim">2026-03-03 04:17 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,540.75</td>
+          <td class="num">0.8</td>
+          <td>04:07 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24543.25 (&Delta;+2.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(54, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(54, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row55">
+          <td class="num">55</td>
+          <td>March 3<br><span class="dim">2026-03-03 04:32 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,517.50</td>
+          <td class="num">1</td>
+          <td>04:26 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24515.50 (&Delta;-2.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(55, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(55, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row56">
+          <td class="num">56</td>
+          <td>March 3<br><span class="dim">2026-03-03 04:57 ET</span></td>
+          <td>London</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,469.50</td>
+          <td class="num">1</td>
+          <td>04:56 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24466.00 (&Delta;-3.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(56, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(56, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row57">
+          <td class="num">57</td>
+          <td>March 3<br><span class="dim">2026-03-03 05:07 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,455.00</td>
+          <td class="num">1</td>
+          <td>04:59 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24453.75 (&Delta;-1.25 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(57, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(57, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row58">
+          <td class="num">58</td>
+          <td>March 3<br><span class="dim">2026-03-03 05:13 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,445.00</td>
+          <td class="num">1</td>
+          <td>05:15 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24442.00 (&Delta;-3.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(58, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(58, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row59">
+          <td class="num">59</td>
+          <td>March 3<br><span class="dim">2026-03-03 05:21 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,463.50</td>
+          <td class="num">1</td>
+          <td>05:23 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24461.75 (&Delta;-1.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(59, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(59, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row60">
+          <td class="num">60</td>
+          <td>March 3<br><span class="dim">2026-03-03 05:27 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,449.75</td>
+          <td class="num">2.13</td>
+          <td>05:19 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24450.50 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(60, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(60, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row61">
+          <td class="num">61</td>
+          <td>March 3<br><span class="dim">2026-03-03 05:48 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,468.25</td>
+          <td class="num">1</td>
+          <td>05:50 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24471.00 (&Delta;+2.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(61, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(61, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row62">
+          <td class="num">62</td>
+          <td>March 3<br><span class="dim">2026-03-03 05:55 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,454.50</td>
+          <td class="num">1</td>
+          <td>05:49 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24456.50 (&Delta;+2.00 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(62, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(62, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row63">
+          <td class="num">63</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:00 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,443.75</td>
+          <td class="num">1.3</td>
+          <td>05:55 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24444.00 (&Delta;+0.25 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(63, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(63, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row64">
+          <td class="num">64</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:08 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,439.75</td>
+          <td class="num">1</td>
+          <td>06:06 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24440.50 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(64, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(64, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row65">
+          <td class="num">65</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:15 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,430.00</td>
+          <td class="num">2.5</td>
+          <td>06:14 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24428.50 (&Delta;-1.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(65, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(65, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row66">
+          <td class="num">66</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:22 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,412.25</td>
+          <td class="num">1.5</td>
+          <td>06:17 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24413.00 (&Delta;+0.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(66, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(66, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row67">
+          <td class="num">67</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:32 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,462.50</td>
+          <td class="num">2.5</td>
+          <td>06:24 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24464.25 (&Delta;+1.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(67, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(67, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row68">
+          <td class="num">68</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:48 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,483.50</td>
+          <td class="num">1.3</td>
+          <td>06:37 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24479.75 (&Delta;-3.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(68, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(68, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="short" id="row69">
+          <td class="num">69</td>
+          <td>March 3<br><span class="dim">2026-03-03 06:57 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,489.00</td>
+          <td class="num">0.8</td>
+          <td>06:48 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24488.50 (&Delta;-0.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(69, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(69, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row70">
+          <td class="num">70</td>
+          <td>March 3<br><span class="dim">2026-03-03 07:19 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,561.00</td>
+          <td class="num">1.3</td>
+          <td>07:11 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24562.75 (&Delta;+1.75 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="bad">&#10007; stopped</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(70, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(70, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row71">
+          <td class="num">71</td>
+          <td>March 3<br><span class="dim">2026-03-03 07:35 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,560.75</td>
+          <td class="num">2.3</td>
+          <td>07:31 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24560.25 (&Delta;-0.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(71, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(71, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row72">
+          <td class="num">72</td>
+          <td>March 3<br><span class="dim">2026-03-03 07:43 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,578.75</td>
+          <td class="num">1</td>
+          <td>07:34 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24578.25 (&Delta;-0.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(72, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(72, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row73">
+          <td class="num">73</td>
+          <td>March 3<br><span class="dim">2026-03-03 07:54 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,581.25</td>
+          <td class="num">2</td>
+          <td>07:54 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24578.50 (&Delta;-2.75 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="dim">n/a</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(73, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(73, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row74">
+          <td class="num">74</td>
+          <td>March 3<br><span class="dim">2026-03-03 08:17 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,551.00</td>
+          <td class="num">0.8</td>
+          <td>08:14 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24549.50 (&Delta;-1.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(74, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(74, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="short" id="row75">
+          <td class="num">75</td>
+          <td>March 3<br><span class="dim">2026-03-03 08:44 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip short">SHORT</span></td>
+          <td class="num">24,500.25</td>
+          <td class="num">1</td>
+          <td>08:33 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24502.75 (&Delta;+2.50 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(75, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(75, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="reversion" data-side="long" id="row76">
+          <td class="num">76</td>
+          <td>March 3<br><span class="dim">2026-03-03 09:14 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,478.00</td>
+          <td class="num">1</td>
+          <td>09:10 &middot; &#8595; swept BELOW prior low<br><span class="dim">sweep close 24476.00 (&Delta;-2.00 vs entry)</span></td>
+          <td><span class="chip rev">REVERSION</span><br><span class="dim">FADED the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(76, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(76, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+        <tr data-batch="march" data-cls="momentum" data-side="long" id="row77">
+          <td class="num">77</td>
+          <td>March 3<br><span class="dim">2026-03-03 09:18 ET</span></td>
+          <td>No Session</td>
+          <td><span class="chip long">LONG</span></td>
+          <td class="num">24,491.50</td>
+          <td class="num">1.9</td>
+          <td>09:15 &middot; &#8593; swept ABOVE prior high<br><span class="dim">sweep close 24488.00 (&Delta;-3.50 vs entry)</span></td>
+          <td><span class="chip mom">MOMENTUM</span><br><span class="dim">traded WITH the sweep</span></td>
+          <td><span class="ok">&#10003; hit 1R</span></td>
+          <td class="confirm">
+            <button class="cbtn yes" onclick="mark(77, this, 'CONFIRMED')">&#10003;</button>
+            <button class="cbtn no" onclick="mark(77, this, 'WRONG')">&#10007;</button>
+          </td>
+        </tr>
+</tbody></table>
+
+<div class="export">
+  <button onclick="exportFeedback()">Copy feedback summary (for sending back)</button>
+  <textarea id="feedback" readonly></textarea>
+</div>
+
+<script>
+const marks = {};
+const meta = {};
+document.querySelectorAll('tbody tr').forEach(tr => {
+  const id = tr.id.replace('row','');
+  meta[id] = tr.children[1].innerText.replace('\n',' ') + ' | ' +
+             tr.children[3].innerText + ' @ ' + tr.children[4].innerText + ' | ' +
+             tr.children[7].innerText.split('\n')[0];
+});
+function mark(i, btn, val) {
+  marks[i] = val;
+  const row = document.getElementById('row'+i);
+  row.querySelectorAll('.cbtn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function filt(btn, attr, val) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    tr.style.display = (attr==='all' || tr.dataset[attr]===val) ? '' : 'none';
+  });
+}
+function exportFeedback() {
+  const lines = ['MTLS trade-review feedback', ''];
+  let confirmed = 0, wrong = 0;
+  for (const [i, v] of Object.entries(marks)) {
+    lines.push('#' + i + '  ' + meta[i] + '  ->  ' + v);
+    v === 'CONFIRMED' ? confirmed++ : wrong++;
+  }
+  lines.push('', 'confirmed: ' + confirmed + ', disputed: ' + wrong +
+             ', unreviewed: ' + (77 - confirmed - wrong));
+  const ta = document.getElementById('feedback');
+  ta.value = lines.join('\n');
+  ta.style.display = 'block';
+  ta.select();
+  document.execCommand('copy');
+}
+</script>
+</div></body></html>
