@@ -1,0 +1,35 @@
+# Paper-trading bot configuration.
+# All times are ET (America/New_York) — the strategy's native timezone.
+# (Israel time = ET + 7h during summer.)
+
+connection:
+  host: "127.0.0.1"
+  port: 7497            # TWS paper. IB Gateway paper = 4002. Live = 7496/4001.
+  client_id: 11
+
+instrument:
+  symbol: "MNQ"         # Micro E-mini Nasdaq-100 (front month auto-resolved)
+  exchange: "CME"
+  contracts: 1
+
+session:
+  # Trading window in ET. Wrap-around supported (start > end = overnight).
+  # VALIDATED config: start "16:00", end "09:30".
+  # For daytime testing just set a window around now, or mode: "always".
+  mode: "window"          # window | always
+  start_et: "16:00"
+  end_et: "09:30"
+  flatten_before_end_min: 5    # cancel entries + flatten position N min before end
+
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  min_r_pts: 8.0          # validated R floor
+  vol_gate_pts: 7.75      # vol24 (mean 1m TR, ~24h) must be >= this; 0 disables
+
+risk:
+  max_daily_loss_r: 3.0   # realized-R kill switch per session
+  max_trades_per_session: 60
+
+logging:
+  dir: "runs/paper"
