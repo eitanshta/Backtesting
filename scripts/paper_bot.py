@@ -470,13 +470,20 @@ class PaperBot:
             self.session_trades += 1
             self.log("FILL", f"entry filled @ {st.avgFillPrice} ({self.position_side})",
                      fill_px=st.avgFillPrice, side=self.position_side)
-            self._place_protection()      # attach TP/SL now that we're filled (bug #4 fix)
             stop = self.active.get("stop")
-            if stop is not None and (
+            broken = stop is not None and (
                 (self.position_side == "long" and st.avgFillPrice <= stop) or
-                (self.position_side == "short" and st.avgFillPrice >= stop)):
-                self.log("warn", f"fill {st.avgFillPrice} already beyond stop {stop} "
-                         f"— broken bracket (delayed-data/gap artifact; real-time feed fixes)")
+                (self.position_side == "short" and st.avgFillPrice >= stop))
+            if broken:
+                # Fill landed beyond its own stop (delayed-data through-fill, or a
+                # real-market gap). The trade premise is void and a valid bracket
+                # can't be placed (wrong-side stop gets rejected -> OCA cancels the
+                # partner -> naked). Flatten immediately instead of holding it.
+                self.log("warn", f"fill {st.avgFillPrice} beyond stop {stop} "
+                         f"— broken bracket; flattening (no valid R)")
+                self._flatten("broken_bracket")
+            else:
+                self._place_protection()   # attach TP/SL now that we're filled (bug #4 fix)
         elif st.status == "Filled" and ref in ("mtls-tp", "mtls-sl") \
                 and self.position_side is not None:
             kind = "TP" if ref == "mtls-tp" else "SL"

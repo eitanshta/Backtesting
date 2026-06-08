@@ -1,0 +1,23 @@
+connection:
+  host: 127.0.0.1
+  port: 7497
+  client_id: 11
+instrument:
+  symbol: MNQ
+  exchange: CME
+  contracts: 1
+session:
+  mode: always
+  start_et: '16:00'
+  end_et: 09:30
+  flatten_before_end_min: 5
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  min_r_pts: 8.0
+  vol_gate_pts: 7.75
+risk:
+  max_daily_loss_r: 3.0
+  max_trades_per_session: 60
+logging:
+  dir: runs/paper
