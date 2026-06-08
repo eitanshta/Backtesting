@@ -128,22 +128,47 @@ class PaperBot:
         return (end_dt - dt_et) <= timedelta(
             minutes=s["flatten_before_end_min"])
 
-    # ------------------------------------------------------------- startup
-    def start(self):
+    # ------------------------------------------------------------- connection
+    def _connect(self):
+        """Open the socket, set delayed-OK data, resolve the front-month contract.
+        Used by both initial start() and reconnect."""
         c = self.cfg["connection"]
         self.ib.connect(c["host"], c["port"], clientId=c["client_id"], timeout=15)
-        self.log("startup", f"connected to {c['host']}:{c['port']}")
-
+        self.ib.reqMarketDataType(3)   # delayed OK for development
         inst = self.cfg["instrument"]
         cont = ContFuture(inst["symbol"], exchange=inst["exchange"])
         self.ib.qualifyContracts(cont)
         self.contract = cont
-        self.log("startup", f"front month: {cont.localSymbol} exp {cont.lastTradeDateOrContractMonth}")
+        self.log("startup", f"connected {c['host']}:{c['port']} — "
+                 f"{cont.localSymbol} exp {cont.lastTradeDateOrContractMonth}")
 
-        # clean slate: cancel our contract's open orders + verified-flatten any
-        # stray position (uses the robust _market_flatten so a preset can't silently
-        # cancel the flatten and leave us holding a leftover).
-        leftovers = [t for t in self.ib.openTrades() if t.contract.conId == cont.conId]
+    def _warmup(self):
+        """(Re)build the machine + vol buffers from 2 days of 1m bars. Idempotent —
+        recreates the machine so a resync gets a clean rebuild. keepUpToDate
+        streaming needs a real-time sub, so we POLL completed bars in the loop."""
+        self.sm = SweepStateMachine(
+            tick=self.cfg["strategy"]["tick"],
+            min_successive=self.cfg["strategy"]["min_successive_sweeps"],
+            min_r_pts=self.cfg["strategy"]["min_r_pts"])
+        self.tr_window.clear()
+        self.prev_close = None
+        warm_bars = self.ib.reqHistoricalData(
+            self.contract, endDateTime="", durationStr="2 D", barSizeSetting="1 min",
+            whatToShow="TRADES", useRTH=False, keepUpToDate=False)
+        warm = [Bar(b) for b in warm_bars[:-1]]
+        for b in warm:
+            self._update_vol(b)
+            self.sm.on_bar(b, in_session=self.in_window(b.dt))
+        self.last_bar_dt = warm[-1].dt if warm else None
+        self.log("startup", f"warmed up on {len(warm)} bars (last {self.last_bar_dt}); "
+                 f"machine={self.sm.state[0] if self.sm.state else 'None'}; "
+                 f"vol24={self.vol24():.2f}pt")
+
+    def start(self):
+        self._connect()
+        self.ib.orderStatusEvent += self._on_order_status   # attach ONCE (persists across reconnect)
+        # clean slate: cancel our contract's open orders + verified-flatten any stray
+        leftovers = [t for t in self.ib.openTrades() if t.contract.conId == self.contract.conId]
         for t in leftovers:
             self.ib.cancelOrder(t.order)
             self.log("startup", f"cancelled leftover order {t.order.orderId}")
@@ -151,24 +176,79 @@ class PaperBot:
         if self._broker_position() != 0:
             self.log("startup", f"leftover position {self._broker_position()} — flattening")
             self._market_flatten("startup_clean_slate")
+        self._warmup()
 
-        # warmup via historical bars. NOTE: keepUpToDate streaming requires a
-        # real-time data subscription, so we POLL for new completed bars instead —
-        # works with delayed data today, near-real-time once CME sub is added.
-        self.ib.reqMarketDataType(3)   # delayed OK for development
-        warm_bars = self.ib.reqHistoricalData(
-            cont, endDateTime="", durationStr="2 D", barSizeSetting="1 min",
-            whatToShow="TRADES", useRTH=False, keepUpToDate=False)
-        warm = [Bar(b) for b in warm_bars[:-1]]
-        for b in warm:
-            self._update_vol(b)
-            self.sm.on_bar(b, in_session=self.in_window(b.dt))
-        self.last_bar_dt = warm[-1].dt if warm else None
-        self.log("startup", f"warmed up on {len(warm)} bars "
-                 f"(last completed {self.last_bar_dt}); "
-                 f"machine={self.sm.state[0] if self.sm.state else 'None'}; "
-                 f"vol24={self.vol24():.2f}pt")
-        self.ib.orderStatusEvent += self._on_order_status
+    def _ensure_connected(self) -> bool:
+        """If the socket dropped (full disconnect / TWS daily restart), reconnect
+        with backoff and re-sync state from broker truth. ib_async self-heals a
+        transient IBKR-side blip (1100->1102) with the socket up; this handles the
+        harder case where the socket itself closes. Returns True when connected."""
+        if self.ib.isConnected():
+            return True
+        self.log("warn", "socket disconnected — reconnecting…")
+        backoff = 5
+        for attempt in range(1, 100000):
+            if self.killed:
+                return False
+            try:
+                self.ib.disconnect()
+            except Exception:
+                pass
+            try:
+                self.ib.sleep(backoff)
+            except Exception:
+                import time; time.sleep(backoff)
+            try:
+                self._connect()
+                self.log("startup", f"reconnected (attempt {attempt})")
+                self._resync()
+                return True
+            except Exception as e:
+                self.log("warn", f"reconnect attempt {attempt} failed: {e}")
+                backoff = min(backoff * 2, 30)
+        return False
+
+    def _resync(self):
+        """After reconnect: rebuild position_side, order refs, and the active trade
+        from BROKER truth (the bracket is GTC broker-side, so it survived the drop),
+        then re-warm the machine. Guarantees the bot never resumes blind."""
+        self.ib.reqAllOpenOrders()
+        self.ib.sleep(1)
+        pos = self._broker_position()
+        self.position_side = "long" if pos > 0 else ("short" if pos < 0 else None)
+        self.entry_trade = None
+        self.bracket_trades = []
+        active = {}
+        for t in self.ib.openTrades():
+            if t.contract.conId != self.contract.conId:
+                continue
+            ref = t.order.orderRef or ""
+            working = t.orderStatus.status in ("Submitted", "PreSubmitted", "PendingSubmit")
+            if ref == "mtls-entry" and working:
+                self.entry_trade = t
+            elif ref in ("mtls-tp", "mtls-sl"):
+                self.bracket_trades.append(t)
+                if ref == "mtls-sl":
+                    active["stop"] = t.order.auxPrice
+                elif ref == "mtls-tp":
+                    active["tp"] = t.order.lmtPrice
+        if self.position_side is not None:
+            entry = None
+            for p in self.ib.positions():
+                if p.contract.conId == self.contract.conId and p.position != 0:
+                    mult = float(self.contract.multiplier or 1)
+                    entry = p.avgCost / mult if mult else p.avgCost
+            active["side"] = self.position_side
+            if entry is not None:
+                self.entry_fill_px = entry
+                active.setdefault("line", entry)
+                if "stop" in active:
+                    active["r"] = abs(entry - active["stop"]) or 1
+            self.active = active
+        self._warmup()
+        self.log("startup", f"resynced: position={self.position_side or 'flat'}, "
+                 f"resting_entry={'yes' if self.entry_trade else 'no'}, "
+                 f"bracket_legs={len(self.bracket_trades)}")
 
     def _update_vol(self, b: Bar):
         if self.prev_close is not None:
@@ -409,18 +489,27 @@ class PaperBot:
             while True:
                 self.ib.sleep(1)
                 now = datetime.now(ET)
-                if now - last_poll >= poll_every:
-                    last_poll = now
-                    self._poll_bars()
                 if max_minutes and (now - t0) > timedelta(minutes=max_minutes):
                     self.log("run", "max-minutes reached — shutting down")
                     break
+                if not self._ensure_connected():   # reconnect+resync if socket dropped
+                    continue
+                if now - last_poll >= poll_every:
+                    last_poll = now
+                    self._poll_bars()
         except KeyboardInterrupt:
             self.log("run", "interrupted — shutting down")
         finally:
-            self._flatten("shutdown")
-            self.ib.sleep(1)
-            self.ib.disconnect()
+            try:
+                if self.ib.isConnected():
+                    self._flatten("shutdown")
+                    self.ib.sleep(1)
+            except Exception as e:
+                self.log("warn", f"shutdown flatten error: {e}")
+            try:
+                self.ib.disconnect()
+            except Exception:
+                pass
 
 
 def main():
