@@ -334,7 +334,7 @@ class PaperBot:
             return
         if self._has_resting_entry():                    # stale unfilled entry -> swap
             self._cancel_resting_entry("superseded")
-        self._place_bracket(st)
+        self._place_entry(st)
 
     def _cancel_resting_entry(self, reason: str):
         if self._has_resting_entry():
@@ -361,28 +361,62 @@ class PaperBot:
                                                or not self.in_window(b.dt)):
             self._flatten("session_end")
 
-    def _place_bracket(self, st):
+    def _place_entry(self, st):
+        """Place ONLY the entry limit. Protection (TP+SL) is attached AFTER the fill
+        in _place_protection — bug #4: a parent+children bracket raced the instant
+        fill on delayed data and the children intermittently failed to attach,
+        leaving a NAKED position. Decoupling entry from protection removes the race;
+        _check_protection is the backstop."""
         side = st["side"]
         action = "BUY" if side == "long" else "SELL"
         qty = self.cfg["instrument"]["contracts"]
-        parent = LimitOrder(action, qty, st["line"], tif="GTC",
-                            orderRef="mtls-entry", transmit=False)
-        rev = "SELL" if action == "BUY" else "BUY"
-        tp = LimitOrder(rev, qty, st["tp"], tif="GTC",
-                        orderRef="mtls-tp", transmit=False)
-        sl = Order(action=rev, orderType="STP", totalQuantity=qty,
-                   auxPrice=st["stop"], tif="GTC", orderRef="mtls-sl",
-                   transmit=True)
-        self.entry_trade = self.ib.placeOrder(self.contract, parent)
-        tp.parentId = sl.parentId = parent.orderId
-        tp.ocaGroup = sl.ocaGroup = f"mtls-{parent.orderId}"
-        t_tp = self.ib.placeOrder(self.contract, tp)
-        t_sl = self.ib.placeOrder(self.contract, sl)
-        self.bracket_trades = [t_tp, t_sl]
+        entry = LimitOrder(action, qty, st["line"], tif="GTC",
+                           orderRef="mtls-entry", transmit=True)
+        self.entry_trade = self.ib.placeOrder(self.contract, entry)
+        self.bracket_trades = []
         self.active = dict(st)
-        self.log("order", f"bracket placed: {action} {qty} @ {st['line']} "
-                 f"(stop {st['stop']}, tp {st['tp']}, R {st['r']:.2f})",
+        self.log("order", f"entry placed: {action} {qty} @ {st['line']} "
+                 f"(planned stop {st['stop']}, tp {st['tp']}, R {st['r']:.2f})",
                  **{k: st[k] for k in ("side", "line", "stop", "tp", "r")})
+
+    def _place_protection(self):
+        """After an entry fill, attach the TP (limit) + SL (stop) as an OCA pair of
+        closing orders. Both transmit immediately; OCA cancels the survivor."""
+        side = self.position_side
+        if side is None:
+            return
+        qty = self.cfg["instrument"]["contracts"]
+        rev = "SELL" if side == "long" else "BUY"
+        oca = f"mtls-prot-{int(self.entry_fill_px*100)}"
+        tp = LimitOrder(rev, qty, self.active["tp"], tif="GTC", orderRef="mtls-tp",
+                        transmit=True, ocaGroup=oca, ocaType=1)
+        sl = Order(action=rev, orderType="STP", totalQuantity=qty,
+                   auxPrice=self.active["stop"], tif="GTC", orderRef="mtls-sl",
+                   transmit=True, ocaGroup=oca, ocaType=1)
+        self.bracket_trades = [self.ib.placeOrder(self.contract, tp),
+                               self.ib.placeOrder(self.contract, sl)]
+        self.log("order", f"protection placed: TP {self.active['tp']} / SL {self.active['stop']} (OCA)")
+
+    def _working_protection(self) -> int:
+        return sum(1 for t in self.bracket_trades
+                   if t.orderStatus.status in ("Submitted", "PreSubmitted", "PendingSubmit"))
+
+    def _check_protection(self):
+        """Watchdog (bug #4 backstop): if we hold a position but no protective order
+        is working at the broker, the position is NAKED — re-attach protection once;
+        if that still fails, flatten immediately. A naked position must never persist."""
+        if self.position_side is None or self.killed:
+            return
+        if self._broker_position() == 0:
+            return  # exit handler will reconcile; nothing to protect
+        if self._working_protection() > 0:
+            return
+        self.log("warn", "NAKED position detected (no working TP/SL) — re-attaching protection")
+        self._place_protection()
+        self.ib.sleep(1.5)
+        if self._working_protection() == 0:
+            self.log("warn", "protection re-attach FAILED — flattening for safety")
+            self._flatten("naked_position")
 
     def _broker_position(self) -> int:
         """Net position (signed) in our contract, straight from the broker."""
@@ -434,9 +468,9 @@ class PaperBot:
             self.position_side = self.active.get("side")
             self.entry_fill_px = st.avgFillPrice
             self.session_trades += 1
-            self.log("FILL", f"entry filled @ {st.avgFillPrice} "
-                     f"({self.position_side}) — bracket active",
+            self.log("FILL", f"entry filled @ {st.avgFillPrice} ({self.position_side})",
                      fill_px=st.avgFillPrice, side=self.position_side)
+            self._place_protection()      # attach TP/SL now that we're filled (bug #4 fix)
             stop = self.active.get("stop")
             if stop is not None and (
                 (self.position_side == "long" and st.avgFillPrice <= stop) or
@@ -494,6 +528,7 @@ class PaperBot:
                     break
                 if not self._ensure_connected():   # reconnect+resync if socket dropped
                     continue
+                self._check_protection()           # bug #4 backstop: never run naked
                 if now - last_poll >= poll_every:
                     last_poll = now
                     self._poll_bars()
