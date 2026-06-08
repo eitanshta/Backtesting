@@ -85,12 +85,21 @@ class PaperBot:
 
     # ------------------------------------------------------------- helpers
     def log(self, kind: str, msg: str, **data):
-        now = datetime.now(ET)
-        line = f"[{now:%H:%M:%S} ET | {now.astimezone(IL):%H:%M} IL] {kind:>10} | {msg}"
-        print(line, flush=True)
-        with self.events_path.open("a") as f:
-            f.write(json.dumps({"ts": now.isoformat(), "kind": kind,
-                                "msg": msg, **data}, default=str) + "\n")
+        # Logging must NEVER raise into a caller — especially ib_async order/error
+        # event handlers, where an exception would silently strand trading state.
+        try:
+            now = datetime.now(ET)
+            line = (f"[{now:%H:%M:%S} ET | {now.astimezone(IL):%H:%M} IL] "
+                    f"{kind:>10} | {msg}")
+            print(line, flush=True)
+            with self.events_path.open("a") as f:
+                f.write(json.dumps({"ts": now.isoformat(), "kind": kind,
+                                    "msg": msg, **data}, default=str) + "\n")
+        except Exception as e:
+            try:
+                print(f"[log-error] {kind}: {e}", flush=True)
+            except Exception:
+                pass
 
     def vol24(self) -> float:
         if len(self.tr_window) < 200:
@@ -131,17 +140,17 @@ class PaperBot:
         self.contract = cont
         self.log("startup", f"front month: {cont.localSymbol} exp {cont.lastTradeDateOrContractMonth}")
 
-        # clean slate: cancel our contract's open orders, flatten stray position
-        for t in self.ib.openTrades():
-            if t.contract.conId == cont.conId:
-                self.ib.cancelOrder(t.order)
-                self.log("startup", f"cancelled leftover order {t.order.orderId}")
-        for p in self.ib.positions():
-            if p.contract.conId == cont.conId and p.position != 0:
-                action = "SELL" if p.position > 0 else "BUY"
-                self.ib.placeOrder(cont, MarketOrder(action, abs(int(p.position))))
-                self.log("startup", f"flattening leftover position {p.position}")
+        # clean slate: cancel our contract's open orders + verified-flatten any
+        # stray position (uses the robust _market_flatten so a preset can't silently
+        # cancel the flatten and leave us holding a leftover).
+        leftovers = [t for t in self.ib.openTrades() if t.contract.conId == cont.conId]
+        for t in leftovers:
+            self.ib.cancelOrder(t.order)
+            self.log("startup", f"cancelled leftover order {t.order.orderId}")
         self.ib.sleep(1)
+        if self._broker_position() != 0:
+            self.log("startup", f"leftover position {self._broker_position()} — flattening")
+            self._market_flatten("startup_clean_slate")
 
         # warmup via historical bars. NOTE: keepUpToDate streaming requires a
         # real-time data subscription, so we POLL for new completed bars instead —
@@ -194,53 +203,80 @@ class PaperBot:
             self._reconcile(b)
 
     def _handle_event(self, ev, b: Bar):
+        """Order management is EVENT-DRIVEN (not state-comparison):
+          armed            -> place the resting bracket (gated)
+          pending_replaced -> cancel the resting entry  ((B) replace-until-filled)
+          reset            -> cancel the resting entry  (session gap / out-of-session)
+          touch            -> DO NOTHING: the resting limit IS the entry; let the
+                              broker fill it. (Cancelling here was the bug.)
+        """
         et = ev["type"]
         if et == "setup":
-            self.log("setup", f"{ev['side']} line={ev['line']}", **{
-                k: ev[k] for k in ("side", "line")})
+            self.log("setup", f"{ev['side']} line={ev['line']}",
+                     side=ev["side"], line=ev["line"])
         elif et == "armed":
             self.log("armed", f"{ev['side']} entry={ev['line']} stop={ev['stop']} "
                      f"tp={ev['tp']} R={ev['r']:.2f} vol24={self.vol24():.2f}",
                      side=ev["side"], line=ev["line"], stop=ev["stop"],
                      tp=ev["tp"], r=ev["r"], vol24=self.vol24())
+            self._try_place_entry(ev, b)
         elif et == "rejected":
             self.log("rejected", f"{ev['side']} R={ev['r']:.2f} < floor")
         elif et == "touch":
             busy = self.position_side is not None
             self.log("touch", f"{ev['side']} line touched "
-                     f"({'BUSY - virtual only' if busy else 'live order should fill'})",
+                     f"({'in position' if busy else 'resting limit fills at broker'})",
                      side=ev["side"], line=ev["line"], busy=busy)
         elif et == "pending_replaced":
             self.log("replaced", f"pending {ev['old_side']} replaced by newer sweep")
+            self._cancel_resting_entry("replaced")
         elif et == "reset":
             self.log("reset", f"state cleared (was {ev['was']})")
+            self._cancel_resting_entry("reset")
+
+    # --------------------------------------------------- order management
+    def _has_resting_entry(self) -> bool:
+        return (self.entry_trade is not None
+                and self.entry_trade.orderStatus.status
+                in ("Submitted", "PreSubmitted", "PendingSubmit"))
+
+    def _try_place_entry(self, st, b: Bar):
+        """Place the resting bracket for a freshly-armed setup, subject to guards."""
+        if self.position_side is not None:
+            return                                       # single position only
+        if self.killed or not self.in_window(b.dt) or self.near_window_end(b.dt):
+            return
+        if self.session_trades >= self.cfg["risk"]["max_trades_per_session"]:
+            return
+        gate = self.cfg["strategy"]["vol_gate_pts"]
+        if gate > 0 and self.vol24() < gate:
+            self.log("gated", f"vol24 {self.vol24():.2f} < {gate} — entry skipped")
+            return
+        if self._has_resting_entry():                    # stale unfilled entry -> swap
+            self._cancel_resting_entry("superseded")
+        self._place_bracket(st)
+
+    def _cancel_resting_entry(self, reason: str):
+        if self._has_resting_entry():
+            self.ib.cancelOrder(self.entry_trade.order)
+            self.log("cancel", f"resting entry cancelled ({reason})")
+        for t in self.bracket_trades:                    # clear attached children
+            try:
+                if t.orderStatus.status in ("Submitted", "PreSubmitted", "PendingSubmit"):
+                    self.ib.cancelOrder(t.order)
+            except Exception:
+                pass
+        self.entry_trade = None
+        self.bracket_trades = []
 
     # --------------------------------------------------------- reconcile
     def _reconcile(self, b: Bar):
-        """Make broker state match machine state."""
-        want_pending = (self.sm.state is not None and self.sm.state[0] == "PENDING"
-                        and self.position_side is None
-                        and not self.killed
-                        and self.in_window(b.dt)
-                        and not self.near_window_end(b.dt)
-                        and self.session_trades < self.cfg["risk"]["max_trades_per_session"])
-        gate = self.cfg["strategy"]["vol_gate_pts"]
-        if want_pending and gate > 0 and self.vol24() < gate:
-            want_pending = False
-            self.log("gated", f"vol24 {self.vol24():.2f} < {gate} — not placing")
-
-        have_pending = (self.entry_trade is not None
-                        and self.entry_trade.orderStatus.status
-                        in ("Submitted", "PreSubmitted", "PendingSubmit"))
-
-        if want_pending and not have_pending:
-            self._place_bracket(self.sm.state[1])
-        elif not want_pending and have_pending:
-            self.ib.cancelOrder(self.entry_trade.order)
-            self.log("cancel", "resting entry cancelled (machine state changed)")
-            self.entry_trade = None
-
-        # flatten window
+        """Per-bar SAFETY GUARDS only (placement/cancellation are event-driven):
+          - cancel a resting entry that has drifted out of the trading window
+          - flatten an open position at the session boundary"""
+        if self._has_resting_entry() and (self.killed or not self.in_window(b.dt)
+                                          or self.near_window_end(b.dt)):
+            self._cancel_resting_entry("out_of_window")
         if self.position_side is not None and (self.near_window_end(b.dt)
                                                or not self.in_window(b.dt)):
             self._flatten("session_end")
@@ -268,15 +304,43 @@ class PaperBot:
                  f"(stop {st['stop']}, tp {st['tp']}, R {st['r']:.2f})",
                  **{k: st[k] for k in ("side", "line", "stop", "tp", "r")})
 
-    def _flatten(self, why: str):
+    def _broker_position(self) -> int:
+        """Net position (signed) in our contract, straight from the broker."""
+        for p in self.ib.positions():
+            if p.contract.conId == self.contract.conId:
+                return int(p.position)
+        return 0
+
+    def _market_flatten(self, why: str) -> bool:
+        """Cancel working orders, then market-flatten the ACTUAL broker position and
+        VERIFY it closed. Returns True if flat. Bug #3: a bare MarketOrder was being
+        silently cancelled by an IBKR order preset (Error 10349, TIF forced to DAY),
+        leaving the position open. We set TIF explicitly, verify via positions(), and
+        warn loudly on failure rather than assume success."""
         for t in self.ib.openTrades():
             if t.contract.conId == self.contract.conId:
                 self.ib.cancelOrder(t.order)
-        if self.position_side is not None:
-            action = "SELL" if self.position_side == "long" else "BUY"
-            qty = self.cfg["instrument"]["contracts"]
-            self.ib.placeOrder(self.contract, MarketOrder(action, qty))
-            self.log("flatten", f"position flattened ({why})")
+        self.ib.sleep(0.5)
+        pos = self._broker_position()
+        if pos == 0:
+            return True
+        action = "SELL" if pos > 0 else "BUY"
+        for tif in ("GTC", "IOC", "DAY"):
+            tr = self.ib.placeOrder(self.contract, MarketOrder(action, abs(pos), tif=tif))
+            self.ib.sleep(3)
+            if self._broker_position() == 0:
+                self.log("flatten", f"position flattened ({why}) {action} {abs(pos)} "
+                         f"@ {tr.orderStatus.avgFillPrice} [tif={tif}]")
+                return True
+            self.log("warn", f"flatten via {tif} did not close "
+                     f"(status={tr.orderStatus.status}); retrying")
+        self.log("warn", f"FLATTEN FAILED ({why}) — broker still holds {self._broker_position()}! "
+                 f"Disable the TIF order-preset in Gateway (Config -> Presets).")
+        return False
+
+    def _flatten(self, why: str):
+        self._market_flatten(why)
+        self.position_side = None
         self.entry_trade = None
         self.bracket_trades = []
 
@@ -293,6 +357,12 @@ class PaperBot:
             self.log("FILL", f"entry filled @ {st.avgFillPrice} "
                      f"({self.position_side}) — bracket active",
                      fill_px=st.avgFillPrice, side=self.position_side)
+            stop = self.active.get("stop")
+            if stop is not None and (
+                (self.position_side == "long" and st.avgFillPrice <= stop) or
+                (self.position_side == "short" and st.avgFillPrice >= stop)):
+                self.log("warn", f"fill {st.avgFillPrice} already beyond stop {stop} "
+                         f"— broken bracket (delayed-data/gap artifact; real-time feed fixes)")
         elif st.status == "Filled" and ref in ("mtls-tp", "mtls-sl") \
                 and self.position_side is not None:
             kind = "TP" if ref == "mtls-tp" else "SL"
@@ -302,11 +372,15 @@ class PaperBot:
             realized = sgn * (st.avgFillPrice - entry) / r
             self.session_realized_r += realized
             self._record_trade(st.avgFillPrice, kind, realized)
-            self.log("EXIT", f"{kind} filled @ {st.avgFillPrice} "
-                     f"realized {realized:+.2f}R (session {self.session_realized_r:+.2f}R)",
-                     exit_px=st.avgFillPrice, kind=kind, realized_r=realized)
+            # Reset trading state BEFORE logging: a logging error must never
+            # strand position_side (which would freeze further trading and cause
+            # a phantom market order at the session-end flatten).
             self.position_side = None
             self.entry_trade = None
+            self.bracket_trades = []
+            self.log("EXIT", f"{kind} filled @ {st.avgFillPrice} "
+                     f"realized {realized:+.2f}R (session {self.session_realized_r:+.2f}R)",
+                     exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized)
             if self.session_realized_r <= -self.cfg["risk"]["max_daily_loss_r"]:
                 self.killed = True
                 self.log("KILL", f"daily loss limit hit "
