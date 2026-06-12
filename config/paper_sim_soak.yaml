@@ -1,0 +1,31 @@
+# Self-simulated paper run, ROUND-THE-CLOCK (mode: always) — trades regardless
+# of time-of-day. Strategy filters (R-floor 8pt + vol-gate 7.75pt) are KEPT;
+# only the clock/session gating is removed. Fills resolved by US against IBKR's
+# closed candles — no broker orders. See scripts/paper_sim.py.
+
+connection:
+  host: "127.0.0.1"
+  port: 7497
+  client_id: 12
+
+instrument:
+  symbol: "MNQ"
+  exchange: "CME"
+
+session:
+  mode: "always"      # trade 24h — no time-of-day blocking
+  start_et: "16:00"   # ignored when mode=always
+  end_et: "09:30"
+
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  min_r_pts: 8.0
+  max_r_pts: 24.0      # reject arms with R ABOVE this. Calibrated on NQ 9mo:
+                       # R>32pt trades are net losers (43.6% WR); cap=24 was the
+                       # net-R optimum (+235R vs +217R uncapped). 0 disables.
+  vol_gate_pts: 7.75
+
+logging:
+  dir: "runs/paper_sim"
+  heartbeat_min: 10    # status snapshot every 10 min during the run

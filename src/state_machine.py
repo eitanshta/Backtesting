@@ -45,10 +45,12 @@ def sweep_of(prev, cur):
 
 class SweepStateMachine:
     def __init__(self, *, tick: float = 0.25, min_successive: int = 1,
-                 min_r_pts: float = 0.0, extra_arm_filter=None):
+                 min_r_pts: float = 0.0, max_r_pts: float = 0.0,
+                 extra_arm_filter=None):
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
+        self.max_r_pts = max_r_pts        # 0 disables; rejects arms with R ABOVE this
         # optional callable(st, bar) -> bool; False rejects the arm (e.g. ATR floors)
         self.extra_arm_filter = extra_arm_filter
         self.state = None            # None | ("SETUP", st) | ("PENDING", st)
@@ -106,15 +108,19 @@ class SweepStateMachine:
                     r = stop - st["line"]
                     tp = st["line"] - r
                 ok = r > 0 and r >= self.min_r_pts
+                reason = None if ok else "below_floor"
+                if ok and self.max_r_pts > 0 and r > self.max_r_pts:
+                    ok, reason = False, "above_cap"
                 if ok and self.extra_arm_filter is not None:
                     st_probe = dict(st, stop=stop, r=r, tp=tp)
-                    ok = self.extra_arm_filter(st_probe, bar)
+                    if not self.extra_arm_filter(st_probe, bar):
+                        ok, reason = False, "filter"
                 if ok:
                     st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt)
                     self.state = ("PENDING", st)
                     events.append({"type": "armed", "dt": bar.dt, **st})
                 else:
-                    events.append({"type": "rejected", "dt": bar.dt,
+                    events.append({"type": "rejected", "dt": bar.dt, "reason": reason,
                                    "r": r, **{k: st[k] for k in ("side", "line")}})
                     self.state = None
                 consumed = True

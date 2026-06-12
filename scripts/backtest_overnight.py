@@ -90,8 +90,8 @@ def compute_atr(bars, period: int = 14) -> list[float]:
 
 
 def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
-              min_r_atr: float = 0.0, atr: list[float] | None = None,
-              tick: float = TICK):
+              max_r_pts: float = 0.0, min_r_atr: float = 0.0,
+              atr: list[float] | None = None, tick: float = TICK):
     """Single-track state machine -> list of fill events.
 
     Thin wrapper over the SHARED src.state_machine.SweepStateMachine (the same
@@ -107,7 +107,8 @@ def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
         def extra(st, bar):
             return st["r"] >= min_r_atr * atr[idx_cell["i"]]
     sm = SweepStateMachine(tick=tick, min_successive=min_successive,
-                           min_r_pts=min_r_pts, extra_arm_filter=extra)
+                           min_r_pts=min_r_pts, max_r_pts=max_r_pts,
+                           extra_arm_filter=extra)
     fills = []
     for i, bar in enumerate(bars):
         idx_cell["i"] = i

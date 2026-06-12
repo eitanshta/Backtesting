@@ -1,0 +1,307 @@
+"""Self-simulated paper run — forward-test the MTLS strategy on a LIVE candle
+feed without a broker in the fill path.
+
+We pull COMPLETED 1m candles from IBKR (delayed is fine — see below) and resolve
+the strategy's fills ourselves via src.sim_engine.PaperSimEngine, which mirrors
+the validated backtest bar-for-bar. NO orders are ever sent to IBKR; the IBKR
+connection is used purely as a candle source.
+
+Why this is valid on delayed data: the bug with IBKR paper trading on a delayed
+feed is that IBKR's *fill simulator* runs on stale quotes (instant through-fills,
+broken brackets). Here we don't use IBKR's fill simulator at all — we resolve
+fills against the candle OHLC, the same assumption the backtest validated. A
+late candle just means we log the trade late; the numbers are exact.
+
+What this tests:   real-time, no-lookahead, out-of-sample edge + operational
+                   robustness (runs for days, data gaps, reconnects).
+What it does NOT:  real broker fills / slippage / does-a-touch-actually-fill —
+                   that needs real-time data at IBKR (after the futures cooldown).
+
+Usage:
+  .venv/bin/python scripts/paper_sim.py [--config config/paper_sim.yaml] [--max-minutes N]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from datetime import datetime, time as dtime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.sim_engine import PaperSimEngine
+
+from ib_async import IB, ContFuture
+
+ET = ZoneInfo("America/New_York")
+IL = ZoneInfo("Asia/Jerusalem")
+
+
+class Bar:
+    """Adapter: ib bar -> the .dt/.o/.h/.l/.c shape the engine expects (naive ET)."""
+    __slots__ = ("dt", "o", "h", "l", "c", "v")
+
+    def __init__(self, b):
+        d = b.date
+        if d.tzinfo is not None:
+            d = d.astimezone(ET).replace(tzinfo=None)
+        self.dt = d
+        self.o, self.h, self.l, self.c = b.open, b.high, b.low, b.close
+        self.v = b.volume
+
+
+class PaperSim:
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.ib = IB()
+        self.contract = None
+        self.last_bar_dt = None
+        self.killed = False
+        self.engine = PaperSimEngine(
+            in_session=self.in_window,
+            tick=cfg["strategy"]["tick"],
+            min_successive=cfg["strategy"]["min_successive_sweeps"],
+            min_r_pts=cfg["strategy"]["min_r_pts"],
+            max_r_pts=cfg["strategy"].get("max_r_pts", 0.0),
+            vol_gate_pts=cfg["strategy"]["vol_gate_pts"],
+            on_trade=self._on_trade,
+            on_event=self._on_event,
+        )
+        logdir = Path(cfg["logging"]["dir"])
+        logdir.mkdir(parents=True, exist_ok=True)
+        self.events_path = logdir / f"events-{datetime.now(ET):%Y%m%d}.jsonl"
+        self.trades_path = logdir / "trades.csv"
+        if not self.trades_path.exists():
+            with self.trades_path.open("w", newline="") as f:
+                csv.writer(f).writerow(
+                    ["fill_ts_et", "side", "entry", "stop", "tp", "r",
+                     "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
+                     "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt"])
+        # Per-session bars in load_bars() schema, so scripts/analyze_missed.py can
+        # walk the tree of replaced/skipped opportunities for THIS exact session.
+        self.bars_path = logdir / f"bars-{datetime.now(ET):%Y%m%d}.csv"
+        if not self.bars_path.exists():
+            with self.bars_path.open("w", newline="") as f:
+                csv.writer(f).writerow(
+                    ["datetime", "open", "high", "low", "close", "volume"])
+
+    # --------------------------------------------------------------- logging
+    def log(self, kind: str, msg: str, **data) -> None:
+        try:
+            now = datetime.now(ET)
+            print(f"[{now:%m-%d %H:%M:%S} ET | {now.astimezone(IL):%H:%M} IL] "
+                  f"{kind:>9} | {msg}", flush=True)
+            with self.events_path.open("a") as f:
+                f.write(json.dumps({"ts": now.isoformat(), "kind": kind,
+                                    "msg": msg, **data}, default=str) + "\n")
+        except Exception as e:
+            try:
+                print(f"[log-error] {kind}: {e}", flush=True)
+            except Exception:
+                pass
+
+    def _on_event(self, kind: str, data: dict) -> None:
+        if kind == "setup":
+            self.log("setup", f"{data['side']} line={data['line']}", **data)
+        elif kind == "armed":
+            self.log("armed", f"{data['side']} entry={data['line']} "
+                     f"stop={data['stop']} tp={data['tp']} R={data['r']:.2f}", **data)
+        elif kind == "open":
+            self.log("OPEN", f"{data['side']} @ {data['entry']} "
+                     f"stop={data['stop']} tp={data['tp']} R={data['r']:.2f} "
+                     f"vol24={self.engine.vol24():.2f}", **data)
+        elif kind == "gated":
+            self.log("gated", f"{data['side']} skipped: vol24 {data['vol24']} "
+                     f"< {data['gate']}", **data)
+        elif kind == "rejected":
+            self.log("rejected", f"{data.get('side')} R={data.get('r', 0):.2f} < floor", **data)
+        # 'skipped' (overlap) and 'reset'/'pending_replaced' are routine; JSONL only
+        elif kind in ("skipped", "reset", "pending_replaced"):
+            self.log(kind, data.get("reason", kind), **data)
+
+    def _on_trade(self, t: dict) -> None:
+        e = self.engine
+        wr = e.n_win / (e.n_win + e.n_loss) * 100 if (e.n_win + e.n_loss) else 0
+        self.log("TRADE", f"{t['outcome'].upper()} {t['side']} {t['exit_kind']} "
+                 f"@ {t['exit_px']} -> {t['rr']:+.2f}R | session {e.realized_r:+.2f}R "
+                 f"over {len(e.trades)} ({wr:.0f}% W) | held {t['bars_held']}b",
+                 **{k: t[k] for k in ("side", "entry", "stop", "tp", "r",
+                                      "exit_px", "outcome", "exit_kind", "rr")})
+        with self.trades_path.open("a", newline="") as f:
+            csv.writer(f).writerow(
+                [t["fill_dt"], t["side"], t["entry"], t["stop"], t["tp"], t["r"],
+                 t["exit_dt"], t["exit_px"], t["outcome"], t["exit_kind"],
+                 round(t["rr"], 3), round(e.realized_r, 3), t["bars_held"],
+                 t["vol24"], t["setup_dt"], t["breakout_dt"]])
+
+    # ---------------------------------------------------------- session window
+    def in_window(self, dt_et: datetime) -> bool:
+        s = self.cfg["session"]
+        if s["mode"] == "always":
+            return True
+        t = dt_et.time()
+        start = dtime(*map(int, s["start_et"].split(":")))
+        end = dtime(*map(int, s["end_et"].split(":")))
+        if start <= end:
+            return start <= t < end
+        return t >= start or t < end   # overnight wrap-around
+
+    # ------------------------------------------------------------- connection
+    def _connect(self) -> None:
+        c = self.cfg["connection"]
+        self.ib.connect(c["host"], c["port"], clientId=c["client_id"], timeout=15)
+        self.ib.reqMarketDataType(3)   # delayed OK — we never trust IBKR's fills
+        inst = self.cfg["instrument"]
+        cont = ContFuture(inst["symbol"], exchange=inst["exchange"])
+        self.ib.qualifyContracts(cont)
+        self.contract = cont
+        self.log("startup", f"connected {c['host']}:{c['port']} (candles only) — "
+                 f"{cont.localSymbol} exp {cont.lastTradeDateOrContractMonth}")
+
+    def _ensure_connected(self) -> bool:
+        """Reconnect the candle socket if it drops. The engine state is KEPT
+        intact across reconnects — when bars resume, the engine's own
+        session-gap rule flattens any stale open position correctly."""
+        if self.ib.isConnected():
+            return True
+        self.log("warn", "socket disconnected — reconnecting…")
+        backoff = 5
+        for attempt in range(1, 100000):
+            if self.killed:
+                return False
+            try:
+                self.ib.disconnect()
+            except Exception:
+                pass
+            try:
+                self.ib.sleep(backoff)
+            except Exception:
+                import time
+                time.sleep(backoff)
+            try:
+                self._connect()
+                self.log("startup", f"reconnected (attempt {attempt})")
+                return True
+            except Exception as e:
+                self.log("warn", f"reconnect attempt {attempt} failed: {e}")
+                backoff = min(backoff * 2, 30)
+        return False
+
+    def _warmup(self) -> None:
+        """Seed the engine's machine + vol buffer from 2 days of 1m bars so it
+        starts live with full context (and a populated vol24)."""
+        warm_bars = self.ib.reqHistoricalData(
+            self.contract, endDateTime="", durationStr="2 D",
+            barSizeSetting="1 min", whatToShow="TRADES", useRTH=False,
+            keepUpToDate=False)
+        warm = [Bar(b) for b in warm_bars[:-1]]    # last bar may be forming
+        for b in warm:
+            self.engine.on_bar(b, warmup=True)
+        self.last_bar_dt = warm[-1].dt if warm else None
+        self.log("startup", f"warmed up on {len(warm)} bars "
+                 f"(last {self.last_bar_dt}); "
+                 f"machine={self.engine.sm.state[0] if self.engine.sm.state else 'None'}; "
+                 f"vol24={self.engine.vol24():.2f}pt")
+
+    # ----------------------------------------------------------- bar loop
+    def _poll_bars(self) -> None:
+        try:
+            recent = self.ib.reqHistoricalData(
+                self.contract, endDateTime="", durationStr="3600 S",
+                barSizeSetting="1 min", whatToShow="TRADES", useRTH=False,
+                keepUpToDate=False)
+        except Exception as e:
+            self.log("warn", f"bar poll failed: {e}")
+            return
+        if len(recent) < 2:
+            return
+        completed = [Bar(b) for b in recent[:-1]]   # final bar may be forming
+        new = [b for b in completed
+               if self.last_bar_dt is None or b.dt > self.last_bar_dt]
+        for b in new:
+            self.last_bar_dt = b.dt
+            in_sess = self.in_window(b.dt)
+            self.log("bar", f"{b.dt:%m-%d %H:%M} O={b.o} H={b.h} L={b.l} C={b.c} "
+                     f"{'in' if in_sess else 'OUT-OF'}-session"
+                     f"{' [POS ' + self.engine.pos['side'] + ']' if self.engine.pos else ''}")
+            with self.bars_path.open("a", newline="") as f:
+                csv.writer(f).writerow([b.dt.isoformat(sep=" "), b.o, b.h, b.l, b.c, b.v])
+            self.engine.on_bar(b)
+
+    def _heartbeat(self) -> None:
+        e = self.engine
+        pos = (f"{e.pos['side']} @ {e.pos['entry']} (held {e.span}b)"
+               if e.pos else "flat")
+        self.log("hb", f"running {e.realized_r:+.2f}R over {len(e.trades)} trades "
+                 f"({e.n_win}W/{e.n_loss}L/{e.n_flat}flat) | pos: {pos} "
+                 f"| vol24={e.vol24():.2f}")
+
+    # ------------------------------------------------------------- main
+    def run(self, max_minutes: float | None) -> None:
+        self._connect()
+        self._warmup()
+        self.log("run", f"sim loop started (window "
+                 f"{self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET, "
+                 f"mode={self.cfg['session']['mode']}, NO broker orders, "
+                 f"max_minutes={max_minutes or 'unlimited'})")
+        t0 = datetime.now(ET)
+        last_poll = datetime.min.replace(tzinfo=ET)
+        last_hb = datetime.now(ET)
+        poll_every = timedelta(seconds=20)
+        hb_every = timedelta(minutes=self.cfg["logging"].get("heartbeat_min", 15))
+        try:
+            while True:
+                try:
+                    self.ib.sleep(1)
+                    now = datetime.now(ET)
+                    if max_minutes and (now - t0) > timedelta(minutes=max_minutes):
+                        self.log("run", "max-minutes reached — shutting down")
+                        break
+                    if not self._ensure_connected():
+                        continue
+                    if now - last_poll >= poll_every:
+                        last_poll = now
+                        self._poll_bars()
+                    if now - last_hb >= hb_every:
+                        last_hb = now
+                        self._heartbeat()
+                except KeyboardInterrupt:
+                    raise
+                except Exception as e:
+                    # A socket drop surfaces as ConnectionError raised from
+                    # ib.sleep()/reqHistoricalData() BEFORE _ensure_connected() can
+                    # observe isConnected()==False, so it bypasses the reconnect
+                    # check above. Catch it here and let the reconnect path
+                    # re-establish — a transient TWS/network drop must never kill
+                    # the run. (This crashed the 2026-06-12 run at 10:30 ET.)
+                    self.log("warn", f"loop error ({type(e).__name__}: {e}) — recovering")
+                    self._ensure_connected()
+        except KeyboardInterrupt:
+            self.log("run", "interrupted — shutting down")
+        finally:
+            e = self.engine
+            self.log("run", f"FINAL: {e.realized_r:+.2f}R over {len(e.trades)} trades "
+                     f"({e.n_win}W/{e.n_loss}L/{e.n_flat}flat)"
+                     + (f"; open {e.pos['side']} position left running" if e.pos else ""))
+            try:
+                self.ib.disconnect()
+            except Exception:
+                pass
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config/paper_sim.yaml")
+    ap.add_argument("--max-minutes", type=float, default=None)
+    args = ap.parse_args()
+    with open(args.config) as f:
+        cfg = yaml.safe_load(f)
+    PaperSim(cfg).run(args.max_minutes)
+
+
+if __name__ == "__main__":
+    main()

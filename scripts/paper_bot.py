@@ -60,6 +60,7 @@ class PaperBot:
             tick=cfg["strategy"]["tick"],
             min_successive=cfg["strategy"]["min_successive_sweeps"],
             min_r_pts=cfg["strategy"]["min_r_pts"],
+            max_r_pts=cfg["strategy"].get("max_r_pts", 0.0),
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
@@ -149,7 +150,8 @@ class PaperBot:
         self.sm = SweepStateMachine(
             tick=self.cfg["strategy"]["tick"],
             min_successive=self.cfg["strategy"]["min_successive_sweeps"],
-            min_r_pts=self.cfg["strategy"]["min_r_pts"])
+            min_r_pts=self.cfg["strategy"]["min_r_pts"],
+            max_r_pts=self.cfg["strategy"].get("max_r_pts", 0.0))
         self.tr_window.clear()
         self.prev_close = None
         warm_bars = self.ib.reqHistoricalData(
@@ -528,17 +530,28 @@ class PaperBot:
         poll_every = timedelta(seconds=20)
         try:
             while True:
-                self.ib.sleep(1)
-                now = datetime.now(ET)
-                if max_minutes and (now - t0) > timedelta(minutes=max_minutes):
-                    self.log("run", "max-minutes reached — shutting down")
-                    break
-                if not self._ensure_connected():   # reconnect+resync if socket dropped
-                    continue
-                self._check_protection()           # bug #4 backstop: never run naked
-                if now - last_poll >= poll_every:
-                    last_poll = now
-                    self._poll_bars()
+                try:
+                    self.ib.sleep(1)
+                    now = datetime.now(ET)
+                    if max_minutes and (now - t0) > timedelta(minutes=max_minutes):
+                        self.log("run", "max-minutes reached — shutting down")
+                        break
+                    if not self._ensure_connected():   # reconnect+resync if socket dropped
+                        continue
+                    self._check_protection()           # bug #4 backstop: never run naked
+                    if now - last_poll >= poll_every:
+                        last_poll = now
+                        self._poll_bars()
+                except KeyboardInterrupt:
+                    raise
+                except Exception as e:
+                    # A full socket drop surfaces as ConnectionError raised from
+                    # ib.sleep()/reqHistoricalData() BEFORE _ensure_connected() sees
+                    # isConnected()==False, bypassing the reconnect check above.
+                    # Catch it and let _ensure_connected() reconnect+resync from
+                    # broker truth, so a transient drop never kills the bot.
+                    self.log("warn", f"loop error ({type(e).__name__}: {e}) — recovering")
+                    self._ensure_connected()
         except KeyboardInterrupt:
             self.log("run", "interrupted — shutting down")
         finally:
