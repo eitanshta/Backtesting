@@ -13,6 +13,9 @@ CHANGELOG
          date-slicing, overext_filter research option (off; didn't bank in-engine).
   0.1.2  be_r breakeven-stop research option (off). 60%-win-rate goal concluded a
          structural ceiling: WR is ~53-55%; no lever reaches 60% without cutting R.
+  0.1.3  scripts/multi_ticker.py (cross-ticker generalization via Databento).
+         OOS: edge survives but config partly overfit; cross-ticker: works on
+         NQ+ES, marginal GC, FAILS on RTY+YM (large-cap-index edge, not universal).
 """
 from __future__ import annotations
 
