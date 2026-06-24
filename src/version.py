@@ -11,6 +11,8 @@ CHANGELOG
          vol-cap 2.0, vol-gate 7.75, R-floor 8); per-run persistence; perf module.
   0.1.1  OOS/cross-config analysis tool (scripts/analyze.py), backtest_sim OOS
          date-slicing, overext_filter research option (off; didn't bank in-engine).
+  0.1.2  be_r breakeven-stop research option (off). 60%-win-rate goal concluded a
+         structural ceiling: WR is ~53-55%; no lever reaches 60% without cutting R.
 """
 from __future__ import annotations
 

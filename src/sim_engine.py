@@ -60,11 +60,16 @@ class PaperSimEngine:
                  stop_mode: str = "extreme",
                  same_side_replace: bool = False,
                  overext_filter: bool = False,
+                 be_r: float = 0.0,
                  on_trade: Callable | None = None,
                  on_event: Callable | None = None):
         self.in_session = in_session
         self.vol_gate_pts = vol_gate_pts
         self.max_hold_bars = max_hold_bars
+        # breakeven stop: once price runs +be_r*R in favour, move the stop to
+        # entry (0 disables). A trade later stopped at entry books a ~0R scratch
+        # (outcome "flatten") instead of -1R, removing it from the loss count.
+        self.be_r = be_r
         self.on_trade = on_trade
         self.on_event = on_event
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
@@ -140,14 +145,22 @@ class PaperSimEngine:
             return True
         if p["side"] == "long":
             sl_hit, tp_hit = bar.l <= p["stop"], bar.h >= p["tp"]
+            be_trig = self.be_r > 0 and not p["be_armed"] and bar.h >= p["entry"] + self.be_r * p["r"]
         else:
             sl_hit, tp_hit = bar.h >= p["stop"], bar.l <= p["tp"]
+            be_trig = self.be_r > 0 and not p["be_armed"] and bar.l <= p["entry"] - self.be_r * p["r"]
         if sl_hit:
-            self._close(p["stop"], "loss", "SL", bar.dt)
+            # stop already moved to breakeven -> a ~0R scratch, not a loss
+            if p["be_armed"]:
+                self._close(p["stop"], "flatten", "breakeven", bar.dt)
+            else:
+                self._close(p["stop"], "loss", "SL", bar.dt)
             return True
         if tp_hit:
             self._close(p["tp"], "win", "TP", bar.dt)
             return True
+        if be_trig:                       # arm breakeven AFTER this bar's checks
+            p["stop"], p["be_armed"] = p["entry"], True
         if self.span >= self.max_hold_bars:
             self._close(bar.c, "flatten", "max_hold", bar.dt)
             return True
@@ -171,7 +184,7 @@ class PaperSimEngine:
         self.pos = {"side": ev["side"], "entry": ev["line"], "stop": ev["stop"],
                     "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
                     "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
-                    "fill_dt": bar.dt, "vol24": round(self.vol24(), 2)}
+                    "fill_dt": bar.dt, "vol24": round(self.vol24(), 2), "be_armed": False}
         self.span = 1   # the fill bar is bar #1 (walk's k == fill_idx)
         self._emit("open", **{k: self.pos[k] for k in
                               ("side", "entry", "stop", "tp", "r",
