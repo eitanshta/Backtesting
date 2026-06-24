@@ -9,13 +9,15 @@ traced to an exact commit even between version bumps.
 CHANGELOG
   0.1.0  first versioned build: winning config (extreme stop, same_side_replace,
          vol-cap 2.0, vol-gate 7.75, R-floor 8); per-run persistence; perf module.
+  0.1.1  OOS/cross-config analysis tool (scripts/analyze.py), backtest_sim OOS
+         date-slicing, overext_filter research option (off; didn't bank in-engine).
 """
 from __future__ import annotations
 
 import subprocess
 from pathlib import Path
 
-STRATEGY_VERSION = "0.1.0"
+STRATEGY_VERSION = "0.1.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -59,6 +59,7 @@ class PaperSimEngine:
                  max_hold_bars: int = MAX_HOLD_BARS,
                  stop_mode: str = "extreme",
                  same_side_replace: bool = False,
+                 overext_filter: bool = False,
                  on_trade: Callable | None = None,
                  on_event: Callable | None = None):
         self.in_session = in_session
@@ -69,7 +70,8 @@ class PaperSimEngine:
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
                                     min_r_pts=min_r_pts, max_r_pts=max_r_pts,
                                     max_r_vol_mult=max_r_vol_mult, vol_fn=self.vol24,
-                                    stop_mode=stop_mode, same_side_replace=same_side_replace)
+                                    stop_mode=stop_mode, same_side_replace=same_side_replace,
+                                    overext_filter=overext_filter)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
         self.last_bar = None

@@ -69,6 +69,7 @@ def run(bars, cfg, **override):
         max_r_pts=st.get("max_r_pts", 0.0), max_r_vol_mult=st.get("max_r_vol_mult", 0.0),
         vol_gate_pts=st["vol_gate_pts"], stop_mode=st.get("stop_mode", "extreme"),
         same_side_replace=st.get("same_side_replace", False),
+        overext_filter=st.get("overext_filter", False),
         on_event=on_event, on_trade=on_trade)
     for b in bars:
         cur["dt"] = b.dt
@@ -126,11 +127,18 @@ def main():
     ap.add_argument("--label", default=None, help="run label (default derived from config)")
     ap.add_argument("--reports-dir", default="reports")
     ap.add_argument("--no-persist", action="store_true")
+    ap.add_argument("--start-date", default=None, help="OOS slice: only bars with dt >= this (YYYY-MM-DD)")
+    ap.add_argument("--end-date", default=None, help="OOS slice: only bars with dt < this (YYYY-MM-DD)")
+    ap.add_argument("--overext", action="store_true", help="enable the overextension entry filter")
     args = ap.parse_args()
 
     version = code_version()
     cfg = yaml.safe_load(open(args.config))
     bars = load_bars(args.data)
+    if args.start_date or args.end_date:
+        s = datetime.fromisoformat(args.start_date) if args.start_date else datetime.min
+        e = datetime.fromisoformat(args.end_date) if args.end_date else datetime.max
+        bars = [b for b in bars if s <= b.dt < e]
     fr = dict(point_value=args.point_value, tick=cfg["strategy"]["tick"],
               commission_rt=args.commission, slippage_ticks=args.slippage_ticks,
               risk_pct=args.risk_pct)
@@ -138,15 +146,19 @@ def main():
     print(f"=== backtest {version} ===")
     print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}   [{instr}]\n")
 
-    base_label = args.label or f"{instr.lower()}_{cfg['strategy'].get('stop_mode','extreme')}"
+    suf = "_overext" if args.overext else ""
+    base_label = args.label or f"{instr.lower()}_{cfg['strategy'].get('stop_mode','extreme')}{suf}"
     variants = {base_label: {}}
     if args.compare:
         variants = {
-            f"{instr.lower()}_baseline_extreme_noss": dict(stop_mode="extreme", same_side_replace=False),
-            f"{instr.lower()}_swing_only":            dict(stop_mode="swing", same_side_replace=False),
-            f"{instr.lower()}_sameside_only":         dict(stop_mode="extreme", same_side_replace=True),
-            f"{instr.lower()}_swing_sameside":        dict(stop_mode="swing", same_side_replace=True),
+            f"{instr.lower()}_baseline_extreme_noss{suf}": dict(stop_mode="extreme", same_side_replace=False),
+            f"{instr.lower()}_swing_only{suf}":            dict(stop_mode="swing", same_side_replace=False),
+            f"{instr.lower()}_sameside_only{suf}":         dict(stop_mode="extreme", same_side_replace=True),
+            f"{instr.lower()}_swing_sameside{suf}":        dict(stop_mode="swing", same_side_replace=True),
         }
+    if args.overext:
+        for ov in variants.values():
+            ov["overext_filter"] = True
     for label, ov in variants.items():
         trades, events, st = run(bars, cfg, **ov)
         summary = perf.format_summary(perf.summarize(trades, **fr), label)

@@ -57,7 +57,7 @@ class SweepStateMachine:
                  min_r_pts: float = 0.0, max_r_pts: float = 0.0,
                  max_r_vol_mult: float = 0.0, vol_fn=None,
                  extra_arm_filter=None, stop_mode: str = "extreme",
-                 same_side_replace: bool = False):
+                 same_side_replace: bool = False, overext_filter: bool = False):
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
@@ -76,9 +76,17 @@ class SweepStateMachine:
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
         # is what the +211.0R replay anchor is pinned to.
         self.same_side_replace = same_side_replace
+        # overext_filter (OFF by default; research option, did NOT bank in-engine):
+        # reject a setup whose sweep broke INTO new ~60-bar territory before
+        # reverting, and require the entry to sit in the overextended channel.
+        # Post-hoc on a FIXED trade list this looked like +WR (52.5->56), but
+        # IN-ENGINE it left WR flat ~53% and cut net R ~proportionally to trades
+        # dropped: rejecting a setup just frees the single-position slot for the
+        # next ~53% setup, so entry-filters don't move aggregate WR here.
+        self.overext_filter = overext_filter
         self.state = None            # None | ("SETUP", st) | ("PENDING", st)
         self.prev = None
-        self.recent: deque = deque(maxlen=64)   # rolling bars, for swing-pivot stops
+        self.recent: deque = deque(maxlen=128)  # rolling bars, for swing-pivot + overext
         self.run_side = None
         self.run_len = 0
 
@@ -151,6 +159,8 @@ class SweepStateMachine:
                     st_probe = dict(st, stop=stop, r=r, tp=tp)
                     if not self.extra_arm_filter(st_probe, bar):
                         ok, reason = False, "filter"
+                if ok and self.overext_filter and not self._overext_ok(st):
+                    ok, reason = False, "overext"
                 if ok:
                     st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt, stop_dt=stop_dt)
                     self.state = ("PENDING", st)
@@ -187,6 +197,36 @@ class SweepStateMachine:
                            "line": st["line"]})
 
         return events
+
+    # ------------------------------------------------------------------
+    def _overext_ok(self, st) -> bool:
+        """Overextension entry filter (OOS-validated 2026-06-24). Reject when:
+          (1) the sweep broke INTO new ~60-bar territory before reverting — i.e.
+              for a short the sweep's max high exceeded the prior-60-bar high (or
+              for a long the min low broke the prior-60-bar low). Those tend to be
+              real breakouts, not reversions (~30-37% WR in both halves); OR
+          (2) the entry doesn't sit in the overextended part of the channel
+              (channel position <= 0.4 in the sweep direction).
+        Returns True to ALLOW the arm; True (allow) when there isn't enough
+        history to judge."""
+        bars = list(self.recent)            # oldest..newest; newest == break bar
+        si = next((i for i, b in enumerate(bars) if b.dt == st["setup_dt"]), None)
+        if si is None or si < 10:
+            return True                     # not enough prior structure -> allow
+        prior = bars[max(0, si - 60):si]    # ~60 bars BEFORE the setup
+        chan = bars[max(0, si - 60):]       # prior + sweep..breakout (channel)
+        hh, ll = max(b.h for b in chan), min(b.l for b in chan)
+        if hh <= ll:
+            return True
+        if st["side"] == "short":
+            if st["ext"] > max(b.h for b in prior):     # new high -> real breakout
+                return False
+            pos = (st["line"] - ll) / (hh - ll)         # entry near range high?
+        else:
+            if st["ext"] < min(b.l for b in prior):     # new low -> real breakout
+                return False
+            pos = 1.0 - (st["line"] - ll) / (hh - ll)   # entry near range low?
+        return pos > 0.4
 
     # ------------------------------------------------------------------
     def _swing_stop(self, st):
