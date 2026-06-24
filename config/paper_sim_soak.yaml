@@ -21,9 +21,10 @@ strategy:
   tick: 0.25
   min_successive_sweeps: 1
   min_r_pts: 8.0
-  max_r_pts: 24.0      # reject arms with R ABOVE this. Calibrated on NQ 9mo:
-                       # R>32pt trades are net losers (43.6% WR); cap=24 was the
-                       # net-R optimum (+235R vs +217R uncapped). 0 disables.
+  max_r_pts: 0.0        # absolute cap OFF — superseded by the vol-relative cap
+  max_r_vol_mult: 1.75  # reject arms with R > mult*vol24. Regime-adaptive — beats
+                        # a fixed cap (NQ 9mo: net +250.9R @1.75 vs +235R abs-cap-24
+                        # vs +217R uncapped). 0 disables.
   vol_gate_pts: 7.75
 
 logging:

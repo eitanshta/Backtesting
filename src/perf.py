@@ -1,0 +1,97 @@
+"""Shared performance summary for a list of closed trades — the numbers EVERY
+backtest report should show: win-rate, gross R, friction-adjusted R (commission
+and commission+slippage), profit %, and $/contract.
+
+Each trade is a dict with at least:  rr (R-multiple result), r (risk in points),
+side ("long"/"short"), outcome ("win"/"loss"/"flatten").
+
+Friction model
+--------------
+- commission_rt: fixed $ per round-trip, charged on EVERY trade.
+- slippage_ticks: ticks of slippage on MARKET-style exits only — outcome "loss"
+  (stop) and "flatten" (session/gap/max-hold). A "win" exits at the TP limit and
+  does NOT slip; entries are resting limits (touch) and do NOT slip.
+Friction in R for a trade = friction_$ / (r_points * point_value), so a fixed $
+cost is a BIGGER R-drag on tight-stop trades — which is why a high-frequency,
+small-R edge is so friction-sensitive.
+
+profit % uses a fixed-fractional model: % ≈ net_R * risk_pct (risk_pct = % of
+account risked per trade), the standard R-to-return conversion (no compounding).
+
+Instrument defaults are MNQ ($2/pt, 0.25 tick). Override point_value=20 for NQ.
+"""
+from __future__ import annotations
+
+DEFAULTS = dict(point_value=2.0, tick=0.25, commission_rt=1.04,
+                slippage_ticks=1.0, risk_pct=0.5)
+
+
+def _max_drawdown(seq) -> float:
+    cum = peak = mdd = 0.0
+    for x in seq:
+        cum += x
+        peak = max(peak, cum)
+        mdd = max(mdd, peak - cum)
+    return mdd
+
+
+def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
+              slippage_ticks=1.0, risk_pct=0.5) -> dict | None:
+    if not trades:
+        return None
+    n = len(trades)
+    w = sum(1 for t in trades if t["outcome"] == "win")
+    l = sum(1 for t in trades if t["outcome"] == "loss")
+    fl = sum(1 for t in trades if t["outcome"] == "flatten")
+    win_rate = w / (w + l) * 100 if (w + l) else 0.0
+
+    def slip_usd(t):
+        return slippage_ticks * tick * point_value if t["outcome"] in ("loss", "flatten") else 0.0
+
+    gross_rr, comm_rr, full_rr = [], [], []
+    gross_usd = net_usd = fric_usd = 0.0
+    for t in trades:
+        r_usd = t["r"] * point_value
+        c_R = (commission_rt / r_usd) if r_usd else 0.0
+        f_R = ((commission_rt + slip_usd(t)) / r_usd) if r_usd else 0.0
+        gross_rr.append(t["rr"])
+        comm_rr.append(t["rr"] - c_R)
+        full_rr.append(t["rr"] - f_R)
+        gross_usd += t["rr"] * t["r"] * point_value
+        fric_usd += commission_rt + slip_usd(t)
+    net_usd = gross_usd - fric_usd
+
+    gross_R, net_comm_R, net_full_R = sum(gross_rr), sum(comm_rr), sum(full_rr)
+    return {
+        "trades": n, "wins": w, "losses": l, "flats": fl, "win_rate": win_rate,
+        "long_R": sum(t["rr"] for t in trades if t["side"] == "long"),
+        "short_R": sum(t["rr"] for t in trades if t["side"] == "short"),
+        "avg_r_pts": sum(t["r"] for t in trades) / n,
+        "gross_R": gross_R, "net_comm_R": net_comm_R, "net_full_R": net_full_R,
+        "gross_dd_R": _max_drawdown(gross_rr), "net_dd_R": _max_drawdown(full_rr),
+        "gross_usd_1lot": gross_usd, "net_usd_1lot": net_usd,
+        "gross_pct": gross_R * risk_pct, "net_pct": net_full_R * risk_pct,
+        "risk_pct": risk_pct, "point_value": point_value,
+        "commission_rt": commission_rt, "slippage_ticks": slippage_ticks,
+    }
+
+
+def format_summary(s: dict, label: str = "") -> str:
+    if s is None:
+        return f"{label}: no trades"
+    pv = "MNQ" if s["point_value"] == 2.0 else ("NQ" if s["point_value"] == 20.0 else f"${s['point_value']}/pt")
+    L = []
+    if label:
+        L.append(f"=== {label} ===")
+    L.append(f"  trades {s['trades']}  |  {s['wins']}W/{s['losses']}L/{s['flats']}flat  "
+             f"|  win-rate {s['win_rate']:.1f}%  |  avg risk {s['avg_r_pts']:.1f}pt")
+    L.append(f"  net R    :  gross {s['gross_R']:+.1f}R   |  after commission {s['net_comm_R']:+.1f}R   "
+             f"|  after comm+slippage {s['net_full_R']:+.1f}R")
+    L.append(f"  profit % :  gross {s['gross_pct']:+.0f}%   |  after costs {s['net_pct']:+.0f}%   "
+             f"(at {s['risk_pct']:.2f}% risk/trade, no compounding)")
+    L.append(f"  $ / 1 {pv}:  gross ${s['gross_usd_1lot']:,.0f}   |  after costs ${s['net_usd_1lot']:,.0f}")
+    L.append(f"  max drawdown:  gross {s['gross_dd_R']:.1f}R   |  after costs {s['net_dd_R']:.1f}R   "
+             f"({s['net_dd_R']*s['risk_pct']:.0f}% of account at {s['risk_pct']:.2f}%/trade)")
+    L.append(f"  long {s['long_R']:+.1f}R / short {s['short_R']:+.1f}R   "
+             f"|  friction: ${s['commission_rt']:.2f} comm/RT + {s['slippage_ticks']:.1f} tick slip on stops")
+    return "\n".join(L)

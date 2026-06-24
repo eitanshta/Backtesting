@@ -10,9 +10,17 @@ Rules (trader-confirmed 2026-06-03):
   4. Entry: limit at the line, filled on a TOUCH (live: resting limit order).
   5. A newer sweep before entry REPLACES the setup / pending entry.
 
-Assumptions (validated in backtest): stop = structural extreme over
-[setup..breakout] -/+ 1 tick; TP at 1R; optional min-R floor and
-min-successive-sweeps requirements.
+Stop placement (stop_mode):
+  "extreme"  (default, backtest-validated): structural extreme over
+             [setup..breakout] -/+ 1 tick. This is what the +211.0R replay
+             anchor (tests/test_sim_engine.py) is pinned to — do NOT change.
+  "swing"    (trader's real rule, 2026-06-24): the CLOSEST swing high (short)
+             / swing low (long) -/+ 1 tick, where a swing = a candle whose
+             high/low exceeds its single neighbour on EACH side. "Closest" =
+             most recent, scanning back from the break bar to just before the
+             setup candle. Falls back to "extreme" when no qualifying swing
+             exists in that window. See _swing_stop().
+TP at 1R; optional min-R floor and min-successive-sweeps requirements.
 
 Per-bar evaluation order (matches engine spec §2): touch-fill -> breakout ->
 new-sweep install/replace. The breakout bar is consumed (no same-bar re-setup).
@@ -29,6 +37,7 @@ Event types:
 """
 from __future__ import annotations
 
+from collections import deque
 from datetime import timedelta
 
 SESSION_GAP_MIN = 90
@@ -46,15 +55,30 @@ def sweep_of(prev, cur):
 class SweepStateMachine:
     def __init__(self, *, tick: float = 0.25, min_successive: int = 1,
                  min_r_pts: float = 0.0, max_r_pts: float = 0.0,
-                 extra_arm_filter=None):
+                 max_r_vol_mult: float = 0.0, vol_fn=None,
+                 extra_arm_filter=None, stop_mode: str = "extreme",
+                 same_side_replace: bool = False):
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
         self.max_r_pts = max_r_pts        # 0 disables; rejects arms with R ABOVE this
+        # Vol-RELATIVE ceiling: reject arms with R > max_r_vol_mult * vol_fn().
+        # An absolute cap is regime-blind (in high vol, R scales up across the
+        # board and a fixed cap can reject everything); this adapts. vol_fn()
+        # returns the owner's current vol metric (e.g. vol24); 0/None disables.
+        self.max_r_vol_mult = max_r_vol_mult
+        self.vol_fn = vol_fn
         # optional callable(st, bar) -> bool; False rejects the arm (e.g. ATR floors)
         self.extra_arm_filter = extra_arm_filter
+        self.stop_mode = stop_mode   # "extreme" (validated) | "swing" (trader's rule)
+        # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
+        # current setup/pending — only a same-side sweep (or a clear slate) does
+        # (trader rule 2026-06-24). When False (default) any sweep replaces, which
+        # is what the +211.0R replay anchor is pinned to.
+        self.same_side_replace = same_side_replace
         self.state = None            # None | ("SETUP", st) | ("PENDING", st)
         self.prev = None
+        self.recent: deque = deque(maxlen=64)   # rolling bars, for swing-pivot stops
         self.run_side = None
         self.run_len = 0
 
@@ -67,6 +91,7 @@ class SweepStateMachine:
         """Advance one COMPLETED bar. `bar` needs .dt .o .h .l .c attributes."""
         events: list[dict] = []
         prev, self.prev = self.prev, bar
+        self.recent.append(bar)
         if prev is None:
             return events
 
@@ -92,31 +117,42 @@ class SweepStateMachine:
         # 2) SETUP: breakout on CLOSE?
         if self.state and self.state[0] == "SETUP":
             st = self.state[1]
+            # track the extreme AND which bar made it (for stop attribution / fallback)
             if st["side"] == "long":
-                st["ext"] = min(st["ext"], bar.l)
+                if bar.l < st["ext"]:
+                    st["ext"], st["ext_dt"] = bar.l, bar.dt
             else:
-                st["ext"] = max(st["ext"], bar.h)
+                if bar.h > st["ext"]:
+                    st["ext"], st["ext_dt"] = bar.h, bar.dt
             broke = (bar.c > st["line"]) if st["side"] == "long" \
                 else (bar.c < st["line"])
             if broke:
+                sw = self._swing_stop(st) if self.stop_mode == "swing" else None
+                swstop, swdt = sw if sw is not None else (None, None)
                 if st["side"] == "long":
-                    stop = st["ext"] - self.tick
+                    stop = swstop if swstop is not None else st["ext"] - self.tick
                     r = st["line"] - stop
                     tp = st["line"] + r
                 else:
-                    stop = st["ext"] + self.tick
+                    stop = swstop if swstop is not None else st["ext"] + self.tick
                     r = stop - st["line"]
                     tp = st["line"] - r
+                # which candle defined the stop: the swing pivot, or the extreme bar
+                stop_dt = swdt if swstop is not None else st.get("ext_dt")
                 ok = r > 0 and r >= self.min_r_pts
                 reason = None if ok else "below_floor"
                 if ok and self.max_r_pts > 0 and r > self.max_r_pts:
                     ok, reason = False, "above_cap"
+                if ok and self.max_r_vol_mult > 0 and self.vol_fn is not None:
+                    v = self.vol_fn()
+                    if v > 0 and r > self.max_r_vol_mult * v:   # v<=0 => can't judge, allow
+                        ok, reason = False, "above_vol_cap"
                 if ok and self.extra_arm_filter is not None:
                     st_probe = dict(st, stop=stop, r=r, tp=tp)
                     if not self.extra_arm_filter(st_probe, bar):
                         ok, reason = False, "filter"
                 if ok:
-                    st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt)
+                    st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt, stop_dt=stop_dt)
                     self.state = ("PENDING", st)
                     events.append({"type": "armed", "dt": bar.dt, **st})
                 else:
@@ -132,16 +168,56 @@ class SweepStateMachine:
             self.run_side = side
         else:
             self.run_side, self.run_len = None, 0
-        if not consumed and side is not None and self.run_len >= self.min_successive:
+        cur_side = self.state[1]["side"] if self.state else None
+        # same_side_replace: an opposite-side sweep must NOT replace the current
+        # setup/pending — it just gets ignored and the existing one lives on.
+        blocked = self.same_side_replace and cur_side is not None and cur_side != side
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked:
             if self.state and self.state[0] == "PENDING":
                 events.append({"type": "pending_replaced", "dt": bar.dt,
                                "old_side": self.state[1]["side"]})
             st = {"side": side,
                   "line": bar.h if side == "long" else bar.l,
                   "ext": bar.l if side == "long" else bar.h,
+                  "ext_dt": bar.dt,
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)
             events.append({"type": "setup", "dt": bar.dt, "side": side,
                            "line": st["line"]})
 
         return events
+
+    # ------------------------------------------------------------------
+    def _swing_stop(self, st):
+        """Trader's rule (2026-06-24): stop at the CLOSEST swing high (short) /
+        swing low (long), -/+ 1 tick.
+
+        swing high = a candle whose high is strictly above the high of the
+        single candle on EACH side; swing low mirrors with lows. "Closest" =
+        most recent: scan backwards from the break bar (newest in self.recent)
+        and take the first confirmed pivot that lies BEYOND the entry line,
+        looking back no further than the candle just before the setup candle
+        (the swing that "creates" the setup). The break bar itself can never be
+        a pivot (it has no right neighbour yet — matches the trader's "candle on
+        each side"). Returns (stop_price, swing_bar_dt), or None to fall back to
+        "extreme".
+        """
+        bars = list(self.recent)            # oldest..newest; newest == break bar
+        if len(bars) < 3:
+            return None
+        lo_idx = 1                          # never scan index 0 (needs a left neighbour)
+        for i, b in enumerate(bars):
+            if b.dt == st["setup_dt"]:
+                lo_idx = max(1, i - 1)      # allow the candle just before the setup
+                break
+        line = st["line"]
+        for k in range(len(bars) - 2, lo_idx - 1, -1):   # newest pivot first
+            c, lft, rgt = bars[k], bars[k - 1], bars[k + 1]
+            if st["side"] == "short":
+                if c.h > lft.h and c.h > rgt.h and c.h > line:
+                    return c.h + self.tick, c.dt
+            else:
+                if c.l < lft.l and c.l < rgt.l and c.l < line:
+                    return c.l - self.tick, c.dt
+        return None

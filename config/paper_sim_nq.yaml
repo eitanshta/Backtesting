@@ -1,0 +1,37 @@
+# NQ (full-size) self-simulated paper trader — the VALIDATED deployed config.
+# Fills resolved by US against IBKR's closed candles (zero broker orders), so
+# delayed data doesn't corrupt P&L. Overnight session = the validated edge regime
+# (all NQ backtests + the vol-cap holdout were overnight). The vol-relative cap
+# (mult=1.75) was validated out-of-sample on NQ: holdout +16.5R / +240-265pt
+# friction-adjusted inside this exact config.
+
+connection:
+  host: "127.0.0.1"
+  port: 7497
+  client_id: 12
+
+instrument:
+  symbol: "NQ"        # full-size E-mini Nasdaq-100 ($20/pt; front month auto-resolved)
+  exchange: "CME"
+
+session:
+  mode: "window"      # overnight only (16:00-09:30 ET) — the validated regime
+  start_et: "16:00"
+  end_et: "09:30"
+
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  min_r_pts: 8.0
+  max_r_pts: 0.0         # absolute cap off
+  max_r_vol_mult: 1.75   # vol-relative cap — validated out-of-sample on NQ
+  vol_gate_pts: 7.75
+  stop_mode: "swing"     # trader's real rule (2026-06-24): stop at the closest
+                         # swing high/low -/+1 tick, vs "extreme" (the move
+                         # extreme) which is the backtest-validated default.
+                         # NOTE: "swing" is NOT yet backtest-validated — we are
+                         # measuring it live against the trader this session.
+
+logging:
+  dir: "runs/paper_sim"
+  heartbeat_min: 15

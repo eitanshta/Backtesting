@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.signal_scanner import load_bars
+from src import perf
 
 TICK = 0.25
 RTH_START = time(9, 30)
@@ -91,11 +92,14 @@ def compute_atr(bars, period: int = 14) -> list[float]:
 
 def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
               max_r_pts: float = 0.0, min_r_atr: float = 0.0,
-              atr: list[float] | None = None, tick: float = TICK):
+              atr: list[float] | None = None, tick: float = TICK,
+              stop_mode: str = "extreme", same_side_replace: bool = False):
     """Single-track state machine -> list of fill events.
 
     Thin wrapper over the SHARED src.state_machine.SweepStateMachine (the same
     class the live paper bot drives), so backtest and live cannot drift.
+
+    stop_mode: "extreme" (validated default) | "swing" (trader's swing-pivot stop).
     """
     from src.state_machine import SweepStateMachine
 
@@ -108,7 +112,8 @@ def gen_fills(bars, *, min_successive: int = 1, min_r_pts: float = 0.0,
             return st["r"] >= min_r_atr * atr[idx_cell["i"]]
     sm = SweepStateMachine(tick=tick, min_successive=min_successive,
                            min_r_pts=min_r_pts, max_r_pts=max_r_pts,
-                           extra_arm_filter=extra)
+                           extra_arm_filter=extra, stop_mode=stop_mode,
+                           same_side_replace=same_side_replace)
     fills = []
     for i, bar in enumerate(bars):
         idx_cell["i"] = i
@@ -148,7 +153,7 @@ def walk(bars, f):
     return {"outcome": "flatten", "rr": rr, "exit_idx": min(f["fill_idx"] + MAX_HOLD_BARS, len(bars)) - 1}
 
 
-def report(trades, label):
+def report(trades, label, fr=None):
     if not trades:
         print(f"\n=== {label}: no trades ===")
         return
@@ -181,19 +186,43 @@ def report(trades, label):
         by_d[t["f"]["side"]].append(t["res"]["rr"])
     for d, v in sorted(by_d.items()):
         print(f"  side {d:>5}: n={len(v)}, net {sum(v):+.1f}R, avg {sum(v)/len(v):+.3f}R")
+    # profit % + friction (commission/slippage) adjustment — gross and net
+    norm = [{"rr": t["res"]["rr"], "r": t["f"]["r"], "side": t["f"]["side"],
+             "outcome": t["res"]["outcome"]} for t in trades]
+    print(perf.format_summary(perf.summarize(norm, **(fr or {}))))
 
 
 def main() -> None:
-    data = sys.argv[1] if len(sys.argv) > 1 else "data/NQ_1m_3mo.csv"
-    bars = load_bars(data)
-    print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}")
-    fills = gen_fills(bars)
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("data", nargs="?", default="data/NQ_1m_3mo.csv")
+    ap.add_argument("--stop-mode", choices=("extreme", "swing"), default="extreme",
+                    help="extreme = move-extreme ±1tick (validated); "
+                         "swing = trader's closest swing high/low ±1tick")
+    ap.add_argument("--same-side-replace", action="store_true",
+                    help="an opposite-side sweep does NOT replace a setup (trader rule)")
+    ap.add_argument("--commission", type=float, default=perf.DEFAULTS["commission_rt"],
+                    help="$ per round-trip (default MNQ ~1.04)")
+    ap.add_argument("--slippage-ticks", type=float, default=perf.DEFAULTS["slippage_ticks"])
+    ap.add_argument("--risk-pct", type=float, default=perf.DEFAULTS["risk_pct"],
+                    help="%% of account risked per trade for profit-%% (default 0.5)")
+    ap.add_argument("--point-value", type=float, default=perf.DEFAULTS["point_value"],
+                    help="$/point: 2=MNQ (default), 20=NQ")
+    args = ap.parse_args()
+    fr = dict(point_value=args.point_value, commission_rt=args.commission,
+              slippage_ticks=args.slippage_ticks, risk_pct=args.risk_pct)
+    bars = load_bars(args.data)
+    print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}  "
+          f"[stop_mode={args.stop_mode} same_side_replace={args.same_side_replace}]")
+    fills = gen_fills(bars, stop_mode=args.stop_mode,
+                      same_side_replace=args.same_side_replace)
     print(f"{len(fills)} fills under trader-confirmed rules "
           f"(reversion, CLOSE breakout, touch entry, replace-on-new-sweep)")
 
     # A) per-fill independent
     trades_a = [{"f": f, "res": walk(bars, f)} for f in fills]
-    report(trades_a, "A) PER-FILL INDEPENDENT (statistical edge)")
+    report(trades_a, "A) PER-FILL INDEPENDENT (statistical edge)", fr)
 
     # B) single-position
     trades_b = []
@@ -204,7 +233,7 @@ def main() -> None:
         res = walk(bars, f)
         trades_b.append({"f": f, "res": res})
         busy_until = res["exit_idx"]
-    report(trades_b, "B) SINGLE-POSITION (deployable bot)")
+    report(trades_b, "B) SINGLE-POSITION (deployable bot)", fr)
 
 
 if __name__ == "__main__":

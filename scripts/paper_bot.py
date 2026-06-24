@@ -61,6 +61,8 @@ class PaperBot:
             min_successive=cfg["strategy"]["min_successive_sweeps"],
             min_r_pts=cfg["strategy"]["min_r_pts"],
             max_r_pts=cfg["strategy"].get("max_r_pts", 0.0),
+            max_r_vol_mult=cfg["strategy"].get("max_r_vol_mult", 0.0),
+            vol_fn=self.vol24,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
@@ -151,7 +153,9 @@ class PaperBot:
             tick=self.cfg["strategy"]["tick"],
             min_successive=self.cfg["strategy"]["min_successive_sweeps"],
             min_r_pts=self.cfg["strategy"]["min_r_pts"],
-            max_r_pts=self.cfg["strategy"].get("max_r_pts", 0.0))
+            max_r_pts=self.cfg["strategy"].get("max_r_pts", 0.0),
+            max_r_vol_mult=self.cfg["strategy"].get("max_r_vol_mult", 0.0),
+            vol_fn=self.vol24)
         self.tr_window.clear()
         self.prev_close = None
         warm_bars = self.ib.reqHistoricalData(

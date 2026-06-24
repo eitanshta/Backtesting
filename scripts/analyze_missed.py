@@ -37,9 +37,11 @@ from scripts.signal_scanner import load_bars
 from scripts.backtest_overnight import (walk, gen_fills, outside_rth,
                                         SESSION_GAP_MIN, MAX_HOLD_BARS)
 from src.state_machine import SweepStateMachine
+from src.sim_engine import PaperSimEngine
 
 R_BUCKETS = [(0, 12), (12, 16), (16, 24), (24, 32), (32, 48), (48, 1e9)]
-CAP_GRID = [0, 48, 40, 32, 24, 20, 16, 12]   # 0 = no cap
+CAP_GRID = [0, 48, 40, 32, 24, 20, 16, 12]      # absolute cap (pts); 0 = none
+VOL_MULT_GRID = [0, 3.0, 2.5, 2.0, 1.75, 1.5, 1.25, 1.0]   # R > mult*vol24; 0 = none
 
 
 def _find_touch(bars, start_idx, side, line):
@@ -153,6 +155,27 @@ def cap_sweep(bars, *, min_r_pts):
         print(f"  {tag:>6} | {n:>6} | {wr:5.1f}% | {net:>+8.1f} | {net/n if n else 0:>+7.3f}")
 
 
+def vol_cap_sweep(bars, *, min_r_pts):
+    """Vol-RELATIVE cap sweep via the engine (which carries vol24 and reproduces
+    model B). Rejects arms with R > mult * vol24 — adapts the ceiling to the
+    regime, unlike the absolute cap above."""
+    print(f"\n=== max_r_vol_mult VOL-RELATIVE CAP SWEEP (engine, single-position, "
+          f"floor={min_r_pts}) ===")
+    print(f"  reject arms with R > mult * vol24 (mean 1m TR, ~24h)")
+    print(f"  {'mult':>6} | {'trades':>6} | {'WR':>6} | {'netR':>8} | {'avg':>7}")
+    for mult in VOL_MULT_GRID:
+        eng = PaperSimEngine(in_session=outside_rth, min_r_pts=min_r_pts,
+                             max_r_vol_mult=mult)
+        for b in bars:
+            eng.on_bar(b)
+        eng.finalize()
+        n = len(eng.trades)
+        wr = eng.n_win / (eng.n_win + eng.n_loss) * 100 if (eng.n_win + eng.n_loss) else 0
+        tag = "none" if mult == 0 else f"{mult:.2f}"
+        print(f"  {tag:>6} | {n:>6} | {wr:5.1f}% | {eng.realized_r:>+8.1f} | "
+              f"{eng.realized_r/n if n else 0:>+7.3f}")
+
+
 def main():
     data = sys.argv[1] if len(sys.argv) > 1 else "data/NQ_1m_9mo.csv"
     min_r = float(sys.argv[2]) if len(sys.argv) > 2 else 8.0
@@ -187,6 +210,7 @@ def main():
 
     r_buckets(taken, "TAKEN trades")
     cap_sweep(bars, min_r_pts=min_r)
+    vol_cap_sweep(bars, min_r_pts=min_r)
 
 
 if __name__ == "__main__":

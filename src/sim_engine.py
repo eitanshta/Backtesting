@@ -54,8 +54,11 @@ class PaperSimEngine:
 
     def __init__(self, *, in_session: Callable, tick: float = 0.25,
                  min_successive: int = 1, min_r_pts: float = 0.0,
-                 max_r_pts: float = 0.0, vol_gate_pts: float = 0.0,
+                 max_r_pts: float = 0.0, max_r_vol_mult: float = 0.0,
+                 vol_gate_pts: float = 0.0,
                  max_hold_bars: int = MAX_HOLD_BARS,
+                 stop_mode: str = "extreme",
+                 same_side_replace: bool = False,
                  on_trade: Callable | None = None,
                  on_event: Callable | None = None):
         self.in_session = in_session
@@ -64,7 +67,9 @@ class PaperSimEngine:
         self.on_trade = on_trade
         self.on_event = on_event
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
-                                    min_r_pts=min_r_pts, max_r_pts=max_r_pts)
+                                    min_r_pts=min_r_pts, max_r_pts=max_r_pts,
+                                    max_r_vol_mult=max_r_vol_mult, vol_fn=self.vol24,
+                                    stop_mode=stop_mode, same_side_replace=same_side_replace)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
         self.last_bar = None
@@ -163,11 +168,12 @@ class PaperSimEngine:
     def _open(self, ev, bar) -> None:
         self.pos = {"side": ev["side"], "entry": ev["line"], "stop": ev["stop"],
                     "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
-                    "breakout_dt": ev["breakout_dt"], "fill_dt": bar.dt,
-                    "vol24": round(self.vol24(), 2)}
+                    "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
+                    "fill_dt": bar.dt, "vol24": round(self.vol24(), 2)}
         self.span = 1   # the fill bar is bar #1 (walk's k == fill_idx)
         self._emit("open", **{k: self.pos[k] for k in
-                              ("side", "entry", "stop", "tp", "r")}, fill_dt=bar.dt)
+                              ("side", "entry", "stop", "tp", "r",
+                               "setup_dt", "breakout_dt", "stop_dt")}, fill_dt=bar.dt)
         # fill-bar check: SL before TP, NO gap/session check (walk's k==fill_idx).
         p = self.pos
         if p["side"] == "long":

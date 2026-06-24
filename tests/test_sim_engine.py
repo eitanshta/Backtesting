@@ -68,6 +68,43 @@ def test_max_r_cap_rejects_wide_arms():
     assert len(capped.trades) != len(uncapped.trades)
 
 
+def test_vol_relative_cap_is_regime_adaptive():
+    """The SAME arm (R=3.25) is rejected when vol is low and allowed when vol is
+    high — the whole point of a vol-relative cap. vol_fn()==0 (too few samples)
+    must NOT reject (can't judge)."""
+    from datetime import datetime, timedelta
+
+    from src.state_machine import SweepStateMachine
+
+    class B:
+        __slots__ = ("dt", "o", "h", "l", "c")
+
+        def __init__(self, dt, o, h, l, c):
+            self.dt, self.o, self.h, self.l, self.c = dt, o, h, l, c
+
+    t0 = datetime(2026, 1, 1, 18, 0)
+    seq = [
+        B(t0, 100, 101, 99, 100),                              # seed
+        B(t0 + timedelta(minutes=1), 100, 101, 98, 98.5),      # LONG sweep, line=101
+        B(t0 + timedelta(minutes=2), 99, 102, 99, 101.5),      # breakout -> arm, R=3.25
+    ]
+
+    def last_arm_event(mult, vol):
+        sm = SweepStateMachine(min_successive=1, max_r_vol_mult=mult, vol_fn=lambda: vol)
+        evs = []
+        for b in seq:
+            evs += sm.on_bar(b, in_session=True)
+        arms = [e for e in evs if e["type"] in ("armed", "rejected")]
+        return arms[-1]
+
+    lo = last_arm_event(2.0, 1.0)     # cap = 2.0pt < R=3.25 -> reject
+    assert lo["type"] == "rejected" and lo["reason"] == "above_vol_cap"
+    hi = last_arm_event(2.0, 5.0)     # cap = 10pt >= R=3.25 -> arm
+    assert hi["type"] == "armed"
+    novol = last_arm_event(2.0, 0.0)  # vol unknown -> don't reject
+    assert novol["type"] == "armed"
+
+
 def test_single_position_blocks_overlap():
     """While a position is open, later touches are skipped, not opened."""
     from src.state_machine import SweepStateMachine

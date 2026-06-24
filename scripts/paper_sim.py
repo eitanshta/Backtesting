@@ -67,7 +67,10 @@ class PaperSim:
             min_successive=cfg["strategy"]["min_successive_sweeps"],
             min_r_pts=cfg["strategy"]["min_r_pts"],
             max_r_pts=cfg["strategy"].get("max_r_pts", 0.0),
+            max_r_vol_mult=cfg["strategy"].get("max_r_vol_mult", 0.0),
             vol_gate_pts=cfg["strategy"]["vol_gate_pts"],
+            stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
+            same_side_replace=cfg["strategy"].get("same_side_replace", False),
             on_trade=self._on_trade,
             on_event=self._on_event,
         )
@@ -130,7 +133,9 @@ class PaperSim:
                  f"@ {t['exit_px']} -> {t['rr']:+.2f}R | session {e.realized_r:+.2f}R "
                  f"over {len(e.trades)} ({wr:.0f}% W) | held {t['bars_held']}b",
                  **{k: t[k] for k in ("side", "entry", "stop", "tp", "r",
-                                      "exit_px", "outcome", "exit_kind", "rr")})
+                                      "exit_px", "outcome", "exit_kind", "rr",
+                                      "setup_dt", "breakout_dt", "stop_dt",
+                                      "fill_dt", "exit_dt", "bars_held")})
         with self.trades_path.open("a", newline="") as f:
             csv.writer(f).writerow(
                 [t["fill_dt"], t["side"], t["entry"], t["stop"], t["tp"], t["r"],
