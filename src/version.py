@@ -16,6 +16,8 @@ CHANGELOG
   0.1.3  scripts/multi_ticker.py (cross-ticker generalization via Databento).
          OOS: edge survives but config partly overfit; cross-ticker: works on
          NQ+ES, marginal GC, FAILS on RTY+YM (large-cap-index edge, not universal).
+  0.1.4  Clean proven baseline: every param OOS-justified one-at-a-time (CONFIG.md).
+         Dropped redundant max_r_pts; swing REJECTED, vol-cap PROMOTED (lower DD).
 """
 from __future__ import annotations
 

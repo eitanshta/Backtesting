@@ -25,17 +25,15 @@ session:
 strategy:
   tick: 0.25
   min_successive_sweeps: 1
-  min_r_pts: 8.0       # validated R floor
-  max_r_pts: 0.0       # absolute R ceiling OFF — superseded by vol-relative cap
-  max_r_vol_mult: 2.0  # vol-relative R ceiling. 2.0 = 12mo sweep optimum (was 1.75;
-                       # +13-24R over 1.75, broad/flat so low overfitting risk).
-  vol_gate_pts: 7.75   # vol24 (mean 1m TR, ~24h) must be >= this; sweep-confirmed
-                       # optimum (best net-R AND lowest drawdown). 0 disables.
-  stop_mode: "extreme" # WINNING config (12mo sweep): extreme beats the trader's
-                       # "swing" stop by ~+25R net-of-cost on NQ. swing = trader
-                       # fidelity (+181R) if preferred; extreme = best number (+206R).
-  same_side_replace: true  # an opposite-side sweep does NOT replace a setup; only
-                           # a same-side sweep does. Sweep: helps at floors 6-8.
+  # Every param below is individually OOS-proven (tuned on first 8mo, held up on
+  # the last 4mo) and kept only because it helps/neutral in BOTH halves. The full
+  # evidence + candidate ledger (what was tested & rejected) lives in CONFIG.md.
+  # Add new params ONE AT A TIME and re-validate the same way.
+  stop_mode: "extreme"     # OOS: beats "swing" in BOTH halves (train +20R, test +29R)
+  min_r_pts: 8.0           # OOS: floor 8 robust; lower floors overfit train & fail test
+  vol_gate_pts: 7.75       # OOS: train-critical (+51R) and halves the drawdown
+  same_side_replace: true  # OOS: better in both halves (with the gate on)
+  max_r_vol_mult: 2.0      # OOS: neutral net-R, lower drawdown in both halves
 
 logging:
   dir: "runs/paper_sim"
