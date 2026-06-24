@@ -18,13 +18,21 @@ CHANGELOG
          NQ+ES, marginal GC, FAILS on RTY+YM (large-cap-index edge, not universal).
   0.1.4  Clean proven baseline: every param OOS-justified one-at-a-time (CONFIG.md).
          Dropped redundant max_r_pts; swing REJECTED, vol-cap PROMOTED (lower DD).
+  0.2.0  Fix: STRATEGY_VERSION had been stuck at 0.1.1 (0.1.2-0.1.4 only updated
+         this changelog, not the constant) -> reports were mislabeled; corrected
+         and this constant is now the single source of truth. Plumb overext_filter
+         + be_r from config through BOTH backtest and live (parity). Accurate
+         dirty detection (vs HEAD, incl. staged). Unified trades.csv schema.
 """
 from __future__ import annotations
 
 import subprocess
 from pathlib import Path
 
-STRATEGY_VERSION = "0.1.1"
+# SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
+# BUMP THIS before running a backtest/live session after any code change (see
+# CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
+STRATEGY_VERSION = "0.2.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -33,8 +41,10 @@ def git_hash() -> str | None:
         h = subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"], cwd=_ROOT,
             stderr=subprocess.DEVNULL).decode().strip()
+        # dirty vs HEAD catches BOTH staged and unstaged tracked changes (plain
+        # `git diff --quiet` would miss staged-but-uncommitted edits).
         dirty = subprocess.call(
-            ["git", "diff", "--quiet"], cwd=_ROOT,
+            ["git", "diff", "--quiet", "HEAD"], cwd=_ROOT,
             stderr=subprocess.DEVNULL) != 0
         return h + ("-dirty" if dirty else "")
     except Exception:

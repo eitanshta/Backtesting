@@ -72,6 +72,10 @@ class PaperSim:
             vol_gate_pts=cfg["strategy"]["vol_gate_pts"],
             stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
+            # parity: every engine option backtest_sim reads from config must also
+            # be read here, or backtest and live diverge on the same config.
+            overext_filter=cfg["strategy"].get("overext_filter", False),
+            be_r=cfg["strategy"].get("be_r", 0.0),
             on_trade=self._on_trade,
             on_event=self._on_event,
         )
@@ -84,7 +88,8 @@ class PaperSim:
                 csv.writer(f).writerow(
                     ["fill_ts_et", "side", "entry", "stop", "tp", "r",
                      "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
-                     "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt"])
+                     "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
+                     "stop_dt"])   # schema kept identical to backtest_sim's trades.csv
         # Per-session bars in load_bars() schema, so scripts/analyze_missed.py can
         # walk the tree of replaced/skipped opportunities for THIS exact session.
         self.bars_path = logdir / f"bars-{datetime.now(ET):%Y%m%d}.csv"
@@ -148,7 +153,7 @@ class PaperSim:
                 [t["fill_dt"], t["side"], t["entry"], t["stop"], t["tp"], t["r"],
                  t["exit_dt"], t["exit_px"], t["outcome"], t["exit_kind"],
                  round(t["rr"], 3), round(e.realized_r, 3), t["bars_held"],
-                 t["vol24"], t["setup_dt"], t["breakout_dt"]])
+                 t["vol24"], t["setup_dt"], t["breakout_dt"], t.get("stop_dt")])
 
     # ---------------------------------------------------------- session window
     def in_window(self, dt_et: datetime) -> bool:

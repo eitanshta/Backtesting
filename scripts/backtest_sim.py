@@ -70,6 +70,7 @@ def run(bars, cfg, **override):
         vol_gate_pts=st["vol_gate_pts"], stop_mode=st.get("stop_mode", "extreme"),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
+        be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too
         on_event=on_event, on_trade=on_trade)
     for b in bars:
         cur["dt"] = b.dt
@@ -98,7 +99,8 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
         for e in events:
             f.write(json.dumps(e, default=str) + "\n")
     cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r", "exit_ts_et", "exit_px",
-            "outcome", "exit_kind", "rr", "cum_r", "bars_held", "setup_dt", "breakout_dt", "stop_dt"]
+            "outcome", "exit_kind", "rr", "cum_r", "bars_held", "vol24", "setup_dt",
+            "breakout_dt", "stop_dt"]   # identical schema to paper_sim's live trades.csv
     with (d / "trades.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -106,7 +108,8 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
             w.writerow([t.get("fill_dt"), t["side"], t["entry"], t["stop"], t["tp"], t["r"],
                         t.get("exit_dt"), t["exit_px"], t["outcome"], t["exit_kind"],
                         round(t["rr"], 3), t.get("cum_r"), t.get("bars_held"),
-                        t.get("setup_dt"), t.get("breakout_dt"), t.get("stop_dt")])
+                        t.get("vol24"), t.get("setup_dt"), t.get("breakout_dt"),
+                        t.get("stop_dt")])
     (d / "config.json").write_text(json.dumps(
         {"version": version, "data": data_file, "strategy": st, "friction": fr},
         indent=2, default=str))
@@ -133,6 +136,9 @@ def main():
     args = ap.parse_args()
 
     version = code_version()
+    if version.endswith("-dirty"):
+        print(f"⚠️  {version}: uncommitted code changes. Per CLAUDE.md, bump "
+              f"STRATEGY_VERSION and commit before logging a real run.", file=sys.stderr)
     cfg = yaml.safe_load(open(args.config))
     bars = load_bars(args.data)
     if args.start_date or args.end_date:
