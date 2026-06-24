@@ -24,13 +24,11 @@ strategy:
   min_successive_sweeps: 1
   min_r_pts: 8.0
   max_r_pts: 0.0         # absolute cap off
-  max_r_vol_mult: 1.75   # vol-relative cap — validated out-of-sample on NQ
-  vol_gate_pts: 7.75
-  stop_mode: "swing"     # trader's real rule (2026-06-24): stop at the closest
-                         # swing high/low -/+1 tick, vs "extreme" (the move
-                         # extreme) which is the backtest-validated default.
-                         # NOTE: "swing" is NOT yet backtest-validated — we are
-                         # measuring it live against the trader this session.
+  max_r_vol_mult: 2.0    # 12mo sweep optimum (was 1.75)
+  vol_gate_pts: 7.75     # sweep-confirmed optimum
+  stop_mode: "extreme"   # WINNING config (12mo sweep): extreme > swing by ~+25R
+                         # net-of-cost on NQ. (swing = trader-fidelity alternative.)
+  same_side_replace: true  # opposite-side sweep never replaces a setup
 
 logging:
   dir: "runs/paper_sim"

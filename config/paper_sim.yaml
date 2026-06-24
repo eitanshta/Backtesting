@@ -27,16 +27,15 @@ strategy:
   min_successive_sweeps: 1
   min_r_pts: 8.0       # validated R floor
   max_r_pts: 0.0       # absolute R ceiling OFF — superseded by vol-relative cap
-  max_r_vol_mult: 1.75 # reject arms with R > mult*vol24 (regime-adaptive ceiling;
-                       # NQ 9mo net-R optimum: +250.9R vs +235R abs-cap vs +217R none)
-  vol_gate_pts: 7.75   # vol24 (mean 1m TR, ~24h) must be >= this; 0 disables
-  stop_mode: "swing"   # trader's real rule (closest swing high/low ±1tick) — what
-                       # he trades on MNQ. "extreme" is the backtest-validated
-                       # default; 9mo swing backtest = +464.8R vs +498.2R extreme.
-  same_side_replace: true  # trader rule 2026-06-24: a new sweep only replaces a
-                           # setup of the SAME side; an opposite-side sweep is
-                           # ignored (a long setup never cancels a short setup).
-                           # NOT yet backtest-validated.
+  max_r_vol_mult: 2.0  # vol-relative R ceiling. 2.0 = 12mo sweep optimum (was 1.75;
+                       # +13-24R over 1.75, broad/flat so low overfitting risk).
+  vol_gate_pts: 7.75   # vol24 (mean 1m TR, ~24h) must be >= this; sweep-confirmed
+                       # optimum (best net-R AND lowest drawdown). 0 disables.
+  stop_mode: "extreme" # WINNING config (12mo sweep): extreme beats the trader's
+                       # "swing" stop by ~+25R net-of-cost on NQ. swing = trader
+                       # fidelity (+181R) if preferred; extreme = best number (+206R).
+  same_side_replace: true  # an opposite-side sweep does NOT replace a setup; only
+                           # a same-side sweep does. Sweep: helps at floors 6-8.
 
 logging:
   dir: "runs/paper_sim"

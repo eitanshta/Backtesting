@@ -6,6 +6,8 @@ data/*.csv
 # All run artifacts (timestamped dirs + temp YAMLs from exploration scripts)
 runs/*
 !runs/.gitkeep
+# Persisted backtest/sim run dirs (keep top-level files like trades_review.html)
+reports/*/
 .pytest_cache/
 .DS_Store
 *.egg-info/

@@ -34,6 +34,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
+from src.version import code_version
 
 from ib_async import IB, ContFuture
 
@@ -91,6 +92,12 @@ class PaperSim:
             with self.bars_path.open("w", newline="") as f:
                 csv.writer(f).writerow(
                     ["datetime", "open", "high", "low", "close", "volume"])
+        # Tie this live run to a code version + the exact config (one line per run),
+        # so its logged events can be traced to the commit that produced them.
+        self.version = code_version()
+        with (logdir / "run_meta.jsonl").open("a") as f:
+            f.write(json.dumps({"ts": datetime.now(ET).isoformat(),
+                                "version": self.version, "config": cfg}, default=str) + "\n")
 
     # --------------------------------------------------------------- logging
     def log(self, kind: str, msg: str, **data) -> None:
@@ -249,8 +256,9 @@ class PaperSim:
     def run(self, max_minutes: float | None) -> None:
         self._connect()
         self._warmup()
-        self.log("run", f"sim loop started (window "
+        self.log("run", f"sim loop started [{self.version}] (window "
                  f"{self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET, "
+                 f"stop_mode={self.cfg['strategy'].get('stop_mode','extreme')}, "
                  f"mode={self.cfg['session']['mode']}, NO broker orders, "
                  f"max_minutes={max_minutes or 'unlimited'})")
         t0 = datetime.now(ET)

@@ -1,20 +1,30 @@
 """Full-config backtest via PaperSimEngine — the SAME engine the live paper-sim
-runs, so the backtest reflects every live rule (swing stop, same-side-replace,
-8pt floor, vol-gate, vol-cap, single-position, overnight window).
+runs, so the backtest reflects every live rule (stop_mode, same_side_replace,
+R-floor, vol-gate, vol-cap, single-position, overnight window).
 
-Reports win-rate AND profit % AND friction (commission + slippage) adjustment,
-gross and net, via src.perf — the metrics every backtest should carry.
+Reports win-rate, profit % and friction (commission+slippage) adjustment — gross
+and net — via src.perf, stamped with the code version (src.version) so a report
+maps to the exact commit. EVERY run is persisted to reports/<ts>__<version>__<label>/:
+  report.txt   — header (version, data, config, friction) + perf summary
+  events.jsonl — full chronological event stream: setup / armed / open / gated /
+                 rejected / skipped / pending_replaced / reset / TRADE  (same
+                 vocabulary as the live paper_sim logs, so configs/versions and
+                 live-vs-backtest are directly comparable)
+  trades.csv   — closed trades (matches the live trades.csv columns)
+  config.json  — exact resolved config + friction + version
 
 Usage:
-  python scripts/backtest_sim.py data/NQ_1m_12mo.csv                 # live config
-  python scripts/backtest_sim.py data/NQ_1m_12mo.csv --compare       # + baseline & attribution
-  python scripts/backtest_sim.py data/... --commission 1.04 --slippage-ticks 1 --risk-pct 0.5
+  python scripts/backtest_sim.py data/NQ_1m_12mo.csv
+  python scripts/backtest_sim.py data/NQ_1m_12mo.csv --compare      # baseline+attribution, each persisted
+  python scripts/backtest_sim.py data/... --point-value 20 --commission 2.86 --label nq_winning
 """
 from __future__ import annotations
 
 import argparse
+import csv
+import json
 import sys
-from datetime import time as dtime
+from datetime import datetime, time as dtime
 from pathlib import Path
 
 import yaml
@@ -22,6 +32,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
 from src import perf
+from src.version import code_version
 from scripts.signal_scanner import load_bars
 
 
@@ -34,17 +45,71 @@ def window_pred(cfg):
 
 
 def run(bars, cfg, **override):
+    """Run one config, capturing the full event stream + trades."""
     st = {**cfg["strategy"], **override}
+    events, trades, cur, cum = [], [], {"dt": None}, {"r": 0.0}
+
+    def on_event(kind, data):
+        e = {k: v for k, v in data.items() if k != "bar"}
+        e.setdefault("dt", cur["dt"])
+        e["kind"] = kind
+        events.append(e)
+
+    def on_trade(t):
+        cum["r"] += t["rr"]
+        trades.append({**t, "cum_r": round(cum["r"], 3)})
+        events.append({"kind": "TRADE", "dt": t.get("exit_dt"),
+                       **{k: t.get(k) for k in ("side", "entry", "stop", "tp", "r",
+                          "exit_px", "outcome", "exit_kind", "rr", "fill_dt",
+                          "setup_dt", "breakout_dt", "stop_dt", "bars_held")}})
+
     eng = PaperSimEngine(
         in_session=window_pred(cfg), tick=st["tick"],
         min_successive=st["min_successive_sweeps"], min_r_pts=st["min_r_pts"],
         max_r_pts=st.get("max_r_pts", 0.0), max_r_vol_mult=st.get("max_r_vol_mult", 0.0),
         vol_gate_pts=st["vol_gate_pts"], stop_mode=st.get("stop_mode", "extreme"),
-        same_side_replace=st.get("same_side_replace", False))
+        same_side_replace=st.get("same_side_replace", False),
+        on_event=on_event, on_trade=on_trade)
     for b in bars:
+        cur["dt"] = b.dt
         eng.on_bar(b)
     eng.finalize()
-    return eng.trades
+    return trades, events, st
+
+
+def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, events, trades):
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    safe = version.replace("+", "_").replace("-", "_")
+    d = Path(reports_dir) / f"{ts}__{safe}__{label}"
+    d.mkdir(parents=True, exist_ok=True)
+    header = (
+        f"backtest report\n"
+        f"  version    : {version}\n"
+        f"  generated  : {datetime.now():%Y-%m-%d %H:%M:%S}\n"
+        f"  data       : {data_file}  ({bars[0].dt} -> {bars[-1].dt}, {len(bars)} bars)\n"
+        f"  config     : stop_mode={st.get('stop_mode')} same_side_replace={st.get('same_side_replace')} "
+        f"min_r_pts={st['min_r_pts']} vol_gate_pts={st['vol_gate_pts']} "
+        f"max_r_vol_mult={st.get('max_r_vol_mult')}\n"
+        f"  friction   : ${fr['commission_rt']}/RT comm, {fr['slippage_ticks']} tick slip, "
+        f"{fr['risk_pct']}%/trade, ${fr['point_value']}/pt\n\n")
+    (d / "report.txt").write_text(header + summary_text + "\n")
+    with (d / "events.jsonl").open("w") as f:
+        for e in events:
+            f.write(json.dumps(e, default=str) + "\n")
+    cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r", "exit_ts_et", "exit_px",
+            "outcome", "exit_kind", "rr", "cum_r", "bars_held", "setup_dt", "breakout_dt", "stop_dt"]
+    with (d / "trades.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for t in trades:
+            w.writerow([t.get("fill_dt"), t["side"], t["entry"], t["stop"], t["tp"], t["r"],
+                        t.get("exit_dt"), t["exit_px"], t["outcome"], t["exit_kind"],
+                        round(t["rr"], 3), t.get("cum_r"), t.get("bars_held"),
+                        t.get("setup_dt"), t.get("breakout_dt"), t.get("stop_dt")])
+    (d / "config.json").write_text(json.dumps(
+        {"version": version, "data": data_file, "strategy": st, "friction": fr},
+        indent=2, default=str))
+    return d
 
 
 def main():
@@ -53,37 +118,43 @@ def main():
     ap.add_argument("data")
     ap.add_argument("--config", default="config/paper_sim.yaml")
     ap.add_argument("--compare", action="store_true",
-                    help="also run baseline (extreme, no same-side) + per-change attribution")
-    ap.add_argument("--commission", type=float, default=perf.DEFAULTS["commission_rt"],
-                    help="$ commission per round-trip (default MNQ ~1.04)")
-    ap.add_argument("--slippage-ticks", type=float, default=perf.DEFAULTS["slippage_ticks"],
-                    help="ticks of slippage on stop/flatten exits (default 1)")
-    ap.add_argument("--risk-pct", type=float, default=perf.DEFAULTS["risk_pct"],
-                    help="%% of account risked per trade for the profit-%% conversion (default 0.5)")
-    ap.add_argument("--point-value", type=float, default=perf.DEFAULTS["point_value"],
-                    help="$/point: 2 = MNQ (default), 20 = NQ")
+                    help="also run baseline + per-change attribution, each persisted")
+    ap.add_argument("--commission", type=float, default=perf.DEFAULTS["commission_rt"])
+    ap.add_argument("--slippage-ticks", type=float, default=perf.DEFAULTS["slippage_ticks"])
+    ap.add_argument("--risk-pct", type=float, default=perf.DEFAULTS["risk_pct"])
+    ap.add_argument("--point-value", type=float, default=perf.DEFAULTS["point_value"])
+    ap.add_argument("--label", default=None, help="run label (default derived from config)")
+    ap.add_argument("--reports-dir", default="reports")
+    ap.add_argument("--no-persist", action="store_true")
     args = ap.parse_args()
 
+    version = code_version()
     cfg = yaml.safe_load(open(args.config))
     bars = load_bars(args.data)
     fr = dict(point_value=args.point_value, tick=cfg["strategy"]["tick"],
               commission_rt=args.commission, slippage_ticks=args.slippage_ticks,
               risk_pct=args.risk_pct)
-    print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}   "
-          f"[{cfg['instrument']['symbol']}, stop_mode={cfg['strategy'].get('stop_mode')}, "
-          f"same_side_replace={cfg['strategy'].get('same_side_replace')}]\n")
+    instr = "NQ" if args.point_value == 20 else ("MNQ" if args.point_value == 2 else f"${args.point_value}pt")
+    print(f"=== backtest {version} ===")
+    print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}   [{instr}]\n")
 
-    variants = {f"DEPLOYED CONFIG ({args.config})": {}}
+    base_label = args.label or f"{instr.lower()}_{cfg['strategy'].get('stop_mode','extreme')}"
+    variants = {base_label: {}}
     if args.compare:
         variants = {
-            "BASELINE (extreme, no same-side)": dict(stop_mode="extreme", same_side_replace=False),
-            "swing only":                       dict(stop_mode="swing", same_side_replace=False),
-            "same-side only":                   dict(stop_mode="extreme", same_side_replace=True),
-            "THIS VERSION (swing + same-side)": dict(stop_mode="swing", same_side_replace=True),
+            f"{instr.lower()}_baseline_extreme_noss": dict(stop_mode="extreme", same_side_replace=False),
+            f"{instr.lower()}_swing_only":            dict(stop_mode="swing", same_side_replace=False),
+            f"{instr.lower()}_sameside_only":         dict(stop_mode="extreme", same_side_replace=True),
+            f"{instr.lower()}_swing_sameside":        dict(stop_mode="swing", same_side_replace=True),
         }
-    for name, ov in variants.items():
-        s = perf.summarize(run(bars, cfg, **ov), **fr)
-        print(perf.format_summary(s, name) + "\n")
+    for label, ov in variants.items():
+        trades, events, st = run(bars, cfg, **ov)
+        summary = perf.format_summary(perf.summarize(trades, **fr), label)
+        print(summary)
+        if not args.no_persist:
+            d = persist(args.reports_dir, label, version, args.data, bars, st, fr, summary, events, trades)
+            print(f"  -> persisted: {d}/  ({len(events)} events, {len(trades)} trades)")
+        print()
 
 
 if __name__ == "__main__":
