@@ -41,6 +41,10 @@ CHANGELOG
          +188 vs +139) — both halves of two independent years, lower drawdown,
          intrinsic at floor 0. Mirror of the SCRAPPED B1 (widening the stop hurt).
          Anchor unchanged at +211.0R (the +211 replay uses stop_mode="extreme").
+  0.4.1  Report: added an account simulation to src.perf — starting balance,
+         average trade size ($/contract), and ending balance (fixed-fractional at
+         risk_pct% of start, no compounding). backtest_sim takes --start-balance
+         (default $10k). Reporting only; engine + strategy unchanged, anchor +211.0R.
 """
 from __future__ import annotations
 
@@ -50,7 +54,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.4.0"
+STRATEGY_VERSION = "0.4.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

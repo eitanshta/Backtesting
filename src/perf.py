@@ -36,7 +36,7 @@ def _max_drawdown(seq) -> float:
 
 
 def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
-              slippage_ticks=1.0, risk_pct=0.5) -> dict | None:
+              slippage_ticks=1.0, risk_pct=0.5, start_balance=10000.0) -> dict | None:
     if not trades:
         return None
     n = len(trades)
@@ -62,11 +62,19 @@ def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
     net_usd = gross_usd - fric_usd
 
     gross_R, net_comm_R, net_full_R = sum(gross_rr), sum(comm_rr), sum(full_rr)
+    avg_r_pts = sum(t["r"] for t in trades) / n
+    # Account simulation (fixed-fractional, NO compounding — consistent with the
+    # profit% above): every trade risks risk_pct% of the STARTING balance, so the
+    # year's $ P&L = net_full_R * (that fixed risk amount).
+    trade_risk_usd = start_balance * risk_pct / 100.0
+    end_balance = start_balance * (1.0 + net_full_R * risk_pct / 100.0)
     return {
         "trades": n, "wins": w, "losses": l, "flats": fl, "win_rate": win_rate,
         "long_R": sum(t["rr"] for t in trades if t["side"] == "long"),
         "short_R": sum(t["rr"] for t in trades if t["side"] == "short"),
-        "avg_r_pts": sum(t["r"] for t in trades) / n,
+        "avg_r_pts": avg_r_pts, "avg_risk_usd": avg_r_pts * point_value,
+        "start_balance": start_balance, "trade_risk_usd": trade_risk_usd,
+        "end_balance": end_balance,
         "gross_R": gross_R, "net_comm_R": net_comm_R, "net_full_R": net_full_R,
         "gross_dd_R": _max_drawdown(gross_rr), "net_dd_R": _max_drawdown(full_rr),
         "gross_usd_1lot": gross_usd, "net_usd_1lot": net_usd,
@@ -84,7 +92,8 @@ def format_summary(s: dict, label: str = "") -> str:
     if label:
         L.append(f"=== {label} ===")
     L.append(f"  trades {s['trades']}  |  {s['wins']}W/{s['losses']}L/{s['flats']}flat  "
-             f"|  win-rate {s['win_rate']:.1f}%  |  avg risk {s['avg_r_pts']:.1f}pt")
+             f"|  win-rate {s['win_rate']:.1f}%  |  avg trade size {s['avg_r_pts']:.1f}pt "
+             f"(~${s['avg_risk_usd']:,.0f}/contract)")
     L.append(f"  net R    :  gross {s['gross_R']:+.1f}R   |  after commission {s['net_comm_R']:+.1f}R   "
              f"|  after comm+slippage {s['net_full_R']:+.1f}R")
     L.append(f"  profit % :  gross {s['gross_pct']:+.0f}%   |  after costs {s['net_pct']:+.0f}%   "
@@ -94,4 +103,7 @@ def format_summary(s: dict, label: str = "") -> str:
              f"({s['net_dd_R']*s['risk_pct']:.0f}% of account at {s['risk_pct']:.2f}%/trade)")
     L.append(f"  long {s['long_R']:+.1f}R / short {s['short_R']:+.1f}R   "
              f"|  friction: ${s['commission_rt']:.2f} comm/RT + {s['slippage_ticks']:.1f} tick slip on stops")
+    L.append(f"  account  :  start ${s['start_balance']:,.0f}  ->  end ${s['end_balance']:,.0f}   "
+             f"({s['net_pct']:+.0f}%)   |  ${s['trade_risk_usd']:,.0f} risked/trade "
+             f"({s['risk_pct']:.2f}% of start, fixed-fractional, no compounding)")
     return "\n".join(L)

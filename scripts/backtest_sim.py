@@ -131,6 +131,8 @@ def main():
     ap.add_argument("--slippage-ticks", type=float, default=perf.DEFAULTS["slippage_ticks"])
     ap.add_argument("--risk-pct", type=float, default=perf.DEFAULTS["risk_pct"])
     ap.add_argument("--point-value", type=float, default=perf.DEFAULTS["point_value"])
+    ap.add_argument("--start-balance", type=float, default=10000.0,
+                    help="account starting balance for the start->end balance sim (fixed-fractional)")
     ap.add_argument("--label", default=None, help="run label (default derived from config)")
     ap.add_argument("--reports-dir", default="reports")
     ap.add_argument("--no-persist", action="store_true")
@@ -151,7 +153,7 @@ def main():
         bars = [b for b in bars if s <= b.dt < e]
     fr = dict(point_value=args.point_value, tick=cfg["strategy"]["tick"],
               commission_rt=args.commission, slippage_ticks=args.slippage_ticks,
-              risk_pct=args.risk_pct)
+              risk_pct=args.risk_pct, start_balance=args.start_balance)
     instr = "NQ" if args.point_value == 20 else ("MNQ" if args.point_value == 2 else f"${args.point_value}pt")
     print(f"=== backtest {version} ===")
     print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}   [{instr}]\n")
