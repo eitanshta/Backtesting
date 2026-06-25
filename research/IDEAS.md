@@ -43,21 +43,58 @@ which-of-two or the R-distribution (doesn't fight substitution).
 | ID | Cat | Idea | Sub | Status | Result (train dR / test dR) |
 |----|-----|------|-----|--------|------------------------------|
 | A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | scrapped | passed screen, FAILED robustness (proxy-specific) |
-| A2 | Direction | When both executable, take the **tighter-stop** side (better R potential) | ✅ | proposed | — |
+| A2 | Direction | When both executable, take the **tighter-stop** side (better R potential) | ✅ | scrapped | +21.4 / **−47.6** (overfit, like A1) |
 | A3 | Direction | Trend **filter**: long only when trend up, short only when trend down (ALL trades) | ⚠️ | scrapped | +10.7 / **−66.8** (lb125 train-best) |
-| B1 | Stop | ATR-buffered extreme stop (extreme ± k·ATR) | bundle | proposed | — |
-| B2 | Stop | Stop beyond setup-candle wick + k ticks | | proposed | — |
+| B1 | Stop | ATR-buffered extreme stop (extreme ± k·ATR) | bundle | scrapped | **−60 / −144** (both halves, every mult) |
+| B2 | Stop | Stop beyond setup-candle wick + k ticks | | **validated ▶ HELD** | k1: train +29.5 / test +38.6; intrinsic but 6/13 months, recent soft |
 | C1 | Exit | Trail stop after +X·R instead of flat 1R TP | ✅ | scrapped | gate-passed but fill-fragile (see below) |
 | C2 | Exit | Partial at 1R + breakeven runner (scale-out) | ✅ bundle | scrapped | −25.6 / −20.4 (WR↑77% but R↓) |
 | C3 | Exit | Vol-scaled target (TP = k·ATR, not 1R) | ✅ | proposed | — |
 | C4 | Exit | Time-stop: exit if unresolved within N bars | ✅ | scrapped | neutral +1.8 / +1.5 (no-op by N=60) |
 | D1 | Regime | Time-of-day gate (session strength; hour-08 ET looked weak) | ⚠️ | proposed | — |
-| D2 | Regime | Two-sided vol band (upper bound on top of the proven vol-gate) | ⚠️ | proposed | — |
+| D2 | Regime | Two-sided vol band (upper bound on top of the proven vol-gate) | ⚠️ | scrapped | +13.1 / **−21.1** (high-vol reversions are profitable) |
 | E1 | Setup | Require 2 successive sweeps (`min_successive_sweeps`, currently 1) | ⚠️ | proposed | — |
 | E2 | Setup | Require breakout to close >= k ticks beyond setup (conviction) | ⚠️ | proposed | — |
 | F1 | Sizing | Vol-scaled sizing (constant $ risk) — affects $/drawdown, not R | ✅ | proposed | — |
 
+## Validated but HELD (passed the gate; deliberately NOT deployed yet)
+- **B2 setup-wick stop** (batch 2, 2026-06-25): new `stop_mode="wick"` — stop just
+  beyond the SETUP (sweep) candle's OWN far wick ± k ticks (frozen at install, can't
+  drift like the running extreme), instead of the [setup..breakout] extreme. k=1:
+  train +29.5R / test +38.6R, full +268.4R vs +206.4R, lower drawdown both halves,
+  WR 53.3→54.2%. Distinct from the scrapped "swing" stop (anchors on the sweep candle,
+  not a swing pivot). Mechanism: tighter structural stop -> smaller R -> closer 1R TP
+  + the min-R floor trims wide-stop low-conviction setups (4741->4339).
+  Stage-2 verification (2026-06-25) — STRONG but not unambiguous:
+    + parameter-robust: train dR monotonic in k (k=1>2>4 all PROMOTE, k=8 scraps).
+    + INTRINSIC, not a floor artifact: at min_r=0 (no floor) wick still +66.6R over
+      extreme; positive at floors 0/6/8/12 (but −29.7R at floor 10 — baseline is noisy
+      across floors too).
+    + mechanically coherent: B1 (widen stop) HURTS, B2 (tighten) HELPS — mirror image,
+      internally consistent for a fade-the-extreme system.
+    − concentration: wick ≥ extreme in only 6/13 months; the +62R is ~4 months (Feb
+      +34, Mar +43, Nov +19, Jun +18) and it UNDERPERFORMED extreme the last 2 months
+      (Apr −28.5, May −16.6).
+  DECISION (user, 2026-06-25): HOLD & watch — do not change the live config yet given
+  the concentration + recent softness. Code reverted from main, NOT committed.
+  REVISIT TRIGGER: re-run this verification once more recent NQ data accumulates; if
+  the recent-regime underperformance reverses (or it stays both-halves positive on
+  fresh data), promote then (Stage-2 = RULE 2 parity + config on + version bump).
+
 ## Scrapped (do not retry — already failed the gate)
+- **A2 tighter-stop tiebreak** (batch 2): train +21.4 / test −47.6 — the SAME
+  train-positive/test-negative overfit signature as A1, in BOTH provisional-R
+  formulations. Direction-selection-by-tighter-stop does not hold OOS.
+- **B1 ATR-buffered extreme stop** (batch 2): −60R train / −144R test at the
+  train-best mult (0.25), and worse at every larger mult — a both-halves blowout, not
+  parameter-sensitive. A fade-the-extreme system enters AT the extreme, so noise just
+  beyond it is where price reverts; widening the stop only enlarges losers and pushes
+  the 1R TP away (WR<50%). Stop-WIDENING is the wrong direction here (cf. B2: tightening
+  helps).
+- **D2 two-sided vol band** (batch 2): best train-selected ceiling (17.0) gives test
+  −21.1R; every ceiling regresses test. The test half is a high-vol regime and high-vol
+  reversions are net-PROFITABLE here, so capping vol throws away good trades. The proven
+  vol-gate's value is its LOWER bound only.
 - **A1 trend tiebreak** (batch 1, 2026-06-25): PASSED the screen with the momentum
   proxy (sign close[now]−close[now−n]) — lb=60 train +17.5R / test +19.5R, lb 55–70
   a double-positive plateau — but FAILED the Stage-2 robustness re-check, BEFORE any
