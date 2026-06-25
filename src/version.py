@@ -23,6 +23,15 @@ CHANGELOG
          and this constant is now the single source of truth. Plumb overext_filter
          + be_r from config through BOTH backtest and live (parity). Accurate
          dirty detection (vs HEAD, incl. staged). Unified trades.csv schema.
+  0.3.0  optimize-research system (test_idea.py harness + research/IDEAS.md +
+         optimize-research skill). Honest trailing-exit primitive (trail_after_r/
+         trail_buffer_r, OFF by default), plumbed into BOTH backtest and live.
+         Its intrabar fill is UNOBSERVABLE on 1m bars, so trail_mode exposes both
+         bounds: "adverse" (worst-case, the honest default) and "lagged"
+         (optimistic) — any path-dependent exit whose bounds diverge materially is
+         unverifiable on 1m data and must not be promoted. Batch-1 research: A1/A3/
+         C1/C2/C4 all tested, NONE promoted (A1 failed proxy-robustness; C1 shown
+         unverifiable, lagged +180R vs adverse -270R). Anchor still +211.0R (OFF).
 """
 from __future__ import annotations
 
@@ -32,7 +41,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.2.0"
+STRATEGY_VERSION = "0.3.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

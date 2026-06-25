@@ -61,6 +61,9 @@ class PaperSimEngine:
                  same_side_replace: bool = False,
                  overext_filter: bool = False,
                  be_r: float = 0.0,
+                 trail_after_r: float = 0.0,
+                 trail_buffer_r: float = 0.0,
+                 trail_mode: str = "adverse",
                  on_trade: Callable | None = None,
                  on_event: Callable | None = None):
         self.in_session = in_session
@@ -70,6 +73,24 @@ class PaperSimEngine:
         # entry (0 disables). A trade later stopped at entry books a ~0R scratch
         # (outcome "flatten") instead of -1R, removing it from the loss count.
         self.be_r = be_r
+        # Trailing exit (0 disables). Once favourable excursion reaches
+        # +trail_after_r*R the fixed 1R TP is dropped and the stop trails
+        # trail_buffer_r*R behind the high-water mark, ratcheting only toward
+        # profit. The intrabar path is UNOBSERVABLE on OHLC, so a trailing exit
+        # has two defensible bounds, set by trail_mode:
+        #   "adverse" (default, HONEST gate): assume high-then-low every bar — the
+        #     trail arms/ratchets on THIS bar's high BEFORE the low is tested, so a
+        #     runner can be stopped on the SAME bar it extends. Pessimistic; cuts
+        #     runners early. Lower bound on the strategy's performance.
+        #   "lagged" (optimistic): ratchet only AFTER the exit checks, so a runner
+        #     rides each bar on the PRIOR stop and never exits at a level this bar
+        #     just created. Upper bound. Use only to measure the spread.
+        # If the two bounds diverge materially, the idea is NOT verifiable on 1m
+        # data (it needs tick/second bars) and must NOT be promoted. See the skill
+        # and tests/test_sim_engine.py::test_trailing_whipsaw_*.
+        self.trail_after_r = trail_after_r
+        self.trail_buffer_r = trail_buffer_r
+        self.trail_mode = trail_mode
         self.on_trade = on_trade
         self.on_event = on_event
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
@@ -143,15 +164,26 @@ class PaperSimEngine:
         if not self.in_session(bar.dt):
             self._close(bar.o, "flatten", "session_end", bar.dt)
             return True
+        # ADVERSE mode: arm/ratchet the trail on THIS bar's high BEFORE testing the
+        # low against it (worst-case high-then-low path). LAGGED mode defers the
+        # ratchet to after the checks (best-case low-then-high).
+        if self.trail_mode == "adverse":
+            self._update_trail(bar)
         if p["side"] == "long":
             sl_hit, tp_hit = bar.l <= p["stop"], bar.h >= p["tp"]
             be_trig = self.be_r > 0 and not p["be_armed"] and bar.h >= p["entry"] + self.be_r * p["r"]
         else:
             sl_hit, tp_hit = bar.h >= p["stop"], bar.l <= p["tp"]
             be_trig = self.be_r > 0 and not p["be_armed"] and bar.l <= p["entry"] - self.be_r * p["r"]
+        # once the trail is armed the fixed 1R TP is gone — the runner exits only
+        # via the trailing stop (booked as a marked-to-market "flatten"/"trail").
+        if p["trail_armed"]:
+            tp_hit = False
         if sl_hit:
-            # stop already moved to breakeven -> a ~0R scratch, not a loss
-            if p["be_armed"]:
+            # which kind of exit depends on what moved the stop to this level:
+            if p["trail_armed"]:
+                self._close(p["stop"], "flatten", "trail", bar.dt)
+            elif p["be_armed"]:        # stop already at breakeven -> ~0R scratch
                 self._close(p["stop"], "flatten", "breakeven", bar.dt)
             else:
                 self._close(p["stop"], "loss", "SL", bar.dt)
@@ -161,10 +193,38 @@ class PaperSimEngine:
             return True
         if be_trig:                       # arm breakeven AFTER this bar's checks
             p["stop"], p["be_armed"] = p["entry"], True
+        if self.trail_mode == "lagged":   # optimistic: ratchet only after checks
+            self._update_trail(bar)
         if self.span >= self.max_hold_bars:
             self._close(bar.c, "flatten", "max_hold", bar.dt)
             return True
         return False
+
+    def _update_trail(self, bar) -> None:
+        """Ratchet the trailing stop using THIS bar's favourable extreme — called
+        only AFTER the bar's exit checks, so the level it sets can affect future
+        bars but never lets the position exit at this bar's high (the pessimistic
+        intrabar convention). No-op unless trail_after_r is set. Arms once the
+        high-water excursion reaches +trail_after_r*R, then moves the stop to
+        hwm -/+ trail_buffer_r*R, never backwards."""
+        if self.trail_after_r <= 0:
+            return
+        p = self.pos
+        r = p["r"]
+        if p["side"] == "long":
+            p["hwm"] = max(p["hwm"], bar.h)
+            if (p["hwm"] - p["entry"]) / r >= self.trail_after_r:
+                p["trail_armed"] = True
+                new_stop = p["hwm"] - self.trail_buffer_r * r
+                if new_stop > p["stop"]:
+                    p["stop"] = new_stop
+        else:
+            p["hwm"] = min(p["hwm"], bar.l)
+            if (p["entry"] - p["hwm"]) / r >= self.trail_after_r:
+                p["trail_armed"] = True
+                new_stop = p["hwm"] + self.trail_buffer_r * r
+                if new_stop < p["stop"]:
+                    p["stop"] = new_stop
 
     def _on_touch(self, ev, bar, just_closed: bool) -> None:
         """A PENDING line was touched. Single-position: open only if flat and we
@@ -184,21 +244,29 @@ class PaperSimEngine:
         self.pos = {"side": ev["side"], "entry": ev["line"], "stop": ev["stop"],
                     "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
                     "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
-                    "fill_dt": bar.dt, "vol24": round(self.vol24(), 2), "be_armed": False}
+                    "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
+                    "be_armed": False, "trail_armed": False, "hwm": ev["line"]}
         self.span = 1   # the fill bar is bar #1 (walk's k == fill_idx)
         self._emit("open", **{k: self.pos[k] for k in
                               ("side", "entry", "stop", "tp", "r",
                                "setup_dt", "breakout_dt", "stop_dt")}, fill_dt=bar.dt)
         # fill-bar check: SL before TP, NO gap/session check (walk's k==fill_idx).
         p = self.pos
+        if self.trail_mode == "adverse":   # ratchet on this bar's high before testing low
+            self._update_trail(bar)
         if p["side"] == "long":
             sl_hit, tp_hit = bar.l <= p["stop"], bar.h >= p["tp"]
         else:
             sl_hit, tp_hit = bar.h >= p["stop"], bar.l <= p["tp"]
+        if p["trail_armed"]:
+            tp_hit = False
         if sl_hit:
-            self._close(p["stop"], "loss", "SL", bar.dt)
+            self._close(p["stop"], "flatten" if p["trail_armed"] else "loss",
+                        "trail" if p["trail_armed"] else "SL", bar.dt)
         elif tp_hit:
             self._close(p["tp"], "win", "TP", bar.dt)
+        elif self.trail_mode == "lagged":
+            self._update_trail(bar)   # optimistic: ratchet for FUTURE bars only
 
     def _close(self, px, outcome: str, kind: str, exit_dt) -> None:
         p = self.pos

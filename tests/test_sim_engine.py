@@ -105,6 +105,63 @@ def test_vol_relative_cap_is_regime_adaptive():
     assert novol["type"] == "armed"
 
 
+def _trail_run(mode):
+    """Drive a fixed sequence where one bar BOTH arms the trail (its high) and has
+    a low under the freshly-ratcheted stop. Returns the single closed trade."""
+    from datetime import datetime, timedelta
+
+    class B:
+        __slots__ = ("dt", "o", "h", "l", "c")
+
+        def __init__(self, dt, o, h, l, c):
+            self.dt, self.o, self.h, self.l, self.c = dt, o, h, l, c
+
+    closed = []
+    eng = PaperSimEngine(in_session=lambda dt: True,
+                         trail_after_r=0.5, trail_buffer_r=0.5, trail_mode=mode,
+                         on_trade=lambda t: closed.append(t))
+    t0 = datetime(2026, 1, 1, 18, 0)
+    m = lambda i: t0 + timedelta(minutes=i)
+    seq = [
+        B(m(0), 100, 101, 99, 100),        # seed
+        B(m(1), 100, 101, 98, 98.5),       # LONG sweep -> setup, line=101
+        B(m(2), 99, 102, 99, 101.5),       # breakout -> armed: entry 101, stop 97.75, r=3.25
+        B(m(3), 101, 101.2, 100.8, 101),   # touch -> OPEN (not armed)
+        B(m(4), 101, 103, 100.9, 102),     # high 103 ARMS trail (stop->101.375); low 100.9 < 101.375
+        B(m(5), 102, 102.5, 101.0, 101.5), # low 101.0 < 101.375 (the lagged exit bar)
+    ]
+    for b in seq:
+        eng.on_bar(b)
+    assert len(closed) == 1, f"[{mode}] expected one closed trade, got {len(closed)}"
+    return closed[0]
+
+
+def test_trailing_adverse_is_the_pessimistic_default():
+    """DEFAULT (adverse): the trail arms on bar m4's HIGH and is stopped by m4's
+    OWN low on the SAME bar — runners are cut early. This is the honest lower
+    bound; it must be the default so no idea is judged on the optimistic path."""
+    t = _trail_run("adverse")
+    assert t["exit_kind"] == "trail" and t["outcome"] == "flatten"
+    assert t["exit_px"] == pytest.approx(101.375)
+    assert t["bars_held"] == 2, "adverse must arm+exit on the SAME bar (m4)"
+
+
+def test_trailing_lagged_rides_one_more_bar_than_adverse():
+    """LAGGED (optimistic) ratchets only after the bar's checks, so the runner
+    survives m4 and exits a bar later — proving the mode genuinely changes
+    behavior (the source of the +180R/-59R C1 spread)."""
+    adverse = _trail_run("adverse")
+    lagged = _trail_run("lagged")
+    assert lagged["bars_held"] > adverse["bars_held"], \
+        "lagged must let the runner survive the arming bar that adverse exits on"
+
+
+def test_trailing_off_by_default_keeps_baseline():
+    """The trailing primitive is OFF unless configured — the anchor relies on it."""
+    eng = PaperSimEngine(in_session=lambda dt: True)
+    assert eng.trail_after_r == 0.0 and eng.trail_buffer_r == 0.0
+
+
 def test_single_position_blocks_overlap():
     """While a position is open, later touches are skipped, not opened."""
     from src.state_machine import SweepStateMachine

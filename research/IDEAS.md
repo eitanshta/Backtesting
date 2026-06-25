@@ -78,13 +78,15 @@ which-of-two or the R-distribution (doesn't fight substitution).
   ~53% (substitution) but net-R gutted in test at every lb. Reason: this is a
   *reversion* system that fades extremes, so demanding trend-*alignment* blocks the
   counter-trend reversions that ARE the edge. Trend is the wrong axis for reversion.
-- **C1 trailing stop** (batch 1): one config (trail_after_r=0.75, buffer=0.5) passed
-  the gate (train +6.7 / test +33.4) BUT collapses to −59R train / −1.2R test under a
-  pessimistic intrabar fill (price whips back through the just-set trailed stop on
-  the same 1m bar). The "edge" is dominated by intrabar fill-timing assumptions OHLC
-  can't confirm, not a real adaptive advantage. SCRAP. → META: the engine's fill
-  model is too optimistic to fairly judge ANY intrabar-trailing/sub-bar exit; that
-  must be hardened before re-testing C-class trailing ideas.
+- **C1 trailing stop** (batch 1; re-confirmed 2026-06-25 after the fill-model work):
+  UNVERIFIABLE on 1m data, therefore SCRAP. The engine now has an honest trailing
+  primitive with both intrabar bounds (`trail_mode`). Same config (trail_after_r=0.75,
+  buffer=0.5): `lagged` (optimistic) = +180R full / PROMOTE; `adverse` (worst-case,
+  the honest default) = −270R full / SCRAP. A ~450R swing from an unobservable
+  within-bar path → the lever's value is decided by an assumption 1m OHLC cannot
+  resolve. Not promotable without tick/second data. → DONE: the fill model is hardened
+  (primitive defaults to `adverse`; whipsaw + mode-divergence unit tests pin it); the
+  rule "bound path-dependent exits, scrap on material divergence" is in the skill.
 - **C2 partial + breakeven** (batch 1): −25.6R train / −20.4R test. WR jumps to ~78%
   and drawdown drops, but cutting winners to a fractional partial while losers stay
   full −1R wrecks the symmetric ±1R R-distribution, plus a 2nd commission per trade.

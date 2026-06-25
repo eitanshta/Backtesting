@@ -91,6 +91,15 @@ the alternatives regress a half, it's an artifact — SCRAP. (A1 died exactly he
 momentum proxy passed both halves, but sma + ema both regressed the train half, so
 the only robust signal was a hot-test-window gain — the overfit signature.)
 
+**Path-dependent exits (trailing stops, dynamic targets) — bound the intrabar
+assumption.** The within-bar price path is UNOBSERVABLE on 1m OHLC, so any exit
+whose trigger level moves with the same bar's extreme has two defensible answers.
+The engine exposes both via `trail_mode`: `adverse` (worst-case high-then-low, the
+honest DEFAULT) and `lagged` (best-case). Run BOTH. If they diverge materially the
+idea is NOT verifiable on 1m data — SCRAP it (or get tick/second bars); do not pick
+the flattering bound. (C1 trailing: lagged +180R vs adverse −270R on the same config
+— a ~450R swing — proves trailing exits are unjudgeable here.)
+
 ## Step 4 — record, then promote or scrap
 
 ALWAYS update `research/IDEAS.md`:

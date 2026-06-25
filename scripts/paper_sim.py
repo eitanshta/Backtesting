@@ -76,6 +76,9 @@ class PaperSim:
             # be read here, or backtest and live diverge on the same config.
             overext_filter=cfg["strategy"].get("overext_filter", False),
             be_r=cfg["strategy"].get("be_r", 0.0),
+            trail_after_r=cfg["strategy"].get("trail_after_r", 0.0),
+            trail_buffer_r=cfg["strategy"].get("trail_buffer_r", 0.0),
+            trail_mode=cfg["strategy"].get("trail_mode", "adverse"),
             on_trade=self._on_trade,
             on_event=self._on_event,
         )

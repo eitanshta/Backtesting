@@ -71,6 +71,9 @@ def run(bars, cfg, **override):
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too
+        trail_after_r=st.get("trail_after_r", 0.0),
+        trail_buffer_r=st.get("trail_buffer_r", 0.0),
+        trail_mode=st.get("trail_mode", "adverse"),
         on_event=on_event, on_trade=on_trade)
     for b in bars:
         cur["dt"] = b.dt
