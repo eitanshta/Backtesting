@@ -42,7 +42,7 @@ which-of-two or the R-distribution (doesn't fight substitution).
 
 | ID | Cat | Idea | Sub | Status | Result (train dR / test dR) |
 |----|-----|------|-----|--------|------------------------------|
-| A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | scrapped | passed screen, FAILED robustness (proxy-specific) |
+| A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | **open thread** | directional signal CONFIRMED real; profit NQ-test-window-only — fresh-data test pending |
 | A2 | Direction | When both executable, take the **tighter-stop** side (better R potential) | ✅ | scrapped | +21.4 / **−47.6** (overfit, like A1) |
 | A3 | Direction | Trend **filter**: long only when trend up, short only when trend down (ALL trades) | ⚠️ | scrapped | +10.7 / **−66.8** (lb125 train-best) |
 | B1 | Stop | ATR-buffered extreme stop (extreme ± k·ATR) | bundle | scrapped | **−60 / −144** (both halves, every mult) |
@@ -81,6 +81,27 @@ which-of-two or the R-distribution (doesn't fight substitution).
   the recent-regime underperformance reverses (or it stays both-halves positive on
   fresh data), promote then (Stage-2 = RULE 2 parity + config on + version bump).
 
+## Open threads (real signal found, not yet a deployable edge)
+- **A1 trend tiebreak** (batch 1 + mirror investigation, 2026-06-25): at the cross-side
+  contention (an opposite-side sweep vs a same-side incumbent; requires same_side_replace),
+  pick the TREND-ALIGNED side. trend = sign/SMA/EMA over a lookback.
+  - DEPLOYABLE-AS-IS? No. The specific momentum-proxy config passes both NQ halves
+    (lb60 +17.5/+19.5) but sma/ema regress the NQ train half; profit is concentrated in
+    the NQ test window and does NOT transfer to ES (aligned-momentum ES train −64.7 /
+    test −7.4, i.e. net-negative). So it's not a robust standalone edge.
+  - BUT the SIGNAL IS REAL & DIRECTIONAL (counter-trend mirror, 2026-06-25): on the NQ
+    TEST half, dir=aligned helps across ALL 3 proxies (+13.7…+19.5R) and dir=counter
+    HURTS across all 3 (−44…−73R); the mirror also holds on ES test (aligned −7.4 >>
+    counter −66.7). An artifact (any contention change) would NOT mirror like this.
+    This RESOLVES the A1/A3 paradox: a trend FILTER on all trades hurts (A3, blocks good
+    counter-trend reversions), but picking the trend-aligned one of TWO competing setups
+    is genuinely better. "Trend-at-contention" carries real information.
+  - NEXT (the decisive test the user asked for): pull NQ history we've NEVER touched
+    (earlier 12mo via Databento — budget available) and re-test aligned-momentum OOS. If
+    positive on fresh independent data -> real, pursue/deploy; if not -> hot-window, bank
+    the directional knowledge and close. trend_tiebreak code (aligned/counter + 3 proxies)
+    was built+reverted twice; re-buildable from this entry.
+
 ## Scrapped (do not retry — already failed the gate)
 - **A2 tighter-stop tiebreak** (batch 2): train +21.4 / test −47.6 — the SAME
   train-positive/test-negative overfit signature as A1, in BOTH provisional-R
@@ -95,17 +116,6 @@ which-of-two or the R-distribution (doesn't fight substitution).
   −21.1R; every ceiling regresses test. The test half is a high-vol regime and high-vol
   reversions are net-PROFITABLE here, so capping vol throws away good trades. The proven
   vol-gate's value is its LOWER bound only.
-- **A1 trend tiebreak** (batch 1, 2026-06-25): PASSED the screen with the momentum
-  proxy (sign close[now]−close[now−n]) — lb=60 train +17.5R / test +19.5R, lb 55–70
-  a double-positive plateau — but FAILED the Stage-2 robustness re-check, BEFORE any
-  live change. Re-running the SAME tiebreak with two other reasonable trend proxies
-  at lb=60: sma → train −24.0R, ema → train −10.7R. All three agree on a TEST-half
-  gain (+13.7…+19.5R) but only momentum is train-positive — momentum is the lone
-  outlier. So the "both-halves" pass hinges on that one proxy; the robust signal is
-  test-half-only, which is the overfit signature (test = a hot 4mo regime). LESSON:
-  the screen gate can be cleared by a proxy/parameter artifact — the Stage-2 proxy
-  re-check is mandatory. Direction-selection remains a promising AXIS (A2 untested);
-  this trend MEASURE does not deploy. trend_proxy code reverted, never committed.
 - **swing stop** (stop_mode=swing): −6.1R train / −18.2R test vs extreme. Worse in
   both halves. (v0.2.0)
 - **overext entry filter**: looked good post-hoc, neutral in-engine (single-position
