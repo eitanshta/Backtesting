@@ -56,7 +56,7 @@ which-of-two or the R-distribution (doesn't fight substitution).
 | E1 | Setup | Require 2 successive sweeps (`min_successive_sweeps`, currently 1) | ⚠️ | proposed | — |
 | E2 | Setup | Require breakout to close >= k ticks beyond setup (conviction) | ⚠️ | proposed | — |
 | F1 | Sizing | Vol-scaled sizing (constant $ risk) — affects $/drawdown, not R | ✅ | proposed | — |
-| G1 | Regime | **Dynamic vol-gate**: gate on vol RELATIVE to recent rolling vol, not absolute pts | ✅✅ | **building** | replaces the price-level-bound absolute gate |
+| G1 | Regime | Dynamic/relative vol-gate + R-floor (price-level-general) | ⚠️ | scrapped | relativizing BLOWS UP early years (friction kills tiny-R trades) |
 
 ## 10-year regime finding (2026-06-25) — why G1 matters
 Ran the deployed wick config over 10yr NQ (2016-05..2026-05, data/NQ_1m_10yr.csv). The
@@ -66,7 +66,22 @@ NQ 4.7-7.6k (2016-19) a 1m candle rarely moves 7.75pts, so the gate took 0 trade
 beats extreme across the full 10yr (+495.5R→+663.0R, half the drawdown 91R→46R; 6/6
 active years positive incl. COVID-2020 +49%, 2022 bear +30%) — the wick promotion holds
 — BUT profit is concentrated: 2025-26 = +427R of +663R (64%); 2020-24 ~+48R/yr. Forward
-expectation is the +20-50%/yr of a typical active year, not the recent +100%. FIX = G1.
+expectation is the +20-50%/yr of a typical active year, not the recent +100%.
+
+**RESOLUTION — G1 (relativize the thresholds) TESTED and SCRAPPED (2026-06-25):** built a
+dynamic vol-gate (vol24 >= mult × rolling-baseline) + a vol-relative R-floor (min_r_vol_mult,
+mirror of max_r_vol_mult). On the last 2 years the dynamic gate alone roughly MATCHED the
+absolute gate (mult 0.5: 2025-26 +263.9 vs +268.4, 2024-25 +189.9 vs +188.2) — but over 10yr
+the dynamic gate alone is ~neutral and DIDN'T unlock 2016-17 because the absolute min_r=8 was
+the OTHER price-level filter. Relativizing BOTH did unlock 2016-19 — and they BLEW UP: full
+−3228R / maxDD 4105R / 110k trades; 2016 −905R, 2017 −1543R, with HIGH win-rate 56-57% (the
+small-R + friction trap, same as ZN/ZB). WHY: at NQ ~5k a relative floor admits 1-2pt (~$25-40)
+trades; fixed friction (~$5-8/RT) eats 15-30% of each → the thin edge can't survive. THE INSIGHT:
+the absolute min_r=8 floor is doing essential, economically-CORRECT work — guaranteeing enough
+ABSOLUTE $-movement per trade to clear FIXED-$ friction. "Only trades 2020+" is partly the
+strategy correctly declining sub-friction trades, NOT a bug. Keep the absolute config. (If a
+general fix is ever wanted: a FRICTION-relative floor R_$ >= k×friction_$ — which ≈ the current
+absolute floor at today's prices anyway.) Code reverted, never committed.
 
 ## PROMOTED — deployed in the live config
 - **B2 setup-wick stop** (batch 2, 2026-06-25): new `stop_mode="wick"` — stop just
