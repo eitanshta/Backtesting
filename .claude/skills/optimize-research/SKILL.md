@@ -1,0 +1,94 @@
+---
+name: optimize-research
+description: Test strategy-improvement ideas one at a time against the proven NQ baseline. Use when the user wants to research, screen, or run experiments on the trading strategy — e.g. "test this idea", "try a trailing stop", "run the next batch of ideas", "can we improve performance". Each idea must beat the baseline in-engine on BOTH train and test or it is scrapped.
+---
+
+# optimize-research
+
+A disciplined loop for improving the strategy WITHOUT breaking what's proven.
+Ideas live in `research/IDEAS.md`; each is screened in-engine by a sub-agent;
+only ones that clear the gate get promoted into the deployed config. **NQ only.**
+
+## The non-negotiables (why this skill exists)
+
+1. **In-engine, never post-hoc.** The strategy is single-position, so a filter
+   that "removes bad trades" on paper usually does nothing live — the freed slot
+   takes the next setup (substitution). Every idea is judged by re-running the
+   real engine via `scripts/test_idea.py` (which calls `scripts.backtest_sim.run`).
+2. **One idea = one hypothesis.** Test exactly one change at a time so the result
+   is attributable. (Bundling exception below.)
+3. **Beat the baseline in BOTH halves, or it's scrapped.** No exceptions, no
+   "looks promising so let's keep it." The ledger records scrapped ideas so we
+   never retry them.
+
+## Step 1 — pick the idea(s) and judge any bundle request
+
+Read `research/IDEAS.md`. Take the idea(s) the user named (or the next `proposed`
+ones). A sub-agent may request to combine 2–3 indicators as one change — **you**
+(main agent) judge it:
+- **Allow** only if the parts are mechanically inseparable in a single mechanism
+  (e.g. ATR driving both the stop buffer and the target = one "ATR-regime" idea;
+  partial-take + breakeven = one "scale-out" mechanism).
+- **Reject** stacking independent hypotheses (EMA + RSI + time gate). A winning
+  stack can't be attributed; a losing one scraps ideas that might work alone.
+
+## Step 2 — spawn one sub-agent per idea (parallel, worktree-isolated)
+
+Use the Agent tool, `isolation: "worktree"` (the agents write engine code, so
+they MUST be isolated to run in parallel without clobbering each other). One
+agent per idea. Give each agent this contract:
+
+> You are screening ONE idea (`<ID>: <hypothesis>`) for the NQ trading strategy.
+> This is Stage-1 screening in a throwaway worktree — your code is a prototype to
+> get faithful in-engine numbers, not a release.
+>
+> 1. If the idea is expressible with an EXISTING strategy knob, skip to step 3.
+>    Otherwise add it as a NEW config-gated option, **default OFF**, in
+>    `src/state_machine.py` and/or `src/sim_engine.py`, and plumb the new kwarg
+>    into `scripts/backtest_sim.py`'s `run()` → `PaperSimEngine(...)` call so
+>    `--set <key>=<val>` reaches the engine. Do NOT touch `paper_sim.py` (that's
+>    promotion-time parity, not needed for screening). Keep `tests/test_sim_engine.py`
+>    green — the option defaulting OFF guarantees this; run `pytest -q` to confirm.
+> 2. Implement the mechanism faithfully to the hypothesis. If you believe it needs
+>    2–3 inseparable indicators, STOP and report the bundle request instead of
+>    guessing — the main agent must approve it first.
+> 3. Run: `python scripts/test_idea.py --label <ID>_<slug> --set <key>=<val> [--set ...]`
+>    (defaults are already NQ: data/NQ_1m_12mo.csv, config/paper_sim_nq.yaml,
+>    $20/pt, $2.86/RT, split 2026-02-01). Do NOT bump STRATEGY_VERSION, do NOT
+>    commit to main, do NOT merge.
+> 4. Return ONLY: the `VERDICT_JSON` line from test_idea.py, a 2-line description
+>    of the mechanism you implemented, the exact `--set` overrides used, and which
+>    files you edited. Nothing else.
+
+Prefer the `schema` option so each agent returns structured JSON (verdict, deltas,
+override, files_edited, mechanism, bundle_request?).
+
+## Step 3 — apply the gate (both-halves, R-or-drawdown)
+
+For each returned verdict:
+- **PROMOTE** = net-R >= baseline in BOTH train AND test (within tol) AND
+  (strictly better net-R in >=1 half) OR (neutral net-R both + strictly lower
+  drawdown in BOTH). `test_idea.py` computes this; trust its verdict but eyeball
+  the raw deltas.
+- **SCRAP** = anything else. Don't rationalize a near-miss into a pass.
+
+## Step 4 — record, then promote or scrap
+
+ALWAYS update `research/IDEAS.md`:
+- **Scrap:** move the row to the "Scrapped" section with `train dR / test dR` and
+  the version it was tested at. The worktree is discarded.
+- **Promote (Stage 2 — do this cleanly on a branch off `main`, not the worktree):**
+  1. Re-implement the option properly, config-gated default OFF, read from config
+     and passed into `PaperSimEngine(...)` in **BOTH** `scripts/backtest_sim.py`
+     **AND** `scripts/paper_sim.py` (RULE 2 — backtest must predict live).
+  2. Turn it ON in `config/paper_sim_nq.yaml` (+ `paper_sim.yaml` if it applies)
+     with a comment citing the train/test evidence.
+  3. `pytest -q` stays green (anchor test +211.0R / 3930 trades). Bump
+     `STRATEGY_VERSION` (PATCH=param, MINOR=new lever) per RULE 1 + changelog.
+  4. Update `CONFIG.md`'s candidate ledger (PROMOTED + evidence) and `research/IDEAS.md`
+     (status → promoted). Commit with the Co-Authored-By trailer.
+
+## Don't waste an idea re-discovering (see IDEAS.md tail)
+WR has a ~53–55% structural ceiling; pure entry filters wash out via substitution;
+static exit levers tend to reduce R (the promise is *adaptive* exits). Steer ideas
+toward: which-of-two direction selection, adaptive stops/targets, regime/sizing.
