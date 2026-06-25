@@ -56,6 +56,17 @@ which-of-two or the R-distribution (doesn't fight substitution).
 | E1 | Setup | Require 2 successive sweeps (`min_successive_sweeps`, currently 1) | ⚠️ | proposed | — |
 | E2 | Setup | Require breakout to close >= k ticks beyond setup (conviction) | ⚠️ | proposed | — |
 | F1 | Sizing | Vol-scaled sizing (constant $ risk) — affects $/drawdown, not R | ✅ | proposed | — |
+| G1 | Regime | **Dynamic vol-gate**: gate on vol RELATIVE to recent rolling vol, not absolute pts | ✅✅ | **building** | replaces the price-level-bound absolute gate |
+
+## 10-year regime finding (2026-06-25) — why G1 matters
+Ran the deployed wick config over 10yr NQ (2016-05..2026-05, data/NQ_1m_10yr.csv). The
+absolute thresholds (`vol_gate_pts=7.75`, `min_r_pts=8`) are a PRICE-LEVEL filter: at
+NQ 4.7-7.6k (2016-19) a 1m candle rarely moves 7.75pts, so the gate took 0 trades in
+2016/17/19 (vs ~13-14k raw setups/yr). Strategy effectively only trades 2020+. Wick
+beats extreme across the full 10yr (+495.5R→+663.0R, half the drawdown 91R→46R; 6/6
+active years positive incl. COVID-2020 +49%, 2022 bear +30%) — the wick promotion holds
+— BUT profit is concentrated: 2025-26 = +427R of +663R (64%); 2020-24 ~+48R/yr. Forward
+expectation is the +20-50%/yr of a typical active year, not the recent +100%. FIX = G1.
 
 ## PROMOTED — deployed in the live config
 - **B2 setup-wick stop** (batch 2, 2026-06-25): new `stop_mode="wick"` — stop just
