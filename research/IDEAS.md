@@ -42,7 +42,7 @@ which-of-two or the R-distribution (doesn't fight substitution).
 
 | ID | Cat | Idea | Sub | Status | Result (train dR / test dR) |
 |----|-----|------|-----|--------|------------------------------|
-| A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | **open thread** | directional signal CONFIRMED real; profit NQ-test-window-only — fresh-data test pending |
+| A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | scrapped | OOS-KILLED: inverts on untouched 2024-25 NQ (−108R full) |
 | A2 | Direction | When both executable, take the **tighter-stop** side (better R potential) | ✅ | scrapped | +21.4 / **−47.6** (overfit, like A1) |
 | A3 | Direction | Trend **filter**: long only when trend up, short only when trend down (ALL trades) | ⚠️ | scrapped | +10.7 / **−66.8** (lb125 train-best) |
 | B1 | Stop | ATR-buffered extreme stop (extreme ± k·ATR) | bundle | scrapped | **−60 / −144** (both halves, every mult) |
@@ -81,8 +81,8 @@ which-of-two or the R-distribution (doesn't fight substitution).
   the recent-regime underperformance reverses (or it stays both-halves positive on
   fresh data), promote then (Stage-2 = RULE 2 parity + config on + version bump).
 
-## Open threads (real signal found, not yet a deployable edge)
-- **A1 trend tiebreak** (batch 1 + mirror investigation, 2026-06-25): at the cross-side
+## Closed after deeper investigation (real IN-SAMPLE signal, KILLED out-of-sample)
+- **A1 trend tiebreak** (batch 1 + mirror + fresh-data OOS, 2026-06-25): at the cross-side
   contention (an opposite-side sweep vs a same-side incumbent; requires same_side_replace),
   pick the TREND-ALIGNED side. trend = sign/SMA/EMA over a lookback.
   - DEPLOYABLE-AS-IS? No. The specific momentum-proxy config passes both NQ halves
@@ -96,11 +96,16 @@ which-of-two or the R-distribution (doesn't fight substitution).
     This RESOLVES the A1/A3 paradox: a trend FILTER on all trades hurts (A3, blocks good
     counter-trend reversions), but picking the trend-aligned one of TWO competing setups
     is genuinely better. "Trend-at-contention" carries real information.
-  - NEXT (the decisive test the user asked for): pull NQ history we've NEVER touched
-    (earlier 12mo via Databento — budget available) and re-test aligned-momentum OOS. If
-    positive on fresh independent data -> real, pursue/deploy; if not -> hot-window, bank
-    the directional knowledge and close. trend_tiebreak code (aligned/counter + 3 proxies)
-    was built+reverted twice; re-buildable from this entry.
+  - DECISIVE FRESH-DATA OOS (untouched prior 12mo, 2024-05..2025-05, split @ 2024-11-27):
+    it does NOT hold — it INVERTS. aligned-momentum: train +28.4R / test **−136.1R**
+    (full −108R vs baseline, the exact opposite of its +37R in-sample gain). All 3
+    proxies same shape; and the clean in-sample MIRROR COLLAPSED — here BOTH aligned and
+    counter destroy the test half, and the effect flips between each window's two halves
+    (helps train, kills test). Sign-flipping-by-regime = noise, not a persistent edge.
+    CONCLUSION: the in-sample "directional signal" was itself a 2025-26 regime artifact.
+    A1 / trend-at-contention is CLOSED — do not retry. (Lesson banked: even a clean
+    in-sample counter-trend MIRROR can be regime-specific; only fresh-period OOS settles
+    it. The fresh prior-12mo data is now on disk at data/NQ_1m_prior12mo.csv for reuse.)
 
 ## Scrapped (do not retry — already failed the gate)
 - **A2 tighter-stop tiebreak** (batch 2): train +21.4 / test −47.6 — the SAME
