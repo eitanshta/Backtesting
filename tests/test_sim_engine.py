@@ -162,6 +162,40 @@ def test_trailing_off_by_default_keeps_baseline():
     assert eng.trail_after_r == 0.0 and eng.trail_buffer_r == 0.0
 
 
+def test_wick_stop_anchors_at_setup_candle_not_running_extreme():
+    """stop_mode='wick' places the stop just beyond the SETUP candle's OWN far wick,
+    NOT the running [setup..breakout] extreme. Build a setup whose post-sweep bar digs
+    a LOWER low than the setup candle: 'extreme' stops at that lower low, 'wick' stops
+    at the (higher) setup-candle low — the whole point of B2."""
+    from datetime import datetime, timedelta
+
+    class B:
+        __slots__ = ("dt", "o", "h", "l", "c")
+
+        def __init__(self, dt, o, h, l, c):
+            self.dt, self.o, self.h, self.l, self.c = dt, o, h, l, c
+
+    def armed_stop(stop_mode, **kw):
+        ev = []
+        eng = PaperSimEngine(in_session=lambda dt: True, stop_mode=stop_mode,
+                             on_event=lambda k, d: ev.append(d) if k == "armed" else None, **kw)
+        t0 = datetime(2026, 1, 1, 18, 0)
+        m = lambda i: t0 + timedelta(minutes=i)
+        seq = [
+            B(m(0), 100, 101, 99, 100),     # seed
+            B(m(1), 100, 101, 98, 98.5),    # LONG sweep -> setup: line=101, setup_wick=98, ext=98
+            B(m(2), 99, 100, 96, 99),       # lower low -> running ext=96; setup_wick stays 98
+            B(m(3), 99, 102, 99, 101.5),    # breakout -> armed
+        ]
+        for b in seq:
+            eng.on_bar(b)
+        return ev[-1]["stop"] if ev else None
+
+    assert armed_stop("extreme") == pytest.approx(95.75)            # running ext 96 - 1 tick
+    assert armed_stop("wick", wick_stop_ticks=1) == pytest.approx(97.75)   # setup wick 98 - 1 tick
+    assert armed_stop("wick", wick_stop_ticks=4) == pytest.approx(97.00)   # 98 - 4 ticks
+
+
 def test_single_position_blocks_overlap():
     """While a position is open, later touches are skipped, not opened."""
     from src.state_machine import SweepStateMachine

@@ -20,6 +20,11 @@ Stop placement (stop_mode):
              most recent, scanning back from the break bar to just before the
              setup candle. Falls back to "extreme" when no qualifying swing
              exists in that window. See _swing_stop().
+  "wick"     (research B2): stop just beyond the SETUP (sweep) candle's OWN far
+             wick -/+ wick_stop_ticks ticks — long: setup_wick (the setup
+             candle's low) - k*tick; short: setup_wick (its high) + k*tick. A
+             structural stop anchored at the originating sweep candle, NOT the
+             running extreme over [setup..breakout]. Default OFF.
 TP at 1R; optional min-R floor and min-successive-sweeps requirements.
 
 Per-bar evaluation order (matches engine spec §2): touch-fill -> breakout ->
@@ -57,6 +62,7 @@ class SweepStateMachine:
                  min_r_pts: float = 0.0, max_r_pts: float = 0.0,
                  max_r_vol_mult: float = 0.0, vol_fn=None,
                  extra_arm_filter=None, stop_mode: str = "extreme",
+                 wick_stop_ticks: int = 1,
                  same_side_replace: bool = False, overext_filter: bool = False):
         self.tick = tick
         self.min_successive = min_successive
@@ -70,7 +76,9 @@ class SweepStateMachine:
         self.vol_fn = vol_fn
         # optional callable(st, bar) -> bool; False rejects the arm (e.g. ATR floors)
         self.extra_arm_filter = extra_arm_filter
-        self.stop_mode = stop_mode   # "extreme" (validated) | "swing" (trader's rule)
+        self.stop_mode = stop_mode   # "extreme" (validated) | "swing" (trader's rule) | "wick" (B2)
+        # wick stop buffer: ticks beyond the SETUP candle's own far wick (stop_mode="wick").
+        self.wick_stop_ticks = wick_stop_ticks
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -137,16 +145,34 @@ class SweepStateMachine:
             if broke:
                 sw = self._swing_stop(st) if self.stop_mode == "swing" else None
                 swstop, swdt = sw if sw is not None else (None, None)
+                # B2 "wick": stop beyond the SETUP candle's own far wick + k ticks.
+                wkstop = None
+                if self.stop_mode == "wick":
+                    if st["side"] == "long":
+                        wkstop = st["setup_wick"] - self.wick_stop_ticks * self.tick
+                    else:
+                        wkstop = st["setup_wick"] + self.wick_stop_ticks * self.tick
                 if st["side"] == "long":
-                    stop = swstop if swstop is not None else st["ext"] - self.tick
+                    if wkstop is not None:
+                        stop = wkstop
+                    else:
+                        stop = swstop if swstop is not None else st["ext"] - self.tick
                     r = st["line"] - stop
                     tp = st["line"] + r
                 else:
-                    stop = swstop if swstop is not None else st["ext"] + self.tick
+                    if wkstop is not None:
+                        stop = wkstop
+                    else:
+                        stop = swstop if swstop is not None else st["ext"] + self.tick
                     r = stop - st["line"]
                     tp = st["line"] - r
-                # which candle defined the stop: the swing pivot, or the extreme bar
-                stop_dt = swdt if swstop is not None else st.get("ext_dt")
+                # which candle defined the stop: setup candle (wick), swing pivot, or extreme bar
+                if wkstop is not None:
+                    stop_dt = st.get("setup_dt")
+                elif swstop is not None:
+                    stop_dt = swdt
+                else:
+                    stop_dt = st.get("ext_dt")
                 ok = r > 0 and r >= self.min_r_pts
                 reason = None if ok else "below_floor"
                 if ok and self.max_r_pts > 0 and r > self.max_r_pts:
@@ -190,6 +216,10 @@ class SweepStateMachine:
             st = {"side": side,
                   "line": bar.h if side == "long" else bar.l,
                   "ext": bar.l if side == "long" else bar.h,
+                  # setup_wick: the SETUP candle's OWN far wick, frozen at install
+                  # (long -> its low, short -> its high). Distinct from "ext",
+                  # which becomes the running extreme over [setup..breakout].
+                  "setup_wick": bar.l if side == "long" else bar.h,
                   "ext_dt": bar.dt,
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)

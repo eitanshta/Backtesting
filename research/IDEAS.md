@@ -46,7 +46,7 @@ which-of-two or the R-distribution (doesn't fight substitution).
 | A2 | Direction | When both executable, take the **tighter-stop** side (better R potential) | ✅ | scrapped | +21.4 / **−47.6** (overfit, like A1) |
 | A3 | Direction | Trend **filter**: long only when trend up, short only when trend down (ALL trades) | ⚠️ | scrapped | +10.7 / **−66.8** (lb125 train-best) |
 | B1 | Stop | ATR-buffered extreme stop (extreme ± k·ATR) | bundle | scrapped | **−60 / −144** (both halves, every mult) |
-| B2 | Stop | Stop beyond setup-candle wick + k ticks | | **validated ▶ HELD** | k1: train +29.5 / test +38.6; intrinsic but 6/13 months, recent soft |
+| B2 | Stop | Stop beyond setup-candle wick + k ticks | | ✅ **PROMOTED v0.4.0** | in+out-of-sample, both halves (IS +29.5/+38.6, OOS yr +8.7/+40.3) |
 | C1 | Exit | Trail stop after +X·R instead of flat 1R TP | ✅ | scrapped | gate-passed but fill-fragile (see below) |
 | C2 | Exit | Partial at 1R + breakeven runner (scale-out) | ✅ bundle | scrapped | −25.6 / −20.4 (WR↑77% but R↓) |
 | C3 | Exit | Vol-scaled target (TP = k·ATR, not 1R) | ✅ | proposed | — |
@@ -57,7 +57,7 @@ which-of-two or the R-distribution (doesn't fight substitution).
 | E2 | Setup | Require breakout to close >= k ticks beyond setup (conviction) | ⚠️ | proposed | — |
 | F1 | Sizing | Vol-scaled sizing (constant $ risk) — affects $/drawdown, not R | ✅ | proposed | — |
 
-## Validated but HELD (passed the gate; deliberately NOT deployed yet)
+## PROMOTED — deployed in the live config
 - **B2 setup-wick stop** (batch 2, 2026-06-25): new `stop_mode="wick"` — stop just
   beyond the SETUP (sweep) candle's OWN far wick ± k ticks (frozen at install, can't
   drift like the running extreme), instead of the [setup..breakout] extreme. k=1:
@@ -75,11 +75,15 @@ which-of-two or the R-distribution (doesn't fight substitution).
     − concentration: wick ≥ extreme in only 6/13 months; the +62R is ~4 months (Feb
       +34, Mar +43, Nov +19, Jun +18) and it UNDERPERFORMED extreme the last 2 months
       (Apr −28.5, May −16.6).
-  DECISION (user, 2026-06-25): HOLD & watch — do not change the live config yet given
-  the concentration + recent softness. Code reverted from main, NOT committed.
-  REVISIT TRIGGER: re-run this verification once more recent NQ data accumulates; if
-  the recent-regime underperformance reverses (or it stays both-halves positive on
-  fresh data), promote then (Stage-2 = RULE 2 parity + config on + version bump).
+    + FRESH-DATA OOS (2026-06-25), the decisive test: on an UNTOUCHED year (2024-25 NQ,
+      split 2024-11-27) wick HELD in BOTH halves at every k (k1 train +8.7 / test +40.3,
+      full +188R vs +139R; lower DD) — the exact opposite of A1, which inverted on the
+      same window. Confirmed across two independent years, in- and out-of-sample.
+  DECISION (user, 2026-06-25): first HELD pending fresh-data confirmation, then PROMOTED
+  once the OOS test passed (the revisit trigger it set was met). Stage-2 DONE (v0.4.0):
+  stop_mode=wick + wick_stop_ticks=1 ON in paper_sim_nq.yaml + paper_sim.yaml; plumbed
+  into BOTH backtest_sim AND paper_sim (RULE 2); wick unit test added; anchor +211.0R
+  green (replay uses extreme). FIRST research-driven improvement to the deployed strategy.
 
 ## Closed after deeper investigation (real IN-SAMPLE signal, KILLED out-of-sample)
 - **A1 trend tiebreak** (batch 1 + mirror + fresh-data OOS, 2026-06-25): at the cross-side

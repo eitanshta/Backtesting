@@ -68,6 +68,7 @@ def run(bars, cfg, **override):
         min_successive=st["min_successive_sweeps"], min_r_pts=st["min_r_pts"],
         max_r_pts=st.get("max_r_pts", 0.0), max_r_vol_mult=st.get("max_r_vol_mult", 0.0),
         vol_gate_pts=st["vol_gate_pts"], stop_mode=st.get("stop_mode", "extreme"),
+        wick_stop_ticks=st.get("wick_stop_ticks", 1),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too

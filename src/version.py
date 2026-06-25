@@ -32,6 +32,15 @@ CHANGELOG
          unverifiable on 1m data and must not be promoted. Batch-1 research: A1/A3/
          C1/C2/C4 all tested, NONE promoted (A1 failed proxy-robustness; C1 shown
          unverifiable, lagged +180R vs adverse -270R). Anchor still +211.0R (OFF).
+  0.4.0  FIRST research-driven strategy improvement DEPLOYED: stop_mode="wick" (B2)
+         — stop at the SETUP candle's own far wick + wick_stop_ticks (default 1),
+         a tighter structural stop than "extreme". Turned ON in paper_sim_nq.yaml +
+         paper_sim.yaml; plumbed into BOTH backtest and live (RULE 2). Validated
+         in-sample (2025-26: train +29.5/test +38.6R, full +268 vs +206) AND
+         out-of-sample on an untouched year (2024-25: train +8.7/test +40.3R, full
+         +188 vs +139) — both halves of two independent years, lower drawdown,
+         intrinsic at floor 0. Mirror of the SCRAPPED B1 (widening the stop hurt).
+         Anchor unchanged at +211.0R (the +211 replay uses stop_mode="extreme").
 """
 from __future__ import annotations
 
@@ -41,7 +50,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.3.0"
+STRATEGY_VERSION = "0.4.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

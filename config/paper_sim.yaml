@@ -29,7 +29,9 @@ strategy:
   # the last 4mo) and kept only because it helps/neutral in BOTH halves. The full
   # evidence + candidate ledger (what was tested & rejected) lives in CONFIG.md.
   # Add new params ONE AT A TIME and re-validate the same way.
-  stop_mode: "extreme"     # OOS: beats "swing" in BOTH halves (train +20R, test +29R)
+  stop_mode: "wick"        # PROMOTED 2026-06-25 (validated on NQ, in- AND out-of-sample):
+  wick_stop_ticks: 1       #   stop at the SETUP candle's own far wick + k tick — a tighter
+                           #   structural stop than "extreme". See config/paper_sim_nq.yaml.
   min_r_pts: 8.0           # OOS: floor 8 robust; lower floors overfit train & fail test
   vol_gate_pts: 7.75       # OOS: train-critical (+51R) and halves the drawdown
   same_side_replace: true  # OOS: better in both halves (with the gate on)

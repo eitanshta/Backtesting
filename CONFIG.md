@@ -10,7 +10,8 @@ is regime **noise** and stays out. Validated on NQ, net-of-cost R (NQ economics)
 
 | Param | Value | Role |
 |---|---|---|
-| `stop_mode` | `extreme` | stop at the move extreme ±1 tick |
+| `stop_mode` | `wick` | stop at the SETUP candle's own far wick ± `wick_stop_ticks` (tighter than the running extreme) |
+| `wick_stop_ticks` | `1` | ticks beyond the setup-candle wick |
 | `min_r_pts` | `8` | reject setups risking < 8 pts |
 | `vol_gate_pts` | `7.75` | only trade when vol24 ≥ 7.75 |
 | `same_side_replace` | `true` | a new sweep replaces a setup only if it's the same side |
@@ -26,8 +27,9 @@ overnight session (trade only outside 09:30–16:00 ET).
 | R-floor 8 (vs lower, e.g. 6) | floor 6 wins (+66) | floor 6 is **worst** (+58) | **KEEP 8** (low floors overfit train) |
 | vol-gate 7.75 (vs off) | **+54.9** vs +3.6, DD 44 vs 77 | +138 vs +152* | **KEEP** (train-critical; halves drawdown) |
 | same-side (vs off, gate on) | +54.9 vs +42.4 | +138 vs +99 | **KEEP** (both halves) |
-| extreme (vs swing) | +54.9 vs +35.4 | +138 vs +109 | **KEEP extreme** |
+| extreme (vs swing) | +54.9 vs +35.4 | +138 vs +109 | superseded by wick (below) |
 | vol-cap 2.0 (vs off) | +54.1 vs +54.9, DD 39 vs 44 | **+151** vs +138, DD 34 vs 43 | **KEEP** (neutral R, lower DD both halves) |
+| **wick** stop (vs extreme) | +29.5 ; OOS-yr +8.7 | +38.6 ; OOS-yr +40.3 | **KEEP** (both halves of TWO independent years; lower DD; intrinsic at floor 0) |
 
 \* gate-off wins test net-R but **collapses on train (+3.6R)** — the overfit tell, so the gate stays.
 
@@ -35,10 +37,19 @@ overnight session (trade only outside 09:30–16:00 ET).
 
 | Candidate | Both-halves result | Status |
 |---|---|---|
+| **wick stop (B2)** | **+ both halves of TWO independent years (in-sample +29.5/+38.6, OOS yr +8.7/+40.3); lower DD; intrinsic at floor 0** | ✅ **PROMOTED (v0.4.0)** |
 | vol-cap 2.0 | neutral net-R, lower drawdown in both | ✅ PROMOTED |
 | swing stop | worse both halves (train −19R, test −29R) | ❌ rejected |
 | breakeven stop (`be_r`) | raises WR ≤1.6pt, reduces net R | ❌ rejected |
 | overextension entry filter | washed out in-engine (single-position substitution) | ❌ rejected |
+| trend tiebreak (A1) | passed in-sample but INVERTED on a fresh year (−108R); regime artifact | ❌ rejected |
+| trend filter (A3) | destroys the reversion edge (test −66.8R) | ❌ rejected |
+| tighter-stop tiebreak (A2) | train +, test −47.6 (overfit) | ❌ rejected |
+| ATR-widened stop (B1) | −60/−144 both halves (widening hurts a fade-the-extreme system) | ❌ rejected |
+| two-sided vol band (D2) | caps profitable high-vol reversions (test −21R) | ❌ rejected |
+| trailing stop (C1) | unverifiable on 1m (lagged +180R vs adverse −270R) | ❌ rejected |
+| partial+breakeven (C2) | WR↑78% but net-R↓ | ❌ rejected |
+| time-stop (C4) | near no-op | ❌ rejected |
 
 ## How to add the NEXT param (the discipline)
 

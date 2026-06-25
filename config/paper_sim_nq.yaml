@@ -23,7 +23,11 @@ strategy:
   tick: 0.25
   min_successive_sweeps: 1
   # OOS-proven params only (see CONFIG.md for evidence + candidate ledger).
-  stop_mode: "extreme"     # OOS: beats "swing" in both halves
+  stop_mode: "wick"        # PROMOTED 2026-06-25: stop at the SETUP candle's own far
+  wick_stop_ticks: 1       #   wick + k tick (tighter structural stop than "extreme").
+                           #   Holds in-sample (2025-26: train +29.5/test +38.6R) AND
+                           #   out-of-sample (untouched 2024-25: train +8.7/test +40.3R) —
+                           #   both halves of TWO independent years; intrinsic at floor 0.
   min_r_pts: 8.0           # OOS: floor 8 robust; lower floors overfit
   vol_gate_pts: 7.75       # OOS: train-critical + halves drawdown
   same_side_replace: true  # OOS: better in both halves

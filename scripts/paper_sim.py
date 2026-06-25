@@ -71,6 +71,7 @@ class PaperSim:
             max_r_vol_mult=cfg["strategy"].get("max_r_vol_mult", 0.0),
             vol_gate_pts=cfg["strategy"]["vol_gate_pts"],
             stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
+            wick_stop_ticks=cfg["strategy"].get("wick_stop_ticks", 1),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             # parity: every engine option backtest_sim reads from config must also
             # be read here, or backtest and live diverge on the same config.

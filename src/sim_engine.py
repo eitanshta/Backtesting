@@ -58,6 +58,7 @@ class PaperSimEngine:
                  vol_gate_pts: float = 0.0,
                  max_hold_bars: int = MAX_HOLD_BARS,
                  stop_mode: str = "extreme",
+                 wick_stop_ticks: int = 1,
                  same_side_replace: bool = False,
                  overext_filter: bool = False,
                  be_r: float = 0.0,
@@ -96,7 +97,8 @@ class PaperSimEngine:
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
                                     min_r_pts=min_r_pts, max_r_pts=max_r_pts,
                                     max_r_vol_mult=max_r_vol_mult, vol_fn=self.vol24,
-                                    stop_mode=stop_mode, same_side_replace=same_side_replace,
+                                    stop_mode=stop_mode, wick_stop_ticks=wick_stop_ticks,
+                                    same_side_replace=same_side_replace,
                                     overext_filter=overext_filter)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
