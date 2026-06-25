@@ -36,7 +36,18 @@ ones). A sub-agent may request to combine 2–3 indicators as one change — **y
 
 Use the Agent tool, `isolation: "worktree"` (the agents write engine code, so
 they MUST be isolated to run in parallel without clobbering each other). One
-agent per idea. Give each agent this contract:
+agent per idea.
+
+**Worktree environment (tell every agent — it's bitten us):** the worktree may be
+checked out at a STALE commit, and `.venv/` + `data/*.csv` are gitignored so they
+aren't present. Each agent must, first thing: `git checkout main -- src scripts
+tests config research .claude` to sync tracked files to the latest, then symlink
+the data it needs from the main repo (`ln -s /Users/eitanshtainkort/Documents/Backtesting/data/NQ_1m_12mo.csv data/`),
+and use the ABSOLUTE interpreter `/Users/eitanshtainkort/Documents/Backtesting/.venv/bin/python`
+and absolute `--data` path. It must reproduce the baseline (full +206.4R) before
+trusting any variant number — that's the proof the environment is correct.
+
+Give each agent this contract:
 
 > You are screening ONE idea (`<ID>: <hypothesis>`) for the NQ trading strategy.
 > This is Stage-1 screening in a throwaway worktree — your code is a prototype to
@@ -71,6 +82,14 @@ For each returned verdict:
   drawdown in BOTH). `test_idea.py` computes this; trust its verdict but eyeball
   the raw deltas.
 - **SCRAP** = anything else. Don't rationalize a near-miss into a pass.
+
+**A screen-PROMOTE is a CANDIDATE, not a winner.** Before Step 4, any idea with a
+free parameter or an indicator/proxy MUST survive a robustness re-check: re-run with
+2–3 alternative formulations (a different trend proxy, neighbouring parameter values,
+an alternate measure). If the both-halves pass hinges on ONE specific choice while
+the alternatives regress a half, it's an artifact — SCRAP. (A1 died exactly here: the
+momentum proxy passed both halves, but sma + ema both regressed the train half, so
+the only robust signal was a hot-test-window gain — the overfit signature.)
 
 ## Step 4 — record, then promote or scrap
 

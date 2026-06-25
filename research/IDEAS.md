@@ -42,15 +42,15 @@ which-of-two or the R-distribution (doesn't fight substitution).
 
 | ID | Cat | Idea | Sub | Status | Result (train dR / test dR) |
 |----|-----|------|-----|--------|------------------------------|
-| A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | proposed | — |
+| A1 | Direction | Trend-aligned **tiebreak** when both long+short setups are executable | ✅ | scrapped | passed screen, FAILED robustness (proxy-specific) |
 | A2 | Direction | When both executable, take the **tighter-stop** side (better R potential) | ✅ | proposed | — |
-| A3 | Direction | Trend **filter**: long only when trend up, short only when trend down (ALL trades) | ⚠️ | proposed | — |
+| A3 | Direction | Trend **filter**: long only when trend up, short only when trend down (ALL trades) | ⚠️ | scrapped | +10.7 / **−66.8** (lb125 train-best) |
 | B1 | Stop | ATR-buffered extreme stop (extreme ± k·ATR) | bundle | proposed | — |
 | B2 | Stop | Stop beyond setup-candle wick + k ticks | | proposed | — |
-| C1 | Exit | Trail stop after +X·R instead of flat 1R TP | ✅ | proposed | — |
-| C2 | Exit | Partial at 1R + breakeven runner (scale-out) | ✅ bundle | proposed | — |
+| C1 | Exit | Trail stop after +X·R instead of flat 1R TP | ✅ | scrapped | gate-passed but fill-fragile (see below) |
+| C2 | Exit | Partial at 1R + breakeven runner (scale-out) | ✅ bundle | scrapped | −25.6 / −20.4 (WR↑77% but R↓) |
 | C3 | Exit | Vol-scaled target (TP = k·ATR, not 1R) | ✅ | proposed | — |
-| C4 | Exit | Time-stop: exit if unresolved within N bars | ✅ | proposed | — |
+| C4 | Exit | Time-stop: exit if unresolved within N bars | ✅ | scrapped | neutral +1.8 / +1.5 (no-op by N=60) |
 | D1 | Regime | Time-of-day gate (session strength; hour-08 ET looked weak) | ⚠️ | proposed | — |
 | D2 | Regime | Two-sided vol band (upper bound on top of the proven vol-gate) | ⚠️ | proposed | — |
 | E1 | Setup | Require 2 successive sweeps (`min_successive_sweeps`, currently 1) | ⚠️ | proposed | — |
@@ -58,10 +58,40 @@ which-of-two or the R-distribution (doesn't fight substitution).
 | F1 | Sizing | Vol-scaled sizing (constant $ risk) — affects $/drawdown, not R | ✅ | proposed | — |
 
 ## Scrapped (do not retry — already failed the gate)
+- **A1 trend tiebreak** (batch 1, 2026-06-25): PASSED the screen with the momentum
+  proxy (sign close[now]−close[now−n]) — lb=60 train +17.5R / test +19.5R, lb 55–70
+  a double-positive plateau — but FAILED the Stage-2 robustness re-check, BEFORE any
+  live change. Re-running the SAME tiebreak with two other reasonable trend proxies
+  at lb=60: sma → train −24.0R, ema → train −10.7R. All three agree on a TEST-half
+  gain (+13.7…+19.5R) but only momentum is train-positive — momentum is the lone
+  outlier. So the "both-halves" pass hinges on that one proxy; the robust signal is
+  test-half-only, which is the overfit signature (test = a hot 4mo regime). LESSON:
+  the screen gate can be cleared by a proxy/parameter artifact — the Stage-2 proxy
+  re-check is mandatory. Direction-selection remains a promising AXIS (A2 untested);
+  this trend MEASURE does not deploy. trend_proxy code reverted, never committed.
 - **swing stop** (stop_mode=swing): −6.1R train / −18.2R test vs extreme. Worse in
   both halves. (v0.2.0)
 - **overext entry filter**: looked good post-hoc, neutral in-engine (single-position
   substitution — WR stayed ~53%). (v0.1.1)
+- **A3 trend filter** (batch 1): pure entry filter, ALL trades. Best-on-train lb=125
+  gives test −66.8R — and it doesn't just wash out, it *destroys* edge: WR pinned
+  ~53% (substitution) but net-R gutted in test at every lb. Reason: this is a
+  *reversion* system that fades extremes, so demanding trend-*alignment* blocks the
+  counter-trend reversions that ARE the edge. Trend is the wrong axis for reversion.
+- **C1 trailing stop** (batch 1): one config (trail_after_r=0.75, buffer=0.5) passed
+  the gate (train +6.7 / test +33.4) BUT collapses to −59R train / −1.2R test under a
+  pessimistic intrabar fill (price whips back through the just-set trailed stop on
+  the same 1m bar). The "edge" is dominated by intrabar fill-timing assumptions OHLC
+  can't confirm, not a real adaptive advantage. SCRAP. → META: the engine's fill
+  model is too optimistic to fairly judge ANY intrabar-trailing/sub-bar exit; that
+  must be hardened before re-testing C-class trailing ideas.
+- **C2 partial + breakeven** (batch 1): −25.6R train / −20.4R test. WR jumps to ~78%
+  and drawdown drops, but cutting winners to a fractional partial while losers stay
+  full −1R wrecks the symmetric ±1R R-distribution, plus a 2nd commission per trade.
+  Confirms again: WR↑ and net-R are coupled; you can't buy net-R with win-rate here.
+- **C4 time-stop** (batch 1): monotonic — tight N bleeds R (N=10: −47R full); by N=60
+  it's a near no-op (+1.8/+1.5R, inside ±5R noise, no drawdown win). Freeing the
+  single slot earlier isn't worth more than letting the position resolve.
 
 ## What we already know (don't waste an idea re-discovering)
 - WR has a **structural ceiling ~53–55%**; WR and net-R are coupled in this
