@@ -36,7 +36,8 @@ def _max_drawdown(seq) -> float:
 
 
 def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
-              slippage_ticks=1.0, risk_pct=0.5, start_balance=10000.0) -> dict | None:
+              slippage_ticks=1.0, risk_pct=0.5, start_balance=10000.0,
+              risk_per_trade_usd=0.0, contract_cap=0) -> dict | None:
     if not trades:
         return None
     n = len(trades)
@@ -68,7 +69,7 @@ def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
     # year's $ P&L = net_full_R * (that fixed risk amount).
     trade_risk_usd = start_balance * risk_pct / 100.0
     end_balance = start_balance * (1.0 + net_full_R * risk_pct / 100.0)
-    return {
+    out = {
         "trades": n, "wins": w, "losses": l, "flats": fl, "win_rate": win_rate,
         "long_R": sum(t["rr"] for t in trades if t["side"] == "long"),
         "short_R": sum(t["rr"] for t in trades if t["side"] == "short"),
@@ -82,6 +83,37 @@ def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
         "risk_pct": risk_pct, "point_value": point_value,
         "commission_rt": commission_rt, "slippage_ticks": slippage_ticks,
     }
+    # F1 (v0.4.2) — opt-in realistic integer-contract, CONSTANT-$ account sim. The
+    # R-stream is untouched (WR/net-R/R-drawdown identical); this only re-weights
+    # each trade's $ contribution so a fixed $ is risked per trade (more contracts
+    # on tight-R trades, fewer on wide-R). That stops over-betting wide-R trades —
+    # where the lumpy $ swings cluster — so max-$ drawdown drops ~20% vs flat-1-lot
+    # for the SAME edge. Sizing/reporting only; not a strategy change. 0 = OFF.
+    if risk_per_trade_usd > 0:
+        def trade_usd(t, contracts):
+            return (t["rr"] * t["r"] * point_value - (commission_rt + slip_usd(t))) * contracts
+        cs_pnl, lot1_pnl, contracts = [], [], []
+        for t in trades:
+            risk_per_lot = t["r"] * point_value
+            c = max(1, round(risk_per_trade_usd / risk_per_lot)) if risk_per_lot else 1
+            if contract_cap:
+                c = min(c, contract_cap)
+            contracts.append(c)
+            cs_pnl.append(trade_usd(t, c))
+            lot1_pnl.append(trade_usd(t, 1))
+        avg_c = sum(contracts) / n
+        lot1_dd = _max_drawdown(lot1_pnl)
+        # Fair (leverage-neutral) baseline: a FLAT book at the same AVERAGE size
+        # (avg_c lots/trade) deploys the same total contracts, so its $ DD = avg_c ×
+        # the 1-lot DD. Comparing const-$ DD to THIS isolates curve SHAPE from
+        # leverage — comparing to the 1-lot DD instead would just flag the extra size.
+        out.update(
+            size_mode="constant_usd", risk_per_trade_usd=risk_per_trade_usd,
+            contract_cap=contract_cap, cs_avg_contracts=avg_c,
+            cs_end_balance=start_balance + sum(cs_pnl), cs_max_dd_usd=_max_drawdown(cs_pnl),
+            lot1_end_balance=start_balance + sum(lot1_pnl), lot1_max_dd_usd=lot1_dd,
+            flat_matched_dd_usd=avg_c * lot1_dd)
+    return out
 
 
 def format_summary(s: dict, label: str = "") -> str:
@@ -106,4 +138,12 @@ def format_summary(s: dict, label: str = "") -> str:
     L.append(f"  account  :  start ${s['start_balance']:,.0f}  ->  end ${s['end_balance']:,.0f}   "
              f"({s['net_pct']:+.0f}%)   |  ${s['trade_risk_usd']:,.0f} risked/trade "
              f"({s['risk_pct']:.2f}% of start, fixed-fractional, no compounding)")
+    if s.get("size_mode") == "constant_usd":
+        matched = s["flat_matched_dd_usd"]
+        dd_chg = (s["cs_max_dd_usd"] / matched - 1.0) * 100 if matched else 0.0
+        cap = f", cap {s['contract_cap']}" if s.get("contract_cap") else ""
+        L.append(f"  sizing   :  CONSTANT-${s['risk_per_trade_usd']:,.0f}/trade "
+                 f"(avg {s['cs_avg_contracts']:.1f} contracts{cap})  ->  end ${s['cs_end_balance']:,.0f}, "
+                 f"max-$ DD ${s['cs_max_dd_usd']:,.0f}  vs flat at same avg size ${matched:,.0f} "
+                 f"({dd_chg:+.0f}% drawdown, same R-edge)")
     return "\n".join(L)

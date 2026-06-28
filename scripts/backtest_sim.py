@@ -133,6 +133,11 @@ def main():
     ap.add_argument("--point-value", type=float, default=perf.DEFAULTS["point_value"])
     ap.add_argument("--start-balance", type=float, default=10000.0,
                     help="account starting balance for the start->end balance sim (fixed-fractional)")
+    ap.add_argument("--risk-per-trade-usd", type=float, default=0.0,
+                    help="F1 constant-$ sizing: risk a fixed $ per trade (size contracts to it), "
+                         "reporting the realistic integer-contract $-equity + max-$ drawdown; 0=off")
+    ap.add_argument("--contract-cap", type=int, default=0,
+                    help="cap contracts under --risk-per-trade-usd sizing (0=no cap)")
     ap.add_argument("--label", default=None, help="run label (default derived from config)")
     ap.add_argument("--reports-dir", default="reports")
     ap.add_argument("--no-persist", action="store_true")
@@ -153,7 +158,8 @@ def main():
         bars = [b for b in bars if s <= b.dt < e]
     fr = dict(point_value=args.point_value, tick=cfg["strategy"]["tick"],
               commission_rt=args.commission, slippage_ticks=args.slippage_ticks,
-              risk_pct=args.risk_pct, start_balance=args.start_balance)
+              risk_pct=args.risk_pct, start_balance=args.start_balance,
+              risk_per_trade_usd=args.risk_per_trade_usd, contract_cap=args.contract_cap)
     instr = "NQ" if args.point_value == 20 else ("MNQ" if args.point_value == 2 else f"${args.point_value}pt")
     print(f"=== backtest {version} ===")
     print(f"{len(bars)} bars: {bars[0].dt} -> {bars[-1].dt}   [{instr}]\n")

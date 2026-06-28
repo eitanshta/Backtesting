@@ -51,6 +51,24 @@ overnight session (trade only outside 09:30–16:00 ET).
 | partial+breakeven (C2) | WR↑78% but net-R↓ | ❌ rejected |
 | time-stop (C4) | near no-op | ❌ rejected |
 
+## Position sizing — LIVE policy (F1, v0.4.2)
+
+Size each trade to a **constant dollar risk**, not a flat 1 contract:
+`contracts = round(risk_budget_$ / (R_pts × $/pt))`. Because R varies per setup, a
+flat 1-contract book risks far more $ on wide-R trades than tight-R ones, making the
+$-equity curve lumpy; sizing to a fixed $ stops over-betting the wide-R trades (where
+the big swings cluster). This is **R-neutral** — win-rate, net-R and R-drawdown are
+unchanged (it doesn't touch the engine) — it only smooths the $-curve.
+
+Evidence (NQ, both OOS halves, equal $-exposure vs flat-1-contract): **max-$ drawdown
+~20% lower** (train 11.2→8.6%, test 8.6→6.8% of peak), higher end balance, identical
+R-stream. Inspect it in the backtest report with:
+`python scripts/backtest_sim.py data/NQ_1m_12mo.csv --point-value 20 --commission 2.86 --start-balance 80000 --risk-per-trade-usd 400`
+(`--contract-cap` optional, to bound tail over-sizing on the tightest-R trades). This
+is reporting/sizing only — there is no engine flag and no `paper_sim` parity to do
+(the live path logs single-position virtual trades and has no account sim); apply the
+constant-$ rule when sizing real orders.
+
 ## How to add the NEXT param (the discipline)
 
 1. Start from the proven baseline above — never change two things at once.

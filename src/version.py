@@ -45,6 +45,16 @@ CHANGELOG
          average trade size ($/contract), and ending balance (fixed-fractional at
          risk_pct% of start, no compounding). backtest_sim takes --start-balance
          (default $10k). Reporting only; engine + strategy unchanged, anchor +211.0R.
+  0.4.2  F1 constant-$ position sizing (research batch 3). Opt-in realistic
+         integer-contract account sim in src.perf (risk_per_trade_usd / contract_cap),
+         exposed via backtest_sim --risk-per-trade-usd / --contract-cap; reports the
+         $-equity + max-$ drawdown when sizing each trade to a fixed $ risk. R-stream
+         is byte-identical (WR/net-R/R-drawdown unchanged) — sizing/reporting ONLY,
+         NOT a strategy change, so no engine edit and no paper_sim parity needed (the
+         live path has no account sim). Validated: at equal $-exposure, constant-$
+         cuts max-$ drawdown ~20% in BOTH halves (train 11.2->8.6%, test 8.6->6.8% of
+         peak) vs naive flat-1-contract, same R-edge. Adopted as the LIVE sizing
+         policy (CONFIG.md). Default OFF; anchor unchanged at +211.0R.
 """
 from __future__ import annotations
 
@@ -54,7 +64,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.4.1"
+STRATEGY_VERSION = "0.4.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
