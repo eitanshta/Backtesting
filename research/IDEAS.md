@@ -213,6 +213,23 @@ by build-up depth is flat/non-monotonic (0:53.9% 1:53.8% 2:55.0% 3+:52.8%, 3+vs0
 predictive). Reinforces the closure: new FEATURES off the 1m feed (HTF aggregation, replacement
 structure) don't surface signal — only a DIFFERENT DATA FEED (order-flow/tick/cross-asset) could.
 
+**Activity-dataframe probes (2026-06-29) — user ideas: density-as-regime + long/short windows.**
+Built a 15m/30m frame aggregating per-candle long/short setup counts + swing counts
+(scratchpad/build_*). Two disciplined tests on 10yr engine trades (each trade tagged with its
+PRIOR completed 15m candle's density — leakage-free):
+(a) **DENSITY**: corr(15m setup/swing density, vol24) ≈ **+0.02** — density is NOT a vol proxy
+(prior guess of ~0.6 was WRONG; it's choppiness/frequency, not magnitude). Faint in-sample
+monotonic tendency "higher prior-candle activity → lower WR" (setups tercile 54.1→53.8→52.7%,
+~1.4pt) but it adds NO out-of-sample signal (walk-forward AUC 0.515 vs 0.519 basic). → not a
+usable win-predictor; choppy regimes mildly worse for reversion but too weak to gate. DEAD.
+(b) **LONG vs SHORT WR by year**: short>long **+2.8pt** overall (short 55.2% / long 52.4%,
+2020-26), positive in 5/7 years INCLUDING the 2022 bear (+3.0) — more persistent than A1 — BUT
+flips negative in 2024 (−1.3, n=1076) and 2023 (−2.5, tiny). Sign-flipping by regime is the A1
+non-stationarity signature AND 2024 is the untouched OOS year → a STATIC short-bias carries real
+regime risk. Most interesting directional finding so far, not cleanly bankable. Testable as a
+side-conditional SIZING tilt (substitution-proof) through the both-halves+fresh-OOS gate — sober
+prior given the 2024 flip. Probe: scratchpad/activity_tests.py.
+
 ## 10-year regime finding (2026-06-25) — why G1 matters
 Ran the deployed wick config over 10yr NQ (2016-05..2026-05, data/NQ_1m_10yr.csv). The
 absolute thresholds (`vol_gate_pts=7.75`, `min_r_pts=8`) are a PRICE-LEVEL filter: at
