@@ -55,6 +55,12 @@ CHANGELOG
          cuts max-$ drawdown ~20% in BOTH halves (train 11.2->8.6%, test 8.6->6.8% of
          peak) vs naive flat-1-contract, same R-edge. Adopted as the LIVE sizing
          policy (CONFIG.md). Default OFF; anchor unchanged at +211.0R.
+  0.4.3  Ops fix: oos_update.py clamps the Databento pull `end` to the end the API
+         will actually serve and retries — utcnow() trips 422s from BOTH publishing
+         lag (data_end_after_available_end) AND the license embargo on recent ~hours
+         (dataset_unavailable_range, serves up to ~now-8h); the allowed end is parsed
+         from the error. Engine + strategy UNCHANGED, anchor +211.0R. First OOS
+         forward record is produced under this version.
 """
 from __future__ import annotations
 
@@ -64,7 +70,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.4.2"
+STRATEGY_VERSION = "0.4.3"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
