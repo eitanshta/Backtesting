@@ -251,6 +251,24 @@ Ran scripts/oos_update.py for the first time (v0.4.3) over the unseen window 202
   breaker: max-trades/day or daily-loss cap) is the fix direction. This is a STANDING risk at NQ 30k,
   not a one-off. OOS log: reports/oos_log.jsonl; growing data file: data/NQ_1m_oos.csv (gitignored).
 
+**G1 HIGH-PRICE hybrid floor TESTED & SCRAPPED (2026-06-30) — and "stop trading" too; the tail is
+INSEPARABLE from the edge.** Built the untested hybrid `min_r = max(min_r_pts, min_r_vol_mult*vol24)`
+(scrapped G1 was the pure-relative floor; the max() hybrid never relaxes below 8, so no cheap-year
+blow-up — confirmed: 10yr 2016-19 unchanged). Swept K=0.3-1.0 across both-halves + fresh-OOS + 10yr
+per-year + the June window. RESULT: the K that stays neutral in-sample (0.5) does NOTHING for June
+(−89R) and dents fresh-OOS; the K that cuts June (0.7-1.0) GUTS the in-sample test half (−67R),
+fresh-OOS (−50R) and the 2025/2026 winners (−46R/−77R → 10yr +663→+492R). **June's losing trades
+ARE the same high-vol/high-price/small-R trades that made the +427R in 2025-26 — price/vol can't
+separate them.** ALSO tested "stop trading" (the user's angle) in ~6 forms: daily-loss stop & trade-
+cap & cooldown (3-losses→4h) all cut the mean-reversion recoveries (hurt the full record more than
+they save the month); trend-strength (efficiency-ratio) gate is a no-op (June was whipsaw, not clean
+trend); a slow trailing-drawdown breaker is marginal (+3%) and param-fragile. CONCLUSION: June's tail
+is inseparable from the edge by EVERY in-strategy lever (winner-prediction H1, stop-rules, thresholds
+G1 both sides) — same wall: the bad regime is indistinguishable from the good one on price/volume.
+The −36% tail is the structural PRICE of the +100%/yr returns. Honest responses: SIZING (F1) to make
+the tail survivable; accept it; or NEW DATA (order-flow/cross-asset) to separate good vs bad high-vol.
+Probes: scratchpad/g1h_validate.py (engine prototype reverted, never committed; anchor stayed green).
+
 ## 10-year regime finding (2026-06-25) — why G1 matters
 Ran the deployed wick config over 10yr NQ (2016-05..2026-05, data/NQ_1m_10yr.csv). The
 absolute thresholds (`vol_gate_pts=7.75`, `min_r_pts=8`) are a PRICE-LEVEL filter: at
