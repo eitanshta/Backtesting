@@ -230,6 +230,27 @@ regime risk. Most interesting directional finding so far, not cleanly bankable. 
 side-conditional SIZING tilt (substitution-proof) through the both-halves+fresh-OOS gate — sober
 prior given the 2024 flip. Probe: scratchpad/activity_tests.py.
 
+## FIRST OOS FORWARD MONTH (2026-06-30) — worst month on record, diagnosed
+Ran scripts/oos_update.py for the first time (v0.4.3) over the unseen window 2026-05-31→06-30
+(NQ ~30k). Result: **981 trades, 47.3% WR, −71.9R, DD 72.9R** — would be the WORST month in the
+10yr backtest by ~4× (worst prior month −19.2R; mean +11.7R; June = −3.7σ). Diagnosed
+(scratchpad/activity_tests.py-style ablation; June data verified CLEAN — no dups/OHLC violations):
+- NOT a data artifact; NOT caused by any accepted config change. ABLATION on June: stop=extreme
+  (pre-B2) is WORSE (−85R vs wick −74R) → the wick stop HELPED; removing same_side_replace/vol_cap
+  is same-or-worse. So recent changes (B2 wick v0.4.0, F1 sizing v0.4.2 — R-neutral) did NOT cause it.
+- CAUSE = price-level OVER-TRADING. The absolute thresholds (min_r=8, vol_gate=7.75), calibrated at
+  NQ ~10-15k, are ~2-3× too loose at 30k → 37 trades/DAY (most ever; bad historical months had only
+  139-273 trades TOTAL, because low price/vol naturally filtered them). The strategy LOST its natural
+  brake and fed a record number of trades into a violent trend month (06-05 −4.4%, ±500-790pt days)
+  where reversion fails. Scaling thresholds up monotonically rescues June: min_r=24 → −15R (a normal
+  bad month); ×3 both (24/23.25) → +2.8R / 55% WR / 29 trades. Tightening vol_cap 2.0→1.0 also halves
+  it (−34R).
+- IMPLICATION: **reopen G1 from the HIGH-price side.** G1 was only tested/scrapped from the low-price
+  (cheap-year) side, where relativizing caused a FRICTION blow-up. The high-price failure is the
+  mirror: absolute thresholds too LOOSE → over-trading. A regime-relative gate (and/or a circuit-
+  breaker: max-trades/day or daily-loss cap) is the fix direction. This is a STANDING risk at NQ 30k,
+  not a one-off. OOS log: reports/oos_log.jsonl; growing data file: data/NQ_1m_oos.csv (gitignored).
+
 ## 10-year regime finding (2026-06-25) — why G1 matters
 Ran the deployed wick config over 10yr NQ (2016-05..2026-05, data/NQ_1m_10yr.csv). The
 absolute thresholds (`vol_gate_pts=7.75`, `min_r_pts=8`) are a PRICE-LEVEL filter: at
