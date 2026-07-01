@@ -269,6 +269,20 @@ The −36% tail is the structural PRICE of the +100%/yr returns. Honest response
 the tail survivable; accept it; or NEW DATA (order-flow/cross-asset) to separate good vs bad high-vol.
 Probes: scratchpad/g1h_validate.py (engine prototype reverted, never committed; anchor stayed green).
 
+**SWING-HIGH/LOW idea (trader's "fade sweeps of swing highs in a downtrend") TESTED & SCRAPPED
+(2026-07-01) — closes the swing/level chapter.** (1) B2 swing-penetration FEATURE probe: deeper
+penetration BEYOND a swing = WORSE fade (WR 55%→51% across buckets, negative 6/7 years) — it's the
+overext/reversion-vs-continuation signal (washes out as a filter via substitution). It also pre-empts
+A1: 76% of trades already sweep a swing, and requiring it would DROP the best (didn't-reach-swing)
+bucket. (2) C1 swing-to-swing TARGET (the one untested EXIT lever): extend TP to max(1R, nearest
+opposing swing); substitution-immune, 1m-verifiable (also fixed sim_engine._close to compute win-rr
+from the actual exit level, not a hard-coded +1R — anchor +211R held). Result: HURTS everywhere —
+12mo test −34.4R (WR 54.8→52.3), fresh-OOS test −28.3R, June −74.5→−91.0, 10yr +663→+559R. Extending
+the target lowers WR (reversions bounce partway, not to the full pool) and the bigger wins don't
+compensate — 1R is hard to beat on the target side too. NET: the swing-high/low angle is now
+exhausted across ENTRY (setup A1, filter B2/overext, stop swing/B3, density H2) AND EXIT (target C1) —
+none improves the strategy. Engine prototypes reverted, never committed.
+
 ## 10-year regime finding (2026-06-25) — why G1 matters
 Ran the deployed wick config over 10yr NQ (2016-05..2026-05, data/NQ_1m_10yr.csv). The
 absolute thresholds (`vol_gate_pts=7.75`, `min_r_pts=8`) are a PRICE-LEVEL filter: at
