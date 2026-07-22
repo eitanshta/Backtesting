@@ -75,6 +75,13 @@ def run(bars, cfg, **override):
         trail_after_r=st.get("trail_after_r", 0.0),
         trail_buffer_r=st.get("trail_buffer_r", 0.0),
         trail_mode=st.get("trail_mode", "adverse"),
+        cooldown_loss_rate=st.get("cooldown_loss_rate", 0.0),
+        cooldown_window_h=st.get("cooldown_window_h", 6.0),
+        cooldown_min_trades=st.get("cooldown_min_trades", 8),
+        cooldown_pause_h=st.get("cooldown_pause_h", 6.0),
+        entry_embargo_bars=st.get("entry_embargo_bars", 0),
+        embargo_mode=st.get("embargo_mode", "wait"),
+        max_concurrent=st.get("max_concurrent", 1),
         on_event=on_event, on_trade=on_trade)
     for b in bars:
         cur["dt"] = b.dt

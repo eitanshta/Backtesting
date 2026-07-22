@@ -63,7 +63,8 @@ class SweepStateMachine:
                  max_r_vol_mult: float = 0.0, vol_fn=None,
                  extra_arm_filter=None, stop_mode: str = "extreme",
                  wick_stop_ticks: int = 1,
-                 same_side_replace: bool = False, overext_filter: bool = False):
+                 same_side_replace: bool = False, overext_filter: bool = False,
+                 entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
@@ -92,6 +93,16 @@ class SweepStateMachine:
         # dropped: rejecting a setup just frees the single-position slot for the
         # next ~53% setup, so entry-filters don't move aggregate WR here.
         self.overext_filter = overext_filter
+        # Retest-delay entry embargo (research 2026-07-21; default 0 = OFF, anchor
+        # untouched). entry_embargo_bars=k => a PENDING touch arriving within k bars
+        # of the breakout is a "slice-through" (price cutting straight back through
+        # the swept level with no displacement — the trending-tape failure mode that
+        # dominated June 2026); a genuine retest takes longer and wins far more.
+        # embargo_mode "wait": keep the pending resting for a later (post-embargo)
+        # fill; "cancel": void the setup on an instant re-touch (breakout failure).
+        self.entry_embargo_bars = entry_embargo_bars
+        self.embargo_mode = embargo_mode
+        self._bar_i = 0              # monotonic completed-bar clock (for embargo delay)
         self.state = None            # None | ("SETUP", st) | ("PENDING", st)
         self.prev = None
         self.recent: deque = deque(maxlen=128)  # rolling bars, for swing-pivot + overext
@@ -106,6 +117,7 @@ class SweepStateMachine:
     def on_bar(self, bar, in_session: bool) -> list[dict]:
         """Advance one COMPLETED bar. `bar` needs .dt .o .h .l .c attributes."""
         events: list[dict] = []
+        self._bar_i += 1
         prev, self.prev = self.prev, bar
         self.recent.append(bar)
         if prev is None:
@@ -127,8 +139,18 @@ class SweepStateMachine:
             touched = (bar.l <= st["line"]) if st["side"] == "long" \
                 else (bar.h >= st["line"])
             if touched:
-                events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
-                self.state = None
+                # Retest-delay embargo: bars elapsed since the breakout armed it.
+                delay = self._bar_i - st.get("armed_idx", self._bar_i)
+                if self.entry_embargo_bars > 0 and delay <= self.entry_embargo_bars:
+                    events.append({"type": "embargo", "dt": bar.dt, "delay": delay,
+                                   "mode": self.embargo_mode,
+                                   "side": st["side"], "line": st["line"]})
+                    if self.embargo_mode == "cancel":
+                        self.state = None      # instant slice-through -> void setup
+                    # "wait": leave PENDING resting for a later post-embargo touch
+                else:
+                    events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
+                    self.state = None
 
         # 2) SETUP: breakout on CLOSE?
         if self.state and self.state[0] == "SETUP":
@@ -188,7 +210,8 @@ class SweepStateMachine:
                 if ok and self.overext_filter and not self._overext_ok(st):
                     ok, reason = False, "overext"
                 if ok:
-                    st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt, stop_dt=stop_dt)
+                    st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt,
+                              stop_dt=stop_dt, armed_idx=self._bar_i)
                     self.state = ("PENDING", st)
                     events.append({"type": "armed", "dt": bar.dt, **st})
                 else:

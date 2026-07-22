@@ -57,14 +57,21 @@ class PaperSimEngine:
                  max_r_pts: float = 0.0, max_r_vol_mult: float = 0.0,
                  vol_gate_pts: float = 0.0,
                  max_hold_bars: int = MAX_HOLD_BARS,
+                 max_concurrent: int = 1,
                  stop_mode: str = "extreme",
                  wick_stop_ticks: int = 1,
                  same_side_replace: bool = False,
                  overext_filter: bool = False,
+                 entry_embargo_bars: int = 0,
+                 embargo_mode: str = "wait",
                  be_r: float = 0.0,
                  trail_after_r: float = 0.0,
                  trail_buffer_r: float = 0.0,
                  trail_mode: str = "adverse",
+                 cooldown_loss_rate: float = 0.0,
+                 cooldown_window_h: float = 6.0,
+                 cooldown_min_trades: int = 8,
+                 cooldown_pause_h: float = 6.0,
                  on_trade: Callable | None = None,
                  on_event: Callable | None = None):
         self.in_session = in_session
@@ -92,6 +99,22 @@ class PaperSimEngine:
         self.trail_after_r = trail_after_r
         self.trail_buffer_r = trail_buffer_r
         self.trail_mode = trail_mode
+        # Loss-rate cooldown (all default OFF -> anchor test unaffected). When
+        # >= cooldown_loss_rate of the trades that CLOSED within the trailing
+        # cooldown_window_h hours (min cooldown_min_trades) were losers, suppress
+        # NEW entries for cooldown_pause_h hours. Evaluated CAUSALLY on closed
+        # trades (a trade's win/loss is known only at exit). Screened 2026-07-21:
+        # a rolling loss-RATE trigger cut max-DD ~28% and held in both time-halves
+        # AND with June-2026 removed, unlike a consecutive-loss COUNT (which
+        # carries no predictive signal — streaks are random clustering of a ~53%
+        # process). It is a drawdown reducer, not an edge-booster (WR ~unchanged).
+        self.cooldown_loss_rate = cooldown_loss_rate
+        self.cooldown_window_h = cooldown_window_h
+        self.cooldown_min_trades = cooldown_min_trades
+        self.cooldown_pause_h = cooldown_pause_h
+        self._cd_on = cooldown_loss_rate > 0 and cooldown_pause_h > 0
+        self._cd_window: deque = deque()   # (exit_dt, is_loss) of recent closed trades
+        self.cooldown_until = None
         self.on_trade = on_trade
         self.on_event = on_event
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
@@ -99,15 +122,32 @@ class PaperSimEngine:
                                     max_r_vol_mult=max_r_vol_mult, vol_fn=self.vol24,
                                     stop_mode=stop_mode, wick_stop_ticks=wick_stop_ticks,
                                     same_side_replace=same_side_replace,
-                                    overext_filter=overext_filter)
+                                    overext_filter=overext_filter,
+                                    entry_embargo_bars=entry_embargo_bars,
+                                    embargo_mode=embargo_mode)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
         self.last_bar = None
-        self.pos: dict | None = None     # open virtual position, or None
-        self.span = 0                    # bars the open position has spanned (incl. fill bar)
+        # Concurrency: up to max_concurrent virtual positions open at once (default
+        # 1 = the single-position book the +211R anchor is pinned to). The state
+        # machine is single-track (one PENDING at a time), so max_concurrent>=2 lets
+        # a NEW setup's touch OPEN a second position instead of being skipped
+        # "in_position" — it takes MORE of the same ~53% setups, it does not select
+        # among them. Each position carries its own "span" (bars held).
+        self.max_concurrent = max_concurrent
+        self.positions: list[dict] = []
         self.trades: list[dict] = []
         self.realized_r = 0.0
         self.n_win = self.n_loss = self.n_flat = 0
+
+    # backward-compat single-position views (paper_sim logging/heartbeat read these)
+    @property
+    def pos(self):
+        return self.positions[0] if self.positions else None
+
+    @property
+    def span(self) -> int:
+        return self.positions[0]["span"] if self.positions else 0
 
     # ----------------------------------------------------------------- vol
     def vol24(self) -> float:
@@ -137,10 +177,13 @@ class PaperSimEngine:
             self.last_bar = bar
             return
 
-        # 1) walk an already-open position by one bar (walk's k > fill_idx path).
+        # 1) walk each already-open position by one bar (walk's k > fill_idx path).
+        #    _walk_one closes via _close, which removes it from self.positions;
+        #    iterate a copy so removal mid-loop is safe.
         closed_this_bar = False
-        if self.pos is not None:
-            closed_this_bar = self._walk_one(bar)
+        for p in list(self.positions):
+            if self._walk_one(p, bar):
+                closed_this_bar = True
 
         # 2) advance the shared state machine and react to its events.
         events = self.sm.on_bar(bar, in_session=self.in_session(bar.dt))
@@ -153,24 +196,23 @@ class PaperSimEngine:
 
         self.last_bar = bar
 
-    def _walk_one(self, bar) -> bool:
-        """One k>fill_idx iteration of backtest walk(). Returns True if it closed
-        the position on this bar."""
-        p = self.pos
-        self.span += 1   # this bar == k = fill_idx + (span-1)
+    def _walk_one(self, p, bar) -> bool:
+        """One k>fill_idx iteration of backtest walk() for position p. Returns True
+        if it closed p on this bar."""
+        p["span"] += 1   # this bar == k = fill_idx + (span-1)
         # session gap -> flatten at the PRIOR bar's close
         if (bar.dt - self.last_bar.dt) > timedelta(minutes=SESSION_GAP_MIN):
-            self._close(self.last_bar.c, "flatten", "session_gap", self.last_bar.dt)
+            self._close(p, self.last_bar.c, "flatten", "session_gap", self.last_bar.dt)
             return True
         # left the trading session -> flatten at THIS bar's open
         if not self.in_session(bar.dt):
-            self._close(bar.o, "flatten", "session_end", bar.dt)
+            self._close(p, bar.o, "flatten", "session_end", bar.dt)
             return True
         # ADVERSE mode: arm/ratchet the trail on THIS bar's high BEFORE testing the
         # low against it (worst-case high-then-low path). LAGGED mode defers the
         # ratchet to after the checks (best-case low-then-high).
         if self.trail_mode == "adverse":
-            self._update_trail(bar)
+            self._update_trail(p, bar)
         if p["side"] == "long":
             sl_hit, tp_hit = bar.l <= p["stop"], bar.h >= p["tp"]
             be_trig = self.be_r > 0 and not p["be_armed"] and bar.h >= p["entry"] + self.be_r * p["r"]
@@ -184,25 +226,25 @@ class PaperSimEngine:
         if sl_hit:
             # which kind of exit depends on what moved the stop to this level:
             if p["trail_armed"]:
-                self._close(p["stop"], "flatten", "trail", bar.dt)
+                self._close(p, p["stop"], "flatten", "trail", bar.dt)
             elif p["be_armed"]:        # stop already at breakeven -> ~0R scratch
-                self._close(p["stop"], "flatten", "breakeven", bar.dt)
+                self._close(p, p["stop"], "flatten", "breakeven", bar.dt)
             else:
-                self._close(p["stop"], "loss", "SL", bar.dt)
+                self._close(p, p["stop"], "loss", "SL", bar.dt)
             return True
         if tp_hit:
-            self._close(p["tp"], "win", "TP", bar.dt)
+            self._close(p, p["tp"], "win", "TP", bar.dt)
             return True
         if be_trig:                       # arm breakeven AFTER this bar's checks
             p["stop"], p["be_armed"] = p["entry"], True
         if self.trail_mode == "lagged":   # optimistic: ratchet only after checks
-            self._update_trail(bar)
-        if self.span >= self.max_hold_bars:
-            self._close(bar.c, "flatten", "max_hold", bar.dt)
+            self._update_trail(p, bar)
+        if p["span"] >= self.max_hold_bars:
+            self._close(p, bar.c, "flatten", "max_hold", bar.dt)
             return True
         return False
 
-    def _update_trail(self, bar) -> None:
+    def _update_trail(self, p, bar) -> None:
         """Ratchet the trailing stop using THIS bar's favourable extreme — called
         only AFTER the bar's exit checks, so the level it sets can affect future
         bars but never lets the position exit at this bar's high (the pessimistic
@@ -211,7 +253,6 @@ class PaperSimEngine:
         hwm -/+ trail_buffer_r*R, never backwards."""
         if self.trail_after_r <= 0:
             return
-        p = self.pos
         r = p["r"]
         if p["side"] == "long":
             p["hwm"] = max(p["hwm"], bar.h)
@@ -232,9 +273,14 @@ class PaperSimEngine:
         """A PENDING line was touched. Single-position: open only if flat and we
         did not just close a position on this same bar (mirrors model B's
         busy_until: a fill on the exit bar is skipped)."""
-        if self.pos is not None or just_closed:
+        if len(self.positions) >= self.max_concurrent or just_closed:
             self._emit("skipped", side=ev["side"], line=ev["line"],
-                       reason="in_position" if self.pos is not None else "just_exited")
+                       reason=("at_capacity" if len(self.positions) >= self.max_concurrent
+                               else "just_exited"))
+            return
+        if self._cd_on and self.cooldown_until is not None and bar.dt < self.cooldown_until:
+            self._emit("cooldown", side=ev["side"], line=ev["line"],
+                       until=self.cooldown_until)
             return
         if self.vol_gate_pts > 0 and self.vol24() < self.vol_gate_pts:
             self._emit("gated", side=ev["side"], line=ev["line"],
@@ -243,19 +289,19 @@ class PaperSimEngine:
         self._open(ev, bar)
 
     def _open(self, ev, bar) -> None:
-        self.pos = {"side": ev["side"], "entry": ev["line"], "stop": ev["stop"],
-                    "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
-                    "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
-                    "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
-                    "be_armed": False, "trail_armed": False, "hwm": ev["line"]}
-        self.span = 1   # the fill bar is bar #1 (walk's k == fill_idx)
-        self._emit("open", **{k: self.pos[k] for k in
+        p = {"side": ev["side"], "entry": ev["line"], "stop": ev["stop"],
+             "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
+             "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
+             "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
+             "be_armed": False, "trail_armed": False, "hwm": ev["line"],
+             "span": 1}   # the fill bar is bar #1 (walk's k == fill_idx)
+        self.positions.append(p)
+        self._emit("open", **{k: p[k] for k in
                               ("side", "entry", "stop", "tp", "r",
                                "setup_dt", "breakout_dt", "stop_dt")}, fill_dt=bar.dt)
         # fill-bar check: SL before TP, NO gap/session check (walk's k==fill_idx).
-        p = self.pos
         if self.trail_mode == "adverse":   # ratchet on this bar's high before testing low
-            self._update_trail(bar)
+            self._update_trail(p, bar)
         if p["side"] == "long":
             sl_hit, tp_hit = bar.l <= p["stop"], bar.h >= p["tp"]
         else:
@@ -263,15 +309,14 @@ class PaperSimEngine:
         if p["trail_armed"]:
             tp_hit = False
         if sl_hit:
-            self._close(p["stop"], "flatten" if p["trail_armed"] else "loss",
+            self._close(p, p["stop"], "flatten" if p["trail_armed"] else "loss",
                         "trail" if p["trail_armed"] else "SL", bar.dt)
         elif tp_hit:
-            self._close(p["tp"], "win", "TP", bar.dt)
+            self._close(p, p["tp"], "win", "TP", bar.dt)
         elif self.trail_mode == "lagged":
-            self._update_trail(bar)   # optimistic: ratchet for FUTURE bars only
+            self._update_trail(p, bar)   # optimistic: ratchet for FUTURE bars only
 
-    def _close(self, px, outcome: str, kind: str, exit_dt) -> None:
-        p = self.pos
+    def _close(self, p, px, outcome: str, kind: str, exit_dt) -> None:
         if outcome == "loss":
             rr = -1.0
         elif outcome == "win":
@@ -280,7 +325,7 @@ class PaperSimEngine:
             rr = ((px - p["entry"]) if p["side"] == "long"
                   else (p["entry"] - px)) / p["r"]
         trade = {**p, "exit_px": px, "exit_kind": kind, "outcome": outcome,
-                 "rr": rr, "exit_dt": exit_dt, "bars_held": self.span}
+                 "rr": rr, "exit_dt": exit_dt, "bars_held": p["span"]}
         self.realized_r += rr
         if outcome == "win":
             self.n_win += 1
@@ -289,8 +334,22 @@ class PaperSimEngine:
         else:
             self.n_flat += 1
         self.trades.append(trade)
-        self.pos = None
-        self.span = 0
+        if p in self.positions:
+            self.positions.remove(p)
+        # Loss-rate cooldown bookkeeping: record this closed trade, prune the
+        # window to cooldown_window_h, and (if enough trades) trigger a pause when
+        # the trailing loss rate crosses the threshold. Cleared on trigger so the
+        # pause starts from a fresh window.
+        if self._cd_on:
+            self._cd_window.append((exit_dt, rr < 0))
+            cut = exit_dt - timedelta(hours=self.cooldown_window_h)
+            while self._cd_window and self._cd_window[0][0] < cut:
+                self._cd_window.popleft()
+            if len(self._cd_window) >= self.cooldown_min_trades:
+                lr = sum(1 for _, isl in self._cd_window if isl) / len(self._cd_window)
+                if lr >= self.cooldown_loss_rate:
+                    self.cooldown_until = exit_dt + timedelta(hours=self.cooldown_pause_h)
+                    self._cd_window.clear()
         if self.on_trade:
             self.on_trade(trade)
 
@@ -299,5 +358,6 @@ class PaperSimEngine:
         """Mark an open position to the last seen bar's close, mirroring walk's
         data-end flatten. The live runner does NOT call this (a position carries
         forward); the replay test does, to match the backtest's final trade."""
-        if self.pos is not None and self.last_bar is not None:
-            self._close(self.last_bar.c, "flatten", "data_end", self.last_bar.dt)
+        if self.last_bar is not None:
+            for p in list(self.positions):
+                self._close(p, self.last_bar.c, "flatten", "data_end", self.last_bar.dt)

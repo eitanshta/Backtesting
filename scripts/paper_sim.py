@@ -80,6 +80,13 @@ class PaperSim:
             trail_after_r=cfg["strategy"].get("trail_after_r", 0.0),
             trail_buffer_r=cfg["strategy"].get("trail_buffer_r", 0.0),
             trail_mode=cfg["strategy"].get("trail_mode", "adverse"),
+            cooldown_loss_rate=cfg["strategy"].get("cooldown_loss_rate", 0.0),
+            cooldown_window_h=cfg["strategy"].get("cooldown_window_h", 6.0),
+            cooldown_min_trades=cfg["strategy"].get("cooldown_min_trades", 8),
+            cooldown_pause_h=cfg["strategy"].get("cooldown_pause_h", 6.0),
+            entry_embargo_bars=cfg["strategy"].get("entry_embargo_bars", 0),
+            embargo_mode=cfg["strategy"].get("embargo_mode", "wait"),
+            max_concurrent=cfg["strategy"].get("max_concurrent", 1),
             on_trade=self._on_trade,
             on_event=self._on_event,
         )

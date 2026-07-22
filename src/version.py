@@ -61,6 +61,28 @@ CHANGELOG
          (dataset_unavailable_range, serves up to ~now-8h); the allowed end is parsed
          from the error. Engine + strategy UNCHANGED, anchor +211.0R. First OOS
          forward record is produced under this version.
+  0.5.0  New engine option: loss-rate cooldown (cooldown_loss_rate / _window_h /
+         _min_trades / _pause_h) — pause NEW entries for _pause_h hours when the
+         trailing-_window_h closed-trade loss rate crosses _loss_rate (min
+         _min_trades). Default OFF (loss_rate=0) so behaviour + anchor +211.0R are
+         unchanged; wired into backtest_sim, paper_sim, oos_update (RULE 2). Under
+         evaluation via the train/test both-halves gate — NOT yet in the deployed
+         config.
+  0.6.0  New engine option: retest-delay entry embargo (entry_embargo_bars +
+         embargo_mode) in state_machine — a PENDING touch within k bars of the
+         breakout is an instant slice-through (trending-tape failure mode); mode
+         "wait" holds the pending for a later retest, "cancel" voids it. Default
+         entry_embargo_bars=0 => OFF, anchor +211.0R unchanged; wired into
+         PaperSimEngine + backtest_sim/paper_sim/oos_update (RULE 2; paper_bot.py
+         still to wire on promotion). Under train/test both-halves evaluation.
+  0.7.0  New engine option: max_concurrent (default 1) — generalizes the single
+         self.pos to a list of up to N simultaneous virtual positions; the
+         single-track state machine still emits one PENDING, so N>=2 lets a new
+         setup's touch open a 2nd position instead of being skipped "in_position"
+         (takes MORE of the same setups, no selection). Default 1 reproduces the
+         single-position book byte-for-byte -> anchor +211.0R unchanged. Wired
+         into backtest_sim/paper_sim/oos_update (RULE 2). Under evaluation
+         (matched-$-risk); NOT deployed.
 """
 from __future__ import annotations
 
@@ -70,7 +92,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.4.3"
+STRATEGY_VERSION = "0.7.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
