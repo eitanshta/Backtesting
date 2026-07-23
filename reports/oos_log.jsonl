@@ -1,0 +1,2 @@
+{"run_ts": "2026-06-30T19:55:06", "window_start": "2026-05-31 20:00:00", "window_end": "2026-06-30 04:54:00", "version": "v0.4.3+86e8067", "warmup_bars": 120, "live_bars": 29250, "trades": 981, "net_full_R": -71.929, "net_pct": -35.964, "win_rate": 47.34, "net_dd_R": 72.922}
+{"run_ts": "2026-07-21T15:21:02", "window_start": "2026-06-30 04:55:00", "window_end": "2026-07-21 00:20:00", "version": "v0.4.3+1dc96c3", "warmup_bars": 2035, "live_bars": 20185, "trades": 642, "net_full_R": 32.04, "net_pct": 16.02, "win_rate": 53.52, "net_dd_R": 12.065}
