@@ -107,6 +107,18 @@ CHANGELOG
          Live-execution robustness only — no engine/strategy change, backtest/
          paper_sim/anchor (+211.0R) unaffected, no RULE-2 parity needed (backtest
          has no broker/OCA; its sim fills a breached stop at the stop level).
+  0.8.2  TRUE root-cause fix for the naked-position incident (paper_bot only).
+         _cancel_resting_entry unconditionally cancelled self.bracket_trades —
+         but once in a position those ARE the live TP/SL protection (placed post-
+         fill), so a pending_replaced/reset event WHILE HOLDING a position
+         cancelled the OCA and left the position naked (observed 2026-07-29: a
+         pending_replaced fired inside the short @ 27971, killed its protection,
+         Error 202, then the un-placeable re-attach loop). Now bracket_trades is
+         only cleared when FLAT (position_side is None); while in a position the
+         cancel path touches the resting ENTRY only, never the protection. v0.8.1
+         (flatten on un-placeable re-attach) remains the backstop; this removes
+         the cause. Live-execution only — no engine/strategy change, anchor
+         +211.0R green, backtest/paper_sim unaffected, no RULE-2 parity needed.
 """
 from __future__ import annotations
 
@@ -116,7 +128,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.8.1"
+STRATEGY_VERSION = "0.8.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

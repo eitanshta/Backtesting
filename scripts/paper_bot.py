@@ -352,13 +352,23 @@ class PaperBot:
         if self._has_resting_entry():
             self.ib.cancelOrder(self.entry_trade.order)
             self.log("cancel", f"resting entry cancelled ({reason})")
+        self.entry_trade = None
+        # CRITICAL: only touch bracket_trades when we are FLAT. Once we hold a
+        # position, self.bracket_trades are the LIVE TP/SL protection (placed
+        # after the entry fill), NOT unfilled entry children — cancelling them
+        # here on a pending-replace/reset event leaves the position NAKED. That
+        # was the true root cause of the 2026-07-29 naked-short incident: a
+        # pending_replaced fired while in the short, this loop cancelled the OCA,
+        # and the position ran unprotected. When flat, bracket_trades is normally
+        # empty (protection is post-fill), so clearing it is a harmless no-op.
+        if self.position_side is not None:
+            return
         for t in self.bracket_trades:                    # clear attached children
             try:
                 if t.orderStatus.status in ("Submitted", "PreSubmitted", "PendingSubmit"):
                     self.ib.cancelOrder(t.order)
             except Exception:
                 pass
-        self.entry_trade = None
         self.bracket_trades = []
 
     # --------------------------------------------------------- reconcile
