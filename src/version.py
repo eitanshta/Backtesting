@@ -90,6 +90,11 @@ CHANGELOG
          max_r_vol_mult 2.0). Before this, paper_bot silently traded the old
          extreme-stop baseline — a RULE 2 gap. No engine/strategy logic change;
          backtest/paper_sim/anchor unaffected.
+  0.8.0  paper_bot risk-based position sizing (sizing.mode "risk_pct"): contracts =
+         (account_usd * risk_pct%) / (R_pts * $/pt), capped at max_contracts. Scales
+         $ exposure only — R accounting (WR, R-multiples) unchanged; entry/exit/stop
+         logic untouched (anchor unaffected). Live-bot-only; backtest/paper_sim keep
+         their fixed-fractional perf model. Configured for a pretend $10k @ 2%/trade.
 """
 from __future__ import annotations
 
@@ -99,7 +104,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.7.1"
+STRATEGY_VERSION = "0.8.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

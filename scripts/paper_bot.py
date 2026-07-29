@@ -373,6 +373,21 @@ class PaperBot:
                                                or not self.in_window(b.dt)):
             self._flatten("session_end")
 
+    def _qty_for(self, r_pts: float) -> int:
+        """Contracts to trade. sizing.mode 'risk_pct': risk sizing.risk_pct% of
+        sizing.account_usd per trade => contracts = risk$ / (R_pts * $/pt), floored,
+        capped at sizing.max_contracts (>=1). Any other mode (or no sizing block):
+        the fixed instrument.contracts. R accounting is size-independent; this only
+        scales $ exposure. NOTE: on a real small account this can exceed available
+        margin (MNQ ~$2.2k/contract) — the cap + broker margin are the guardrails."""
+        sz = self.cfg.get("sizing", {})
+        if sz.get("mode") != "risk_pct" or r_pts <= 0:
+            return int(self.cfg["instrument"]["contracts"])
+        risk_usd = sz["account_usd"] * sz["risk_pct"] / 100.0
+        pv = sz.get("point_value", 2.0)
+        qty = int(risk_usd // (r_pts * pv))
+        return max(1, min(qty, int(sz.get("max_contracts", 100))))
+
     def _place_entry(self, st):
         """Place ONLY the entry limit. Protection (TP+SL) is attached AFTER the fill
         in _place_protection — bug #4: a parent+children bracket raced the instant
@@ -381,12 +396,13 @@ class PaperBot:
         _check_protection is the backstop."""
         side = st["side"]
         action = "BUY" if side == "long" else "SELL"
-        qty = self.cfg["instrument"]["contracts"]
+        qty = self._qty_for(st["r"])
         entry = LimitOrder(action, qty, st["line"], tif="GTC",
                            orderRef="mtls-entry", transmit=True)
         self.entry_trade = self.ib.placeOrder(self.contract, entry)
         self.bracket_trades = []
         self.active = dict(st)
+        self.active["qty"] = qty   # freeze size so protection matches the entry
         self.log("order", f"entry placed: {action} {qty} @ {st['line']} "
                  f"(planned stop {st['stop']}, tp {st['tp']}, R {st['r']:.2f})",
                  **{k: st[k] for k in ("side", "line", "stop", "tp", "r")})
@@ -397,7 +413,7 @@ class PaperBot:
         side = self.position_side
         if side is None:
             return
-        qty = self.cfg["instrument"]["contracts"]
+        qty = self.active.get("qty", self.cfg["instrument"]["contracts"])
         rev = "SELL" if side == "long" else "BUY"
         oca = f"mtls-prot-{int(self.entry_fill_px*100)}"
         tp = LimitOrder(rev, qty, self.active["tp"], tif="GTC", orderRef="mtls-tp",

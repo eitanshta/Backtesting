@@ -10,7 +10,14 @@ connection:
 instrument:
   symbol: "MNQ"         # Micro E-mini Nasdaq-100 (front month auto-resolved)
   exchange: "CME"
-  contracts: 1
+  contracts: 1          # fallback size when sizing.mode != "risk_pct"
+
+sizing:
+  mode: "risk_pct"      # "risk_pct" = size to risk_pct% of account per trade; "fixed" = instrument.contracts
+  account_usd: 10000.0  # pretend account for scaling
+  risk_pct: 2.0         # risk 2% of account per trade (at the stop distance)
+  point_value: 2.0      # MNQ = $2/pt
+  max_contracts: 20     # safety cap (see note: real $10k margin-caps ~4 MNQ)
 
 session:
   # Trading window in ET. Wrap-around supported (start > end = overnight).
