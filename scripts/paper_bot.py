@@ -413,6 +413,22 @@ class PaperBot:
         side = self.position_side
         if side is None:
             return
+        # A protective stop is only placeable while it is on the FAR side of the
+        # market: a short's SL is a BUY-STP ABOVE price, a long's SL a SELL-STP
+        # BELOW price. If price has already run through the stop level (gap /
+        # delayed-data through-fill / a window where the OCA was cancelled), the
+        # stop is un-placeable — IBKR cancels a STP that would trigger instantly
+        # (Error 202), so re-attaching just loops and the position stays NAKED.
+        # In that case the trade premise is already void: flatten at market now.
+        stop = self.active.get("stop")
+        mkt = self.prev_close
+        if stop is not None and mkt is not None and (
+                (side == "long" and mkt <= stop) or
+                (side == "short" and mkt >= stop)):
+            self.log("warn", f"stop {stop} already through market {mkt} "
+                     f"— un-placeable STP; flattening instead of re-attaching")
+            self._flatten("stop_through_market")
+            return
         qty = self.active.get("qty", self.cfg["instrument"]["contracts"])
         rev = "SELL" if side == "long" else "BUY"
         oca = f"mtls-prot-{int(self.entry_fill_px*100)}"
@@ -441,6 +457,8 @@ class PaperBot:
             return
         self.log("warn", "NAKED position detected (no working TP/SL) — re-attaching protection")
         self._place_protection()
+        if self.position_side is None:
+            return  # _place_protection flattened (stop already through market)
         self.ib.sleep(1.5)
         if self._working_protection() == 0:
             self.log("warn", "protection re-attach FAILED — flattening for safety")
@@ -535,6 +553,14 @@ class PaperBot:
                 self.log("KILL", f"daily loss limit hit "
                          f"({self.session_realized_r:+.2f}R) — standing down")
                 self._flatten("kill_switch")
+        elif st.status in ("Cancelled", "ApiCancelled", "Inactive") \
+                and ref in ("mtls-tp", "mtls-sl") and self.position_side is not None:
+            # A protective leg died while we still hold the position. Usually this
+            # is the OCA survivor being cancelled as its partner fills (benign, the
+            # fill event resets us flat); but if BOTH legs die we are naked, so
+            # surface it — the next bar's _check_protection watchdog re-evaluates.
+            self.log("warn", f"protective {ref} {st.status} while in "
+                     f"{self.position_side} position (orderId {trade.order.orderId})")
 
     def _record_trade(self, exit_px, kind, realized):
         with self.trades_path.open("a", newline="") as f:

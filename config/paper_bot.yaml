@@ -15,9 +15,10 @@ instrument:
 sizing:
   mode: "risk_pct"      # "risk_pct" = size to risk_pct% of account per trade; "fixed" = instrument.contracts
   account_usd: 10000.0  # pretend account for scaling
-  risk_pct: 2.0         # risk 2% of account per trade (at the stop distance)
+  risk_pct: 0.5         # VALIDATED backtest sizing: 0.5% of account/trade (was 2.0)
   point_value: 2.0      # MNQ = $2/pt
-  max_contracts: 20     # safety cap (see note: real $10k margin-caps ~4 MNQ)
+  max_contracts: 5      # capped to TWS precautionary Size Limit (=5); real 2% wants more
+                        # but TWS preset rejects >5. Effective risk ~0.9-1.5% (R-dependent).
 
 session:
   # Trading window in ET. Wrap-around supported (start > end = overnight).

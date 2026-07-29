@@ -95,6 +95,18 @@ CHANGELOG
          $ exposure only — R accounting (WR, R-multiples) unchanged; entry/exit/stop
          logic untouched (anchor unaffected). Live-bot-only; backtest/paper_sim keep
          their fixed-fractional perf model. Configured for a pretend $10k @ 2%/trade.
+  0.8.1  Live-bot safety fix (paper_bot only): an un-placeable protective stop no
+         longer strands a NAKED position. When a re-attach would place a STP whose
+         price is already through the market (short SL <= price / long SL >= price),
+         IBKR cancels it instantly (Error 202) and the watchdog looped forever with
+         the position unprotected — observed live 2026-07-29 (short 2 MNQ @ 27971
+         ran naked to 28060 after its OCA was cancelled). _place_protection now
+         detects stop-through-market (vs prev_close) and FLATTENS at market instead
+         of re-attaching a doomed stop; _check_protection short-circuits when that
+         flatten fires; and cancelled/inactive protective legs are now logged.
+         Live-execution robustness only — no engine/strategy change, backtest/
+         paper_sim/anchor (+211.0R) unaffected, no RULE-2 parity needed (backtest
+         has no broker/OCA; its sim fills a breached stop at the stop level).
 """
 from __future__ import annotations
 
@@ -104,7 +116,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.8.0"
+STRATEGY_VERSION = "0.8.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
