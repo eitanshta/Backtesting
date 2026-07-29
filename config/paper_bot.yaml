@@ -24,8 +24,14 @@ session:
 strategy:
   tick: 0.25
   min_successive_sweeps: 1
+  # v2: aligned to the VALIDATED deployed config (config/paper_sim_nq.yaml) so the
+  # real-order bot trades the same strategy as backtest/paper_sim (RULE 2).
+  stop_mode: "wick"       # PROMOTED 2026-06-25 (B2): stop at setup candle's far wick + k tick
+  wick_stop_ticks: 1
   min_r_pts: 8.0          # validated R floor
   vol_gate_pts: 7.75      # vol24 (mean 1m TR, ~24h) must be >= this; 0 disables
+  same_side_replace: true # OOS: better in both halves
+  max_r_vol_mult: 2.0     # OOS: neutral net-R, lower drawdown
 
 risk:
   max_daily_loss_r: 3.0   # realized-R kill switch per session

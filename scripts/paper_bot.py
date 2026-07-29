@@ -62,6 +62,9 @@ class PaperBot:
             min_r_pts=cfg["strategy"]["min_r_pts"],
             max_r_pts=cfg["strategy"].get("max_r_pts", 0.0),
             max_r_vol_mult=cfg["strategy"].get("max_r_vol_mult", 0.0),
+            stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
+            wick_stop_ticks=cfg["strategy"].get("wick_stop_ticks", 1),
+            same_side_replace=cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
@@ -155,6 +158,9 @@ class PaperBot:
             min_r_pts=self.cfg["strategy"]["min_r_pts"],
             max_r_pts=self.cfg["strategy"].get("max_r_pts", 0.0),
             max_r_vol_mult=self.cfg["strategy"].get("max_r_vol_mult", 0.0),
+            stop_mode=self.cfg["strategy"].get("stop_mode", "extreme"),
+            wick_stop_ticks=self.cfg["strategy"].get("wick_stop_ticks", 1),
+            same_side_replace=self.cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24)
         self.tr_window.clear()
         self.prev_close = None

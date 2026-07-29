@@ -83,6 +83,13 @@ CHANGELOG
          single-position book byte-for-byte -> anchor +211.0R unchanged. Wired
          into backtest_sim/paper_sim/oos_update (RULE 2). Under evaluation
          (matched-$-risk); NOT deployed.
+  0.7.1  Live-bot alignment (RULE 2): scripts/paper_bot.py (the real-order IBKR bot)
+         now reads stop_mode / wick_stop_ticks / same_side_replace from config and
+         passes them to BOTH SweepStateMachine constructions; config/paper_bot.yaml
+         updated to the deployed v0.4.3 params (wick stop, same_side_replace,
+         max_r_vol_mult 2.0). Before this, paper_bot silently traded the old
+         extreme-stop baseline — a RULE 2 gap. No engine/strategy logic change;
+         backtest/paper_sim/anchor unaffected.
 """
 from __future__ import annotations
 
@@ -92,7 +99,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.7.0"
+STRATEGY_VERSION = "0.7.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
