@@ -80,6 +80,7 @@ class PaperBot:
         self.session_realized_r = 0.0
         self.session_trades = 0
         self.killed = False
+        self._flattening = False   # True while a flatten is in-flight (suppresses watchdog re-entry)
         self._start_dt = datetime.now(ET)
         # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
         self.notifier = TelegramNotifier.from_config(cfg)
@@ -548,6 +549,10 @@ class PaperBot:
         if that still fails, flatten immediately. A naked position must never persist."""
         if self.position_side is None or self.killed:
             return
+        if self._flattening:
+            return  # a flatten is already in-flight (e.g. broken-bracket); its
+                    # transient "position with no protection" is NOT naked — do
+                    # not race it with a re-attach (2026-07-30 broken-bracket bug).
         if self._broker_position() == 0:
             return  # exit handler will reconcile; nothing to protect
         if self._working_protection() > 0:
@@ -557,6 +562,13 @@ class PaperBot:
         if self.position_side is None:
             return  # _place_protection flattened (stop already through market)
         self.ib.sleep(1.5)
+        if self._broker_position() == 0:
+            # position closed during the re-attach (re-attached SL filled, or a
+            # concurrent flatten completed) — nothing to protect; reconcile flat.
+            self.position_side = None
+            self.entry_trade = None
+            self.bracket_trades = []
+            return
         if self._working_protection() == 0:
             self.log("warn", "protection re-attach FAILED — flattening for safety")
             self._flatten("naked_position")
@@ -596,10 +608,18 @@ class PaperBot:
         return False
 
     def _flatten(self, why: str):
-        self._market_flatten(why)
-        self.position_side = None
-        self.entry_trade = None
-        self.bracket_trades = []
+        # _flattening suppresses the naked-position watchdog while _market_flatten
+        # pumps the event loop (its ib.sleep lets _check_protection run re-entrantly).
+        # Without this, a broken-bracket flatten and the watchdog raced, producing a
+        # spurious "NAKED -> re-attach -> re-attach FAILED" cascade (2026-07-30).
+        self._flattening = True
+        try:
+            self._market_flatten(why)
+        finally:
+            self.position_side = None
+            self.entry_trade = None
+            self.bracket_trades = []
+            self._flattening = False
 
     # -------------------------------------------------------- order events
     def _on_order_status(self, trade):

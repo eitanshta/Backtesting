@@ -146,6 +146,19 @@ CHANGELOG
          config logging.telegram.enabled gates it (now true). Live-execution
          observability only — no engine/strategy change, anchor +211.0R green,
          backtest/paper_sim unaffected.
+  0.9.1  Fix broken-bracket vs naked-watchdog race (paper_bot only). On 2026-07-30
+         (a 99pt/min bar) a BUY limit through-filled BELOW its own stop; the correct
+         broken-bracket flatten kicked in, but _market_flatten's ib.sleep pumps the
+         event loop, so _check_protection ran RE-ENTRANTLY mid-flatten, saw a
+         position with no protection, fired a spurious "NAKED -> re-attaching" alert
+         and re-attached a bracket that instantly stopped out -> "re-attach FAILED"
+         safety flatten. End state was flat/safe but the alerts were contradictory
+         (order filled + NAKED + closing at once). Fix: a self._flattening guard set
+         around _flatten so the watchdog stands down while a flatten is in-flight;
+         and _check_protection re-checks broker position after the re-attach wait so
+         it reconciles to flat instead of a scary safety-flatten when the position
+         already closed. Live-execution only — no engine/strategy change, anchor
+         +211.0R green, backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -155,7 +168,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.0"
+STRATEGY_VERSION = "0.9.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
