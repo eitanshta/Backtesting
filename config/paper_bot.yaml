@@ -55,6 +55,9 @@ logging:
     enabled: true
     timeout_sec: 4.0
     min_interval_sec: 1.1        # throttle: >= this many seconds between sends
+    dedup_sec: 300.0             # collapse repeated warn/error alerts: re-alert an
+                                 # identical (digit-normalized) issue at most once per
+                                 # this window (kills reconnect/naked-loop spam)
     # Which event kinds notify (non-critical). Safety-critical events
     # (KILL / flatten / NAKED / STOP NOT HONORED / FLATTEN FAILED) always
     # notify and bypass this list + the throttle. run=session start/stop,

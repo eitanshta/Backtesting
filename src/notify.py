@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 from collections import deque
@@ -84,6 +85,7 @@ class TelegramNotifier:
         maxsize: int = 100,
         async_send: bool = True,
         start_worker: bool = True,
+        dedup_sec: float = 300.0,
     ) -> None:
         self._token = token or None
         self._chat_id = str(chat_id) if chat_id not in (None, "") else None
@@ -95,6 +97,8 @@ class TelegramNotifier:
         self._notify_kinds = set(notify_kinds or ())
         self._maxsize = int(maxsize)
         self._async = bool(async_send)
+        self._dedup_window = float(dedup_sec)
+        self._dedup: dict[str, float] = {}   # normalized warn/error sig -> last monotonic
 
         # Background-queue machinery (only used in async mode).
         self._queue: deque[tuple[bool, str]] = deque()
@@ -132,6 +136,18 @@ class TelegramNotifier:
             # configured notify_kinds set.
             if not critical and kind not in self._notify_kinds:
                 return False
+            # Collapse repeated noisy warn/error alerts (reconnect loops, naked
+            # re-detects, KeyError spam) so we never flood the chat. The signature
+            # normalizes digits so "attempt 1/2/3" and per-second repeats collapse;
+            # a persistent condition re-alerts at most once per dedup window. Trade
+            # kinds (order/FILL/EXIT/run/KILL/flatten) are NEVER deduped — each is
+            # distinct and must always send.
+            if kind in ("warn", "error") and self._dedup_window > 0:
+                sig = re.sub(r"\d+", "#", msg or "")[:160]
+                nowm = time.monotonic()
+                if nowm - self._dedup.get(sig, float("-inf")) < self._dedup_window:
+                    return False
+                self._dedup[sig] = nowm
             text = self._format(kind, msg, critical)
             return self._dispatch(text, critical=critical)
         except Exception:
@@ -316,6 +332,7 @@ class TelegramNotifier:
                 timeout=c["timeout"],
                 min_interval=c["min_interval"],
                 notify_kinds=c["notify_kinds"],
+                dedup_sec=c["dedup_sec"],
             )
         except Exception:
             return cls(enabled=False)
@@ -389,6 +406,7 @@ def load_telegram_config(cfg: dict | None = None) -> dict:
         "timeout": float(tg.get("timeout_sec", 4.0)),
         "min_interval": float(tg.get("min_interval_sec", 1.1)),
         "notify_kinds": tuple(tg.get("notify_kinds") or DEFAULT_NOTIFY_KINDS),
+        "dedup_sec": float(tg.get("dedup_sec", 300.0)),
     }
 
 

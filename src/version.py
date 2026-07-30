@@ -159,6 +159,20 @@ CHANGELOG
          it reconciles to flat instead of a scary safety-flatten when the position
          already closed. Live-execution only — no engine/strategy change, anchor
          +211.0R green, backtest/paper_sim unaffected.
+  0.9.2  Fix reconnect-to-NAKED crash loop + Telegram repeat-spam (2026-07-30: a
+         ~21min TWS outage left a long whose OCA didn't survive; on reconnect
+         _resync rebuilt self.active WITHOUT tp/stop, so _place_protection did
+         self.active["tp"] -> KeyError('tp') every ~1s — an infinite NAKED->error
+         loop that never protected/closed the position and flooded Telegram).
+         Fixes (paper_bot): (a) _resync flattens a position that reconnected with
+         no surviving protection (levels are unrecoverable; holding/guessing is
+         unsafe); (b) _place_protection flattens instead of KeyError when active
+         has no tp/stop. (notify) dedup: repeated warn/error alerts collapse by
+         digit-normalized signature, re-alerting at most once per
+         logging.telegram.dedup_sec (default 300s) — reconnect/naked-loop spam is
+         silenced while distinct trade events always send. Live-execution only —
+         no engine/strategy change, anchor +211.0R green, backtest/paper_sim
+         unaffected.
 """
 from __future__ import annotations
 
@@ -168,7 +182,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.1"
+STRATEGY_VERSION = "0.9.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

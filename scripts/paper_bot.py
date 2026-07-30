@@ -272,6 +272,15 @@ class PaperBot:
         self.log("startup", f"resynced: position={self.position_side or 'flat'}, "
                  f"resting_entry={'yes' if self.entry_trade else 'no'}, "
                  f"bracket_legs={len(self.bracket_trades)}")
+        # If we reconnect holding a position whose OCA did NOT survive the outage,
+        # its TP/SL levels are gone and self.active has no tp/stop — we cannot
+        # rebuild valid protection. Holding it (or letting the watchdog re-attach
+        # from missing levels, which KeyError'd in a tight loop on 2026-07-30) is
+        # unsafe. Flatten once, here, decisively.
+        if self.position_side is not None and not self.bracket_trades:
+            self.log("warn", "resynced to a NAKED position (protection did not "
+                     "survive the outage) — flattening for safety")
+            self._flatten("resync_naked")
 
     def _update_vol(self, b: Bar):
         if self.prev_close is not None:
@@ -504,6 +513,15 @@ class PaperBot:
         closing orders. Both transmit immediately; OCA cancels the survivor."""
         side = self.position_side
         if side is None:
+            return
+        # No bracket levels (e.g. a position resynced after an outage whose OCA
+        # was lost) — self.active has no tp/stop. We can't reconstruct the intended
+        # protection; guessing is unsafe and indexing self.active["tp"] would raise
+        # (the 2026-07-30 KeyError('tp') tight loop). Flatten decisively instead.
+        if "tp" not in self.active or "stop" not in self.active:
+            self.log("warn", "no TP/SL levels for the current position — cannot "
+                     "reconstruct protection; flattening for safety")
+            self._flatten("no_bracket_levels")
             return
         # A protective stop is only placeable while it is on the FAR side of the
         # market: a short's SL is a BUY-STP ABOVE price, a long's SL a SELL-STP
