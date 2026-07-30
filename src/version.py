@@ -119,6 +119,20 @@ CHANGELOG
          (flatten on un-placeable re-attach) remains the backstop; this removes
          the cause. Live-execution only — no engine/strategy change, anchor
          +211.0R green, backtest/paper_sim unaffected, no RULE-2 parity needed.
+  0.8.3  Bot-side STOP ENFORCEMENT backstop (paper_bot only). IBKR's stop is held+
+         triggered on IBKR's servers, but the trigger engine needs live data: on
+         2026-07-30 a TWS<->IBKR data-farm blip (Error 1100/1102) starved it exactly
+         as price crossed the SL, so a valid, still-working SL (PreSubmitted) never
+         fired and a short ran ~60pt (-2.9R vs -1R planned) past its stop before a
+         manual flatten. New _enforce_stop (called each bar from _reconcile): if a
+         COMPLETED bar CLOSES beyond our stop yet the broker still shows the position
+         open, the broker stop did not honor -> force-flatten at market; if the
+         broker shows flat, the stop/TP filled and we only missed the event ->
+         reconcile to flat. Close-based (not wick) to avoid false-flattening a
+         pierce-and-recover and the in-flight-fill race. Complements v0.8.1
+         (protection never placed) and v0.8.2 (protection cancelled in position);
+         this covers protection present-but-not-triggered. Live-execution only — no
+         engine/strategy change, anchor +211.0R green, backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -128,7 +142,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.8.2"
+STRATEGY_VERSION = "0.8.3"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

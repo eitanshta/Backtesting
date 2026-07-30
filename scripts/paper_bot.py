@@ -374,14 +374,50 @@ class PaperBot:
     # --------------------------------------------------------- reconcile
     def _reconcile(self, b: Bar):
         """Per-bar SAFETY GUARDS only (placement/cancellation are event-driven):
+          - enforce our stop even if the BROKER stop failed to trigger
           - cancel a resting entry that has drifted out of the trading window
           - flatten an open position at the session boundary"""
+        self._enforce_stop(b)
         if self._has_resting_entry() and (self.killed or not self.in_window(b.dt)
                                           or self.near_window_end(b.dt)):
             self._cancel_resting_entry("out_of_window")
         if self.position_side is not None and (self.near_window_end(b.dt)
                                                or not self.in_window(b.dt)):
             self._flatten("session_end")
+
+    def _enforce_stop(self, b: Bar):
+        """Backstop for a broker stop that fails to TRIGGER (distinct from v0.8.1/8.2,
+        which handle protection that was never placed / got cancelled). IBKR's stop is
+        held+triggered on IBKR's servers, but the trigger engine needs live market
+        data: on 2026-07-30 a TWS<->IBKR data-farm blip (Error 1100/1102) starved it
+        exactly as price crossed the stop, so a valid, still-working SL (PreSubmitted)
+        never fired and a short ran ~60pt past its stop. We are the guarantor: if a
+        COMPLETED bar CLOSES beyond our stop (a sustained breach, not a wick) yet we
+        still hold the position at the broker, the broker stop did not honor — force-
+        flatten. If the broker shows flat, the stop/TP DID fill and we only missed the
+        event, so reconcile to flat. Close-based (not wick) avoids false-flattening a
+        pierce-and-recover and the in-flight-fill race (the fill had the whole bar)."""
+        if self.position_side is None or self.killed:
+            return
+        stop = self.active.get("stop")
+        if stop is None:
+            return
+        closed_through = ((self.position_side == "long" and b.c <= stop) or
+                          (self.position_side == "short" and b.c >= stop))
+        if not closed_through:
+            return
+        pos = self._broker_position()   # fresh broker truth
+        if pos == 0:
+            self.log("warn", "position flat at broker (stop/tp filled) but no exit "
+                     "event seen — reconciling to flat")
+            self.position_side = None
+            self.entry_trade = None
+            self.bracket_trades = []
+            return
+        self.log("warn", f"STOP NOT HONORED: bar {b.dt:%H:%M} closed {b.c} beyond "
+                 f"stop {stop} (H={b.h} L={b.l}) but still {self.position_side} "
+                 f"{pos} at broker — force-flattening (broker stop did not fire)")
+        self._flatten("stop_not_honored")
 
     def _qty_for(self, r_pts: float) -> int:
         """Contracts to trade. sizing.mode 'risk_pct': risk sizing.risk_pct% of
