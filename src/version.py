@@ -133,6 +133,19 @@ CHANGELOG
          (protection never placed) and v0.8.2 (protection cancelled in position);
          this covers protection present-but-not-triggered. Live-execution only — no
          engine/strategy change, anchor +211.0R green, backtest/paper_sim unaffected.
+  0.9.0  Live Telegram notifications wired into paper_bot (src/notify.py, added
+         earlier standalone). paper_bot.log now mirrors routed events to Telegram;
+         messages enriched with the data the trader asked for: session start
+         ("STARTING TRADES"), ORDER PLACED (candle ts / stop / qty / $ notional),
+         ORDER FILLED (+ fill price), TP+SL PLACED, POSITION CLOSED (R + $ PnL),
+         BOT DONE, and real IBKR errors + code exceptions (benign 21xx/202 codes
+         filtered). Every trade message carries a TradingView deep link
+         (CME_MINI:<sym>1!) to eyeball the setup. At shutdown the bot generates the
+         day's session_report and attaches it (zipped) to Telegram. Notifier is
+         non-raising + throttled on a background thread (never blocks trading);
+         config logging.telegram.enabled gates it (now true). Live-execution
+         observability only — no engine/strategy change, anchor +211.0R green,
+         backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -142,7 +155,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.8.3"
+STRATEGY_VERSION = "0.9.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

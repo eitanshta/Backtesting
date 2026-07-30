@@ -48,15 +48,15 @@ risk:
 logging:
   dir: "runs/paper"
   telegram:
-    # Live phone notifications via a Telegram bot. Default OFF -> zero behaviour
-    # change. token/chat_id are NOT here — they come from env vars
-    # (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID) or config/telegram.local.yaml.
-    # NOTE: the bot is NOT wired to this yet; src/notify.py + its CLI are the
-    # testable pipe. Verify with:  ./.venv/bin/python -m src.notify --test
-    enabled: false
+    # Live phone notifications via a Telegram bot. token/chat_id are NOT here —
+    # they come from env vars (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID) or the
+    # git-ignored config/telegram.local.yaml. Verify the pipe with:
+    #   ./.venv/bin/python -m src.notify --test
+    enabled: true
     timeout_sec: 4.0
     min_interval_sec: 1.1        # throttle: >= this many seconds between sends
     # Which event kinds notify (non-critical). Safety-critical events
     # (KILL / flatten / NAKED / STOP NOT HONORED / FLATTEN FAILED) always
-    # notify and bypass this list + the throttle.
-    notify_kinds: [order, FILL, EXIT, warn, flatten, KILL, run]
+    # notify and bypass this list + the throttle. run=session start/stop,
+    # order=placed/protection, FILL=filled, EXIT=closed+PnL, warn/error=issues.
+    notify_kinds: [order, FILL, EXIT, warn, error, flatten, KILL, run]

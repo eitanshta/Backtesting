@@ -31,6 +31,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.state_machine import SweepStateMachine
+from src.notify import TelegramNotifier
 
 from ib_async import IB, ContFuture, LimitOrder, MarketOrder, Order, util
 
@@ -79,9 +80,14 @@ class PaperBot:
         self.session_realized_r = 0.0
         self.session_trades = 0
         self.killed = False
+        self._start_dt = datetime.now(ET)
+        # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
+        self.notifier = TelegramNotifier.from_config(cfg)
+        self._pv = float(cfg.get("sizing", {}).get("point_value", 2.0))
+        self._sym = str(cfg.get("instrument", {}).get("symbol", "MNQ"))
         logdir = Path(cfg["logging"]["dir"])
         logdir.mkdir(parents=True, exist_ok=True)
-        self.events_path = logdir / f"events-{datetime.now(ET):%Y%m%d}.jsonl"
+        self.events_path = logdir / f"events-{self._start_dt:%Y%m%d}.jsonl"
         self.trades_path = logdir / "trades.csv"
         if not self.trades_path.exists():
             with self.trades_path.open("w", newline="") as f:
@@ -101,6 +107,9 @@ class PaperBot:
             with self.events_path.open("a") as f:
                 f.write(json.dumps({"ts": now.isoformat(), "kind": kind,
                                     "msg": msg, **data}, default=str) + "\n")
+            n = getattr(self, "notifier", None)
+            if n is not None:
+                n.send_event(kind, msg, **data)   # routed + throttled; never raises
         except Exception as e:
             try:
                 print(f"[log-error] {kind}: {e}", flush=True)
@@ -179,6 +188,7 @@ class PaperBot:
     def start(self):
         self._connect()
         self.ib.orderStatusEvent += self._on_order_status   # attach ONCE (persists across reconnect)
+        self.ib.errorEvent += self._on_ib_error             # surface real IBKR errors to log+Telegram
         # clean slate: cancel our contract's open orders + verified-flatten any stray
         leftovers = [t for t in self.ib.openTrades() if t.contract.conId == self.contract.conId]
         for t in leftovers:
@@ -434,6 +444,35 @@ class PaperBot:
         qty = int(risk_usd // (r_pts * pv))
         return max(1, min(qty, int(sz.get("max_contracts", 100))))
 
+    def _tv_link(self) -> str:
+        """TradingView chart URL for the traded instrument (continuous front month),
+        so a notification can be tapped to eyeball the setup/data ourselves."""
+        return (f"https://www.tradingview.com/chart/?symbol="
+                f"CME_MINI:{self._sym.upper()}1!")
+
+    def _notional(self, price, qty) -> float:
+        """$ notional exposure = price * contracts * point-value."""
+        try:
+            return abs(float(price) * int(qty) * self._pv)
+        except Exception:
+            return 0.0
+
+    # IBKR info/status codes that are benign noise (data-farm up/down, generic
+    # info) plus the routine 202 order-cancel — never phone-notify on these.
+    _BENIGN_IB_CODES = {2104, 2106, 2158, 2107, 2103, 2119, 2100, 2108, 2109,
+                        2110, 2137, 2168, 2169, 2000, 202}
+
+    def _on_ib_error(self, reqId, errorCode, errorString, *rest):
+        """Surface REAL IBKR errors (order rejections, connectivity) to the log +
+        Telegram; skip benign data-farm/info codes and routine 202 cancels."""
+        try:
+            if errorCode in self._BENIGN_IB_CODES:
+                return
+            kind = "warn" if errorCode in (1100, 1102) else "error"
+            self.log(kind, f"IBKR {errorCode}: {errorString}")
+        except Exception:
+            pass
+
     def _place_entry(self, st):
         """Place ONLY the entry limit. Protection (TP+SL) is attached AFTER the fill
         in _place_protection — bug #4: a parent+children bracket raced the instant
@@ -449,9 +488,15 @@ class PaperBot:
         self.bracket_trades = []
         self.active = dict(st)
         self.active["qty"] = qty   # freeze size so protection matches the entry
-        self.log("order", f"entry placed: {action} {qty} @ {st['line']} "
-                 f"(planned stop {st['stop']}, tp {st['tp']}, R {st['r']:.2f})",
-                 **{k: st[k] for k in ("side", "line", "stop", "tp", "r")})
+        candle = f"{self.last_bar_dt:%Y-%m-%d %H:%M}" if self.last_bar_dt else "?"
+        notional = self._notional(st["line"], qty)
+        self.log("order",
+                 f"ORDER PLACED: {action} {qty} {self._sym} @ {st['line']}\n"
+                 f"candle {candle} ET · stop {st['stop']} · tp {st['tp']} · "
+                 f"R {st['r']:.2f}pt · notional ${notional:,.0f}\n"
+                 f"📈 {self._tv_link()}",
+                 **{k: st[k] for k in ("side", "line", "stop", "tp", "r")},
+                 qty=qty, candle=candle, notional=round(notional, 2))
 
     def _place_protection(self):
         """After an entry fill, attach the TP (limit) + SL (stop) as an OCA pair of
@@ -485,7 +530,13 @@ class PaperBot:
                    transmit=True, ocaGroup=oca, ocaType=1)
         self.bracket_trades = [self.ib.placeOrder(self.contract, tp),
                                self.ib.placeOrder(self.contract, sl)]
-        self.log("order", f"protection placed: TP {self.active['tp']} / SL {self.active['stop']} (OCA)")
+        entry_px = self.entry_fill_px or self.active.get("line")
+        self.log("order",
+                 f"TP + SL PLACED (OCA): TP {self.active['tp']} / SL {self.active['stop']}\n"
+                 f"on {side} {qty} {self._sym} @ {entry_px}\n"
+                 f"📈 {self._tv_link()}",
+                 tp=self.active["tp"], stop=self.active["stop"], qty=qty,
+                 side=side, entry=entry_px)
 
     def _working_protection(self) -> int:
         return sum(1 for t in self.bracket_trades
@@ -560,8 +611,17 @@ class PaperBot:
             self.position_side = self.active.get("side")
             self.entry_fill_px = st.avgFillPrice
             self.session_trades += 1
-            self.log("FILL", f"entry filled @ {st.avgFillPrice} ({self.position_side})",
-                     fill_px=st.avgFillPrice, side=self.position_side)
+            _qtyf = self.active.get("qty")
+            _candle = f"{self.last_bar_dt:%Y-%m-%d %H:%M}" if self.last_bar_dt else "?"
+            _notional = self._notional(st.avgFillPrice, _qtyf or 1)
+            self.log("FILL",
+                     f"ORDER FILLED: {self.position_side} {_qtyf} {self._sym} "
+                     f"@ {st.avgFillPrice}\n"
+                     f"candle {_candle} ET · stop {self.active.get('stop')} · "
+                     f"tp {self.active.get('tp')} · notional ${_notional:,.0f}\n"
+                     f"📈 {self._tv_link()}",
+                     fill_px=st.avgFillPrice, side=self.position_side,
+                     qty=_qtyf, candle=_candle, notional=round(_notional, 2))
             stop = self.active.get("stop")
             broken = stop is not None and (
                 (self.position_side == "long" and st.avgFillPrice <= stop) or
@@ -591,9 +651,15 @@ class PaperBot:
             self.position_side = None
             self.entry_trade = None
             self.bracket_trades = []
-            self.log("EXIT", f"{kind} filled @ {st.avgFillPrice} "
-                     f"realized {realized:+.2f}R (session {self.session_realized_r:+.2f}R)",
-                     exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized)
+            _qtye = self.active.get("qty") or 1
+            _dollar = realized * r * _qtye * self._pv
+            self.log("EXIT",
+                     f"POSITION CLOSED via {kind} @ {st.avgFillPrice}\n"
+                     f"PnL {realized:+.2f}R · ${_dollar:+,.0f}  "
+                     f"({_qtye} {self._sym}) · session {self.session_realized_r:+.2f}R\n"
+                     f"📈 {self._tv_link()}",
+                     exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized,
+                     pnl_usd=round(_dollar, 2), qty=_qtye)
             if self.session_realized_r <= -self.cfg["risk"]["max_daily_loss_r"]:
                 self.killed = True
                 self.log("KILL", f"daily loss limit hit "
@@ -619,10 +685,11 @@ class PaperBot:
     # ------------------------------------------------------------- main
     def run(self, max_minutes: float | None):
         self.start()
-        self.log("run", f"live loop started "
-                 f"(window {self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET, "
-                 f"mode={self.cfg['session']['mode']}, "
-                 f"max_minutes={max_minutes or 'unlimited'})")
+        self.log("run", f"STARTING TRADES — live loop up ({self._sym})\n"
+                 f"window {self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET"
+                 f" · mode {self.cfg['session']['mode']}"
+                 f" · max {max_minutes or 'unlimited'} min\n"
+                 f"📈 {self._tv_link()}")
         t0 = datetime.now(ET)
         last_poll = datetime.min.replace(tzinfo=ET)
         poll_every = timedelta(seconds=20)
@@ -663,6 +730,57 @@ class PaperBot:
                 self.ib.disconnect()
             except Exception:
                 pass
+            self._finish_session()
+
+    def _finish_session(self):
+        """End-of-session: send a 'bot done' summary and attach the day's report
+        (setups.csv + positions.pdf + summary.txt, zipped) to Telegram. Fully
+        best-effort — never raises out of shutdown."""
+        summary = (f"{self.session_trades} entries · "
+                   f"realized {self.session_realized_r:+.2f}R")
+        try:
+            self.log("run", f"BOT DONE — session over. {summary}")
+        except Exception:
+            pass
+        n = getattr(self, "notifier", None)
+        if n is None or not getattr(n, "enabled", False):
+            return
+        try:
+            zip_path = self._build_report_zip()
+            if zip_path:
+                n.send_document(zip_path, caption=f"📄 Session report — {summary}")
+            else:
+                n.send(f"📄 (session report unavailable) — {summary}")
+        except Exception:
+            pass
+        try:
+            n.close()   # drain the queued notifications before we exit
+        except Exception:
+            pass
+
+    def _build_report_zip(self):
+        """Generate today's session report via scripts/session_report.py and zip
+        the date folder. Returns the zip path, or None on any failure."""
+        import subprocess
+        import zipfile
+        try:
+            root = Path(__file__).resolve().parent.parent
+            day = self._start_dt.strftime("%Y%m%d")
+            subprocess.run(
+                [sys.executable, str(root / "scripts" / "session_report.py"),
+                 "--date", day],
+                cwd=str(root), timeout=180, capture_output=True)
+            date_dir = root / "reports" / "paper" / self._start_dt.strftime("%Y-%m-%d")
+            if not date_dir.is_dir():
+                return None
+            zip_path = date_dir.parent / f"session_report_{date_dir.name}.zip"
+            with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+                for f in sorted(date_dir.iterdir()):
+                    if f.is_file():
+                        z.write(f, f.name)
+            return str(zip_path)
+        except Exception:
+            return None
 
 
 def main():

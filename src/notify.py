@@ -59,6 +59,7 @@ _KIND_EMOJI = {
     "EXIT": "\U0001F3AF",   # direct hit / target
     "order": "\U0001F4DD",  # memo
     "warn": "⚠️",  # warning sign
+    "error": "❗",      # heavy exclamation
     "KILL": "\U0001F6D1",   # stop sign
     "flatten": "\U0001F53B",  # down triangle
     "run": "▶️",  # play button
@@ -160,7 +161,7 @@ class TelegramNotifier:
     def _format(self, kind: str, msg: str, critical: bool) -> str:
         et = datetime.now(_ET).strftime("%H:%M:%S")
         prefix = _CRITICAL_EMOJI if critical else _KIND_EMOJI.get(kind, "•")
-        return f"{prefix} {kind} | {msg} | {et} ET"
+        return f"{prefix} {kind} | {msg}\n🕐 {et} ET"
 
     # ---------------------------------------------------------------- dispatch
     def _dispatch(self, text: str, critical: bool) -> bool:
@@ -257,6 +258,48 @@ class TelegramNotifier:
                                   or c.get("first_name")),
                     }
         return list(seen.values())
+
+    def send_document(self, path, caption: str | None = None) -> bool:
+        """Upload a file (e.g. the end-of-session report) via sendDocument.
+        Synchronous + non-raising. Returns True on success. Used for the one-off
+        session report at shutdown, so a larger timeout is fine."""
+        if not (self._token and self._chat_id):
+            return False
+        try:
+            p = Path(path)
+            if not p.exists():
+                return False
+            blob = p.read_bytes()
+            boundary = "----mtlsNotifyBoundary7MA4YWxkTrZu0gW"
+            parts: list[bytes] = []
+
+            def _field(name: str, value: str) -> None:
+                parts.append(f"--{boundary}\r\n".encode())
+                parts.append(
+                    f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode())
+                parts.append(f"{value}\r\n".encode())
+
+            _field("chat_id", str(self._chat_id))
+            if caption:
+                _field("caption", caption[:1000])
+            parts.append(f"--{boundary}\r\n".encode())
+            parts.append(
+                ('Content-Disposition: form-data; name="document"; '
+                 f'filename="{p.name}"\r\n').encode())
+            parts.append(b"Content-Type: application/octet-stream\r\n\r\n")
+            parts.append(blob)
+            parts.append(b"\r\n")
+            parts.append(f"--{boundary}--\r\n".encode())
+            body = b"".join(parts)
+            url = f"https://api.telegram.org/bot{self._token}/sendDocument"
+            req = Request(
+                url, data=body, method="POST",
+                headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+            with urlopen(req, timeout=max(self.timeout, 30.0)) as resp:
+                obj = json.loads(resp.read().decode("utf-8", "replace"))
+            return bool(obj.get("ok"))
+        except Exception:
+            return False
 
     # ---------------------------------------------------------------- builders
     @classmethod
