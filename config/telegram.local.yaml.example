@@ -1,0 +1,16 @@
+# Telegram notifier secrets — TEMPLATE.
+#
+# Copy this file to  config/telegram.local.yaml  (which is git-ignored) and fill
+# in your real values, OR set the two env vars instead:
+#     export TELEGRAM_BOT_TOKEN="123456789:AA..."
+#     export TELEGRAM_CHAT_ID="-1001234567890"
+# Env vars take priority over this file. NEVER commit real secrets.
+#
+# How to obtain the values:
+#   1. token   — talk to @BotFather in Telegram, /newbot, copy the token it gives.
+#   2. chat_id — create a group, add the bot, send a message in the group, then run
+#                  ./.venv/bin/python -m src.notify --get-chat-id
+#                Group/supergroup chat_ids are negative (e.g. -1001234567890).
+
+token: "PUT-YOUR-BOTFATHER-TOKEN-HERE"     # e.g. "123456789:AA..."
+chat_id: "PUT-YOUR-GROUP-CHAT-ID-HERE"     # e.g. "-1001234567890"

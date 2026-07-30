@@ -2,6 +2,9 @@
 __pycache__/
 *.pyc
 .env
+# Telegram (and any other) local secret configs — token/chat_id never committed
+config/telegram.local.yaml
+config/*.local.yaml
 data/*.csv
 # All run artifacts (timestamped dirs + temp YAMLs from exploration scripts)
 runs/*
