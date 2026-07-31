@@ -22,6 +22,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from collections import deque
 from datetime import datetime, time as dtime, timedelta
 from pathlib import Path
@@ -38,6 +39,9 @@ from ib_async import IB, ContFuture, LimitOrder, MarketOrder, Order, util
 ET = ZoneInfo("America/New_York")
 IL = ZoneInfo("Asia/Jerusalem")
 VOL_WIN = 1440
+# _enforce_stop: a breach beyond max(R, this) is "far" past the stop => flatten
+# immediately (a real non-fire); a smaller breach waits one bar for the SL to fill.
+FAR_STOP_PTS = 8.0
 
 
 class Bar:
@@ -81,6 +85,8 @@ class PaperBot:
         self.session_trades = 0
         self.killed = False
         self._flattening = False   # True while a flatten is in-flight (suppresses watchdog re-entry)
+        self._stop_breach_bar = None      # latched bar dt of a marginal close-beyond-stop
+        self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
         self._start_dt = datetime.now(ET)
         # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
         self.notifier = TelegramNotifier.from_config(cfg)
@@ -406,17 +412,18 @@ class PaperBot:
             self._flatten("session_end")
 
     def _enforce_stop(self, b: Bar):
-        """Backstop for a broker stop that fails to TRIGGER (distinct from v0.8.1/8.2,
-        which handle protection that was never placed / got cancelled). IBKR's stop is
-        held+triggered on IBKR's servers, but the trigger engine needs live market
-        data: on 2026-07-30 a TWS<->IBKR data-farm blip (Error 1100/1102) starved it
-        exactly as price crossed the stop, so a valid, still-working SL (PreSubmitted)
-        never fired and a short ran ~60pt past its stop. We are the guarantor: if a
-        COMPLETED bar CLOSES beyond our stop (a sustained breach, not a wick) yet we
-        still hold the position at the broker, the broker stop did not honor — force-
-        flatten. If the broker shows flat, the stop/TP DID fill and we only missed the
-        event, so reconcile to flat. Close-based (not wick) avoids false-flattening a
-        pierce-and-recover and the in-flight-fill race (the fill had the whole bar)."""
+        """Backstop for a broker stop that GENUINELY fails to trigger — without
+        false-firing on the common case. ib.positions() is a LAGGING local cache
+        (fed by a push stream that trails the fill by seconds, worse on paper), and
+        every normal stop-out is "price closes through the stop"; deciding on the
+        first breaching bar off that cache preempts stops that were about to fill
+        (2026-07-30: 12/27 trades force-flattened at worse-than-stop prices — the
+        market-flatten's own order filled each time, proving the SL was still working
+        and about to fire). Fix: on a breach, pump the loop so in-flight fills land,
+        re-check our state + the SL order's own status, and for a MARGINAL breach
+        wait one more bar to let the resting SL fill — but flatten IMMEDIATELY for the
+        genuinely dangerous non-fire (price ran FAR past the stop, or data degraded —
+        the real 2026-07-30 data-farm-blip signature)."""
         if self.position_side is None or self.killed:
             return
         stop = self.active.get("stop")
@@ -425,19 +432,57 @@ class PaperBot:
         closed_through = ((self.position_side == "long" and b.c <= stop) or
                           (self.position_side == "short" and b.c >= stop))
         if not closed_through:
+            self._stop_breach_bar = None   # a clean bar resets the persistence latch
             return
-        pos = self._broker_position()   # fresh broker truth
+        # positions()/fill events lag — pump the loop so any in-flight orderStatus
+        # lands, then re-check: if our exit handler cleared state, the stop DID fire.
+        try:
+            self.ib.sleep(1.0)
+        except Exception:
+            pass
+        if self.position_side is None:
+            self._stop_breach_bar = None
+            return
+        # Authoritative: did the SL order ITSELF fill? (independent of positions()).
+        for t in self.bracket_trades:
+            if (t.order.orderRef or "") == "mtls-sl" and \
+                    t.orderStatus.status == "Filled":
+                self.position_side = None
+                self.entry_trade = None
+                self.bracket_trades = []
+                self._stop_breach_bar = None
+                return
+        pos = self._broker_position()
         if pos == 0:
             self.log("warn", "position flat at broker (stop/tp filled) but no exit "
                      "event seen — reconciling to flat")
             self.position_side = None
             self.entry_trade = None
             self.bracket_trades = []
+            self._stop_breach_bar = None
             return
+        # Still holding, SL not filled. Flatten IMMEDIATELY only for the genuinely
+        # dangerous non-fire: price ran FAR past the stop, or data is degraded.
+        # Otherwise (marginal breach, SL working, data healthy) require the breach to
+        # persist to a 2nd consecutive bar so the resting SL can fill at its trigger
+        # instead of us preempting it with a worse market exit.
+        r_pts = self.active.get("r") or 0.0
+        far = abs(b.c - stop) > max(r_pts, FAR_STOP_PTS)
+        degraded = (self._data_degraded_until is not None and
+                    time.monotonic() < self._data_degraded_until)
+        if not (far or degraded):
+            if self._stop_breach_bar is None:
+                self._stop_breach_bar = b.dt
+                self.log("warn", f"bar {b.dt:%H:%M} closed {b.c} just beyond stop "
+                         f"{stop} but still {self.position_side} — arming enforcement, "
+                         f"re-checking next bar (letting the resting SL fill)")
+                return
+            # else: 2nd+ consecutive breaching bar -> fall through to flatten
         self.log("warn", f"STOP NOT HONORED: bar {b.dt:%H:%M} closed {b.c} beyond "
                  f"stop {stop} (H={b.h} L={b.l}) but still {self.position_side} "
                  f"{pos} at broker — force-flattening (broker stop did not fire)")
         self._flatten("stop_not_honored")
+        self._stop_breach_bar = None
 
     def _qty_for(self, r_pts: float) -> int:
         """Contracts to trade. sizing.mode 'risk_pct': risk sizing.risk_pct% of
@@ -476,6 +521,11 @@ class PaperBot:
         """Surface REAL IBKR errors (order rejections, connectivity) to the log +
         Telegram; skip benign data-farm/info codes and routine 202 cancels."""
         try:
+            if errorCode in (1100, 1102):
+                # A connectivity event => the trigger engine may be starved. Mark
+                # data degraded for a window so _enforce_stop uses its immediate
+                # (no-grace) path — a starved stop is the real non-fire signature.
+                self._data_degraded_until = time.monotonic() + 120.0
             if errorCode in self._BENIGN_IB_CODES:
                 return
             kind = "warn" if errorCode in (1100, 1102) else "error"

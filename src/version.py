@@ -173,6 +173,23 @@ CHANGELOG
          silenced while distinct trade events always send. Live-execution only —
          no engine/strategy change, anchor +211.0R green, backtest/paper_sim
          unaffected.
+  0.9.3  Fix _enforce_stop FALSE POSITIVES (paper_bot only). Root cause (agent
+         review, confirmed): ib.positions() is a LAGGING local cache fed by a push
+         stream that trails the fill by seconds (worse on paper); every normal
+         stop-out is "price closes through the stop", so deciding on the FIRST
+         breaching bar off that cache preempted stops that were about to fill —
+         2026-07-30 overnight, 12 of 27 trades (44%) were force-flattened by market
+         orders that filled a few pts past the intended stop (the market order
+         filling each time proved the SL was still working). Fix: on a breach, pump
+         the loop (ib.sleep) so in-flight fills land + re-check position_side; check
+         the mtls-sl order's OWN status==Filled; reconcile if the broker shows flat;
+         flatten IMMEDIATELY only for a genuine non-fire (breach > max(R, FAR_STOP_PTS=8)
+         OR data degraded within 120s of a 1100/1102 — the real data-farm-blip
+         signature); otherwise require the marginal breach to persist a 2nd
+         consecutive bar (self._stop_breach_bar latch) so the resting SL fills at its
+         trigger. New tests/test_paper_enforce_stop.py (6 cases). Live-execution only
+         — no engine/strategy change, anchor +211.0R green, backtest/paper_sim
+         unaffected.
 """
 from __future__ import annotations
 
@@ -182,7 +199,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.2"
+STRATEGY_VERSION = "0.9.3"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
