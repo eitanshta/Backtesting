@@ -88,6 +88,7 @@ class PaperBot:
         self._stop_breach_bar = None      # latched bar dt of a marginal close-beyond-stop
         self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
         self._oca_seq = 0                 # monotonic => UNIQUE OCA group per protection
+        self._last_flatten_px = None      # fill price of the most recent market-flatten
         self._start_dt = datetime.now(ET)
         # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
         self.notifier = TelegramNotifier.from_config(cfg)
@@ -544,7 +545,7 @@ class PaperBot:
         action = "BUY" if side == "long" else "SELL"
         qty = self._qty_for(st["r"])
         entry = LimitOrder(action, qty, st["line"], tif="GTC",
-                           orderRef="mtls-entry", transmit=True)
+                           orderRef="mtls-entry", transmit=True, outsideRth=True)
         self.entry_trade = self.ib.placeOrder(self.contract, entry)
         self.bracket_trades = []
         self.active = dict(st)
@@ -598,15 +599,17 @@ class PaperBot:
         # watchdog flatten). A monotonic seq guarantees a fresh group every time.
         self._oca_seq += 1
         oca = f"mtls-prot-{self._oca_seq}-{int(self.entry_fill_px*100)}"
+        # outsideRth=True is REQUIRED: the strategy trades 16:00-09:30 ET, almost
+        # entirely OUTSIDE the index-future RTH — and a STP without this flag does
+        # not activate/trigger in extended hours, so price sails through the stop
+        # and nothing fires (the suspected root cause of the overnight non-fires).
+        # triggerMethod=2 = trigger on LAST price (robust in a thin book).
         tp = LimitOrder(rev, qty, self.active["tp"], tif="GTC", orderRef="mtls-tp",
-                        transmit=True, ocaGroup=oca, ocaType=1)
-        # triggerMethod=2 (LAST price): the default (double bid/ask) can miss a stop
-        # trigger in thin overnight liquidity even when trades print through it —
-        # suspected cause of the overnight paper-stop non-fires. Trigger on the last
-        # trade instead. The _enforce_stop backstop still covers a genuine non-fire.
+                        transmit=True, ocaGroup=oca, ocaType=1, outsideRth=True)
         sl = Order(action=rev, orderType="STP", totalQuantity=qty,
                    auxPrice=self.active["stop"], tif="GTC", orderRef="mtls-sl",
-                   transmit=True, ocaGroup=oca, ocaType=1, triggerMethod=2)
+                   transmit=True, ocaGroup=oca, ocaType=1, triggerMethod=2,
+                   outsideRth=True)
         self.bracket_trades = [self.ib.placeOrder(self.contract, tp),
                                self.ib.placeOrder(self.contract, sl)]
         entry_px = self.entry_fill_px or self.active.get("line")
@@ -673,9 +676,12 @@ class PaperBot:
             return True
         action = "SELL" if pos > 0 else "BUY"
         for tif in ("GTC", "IOC", "DAY"):
-            tr = self.ib.placeOrder(self.contract, MarketOrder(action, abs(pos), tif=tif))
+            tr = self.ib.placeOrder(self.contract,
+                                    MarketOrder(action, abs(pos), tif=tif,
+                                                outsideRth=True))
             self.ib.sleep(3)
             if self._broker_position() == 0:
+                self._last_flatten_px = tr.orderStatus.avgFillPrice
                 self.log("flatten", f"position flattened ({why}) {action} {abs(pos)} "
                          f"@ {tr.orderStatus.avgFillPrice} [tif={tif}]")
                 return True
@@ -691,9 +697,35 @@ class PaperBot:
         # Without this, a broken-bracket flatten and the watchdog raced, producing a
         # spurious "NAKED -> re-attach -> re-attach FAILED" cascade (2026-07-30).
         self._flattening = True
+        self._last_flatten_px = None
+        # snapshot the closing context before _market_flatten (defensive)
+        side, entry = self.position_side, self.entry_fill_px
+        r = self.active.get("r") or 1
+        qty = self.active.get("qty") or 1
         try:
             self._market_flatten(why)
         finally:
+            # SCORE a forced close of a position we entered — so a force-flatten
+            # counts in the session R + trades.csv like any exit (RULE: report
+            # exactly what we did), but is marked FORCED, never TP/SL. Skipped when
+            # nothing filled (px is None => position was already flat) or there's no
+            # entry context (startup clean-slate of a foreign leftover calls
+            # _market_flatten directly, not here).
+            if side is not None and entry is not None and self._last_flatten_px is not None:
+                px = self._last_flatten_px
+                sgn = 1 if side == "long" else -1
+                realized = sgn * (px - entry) / r
+                self.session_realized_r += realized
+                self._record_trade(px, f"FORCED:{why}", realized)
+                dollar = realized * r * qty * self._pv
+                self.log("EXIT",
+                         f"POSITION CLOSED (FORCED — {why}) @ {px}\n"
+                         f"PnL {realized:+.2f}R · ${dollar:+,.0f}  ({qty} {self._sym}) · "
+                         f"session {self.session_realized_r:+.2f}R\n"
+                         f"⚠️ forced flatten (NOT a TP/SL) — broker stop/protection "
+                         f"did not resolve it\n📈 {self._tv_link()}",
+                         exit_px=px, exit_kind=f"FORCED:{why}",
+                         realized_r=realized, pnl_usd=round(dollar, 2), qty=qty)
             self.position_side = None
             self.entry_trade = None
             self.bracket_trades = []

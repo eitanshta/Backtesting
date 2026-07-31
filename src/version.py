@@ -202,6 +202,21 @@ CHANGELOG
          _enforce_stop backstop still covers a genuine non-fire; easy to revert).
          Live-execution only — no engine/strategy change, anchor +211.0R green,
          backtest/paper_sim unaffected.
+  0.9.5  Likely ROOT-CAUSE fix for overnight stop non-fires + force-flatten
+         accounting (paper_bot only). (1) outsideRth=True on ALL orders (entry / TP /
+         SL / market-flatten): the strategy trades 16:00-09:30 ET, almost entirely
+         OUTSIDE the index-future RTH, and a STP without this flag does not
+         activate/trigger in extended hours — price runs through the stop and
+         nothing fires. This (not a "broken paper sim", which was an unverified
+         claim) is the leading explanation for stops failing overnight while limits
+         fill fine; web research on IBKR stop-non-trigger outside RTH prompted the
+         check. (2) Force-flattens are now SCORED: _flatten computes realized R from
+         entry vs the market-flatten fill, adds it to session_realized_r, writes it
+         to trades.csv, and reports a POSITION CLOSED — marked exit_kind
+         "FORCED:<why>" (never TP/SL) so the trade data shows it was a forced
+         flatten. Previously force-flattens were silently dropped from the session R
+         + trades.csv, overstating results. Live-execution only — no engine/strategy
+         change, anchor +211.0R green, backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -211,7 +226,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.4"
+STRATEGY_VERSION = "0.9.5"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
