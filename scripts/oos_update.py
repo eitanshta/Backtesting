@@ -87,6 +87,13 @@ def build_engine(cfg, on_event=None, on_trade=None):
         trail_after_r=st.get("trail_after_r", 0.0),
         trail_buffer_r=st.get("trail_buffer_r", 0.0),
         trail_mode=st.get("trail_mode", "adverse"),
+        cooldown_loss_rate=st.get("cooldown_loss_rate", 0.0),
+        cooldown_window_h=st.get("cooldown_window_h", 6.0),
+        cooldown_min_trades=st.get("cooldown_min_trades", 8),
+        cooldown_pause_h=st.get("cooldown_pause_h", 6.0),
+        entry_embargo_bars=st.get("entry_embargo_bars", 0),
+        embargo_mode=st.get("embargo_mode", "wait"),
+        max_concurrent=st.get("max_concurrent", 1),
         on_event=on_event, on_trade=on_trade)
 
 
@@ -192,17 +199,49 @@ def _state_last_ts(data_file: Path) -> datetime:
 
 
 def _pull_databento(start_utc_iso: str, end_utc_iso: str):
+    import re
     from dotenv import load_dotenv
     import databento as db
+    from databento.common.error import BentoClientError
     import pandas as pd
     load_dotenv(ROOT / ".env")
     key = os.getenv("DATABENTO")
     if not key:
         raise SystemExit("DATABENTO key not in .env")
     client = db.Historical(key)
-    data = client.timeseries.get_range(
-        dataset="GLBX.MDP3", symbols=[DB_SYMBOL], stype_in="continuous",
-        schema="ohlcv-1m", start=start_utc_iso, end=end_utc_iso)
+
+    def _get(end):
+        return client.timeseries.get_range(
+            dataset="GLBX.MDP3", symbols=[DB_SYMBOL], stype_in="continuous",
+            schema="ohlcv-1m", start=start_utc_iso, end=end)
+
+    # utcnow() can exceed the end Databento will serve us, for TWO reasons:
+    #   422 data_end_after_available_end  -> publishing lag (data only up to ~now-10m)
+    #   422 dataset_unavailable_range     -> license embargo (recent ~hours need a
+    #                                        higher tier; serves up to ~now-8h)
+    # Both errors state the allowed end; parse it, clamp, and retry (a few hops, since
+    # clamping past the lag can then reveal the license bound).
+    end = end_utc_iso
+    for _ in range(4):
+        try:
+            data = _get(end)
+            break
+        except BentoClientError as e:
+            s = str(e)
+            m = re.search(r"available up to '([^']+)'", s)
+            if m:
+                new_end = m.group(1).replace(" ", "T")   # API wants ISO-8601 ('T', not a space)
+            else:
+                m = re.search(r"end time before ([0-9T:.\-]+Z)", s)
+                if not m:
+                    raise
+                new_end = m.group(1)
+            if new_end == end:
+                raise
+            print(f"  end {end} not served; clamping to {new_end} and retrying")
+            end = new_end
+    else:
+        raise SystemExit("oos_update: no acceptable Databento end found after retries")
     df = data.to_df().reset_index()
     if df.empty:
         return df

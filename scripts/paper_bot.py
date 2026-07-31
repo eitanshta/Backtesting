@@ -22,6 +22,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from collections import deque
 from datetime import datetime, time as dtime, timedelta
 from pathlib import Path
@@ -31,12 +32,16 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.state_machine import SweepStateMachine
+from src.notify import TelegramNotifier
 
 from ib_async import IB, ContFuture, LimitOrder, MarketOrder, Order, util
 
 ET = ZoneInfo("America/New_York")
 IL = ZoneInfo("Asia/Jerusalem")
 VOL_WIN = 1440
+# _enforce_stop: a breach beyond max(R, this) is "far" past the stop => flatten
+# immediately (a real non-fire); a smaller breach waits one bar for the SL to fill.
+FAR_STOP_PTS = 8.0
 
 
 class Bar:
@@ -62,6 +67,9 @@ class PaperBot:
             min_r_pts=cfg["strategy"]["min_r_pts"],
             max_r_pts=cfg["strategy"].get("max_r_pts", 0.0),
             max_r_vol_mult=cfg["strategy"].get("max_r_vol_mult", 0.0),
+            stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
+            wick_stop_ticks=cfg["strategy"].get("wick_stop_ticks", 1),
+            same_side_replace=cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
@@ -76,9 +84,20 @@ class PaperBot:
         self.session_realized_r = 0.0
         self.session_trades = 0
         self.killed = False
+        self._flattening = False   # True while a flatten is in-flight (suppresses watchdog re-entry)
+        self._stop_breach_bar = None      # latched bar dt of a marginal close-beyond-stop
+        self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
+        self._oca_seq = 0                 # monotonic => UNIQUE OCA group per protection
+        self._last_flatten_px = None      # fill price of the most recent market-flatten
+        self._closed_count = 0            # positions closed this session (for the alert)
+        self._start_dt = datetime.now(ET)
+        # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
+        self.notifier = TelegramNotifier.from_config(cfg)
+        self._pv = float(cfg.get("sizing", {}).get("point_value", 2.0))
+        self._sym = str(cfg.get("instrument", {}).get("symbol", "MNQ"))
         logdir = Path(cfg["logging"]["dir"])
         logdir.mkdir(parents=True, exist_ok=True)
-        self.events_path = logdir / f"events-{datetime.now(ET):%Y%m%d}.jsonl"
+        self.events_path = logdir / f"events-{self._start_dt:%Y%m%d}.jsonl"
         self.trades_path = logdir / "trades.csv"
         if not self.trades_path.exists():
             with self.trades_path.open("w", newline="") as f:
@@ -98,6 +117,9 @@ class PaperBot:
             with self.events_path.open("a") as f:
                 f.write(json.dumps({"ts": now.isoformat(), "kind": kind,
                                     "msg": msg, **data}, default=str) + "\n")
+            n = getattr(self, "notifier", None)
+            if n is not None:
+                n.send_event(kind, msg, **data)   # routed + throttled; never raises
         except Exception as e:
             try:
                 print(f"[log-error] {kind}: {e}", flush=True)
@@ -155,6 +177,9 @@ class PaperBot:
             min_r_pts=self.cfg["strategy"]["min_r_pts"],
             max_r_pts=self.cfg["strategy"].get("max_r_pts", 0.0),
             max_r_vol_mult=self.cfg["strategy"].get("max_r_vol_mult", 0.0),
+            stop_mode=self.cfg["strategy"].get("stop_mode", "extreme"),
+            wick_stop_ticks=self.cfg["strategy"].get("wick_stop_ticks", 1),
+            same_side_replace=self.cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24)
         self.tr_window.clear()
         self.prev_close = None
@@ -173,6 +198,7 @@ class PaperBot:
     def start(self):
         self._connect()
         self.ib.orderStatusEvent += self._on_order_status   # attach ONCE (persists across reconnect)
+        self.ib.errorEvent += self._on_ib_error             # surface real IBKR errors to log+Telegram
         # clean slate: cancel our contract's open orders + verified-flatten any stray
         leftovers = [t for t in self.ib.openTrades() if t.contract.conId == self.contract.conId]
         for t in leftovers:
@@ -255,6 +281,15 @@ class PaperBot:
         self.log("startup", f"resynced: position={self.position_side or 'flat'}, "
                  f"resting_entry={'yes' if self.entry_trade else 'no'}, "
                  f"bracket_legs={len(self.bracket_trades)}")
+        # If we reconnect holding a position whose OCA did NOT survive the outage,
+        # its TP/SL levels are gone and self.active has no tp/stop — we cannot
+        # rebuild valid protection. Holding it (or letting the watchdog re-attach
+        # from missing levels, which KeyError'd in a tight loop on 2026-07-30) is
+        # unsafe. Flatten once, here, decisively.
+        if self.position_side is not None and not self.bracket_trades:
+            self.log("warn", "resynced to a NAKED position (protection did not "
+                     "survive the outage) — flattening for safety")
+            self._flatten("resync_naked")
 
     def _update_vol(self, b: Bar):
         if self.prev_close is not None:
@@ -346,26 +381,189 @@ class PaperBot:
         if self._has_resting_entry():
             self.ib.cancelOrder(self.entry_trade.order)
             self.log("cancel", f"resting entry cancelled ({reason})")
+        self.entry_trade = None
+        # CRITICAL: only touch bracket_trades when we are FLAT. Once we hold a
+        # position, self.bracket_trades are the LIVE TP/SL protection (placed
+        # after the entry fill), NOT unfilled entry children — cancelling them
+        # here on a pending-replace/reset event leaves the position NAKED. That
+        # was the true root cause of the 2026-07-29 naked-short incident: a
+        # pending_replaced fired while in the short, this loop cancelled the OCA,
+        # and the position ran unprotected. When flat, bracket_trades is normally
+        # empty (protection is post-fill), so clearing it is a harmless no-op.
+        if self.position_side is not None:
+            return
         for t in self.bracket_trades:                    # clear attached children
             try:
                 if t.orderStatus.status in ("Submitted", "PreSubmitted", "PendingSubmit"):
                     self.ib.cancelOrder(t.order)
             except Exception:
                 pass
-        self.entry_trade = None
         self.bracket_trades = []
 
     # --------------------------------------------------------- reconcile
     def _reconcile(self, b: Bar):
         """Per-bar SAFETY GUARDS only (placement/cancellation are event-driven):
+          - enforce our stop even if the BROKER stop failed to trigger
           - cancel a resting entry that has drifted out of the trading window
           - flatten an open position at the session boundary"""
+        self._enforce_stop(b)
         if self._has_resting_entry() and (self.killed or not self.in_window(b.dt)
                                           or self.near_window_end(b.dt)):
             self._cancel_resting_entry("out_of_window")
         if self.position_side is not None and (self.near_window_end(b.dt)
                                                or not self.in_window(b.dt)):
             self._flatten("session_end")
+
+    def _enforce_stop(self, b: Bar):
+        """Backstop for a broker stop that GENUINELY fails to trigger — without
+        false-firing on the common case. ib.positions() is a LAGGING local cache
+        (fed by a push stream that trails the fill by seconds, worse on paper), and
+        every normal stop-out is "price closes through the stop"; deciding on the
+        first breaching bar off that cache preempts stops that were about to fill
+        (2026-07-30: 12/27 trades force-flattened at worse-than-stop prices — the
+        market-flatten's own order filled each time, proving the SL was still working
+        and about to fire). Fix: on a breach, pump the loop so in-flight fills land,
+        re-check our state + the SL order's own status, and for a MARGINAL breach
+        wait one more bar to let the resting SL fill — but flatten IMMEDIATELY for the
+        genuinely dangerous non-fire (price ran FAR past the stop, or data degraded —
+        the real 2026-07-30 data-farm-blip signature)."""
+        if self.position_side is None or self.killed:
+            return
+        stop = self.active.get("stop")
+        if stop is None:
+            return
+        closed_through = ((self.position_side == "long" and b.c <= stop) or
+                          (self.position_side == "short" and b.c >= stop))
+        if not closed_through:
+            self._stop_breach_bar = None   # a clean bar resets the persistence latch
+            return
+        # positions()/fill events lag — pump the loop so any in-flight orderStatus
+        # lands, then re-check: if our exit handler cleared state, the stop DID fire.
+        try:
+            self.ib.sleep(1.0)
+        except Exception:
+            pass
+        if self.position_side is None:
+            self._stop_breach_bar = None
+            return
+        # Authoritative: did the SL order ITSELF fill? (independent of positions()).
+        for t in self.bracket_trades:
+            if (t.order.orderRef or "") == "mtls-sl" and \
+                    t.orderStatus.status == "Filled":
+                self.position_side = None
+                self.entry_trade = None
+                self.bracket_trades = []
+                self._stop_breach_bar = None
+                return
+        pos = self._broker_position()
+        if pos == 0:
+            self.log("warn", "position flat at broker (stop/tp filled) but no exit "
+                     "event seen — reconciling to flat")
+            self.position_side = None
+            self.entry_trade = None
+            self.bracket_trades = []
+            self._stop_breach_bar = None
+            return
+        # Still holding, SL not filled. Flatten IMMEDIATELY only for the genuinely
+        # dangerous non-fire: price ran FAR past the stop, or data is degraded.
+        # Otherwise (marginal breach, SL working, data healthy) require the breach to
+        # persist to a 2nd consecutive bar so the resting SL can fill at its trigger
+        # instead of us preempting it with a worse market exit.
+        r_pts = self.active.get("r") or 0.0
+        far = abs(b.c - stop) > max(r_pts, FAR_STOP_PTS)
+        degraded = (self._data_degraded_until is not None and
+                    time.monotonic() < self._data_degraded_until)
+        if not (far or degraded):
+            if self._stop_breach_bar is None:
+                self._stop_breach_bar = b.dt
+                # kind "arm" (not in notify_kinds) => logged for the record but not
+                # pushed to Telegram — it's routine grace, not an alert.
+                self.log("arm", f"bar {b.dt:%H:%M} closed {b.c} just beyond stop "
+                         f"{stop} but still {self.position_side} — arming enforcement, "
+                         f"re-checking next bar (letting the resting SL fill)")
+                return
+            # else: 2nd+ consecutive breaching bar -> fall through to flatten
+        self.log("warn", f"STOP NOT HONORED: bar {b.dt:%H:%M} closed {b.c} beyond "
+                 f"stop {stop} (H={b.h} L={b.l}) but still {self.position_side} "
+                 f"{pos} at broker — force-flattening (broker stop did not fire)")
+        self._flatten("stop_not_honored")
+        self._stop_breach_bar = None
+
+    def _qty_for(self, r_pts: float) -> int:
+        """Contracts to trade. sizing.mode 'risk_pct': risk sizing.risk_pct% of
+        sizing.account_usd per trade => contracts = risk$ / (R_pts * $/pt), floored,
+        capped at sizing.max_contracts (>=1). Any other mode (or no sizing block):
+        the fixed instrument.contracts. R accounting is size-independent; this only
+        scales $ exposure. NOTE: on a real small account this can exceed available
+        margin (MNQ ~$2.2k/contract) — the cap + broker margin are the guardrails."""
+        sz = self.cfg.get("sizing", {})
+        if sz.get("mode") != "risk_pct" or r_pts <= 0:
+            return int(self.cfg["instrument"]["contracts"])
+        risk_usd = sz["account_usd"] * sz["risk_pct"] / 100.0
+        pv = sz.get("point_value", 2.0)
+        qty = int(risk_usd // (r_pts * pv))
+        return max(1, min(qty, int(sz.get("max_contracts", 100))))
+
+    def _tv_link(self) -> str:
+        """TradingView chart URL for the traded instrument (continuous front month),
+        shared ONLY on a closed-position alert so it can be tapped to review."""
+        return (f"https://www.tradingview.com/chart/?symbol="
+                f"CME_MINI:{self._sym.upper()}1!")
+
+    def _tg(self, text: str) -> None:
+        """Send a curated, phone-clean message straight to Telegram (raw, no kind
+        prefix). Separate from the verbose log() stream (which feeds the jsonl +
+        session report). Best-effort / non-raising."""
+        n = getattr(self, "notifier", None)
+        if n is not None:
+            n.send(text)
+
+    def _closed_msg(self, outcome: str, exit_px, realized_r: float) -> str:
+        """Build the closed-position alert. margin risked = the $ at risk (1R =
+        R_pts * qty * $/pt); pnl = realized_R * that; notional = entry * qty * $/pt."""
+        r_pts = self.active.get("r") or 1
+        qty = self.active.get("qty") or 1
+        entry = self.entry_fill_px or self.active.get("line") or exit_px
+        risk = abs(r_pts * qty * self._pv)
+        pnl = realized_r * r_pts * qty * self._pv
+        notional = abs(float(entry) * qty * self._pv)
+        head = "✅ POSITION CLOSED" if realized_r > 0 else "🔴 POSITION CLOSED"
+        return (f"{head} — {outcome}\n"
+                f"R result: {realized_r:+.2f}\n"
+                f"margin risked: ${risk:,.0f}\n"
+                f"pnl: ${pnl:+,.0f}\n"
+                f"total notional: ${notional:,.0f}\n"
+                f"session_total_r: {self.session_realized_r:+.2f}R "
+                f"out of {self._closed_count} positions\n"
+                f"📈 {self._tv_link()}")
+
+    def _notional(self, price, qty) -> float:
+        """$ notional exposure = price * contracts * point-value."""
+        try:
+            return abs(float(price) * int(qty) * self._pv)
+        except Exception:
+            return 0.0
+
+    # IBKR info/status codes that are benign noise (data-farm up/down, generic
+    # info) plus the routine 202 order-cancel — never phone-notify on these.
+    _BENIGN_IB_CODES = {2104, 2106, 2158, 2107, 2103, 2119, 2100, 2108, 2109,
+                        2110, 2137, 2168, 2169, 2000, 202}
+
+    def _on_ib_error(self, reqId, errorCode, errorString, *rest):
+        """Surface REAL IBKR errors (order rejections, connectivity) to the log +
+        Telegram; skip benign data-farm/info codes and routine 202 cancels."""
+        try:
+            if errorCode in (1100, 1102):
+                # A connectivity event => the trigger engine may be starved. Mark
+                # data degraded for a window so _enforce_stop uses its immediate
+                # (no-grace) path — a starved stop is the real non-fire signature.
+                self._data_degraded_until = time.monotonic() + 120.0
+            if errorCode in self._BENIGN_IB_CODES:
+                return
+            kind = "warn" if errorCode in (1100, 1102) else "error"
+            self.log(kind, f"IBKR {errorCode}: {errorString}")
+        except Exception:
+            pass
 
     def _place_entry(self, st):
         """Place ONLY the entry limit. Protection (TP+SL) is attached AFTER the fill
@@ -375,15 +573,25 @@ class PaperBot:
         _check_protection is the backstop."""
         side = st["side"]
         action = "BUY" if side == "long" else "SELL"
-        qty = self.cfg["instrument"]["contracts"]
+        qty = self._qty_for(st["r"])
         entry = LimitOrder(action, qty, st["line"], tif="GTC",
-                           orderRef="mtls-entry", transmit=True)
+                           orderRef="mtls-entry", transmit=True, outsideRth=True)
         self.entry_trade = self.ib.placeOrder(self.contract, entry)
         self.bracket_trades = []
         self.active = dict(st)
-        self.log("order", f"entry placed: {action} {qty} @ {st['line']} "
-                 f"(planned stop {st['stop']}, tp {st['tp']}, R {st['r']:.2f})",
-                 **{k: st[k] for k in ("side", "line", "stop", "tp", "r")})
+        self.active["qty"] = qty   # freeze size so protection matches the entry
+        candle = f"{self.last_bar_dt:%Y-%m-%d %H:%M}" if self.last_bar_dt else "?"
+        notional = self._notional(st["line"], qty)
+        self.log("order",
+                 f"ORDER PLACED: {action} {qty} {self._sym} @ {st['line']}\n"
+                 f"candle {candle} ET · stop {st['stop']} · tp {st['tp']} · "
+                 f"R {st['r']:.2f}pt · notional ${notional:,.0f}",
+                 **{k: st[k] for k in ("side", "line", "stop", "tp", "r")},
+                 qty=qty, candle=candle, notional=round(notional, 2))
+        # Telegram: minimal order-submitted alert (no TV link — that's closed-only).
+        self._tg(f"📝 submitted_order: {action} {qty} {self._sym}\n"
+                 f"entry {st['line']} / tp {st['tp']} / sl {st['stop']}\n"
+                 f"stop_price: {st['stop']}")
 
     def _place_protection(self):
         """After an entry fill, attach the TP (limit) + SL (stop) as an OCA pair of
@@ -391,17 +599,59 @@ class PaperBot:
         side = self.position_side
         if side is None:
             return
-        qty = self.cfg["instrument"]["contracts"]
+        # No bracket levels (e.g. a position resynced after an outage whose OCA
+        # was lost) — self.active has no tp/stop. We can't reconstruct the intended
+        # protection; guessing is unsafe and indexing self.active["tp"] would raise
+        # (the 2026-07-30 KeyError('tp') tight loop). Flatten decisively instead.
+        if "tp" not in self.active or "stop" not in self.active:
+            self.log("warn", "no TP/SL levels for the current position — cannot "
+                     "reconstruct protection; flattening for safety")
+            self._flatten("no_bracket_levels")
+            return
+        # A protective stop is only placeable while it is on the FAR side of the
+        # market: a short's SL is a BUY-STP ABOVE price, a long's SL a SELL-STP
+        # BELOW price. If price has already run through the stop level (gap /
+        # delayed-data through-fill / a window where the OCA was cancelled), the
+        # stop is un-placeable — IBKR cancels a STP that would trigger instantly
+        # (Error 202), so re-attaching just loops and the position stays NAKED.
+        # In that case the trade premise is already void: flatten at market now.
+        stop = self.active.get("stop")
+        mkt = self.prev_close
+        if stop is not None and mkt is not None and (
+                (side == "long" and mkt <= stop) or
+                (side == "short" and mkt >= stop)):
+            self.log("warn", f"stop {stop} already through market {mkt} "
+                     f"— un-placeable STP; flattening instead of re-attaching")
+            self._flatten("stop_through_market")
+            return
+        qty = self.active.get("qty", self.cfg["instrument"]["contracts"])
         rev = "SELL" if side == "long" else "BUY"
-        oca = f"mtls-prot-{int(self.entry_fill_px*100)}"
+        # OCA group MUST be unique per protection: naming it by fill price alone
+        # collided when a price repeated (2026-07-31: 28484.5 filled twice reused
+        # group mtls-prot-2848450 -> IBKR marked both legs Inactive -> naked ->
+        # watchdog flatten). A monotonic seq guarantees a fresh group every time.
+        self._oca_seq += 1
+        oca = f"mtls-prot-{self._oca_seq}-{int(self.entry_fill_px*100)}"
+        # outsideRth=True is REQUIRED: the strategy trades 16:00-09:30 ET, almost
+        # entirely OUTSIDE the index-future RTH — and a STP without this flag does
+        # not activate/trigger in extended hours, so price sails through the stop
+        # and nothing fires (the suspected root cause of the overnight non-fires).
+        # triggerMethod=2 = trigger on LAST price (robust in a thin book).
         tp = LimitOrder(rev, qty, self.active["tp"], tif="GTC", orderRef="mtls-tp",
-                        transmit=True, ocaGroup=oca, ocaType=1)
+                        transmit=True, ocaGroup=oca, ocaType=1, outsideRth=True)
         sl = Order(action=rev, orderType="STP", totalQuantity=qty,
                    auxPrice=self.active["stop"], tif="GTC", orderRef="mtls-sl",
-                   transmit=True, ocaGroup=oca, ocaType=1)
+                   transmit=True, ocaGroup=oca, ocaType=1, triggerMethod=2,
+                   outsideRth=True)
         self.bracket_trades = [self.ib.placeOrder(self.contract, tp),
                                self.ib.placeOrder(self.contract, sl)]
-        self.log("order", f"protection placed: TP {self.active['tp']} / SL {self.active['stop']} (OCA)")
+        entry_px = self.entry_fill_px or self.active.get("line")
+        self.log("order",
+                 f"TP + SL PLACED (OCA): TP {self.active['tp']} / SL {self.active['stop']}\n"
+                 f"on {side} {qty} {self._sym} @ {entry_px}\n"
+                 f"📈 {self._tv_link()}",
+                 tp=self.active["tp"], stop=self.active["stop"], qty=qty,
+                 side=side, entry=entry_px)
 
     def _working_protection(self) -> int:
         return sum(1 for t in self.bracket_trades
@@ -413,13 +663,26 @@ class PaperBot:
         if that still fails, flatten immediately. A naked position must never persist."""
         if self.position_side is None or self.killed:
             return
+        if self._flattening:
+            return  # a flatten is already in-flight (e.g. broken-bracket); its
+                    # transient "position with no protection" is NOT naked — do
+                    # not race it with a re-attach (2026-07-30 broken-bracket bug).
         if self._broker_position() == 0:
             return  # exit handler will reconcile; nothing to protect
         if self._working_protection() > 0:
             return
         self.log("warn", "NAKED position detected (no working TP/SL) — re-attaching protection")
         self._place_protection()
+        if self.position_side is None:
+            return  # _place_protection flattened (stop already through market)
         self.ib.sleep(1.5)
+        if self._broker_position() == 0:
+            # position closed during the re-attach (re-attached SL filled, or a
+            # concurrent flatten completed) — nothing to protect; reconcile flat.
+            self.position_side = None
+            self.entry_trade = None
+            self.bracket_trades = []
+            return
         if self._working_protection() == 0:
             self.log("warn", "protection re-attach FAILED — flattening for safety")
             self._flatten("naked_position")
@@ -446,9 +709,12 @@ class PaperBot:
             return True
         action = "SELL" if pos > 0 else "BUY"
         for tif in ("GTC", "IOC", "DAY"):
-            tr = self.ib.placeOrder(self.contract, MarketOrder(action, abs(pos), tif=tif))
+            tr = self.ib.placeOrder(self.contract,
+                                    MarketOrder(action, abs(pos), tif=tif,
+                                                outsideRth=True))
             self.ib.sleep(3)
             if self._broker_position() == 0:
+                self._last_flatten_px = tr.orderStatus.avgFillPrice
                 self.log("flatten", f"position flattened ({why}) {action} {abs(pos)} "
                          f"@ {tr.orderStatus.avgFillPrice} [tif={tif}]")
                 return True
@@ -459,10 +725,44 @@ class PaperBot:
         return False
 
     def _flatten(self, why: str):
-        self._market_flatten(why)
-        self.position_side = None
-        self.entry_trade = None
-        self.bracket_trades = []
+        # _flattening suppresses the naked-position watchdog while _market_flatten
+        # pumps the event loop (its ib.sleep lets _check_protection run re-entrantly).
+        # Without this, a broken-bracket flatten and the watchdog raced, producing a
+        # spurious "NAKED -> re-attach -> re-attach FAILED" cascade (2026-07-30).
+        self._flattening = True
+        self._last_flatten_px = None
+        # snapshot the closing context before _market_flatten (defensive)
+        side, entry = self.position_side, self.entry_fill_px
+        r = self.active.get("r") or 1
+        qty = self.active.get("qty") or 1
+        try:
+            self._market_flatten(why)
+        finally:
+            # SCORE a forced close of a position we entered — so a force-flatten
+            # counts in the session R + trades.csv like any exit (RULE: report
+            # exactly what we did), but is marked FORCED, never TP/SL. Skipped when
+            # nothing filled (px is None => position was already flat) or there's no
+            # entry context (startup clean-slate of a foreign leftover calls
+            # _market_flatten directly, not here).
+            if side is not None and entry is not None and self._last_flatten_px is not None:
+                px = self._last_flatten_px
+                sgn = 1 if side == "long" else -1
+                realized = sgn * (px - entry) / r
+                self.session_realized_r += realized
+                self._closed_count += 1
+                self._record_trade(px, f"FORCED:{why}", realized)
+                dollar = realized * r * qty * self._pv
+                self.log("EXIT",
+                         f"POSITION CLOSED (FORCED — {why}) @ {px}  "
+                         f"PnL {realized:+.2f}R · ${dollar:+,.0f} · "
+                         f"session {self.session_realized_r:+.2f}R",
+                         exit_px=px, exit_kind=f"FORCED:{why}",
+                         realized_r=realized, pnl_usd=round(dollar, 2), qty=qty)
+                self._tg(self._closed_msg(f"FORCED ({why})", px, realized))
+            self.position_side = None
+            self.entry_trade = None
+            self.bracket_trades = []
+            self._flattening = False
 
     # -------------------------------------------------------- order events
     def _on_order_status(self, trade):
@@ -474,8 +774,22 @@ class PaperBot:
             self.position_side = self.active.get("side")
             self.entry_fill_px = st.avgFillPrice
             self.session_trades += 1
-            self.log("FILL", f"entry filled @ {st.avgFillPrice} ({self.position_side})",
-                     fill_px=st.avgFillPrice, side=self.position_side)
+            _qtyf = self.active.get("qty")
+            _candle = f"{self.last_bar_dt:%Y-%m-%d %H:%M}" if self.last_bar_dt else "?"
+            _notional = self._notional(st.avgFillPrice, _qtyf or 1)
+            self.log("FILL",
+                     f"ORDER FILLED: {self.position_side} {_qtyf} {self._sym} "
+                     f"@ {st.avgFillPrice}\n"
+                     f"candle {_candle} ET · stop {self.active.get('stop')} · "
+                     f"tp {self.active.get('tp')} · notional ${_notional:,.0f}",
+                     fill_px=st.avgFillPrice, side=self.position_side,
+                     qty=_qtyf, candle=_candle, notional=round(_notional, 2))
+            # Telegram: entry fill = "position created" (no separate filled alert).
+            self._tg(f"🟢 Position created: {self.position_side} {_qtyf} {self._sym}\n"
+                     f"position_entry_price: {st.avgFillPrice}\n"
+                     f"tp_price: {self.active.get('tp')}\n"
+                     f"sl_price: {self.active.get('stop')}\n"
+                     f"expected R: {self.active.get('r')} pts")
             stop = self.active.get("stop")
             broken = stop is not None and (
                 (self.position_side == "long" and st.avgFillPrice <= stop) or
@@ -498,21 +812,38 @@ class PaperBot:
             sgn = 1 if self.position_side == "long" else -1
             realized = sgn * (st.avgFillPrice - entry) / r
             self.session_realized_r += realized
+            self._closed_count += 1
             self._record_trade(st.avgFillPrice, kind, realized)
+            _qtye = self.active.get("qty") or 1
+            _dollar = realized * r * _qtye * self._pv
+            # Telegram: curated closed-position alert (built while active/entry are
+            # still set) — BEFORE we reset trading state below.
+            self._tg(self._closed_msg(kind, st.avgFillPrice, realized))
             # Reset trading state BEFORE logging: a logging error must never
             # strand position_side (which would freeze further trading and cause
             # a phantom market order at the session-end flatten).
             self.position_side = None
             self.entry_trade = None
             self.bracket_trades = []
-            self.log("EXIT", f"{kind} filled @ {st.avgFillPrice} "
-                     f"realized {realized:+.2f}R (session {self.session_realized_r:+.2f}R)",
-                     exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized)
+            self.log("EXIT",
+                     f"POSITION CLOSED via {kind} @ {st.avgFillPrice}  "
+                     f"PnL {realized:+.2f}R · ${_dollar:+,.0f} · "
+                     f"session {self.session_realized_r:+.2f}R",
+                     exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized,
+                     pnl_usd=round(_dollar, 2), qty=_qtye)
             if self.session_realized_r <= -self.cfg["risk"]["max_daily_loss_r"]:
                 self.killed = True
                 self.log("KILL", f"daily loss limit hit "
                          f"({self.session_realized_r:+.2f}R) — standing down")
                 self._flatten("kill_switch")
+        elif st.status in ("Cancelled", "ApiCancelled", "Inactive") \
+                and ref in ("mtls-tp", "mtls-sl") and self.position_side is not None:
+            # A protective leg died while we still hold the position. Usually this
+            # is the OCA survivor being cancelled as its partner fills (benign, the
+            # fill event resets us flat); but if BOTH legs die we are naked, so
+            # surface it — the next bar's _check_protection watchdog re-evaluates.
+            self.log("warn", f"protective {ref} {st.status} while in "
+                     f"{self.position_side} position (orderId {trade.order.orderId})")
 
     def _record_trade(self, exit_px, kind, realized):
         with self.trades_path.open("a", newline="") as f:
@@ -525,10 +856,10 @@ class PaperBot:
     # ------------------------------------------------------------- main
     def run(self, max_minutes: float | None):
         self.start()
-        self.log("run", f"live loop started "
-                 f"(window {self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET, "
-                 f"mode={self.cfg['session']['mode']}, "
-                 f"max_minutes={max_minutes or 'unlimited'})")
+        self.log("run", f"STARTING TRADES — live loop up ({self._sym})\n"
+                 f"window {self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET"
+                 f" · mode {self.cfg['session']['mode']}"
+                 f" · max {max_minutes or 'unlimited'} min")
         t0 = datetime.now(ET)
         last_poll = datetime.min.replace(tzinfo=ET)
         poll_every = timedelta(seconds=20)
@@ -569,6 +900,57 @@ class PaperBot:
                 self.ib.disconnect()
             except Exception:
                 pass
+            self._finish_session()
+
+    def _finish_session(self):
+        """End-of-session: send a 'bot done' summary and attach the day's report
+        (setups.csv + positions.pdf + summary.txt, zipped) to Telegram. Fully
+        best-effort — never raises out of shutdown."""
+        summary = (f"{self.session_trades} entries · "
+                   f"realized {self.session_realized_r:+.2f}R")
+        try:
+            self.log("run", f"BOT DONE — session over. {summary}")
+        except Exception:
+            pass
+        n = getattr(self, "notifier", None)
+        if n is None or not getattr(n, "enabled", False):
+            return
+        try:
+            zip_path = self._build_report_zip()
+            if zip_path:
+                n.send_document(zip_path, caption=f"📄 Session report — {summary}")
+            else:
+                n.send(f"📄 (session report unavailable) — {summary}")
+        except Exception:
+            pass
+        try:
+            n.close()   # drain the queued notifications before we exit
+        except Exception:
+            pass
+
+    def _build_report_zip(self):
+        """Generate today's session report via scripts/session_report.py and zip
+        the date folder. Returns the zip path, or None on any failure."""
+        import subprocess
+        import zipfile
+        try:
+            root = Path(__file__).resolve().parent.parent
+            day = self._start_dt.strftime("%Y%m%d")
+            subprocess.run(
+                [sys.executable, str(root / "scripts" / "session_report.py"),
+                 "--date", day],
+                cwd=str(root), timeout=180, capture_output=True)
+            date_dir = root / "reports" / "paper" / self._start_dt.strftime("%Y-%m-%d")
+            if not date_dir.is_dir():
+                return None
+            zip_path = date_dir.parent / f"session_report_{date_dir.name}.zip"
+            with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+                for f in sorted(date_dir.iterdir()):
+                    if f.is_file():
+                        z.write(f, f.name)
+            return str(zip_path)
+        except Exception:
+            return None
 
 
 def main():

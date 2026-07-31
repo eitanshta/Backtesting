@@ -10,7 +10,15 @@ connection:
 instrument:
   symbol: "MNQ"         # Micro E-mini Nasdaq-100 (front month auto-resolved)
   exchange: "CME"
-  contracts: 1
+  contracts: 1          # fallback size when sizing.mode != "risk_pct"
+
+sizing:
+  mode: "risk_pct"      # "risk_pct" = size to risk_pct% of account per trade; "fixed" = instrument.contracts
+  account_usd: 10000.0  # pretend account for scaling
+  risk_pct: 0.5         # VALIDATED backtest sizing: 0.5% of account/trade (was 2.0)
+  point_value: 2.0      # MNQ = $2/pt
+  max_contracts: 5      # capped to TWS precautionary Size Limit (=5); real 2% wants more
+                        # but TWS preset rejects >5. Effective risk ~0.9-1.5% (R-dependent).
 
 session:
   # Trading window in ET. Wrap-around supported (start > end = overnight).
@@ -24,8 +32,14 @@ session:
 strategy:
   tick: 0.25
   min_successive_sweeps: 1
+  # v2: aligned to the VALIDATED deployed config (config/paper_sim_nq.yaml) so the
+  # real-order bot trades the same strategy as backtest/paper_sim (RULE 2).
+  stop_mode: "wick"       # PROMOTED 2026-06-25 (B2): stop at setup candle's far wick + k tick
+  wick_stop_ticks: 1
   min_r_pts: 8.0          # validated R floor
   vol_gate_pts: 7.75      # vol24 (mean 1m TR, ~24h) must be >= this; 0 disables
+  same_side_replace: true # OOS: better in both halves
+  max_r_vol_mult: 2.0     # OOS: neutral net-R, lower drawdown
 
 risk:
   max_daily_loss_r: 3.0   # realized-R kill switch per session
@@ -33,3 +47,20 @@ risk:
 
 logging:
   dir: "runs/paper"
+  telegram:
+    # Live phone notifications via a Telegram bot. token/chat_id are NOT here —
+    # they come from env vars (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID) or the
+    # git-ignored config/telegram.local.yaml. Verify the pipe with:
+    #   ./.venv/bin/python -m src.notify --test
+    enabled: true
+    timeout_sec: 4.0
+    min_interval_sec: 1.1        # throttle: >= this many seconds between sends
+    dedup_sec: 300.0             # collapse repeated warn/error alerts: re-alert an
+                                 # identical (digit-normalized) issue at most once per
+                                 # this window (kills reconnect/naked-loop spam)
+    # Which log KINDS auto-route to Telegram. The trade alerts (order submitted /
+    # position created / position closed) are sent as CURATED messages directly via
+    # _tg(), NOT via these kinds — so order/FILL/EXIT/flatten are intentionally
+    # absent here to avoid double-sending the verbose log line. This list is only
+    # for status + issues: run=session start/stop, warn/error=problems, KILL=stopped.
+    notify_kinds: [run, warn, error, KILL]

@@ -55,6 +55,180 @@ CHANGELOG
          cuts max-$ drawdown ~20% in BOTH halves (train 11.2->8.6%, test 8.6->6.8% of
          peak) vs naive flat-1-contract, same R-edge. Adopted as the LIVE sizing
          policy (CONFIG.md). Default OFF; anchor unchanged at +211.0R.
+  0.4.3  Ops fix: oos_update.py clamps the Databento pull `end` to the end the API
+         will actually serve and retries — utcnow() trips 422s from BOTH publishing
+         lag (data_end_after_available_end) AND the license embargo on recent ~hours
+         (dataset_unavailable_range, serves up to ~now-8h); the allowed end is parsed
+         from the error. Engine + strategy UNCHANGED, anchor +211.0R. First OOS
+         forward record is produced under this version.
+  0.5.0  New engine option: loss-rate cooldown (cooldown_loss_rate / _window_h /
+         _min_trades / _pause_h) — pause NEW entries for _pause_h hours when the
+         trailing-_window_h closed-trade loss rate crosses _loss_rate (min
+         _min_trades). Default OFF (loss_rate=0) so behaviour + anchor +211.0R are
+         unchanged; wired into backtest_sim, paper_sim, oos_update (RULE 2). Under
+         evaluation via the train/test both-halves gate — NOT yet in the deployed
+         config.
+  0.6.0  New engine option: retest-delay entry embargo (entry_embargo_bars +
+         embargo_mode) in state_machine — a PENDING touch within k bars of the
+         breakout is an instant slice-through (trending-tape failure mode); mode
+         "wait" holds the pending for a later retest, "cancel" voids it. Default
+         entry_embargo_bars=0 => OFF, anchor +211.0R unchanged; wired into
+         PaperSimEngine + backtest_sim/paper_sim/oos_update (RULE 2; paper_bot.py
+         still to wire on promotion). Under train/test both-halves evaluation.
+  0.7.0  New engine option: max_concurrent (default 1) — generalizes the single
+         self.pos to a list of up to N simultaneous virtual positions; the
+         single-track state machine still emits one PENDING, so N>=2 lets a new
+         setup's touch open a 2nd position instead of being skipped "in_position"
+         (takes MORE of the same setups, no selection). Default 1 reproduces the
+         single-position book byte-for-byte -> anchor +211.0R unchanged. Wired
+         into backtest_sim/paper_sim/oos_update (RULE 2). Under evaluation
+         (matched-$-risk); NOT deployed.
+  0.7.1  Live-bot alignment (RULE 2): scripts/paper_bot.py (the real-order IBKR bot)
+         now reads stop_mode / wick_stop_ticks / same_side_replace from config and
+         passes them to BOTH SweepStateMachine constructions; config/paper_bot.yaml
+         updated to the deployed v0.4.3 params (wick stop, same_side_replace,
+         max_r_vol_mult 2.0). Before this, paper_bot silently traded the old
+         extreme-stop baseline — a RULE 2 gap. No engine/strategy logic change;
+         backtest/paper_sim/anchor unaffected.
+  0.8.0  paper_bot risk-based position sizing (sizing.mode "risk_pct"): contracts =
+         (account_usd * risk_pct%) / (R_pts * $/pt), capped at max_contracts. Scales
+         $ exposure only — R accounting (WR, R-multiples) unchanged; entry/exit/stop
+         logic untouched (anchor unaffected). Live-bot-only; backtest/paper_sim keep
+         their fixed-fractional perf model. Configured for a pretend $10k @ 2%/trade.
+  0.8.1  Live-bot safety fix (paper_bot only): an un-placeable protective stop no
+         longer strands a NAKED position. When a re-attach would place a STP whose
+         price is already through the market (short SL <= price / long SL >= price),
+         IBKR cancels it instantly (Error 202) and the watchdog looped forever with
+         the position unprotected — observed live 2026-07-29 (short 2 MNQ @ 27971
+         ran naked to 28060 after its OCA was cancelled). _place_protection now
+         detects stop-through-market (vs prev_close) and FLATTENS at market instead
+         of re-attaching a doomed stop; _check_protection short-circuits when that
+         flatten fires; and cancelled/inactive protective legs are now logged.
+         Live-execution robustness only — no engine/strategy change, backtest/
+         paper_sim/anchor (+211.0R) unaffected, no RULE-2 parity needed (backtest
+         has no broker/OCA; its sim fills a breached stop at the stop level).
+  0.8.2  TRUE root-cause fix for the naked-position incident (paper_bot only).
+         _cancel_resting_entry unconditionally cancelled self.bracket_trades —
+         but once in a position those ARE the live TP/SL protection (placed post-
+         fill), so a pending_replaced/reset event WHILE HOLDING a position
+         cancelled the OCA and left the position naked (observed 2026-07-29: a
+         pending_replaced fired inside the short @ 27971, killed its protection,
+         Error 202, then the un-placeable re-attach loop). Now bracket_trades is
+         only cleared when FLAT (position_side is None); while in a position the
+         cancel path touches the resting ENTRY only, never the protection. v0.8.1
+         (flatten on un-placeable re-attach) remains the backstop; this removes
+         the cause. Live-execution only — no engine/strategy change, anchor
+         +211.0R green, backtest/paper_sim unaffected, no RULE-2 parity needed.
+  0.8.3  Bot-side STOP ENFORCEMENT backstop (paper_bot only). IBKR's stop is held+
+         triggered on IBKR's servers, but the trigger engine needs live data: on
+         2026-07-30 a TWS<->IBKR data-farm blip (Error 1100/1102) starved it exactly
+         as price crossed the SL, so a valid, still-working SL (PreSubmitted) never
+         fired and a short ran ~60pt (-2.9R vs -1R planned) past its stop before a
+         manual flatten. New _enforce_stop (called each bar from _reconcile): if a
+         COMPLETED bar CLOSES beyond our stop yet the broker still shows the position
+         open, the broker stop did not honor -> force-flatten at market; if the
+         broker shows flat, the stop/TP filled and we only missed the event ->
+         reconcile to flat. Close-based (not wick) to avoid false-flattening a
+         pierce-and-recover and the in-flight-fill race. Complements v0.8.1
+         (protection never placed) and v0.8.2 (protection cancelled in position);
+         this covers protection present-but-not-triggered. Live-execution only — no
+         engine/strategy change, anchor +211.0R green, backtest/paper_sim unaffected.
+  0.9.0  Live Telegram notifications wired into paper_bot (src/notify.py, added
+         earlier standalone). paper_bot.log now mirrors routed events to Telegram;
+         messages enriched with the data the trader asked for: session start
+         ("STARTING TRADES"), ORDER PLACED (candle ts / stop / qty / $ notional),
+         ORDER FILLED (+ fill price), TP+SL PLACED, POSITION CLOSED (R + $ PnL),
+         BOT DONE, and real IBKR errors + code exceptions (benign 21xx/202 codes
+         filtered). Every trade message carries a TradingView deep link
+         (CME_MINI:<sym>1!) to eyeball the setup. At shutdown the bot generates the
+         day's session_report and attaches it (zipped) to Telegram. Notifier is
+         non-raising + throttled on a background thread (never blocks trading);
+         config logging.telegram.enabled gates it (now true). Live-execution
+         observability only — no engine/strategy change, anchor +211.0R green,
+         backtest/paper_sim unaffected.
+  0.9.1  Fix broken-bracket vs naked-watchdog race (paper_bot only). On 2026-07-30
+         (a 99pt/min bar) a BUY limit through-filled BELOW its own stop; the correct
+         broken-bracket flatten kicked in, but _market_flatten's ib.sleep pumps the
+         event loop, so _check_protection ran RE-ENTRANTLY mid-flatten, saw a
+         position with no protection, fired a spurious "NAKED -> re-attaching" alert
+         and re-attached a bracket that instantly stopped out -> "re-attach FAILED"
+         safety flatten. End state was flat/safe but the alerts were contradictory
+         (order filled + NAKED + closing at once). Fix: a self._flattening guard set
+         around _flatten so the watchdog stands down while a flatten is in-flight;
+         and _check_protection re-checks broker position after the re-attach wait so
+         it reconciles to flat instead of a scary safety-flatten when the position
+         already closed. Live-execution only — no engine/strategy change, anchor
+         +211.0R green, backtest/paper_sim unaffected.
+  0.9.2  Fix reconnect-to-NAKED crash loop + Telegram repeat-spam (2026-07-30: a
+         ~21min TWS outage left a long whose OCA didn't survive; on reconnect
+         _resync rebuilt self.active WITHOUT tp/stop, so _place_protection did
+         self.active["tp"] -> KeyError('tp') every ~1s — an infinite NAKED->error
+         loop that never protected/closed the position and flooded Telegram).
+         Fixes (paper_bot): (a) _resync flattens a position that reconnected with
+         no surviving protection (levels are unrecoverable; holding/guessing is
+         unsafe); (b) _place_protection flattens instead of KeyError when active
+         has no tp/stop. (notify) dedup: repeated warn/error alerts collapse by
+         digit-normalized signature, re-alerting at most once per
+         logging.telegram.dedup_sec (default 300s) — reconnect/naked-loop spam is
+         silenced while distinct trade events always send. Live-execution only —
+         no engine/strategy change, anchor +211.0R green, backtest/paper_sim
+         unaffected.
+  0.9.3  Fix _enforce_stop FALSE POSITIVES (paper_bot only). Root cause (agent
+         review, confirmed): ib.positions() is a LAGGING local cache fed by a push
+         stream that trails the fill by seconds (worse on paper); every normal
+         stop-out is "price closes through the stop", so deciding on the FIRST
+         breaching bar off that cache preempted stops that were about to fill —
+         2026-07-30 overnight, 12 of 27 trades (44%) were force-flattened by market
+         orders that filled a few pts past the intended stop (the market order
+         filling each time proved the SL was still working). Fix: on a breach, pump
+         the loop (ib.sleep) so in-flight fills land + re-check position_side; check
+         the mtls-sl order's OWN status==Filled; reconcile if the broker shows flat;
+         flatten IMMEDIATELY only for a genuine non-fire (breach > max(R, FAR_STOP_PTS=8)
+         OR data degraded within 120s of a 1100/1102 — the real data-farm-blip
+         signature); otherwise require the marginal breach to persist a 2nd
+         consecutive bar (self._stop_breach_bar latch) so the resting SL fills at its
+         trigger. New tests/test_paper_enforce_stop.py (6 cases). Live-execution only
+         — no engine/strategy change, anchor +211.0R green, backtest/paper_sim
+         unaffected.
+  0.9.4  Two live-bot fixes (paper_bot only). (1) OCA group-name COLLISION: the
+         protection group was named by fill price alone (mtls-prot-{int(px*100)}),
+         so a second position filling at a price already used tonight reused an
+         already-resolved OCA group -> IBKR marked both legs Inactive -> naked ->
+         watchdog flatten (2026-07-31: 28484.5 filled twice). Now a monotonic
+         self._oca_seq makes every OCA group unique. (2) SL triggerMethod=2 (LAST
+         price) instead of the default (double bid/ask), which can miss a stop
+         trigger in thin overnight liquidity even as trades print through it —
+         suspected cause of the overnight paper-stop non-fires; a diagnostic (the
+         _enforce_stop backstop still covers a genuine non-fire; easy to revert).
+         Live-execution only — no engine/strategy change, anchor +211.0R green,
+         backtest/paper_sim unaffected.
+  0.9.5  Likely ROOT-CAUSE fix for overnight stop non-fires + force-flatten
+         accounting (paper_bot only). (1) outsideRth=True on ALL orders (entry / TP /
+         SL / market-flatten): the strategy trades 16:00-09:30 ET, almost entirely
+         OUTSIDE the index-future RTH, and a STP without this flag does not
+         activate/trigger in extended hours — price runs through the stop and
+         nothing fires. This (not a "broken paper sim", which was an unverified
+         claim) is the leading explanation for stops failing overnight while limits
+         fill fine; web research on IBKR stop-non-trigger outside RTH prompted the
+         check. (2) Force-flattens are now SCORED: _flatten computes realized R from
+         entry vs the market-flatten fill, adds it to session_realized_r, writes it
+         to trades.csv, and reports a POSITION CLOSED — marked exit_kind
+         "FORCED:<why>" (never TP/SL) so the trade data shows it was a forced
+         flatten. Previously force-flattens were silently dropped from the session R
+         + trades.csv, overstating results. Live-execution only — no engine/strategy
+         change, anchor +211.0R green, backtest/paper_sim unaffected.
+  0.9.6  Telegram messages redesigned to the trader's spec (paper_bot only) —
+         curated phone alerts DECOUPLED from the verbose log() stream (which still
+         feeds the jsonl + session report). Sent via new _tg() raw-send: (a) order
+         submitted (submitted_order + entry/tp/sl + stop_price, minimal); (b)
+         POSITION CREATED on entry fill (entry/tp/sl/expected-R) replacing the
+         separate "order filled" alert; (c) POSITION CLOSED headline with R result,
+         margin risked ($=1R), pnl $, total notional $, and session_total_r out of N
+         positions — for TP, SL, AND forced flattens (tagged FORCED); (d) TradingView
+         link shared ONLY on a closed-position alert. notify_kinds reduced to
+         [run,warn,error,KILL] so order/FILL/EXIT/flatten no longer double-route the
+         verbose line; the grace "arming" log moved to kind "arm" (not pushed). No
+         engine/strategy change, anchor +211.0R green, backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -64,7 +238,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.4.2"
+STRATEGY_VERSION = "0.9.6"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
