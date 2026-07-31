@@ -190,6 +190,18 @@ CHANGELOG
          trigger. New tests/test_paper_enforce_stop.py (6 cases). Live-execution only
          — no engine/strategy change, anchor +211.0R green, backtest/paper_sim
          unaffected.
+  0.9.4  Two live-bot fixes (paper_bot only). (1) OCA group-name COLLISION: the
+         protection group was named by fill price alone (mtls-prot-{int(px*100)}),
+         so a second position filling at a price already used tonight reused an
+         already-resolved OCA group -> IBKR marked both legs Inactive -> naked ->
+         watchdog flatten (2026-07-31: 28484.5 filled twice). Now a monotonic
+         self._oca_seq makes every OCA group unique. (2) SL triggerMethod=2 (LAST
+         price) instead of the default (double bid/ask), which can miss a stop
+         trigger in thin overnight liquidity even as trades print through it —
+         suspected cause of the overnight paper-stop non-fires; a diagnostic (the
+         _enforce_stop backstop still covers a genuine non-fire; easy to revert).
+         Live-execution only — no engine/strategy change, anchor +211.0R green,
+         backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -199,7 +211,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.3"
+STRATEGY_VERSION = "0.9.4"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -87,6 +87,7 @@ class PaperBot:
         self._flattening = False   # True while a flatten is in-flight (suppresses watchdog re-entry)
         self._stop_breach_bar = None      # latched bar dt of a marginal close-beyond-stop
         self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
+        self._oca_seq = 0                 # monotonic => UNIQUE OCA group per protection
         self._start_dt = datetime.now(ET)
         # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
         self.notifier = TelegramNotifier.from_config(cfg)
@@ -591,12 +592,21 @@ class PaperBot:
             return
         qty = self.active.get("qty", self.cfg["instrument"]["contracts"])
         rev = "SELL" if side == "long" else "BUY"
-        oca = f"mtls-prot-{int(self.entry_fill_px*100)}"
+        # OCA group MUST be unique per protection: naming it by fill price alone
+        # collided when a price repeated (2026-07-31: 28484.5 filled twice reused
+        # group mtls-prot-2848450 -> IBKR marked both legs Inactive -> naked ->
+        # watchdog flatten). A monotonic seq guarantees a fresh group every time.
+        self._oca_seq += 1
+        oca = f"mtls-prot-{self._oca_seq}-{int(self.entry_fill_px*100)}"
         tp = LimitOrder(rev, qty, self.active["tp"], tif="GTC", orderRef="mtls-tp",
                         transmit=True, ocaGroup=oca, ocaType=1)
+        # triggerMethod=2 (LAST price): the default (double bid/ask) can miss a stop
+        # trigger in thin overnight liquidity even when trades print through it —
+        # suspected cause of the overnight paper-stop non-fires. Trigger on the last
+        # trade instead. The _enforce_stop backstop still covers a genuine non-fire.
         sl = Order(action=rev, orderType="STP", totalQuantity=qty,
                    auxPrice=self.active["stop"], tif="GTC", orderRef="mtls-sl",
-                   transmit=True, ocaGroup=oca, ocaType=1)
+                   transmit=True, ocaGroup=oca, ocaType=1, triggerMethod=2)
         self.bracket_trades = [self.ib.placeOrder(self.contract, tp),
                                self.ib.placeOrder(self.contract, sl)]
         entry_px = self.entry_fill_px or self.active.get("line")
