@@ -89,6 +89,7 @@ class PaperBot:
         self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
         self._oca_seq = 0                 # monotonic => UNIQUE OCA group per protection
         self._last_flatten_px = None      # fill price of the most recent market-flatten
+        self._closed_count = 0            # positions closed this session (for the alert)
         self._start_dt = datetime.now(ET)
         # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
         self.notifier = TelegramNotifier.from_config(cfg)
@@ -475,7 +476,9 @@ class PaperBot:
         if not (far or degraded):
             if self._stop_breach_bar is None:
                 self._stop_breach_bar = b.dt
-                self.log("warn", f"bar {b.dt:%H:%M} closed {b.c} just beyond stop "
+                # kind "arm" (not in notify_kinds) => logged for the record but not
+                # pushed to Telegram — it's routine grace, not an alert.
+                self.log("arm", f"bar {b.dt:%H:%M} closed {b.c} just beyond stop "
                          f"{stop} but still {self.position_side} — arming enforcement, "
                          f"re-checking next bar (letting the resting SL fill)")
                 return
@@ -503,9 +506,36 @@ class PaperBot:
 
     def _tv_link(self) -> str:
         """TradingView chart URL for the traded instrument (continuous front month),
-        so a notification can be tapped to eyeball the setup/data ourselves."""
+        shared ONLY on a closed-position alert so it can be tapped to review."""
         return (f"https://www.tradingview.com/chart/?symbol="
                 f"CME_MINI:{self._sym.upper()}1!")
+
+    def _tg(self, text: str) -> None:
+        """Send a curated, phone-clean message straight to Telegram (raw, no kind
+        prefix). Separate from the verbose log() stream (which feeds the jsonl +
+        session report). Best-effort / non-raising."""
+        n = getattr(self, "notifier", None)
+        if n is not None:
+            n.send(text)
+
+    def _closed_msg(self, outcome: str, exit_px, realized_r: float) -> str:
+        """Build the closed-position alert. margin risked = the $ at risk (1R =
+        R_pts * qty * $/pt); pnl = realized_R * that; notional = entry * qty * $/pt."""
+        r_pts = self.active.get("r") or 1
+        qty = self.active.get("qty") or 1
+        entry = self.entry_fill_px or self.active.get("line") or exit_px
+        risk = abs(r_pts * qty * self._pv)
+        pnl = realized_r * r_pts * qty * self._pv
+        notional = abs(float(entry) * qty * self._pv)
+        head = "✅ POSITION CLOSED" if realized_r > 0 else "🔴 POSITION CLOSED"
+        return (f"{head} — {outcome}\n"
+                f"R result: {realized_r:+.2f}\n"
+                f"margin risked: ${risk:,.0f}\n"
+                f"pnl: ${pnl:+,.0f}\n"
+                f"total notional: ${notional:,.0f}\n"
+                f"session_total_r: {self.session_realized_r:+.2f}R "
+                f"out of {self._closed_count} positions\n"
+                f"📈 {self._tv_link()}")
 
     def _notional(self, price, qty) -> float:
         """$ notional exposure = price * contracts * point-value."""
@@ -555,10 +585,13 @@ class PaperBot:
         self.log("order",
                  f"ORDER PLACED: {action} {qty} {self._sym} @ {st['line']}\n"
                  f"candle {candle} ET · stop {st['stop']} · tp {st['tp']} · "
-                 f"R {st['r']:.2f}pt · notional ${notional:,.0f}\n"
-                 f"📈 {self._tv_link()}",
+                 f"R {st['r']:.2f}pt · notional ${notional:,.0f}",
                  **{k: st[k] for k in ("side", "line", "stop", "tp", "r")},
                  qty=qty, candle=candle, notional=round(notional, 2))
+        # Telegram: minimal order-submitted alert (no TV link — that's closed-only).
+        self._tg(f"📝 submitted_order: {action} {qty} {self._sym}\n"
+                 f"entry {st['line']} / tp {st['tp']} / sl {st['stop']}\n"
+                 f"stop_price: {st['stop']}")
 
     def _place_protection(self):
         """After an entry fill, attach the TP (limit) + SL (stop) as an OCA pair of
@@ -716,16 +749,16 @@ class PaperBot:
                 sgn = 1 if side == "long" else -1
                 realized = sgn * (px - entry) / r
                 self.session_realized_r += realized
+                self._closed_count += 1
                 self._record_trade(px, f"FORCED:{why}", realized)
                 dollar = realized * r * qty * self._pv
                 self.log("EXIT",
-                         f"POSITION CLOSED (FORCED — {why}) @ {px}\n"
-                         f"PnL {realized:+.2f}R · ${dollar:+,.0f}  ({qty} {self._sym}) · "
-                         f"session {self.session_realized_r:+.2f}R\n"
-                         f"⚠️ forced flatten (NOT a TP/SL) — broker stop/protection "
-                         f"did not resolve it\n📈 {self._tv_link()}",
+                         f"POSITION CLOSED (FORCED — {why}) @ {px}  "
+                         f"PnL {realized:+.2f}R · ${dollar:+,.0f} · "
+                         f"session {self.session_realized_r:+.2f}R",
                          exit_px=px, exit_kind=f"FORCED:{why}",
                          realized_r=realized, pnl_usd=round(dollar, 2), qty=qty)
+                self._tg(self._closed_msg(f"FORCED ({why})", px, realized))
             self.position_side = None
             self.entry_trade = None
             self.bracket_trades = []
@@ -748,10 +781,15 @@ class PaperBot:
                      f"ORDER FILLED: {self.position_side} {_qtyf} {self._sym} "
                      f"@ {st.avgFillPrice}\n"
                      f"candle {_candle} ET · stop {self.active.get('stop')} · "
-                     f"tp {self.active.get('tp')} · notional ${_notional:,.0f}\n"
-                     f"📈 {self._tv_link()}",
+                     f"tp {self.active.get('tp')} · notional ${_notional:,.0f}",
                      fill_px=st.avgFillPrice, side=self.position_side,
                      qty=_qtyf, candle=_candle, notional=round(_notional, 2))
+            # Telegram: entry fill = "position created" (no separate filled alert).
+            self._tg(f"🟢 Position created: {self.position_side} {_qtyf} {self._sym}\n"
+                     f"position_entry_price: {st.avgFillPrice}\n"
+                     f"tp_price: {self.active.get('tp')}\n"
+                     f"sl_price: {self.active.get('stop')}\n"
+                     f"expected R: {self.active.get('r')} pts")
             stop = self.active.get("stop")
             broken = stop is not None and (
                 (self.position_side == "long" and st.avgFillPrice <= stop) or
@@ -774,20 +812,23 @@ class PaperBot:
             sgn = 1 if self.position_side == "long" else -1
             realized = sgn * (st.avgFillPrice - entry) / r
             self.session_realized_r += realized
+            self._closed_count += 1
             self._record_trade(st.avgFillPrice, kind, realized)
+            _qtye = self.active.get("qty") or 1
+            _dollar = realized * r * _qtye * self._pv
+            # Telegram: curated closed-position alert (built while active/entry are
+            # still set) — BEFORE we reset trading state below.
+            self._tg(self._closed_msg(kind, st.avgFillPrice, realized))
             # Reset trading state BEFORE logging: a logging error must never
             # strand position_side (which would freeze further trading and cause
             # a phantom market order at the session-end flatten).
             self.position_side = None
             self.entry_trade = None
             self.bracket_trades = []
-            _qtye = self.active.get("qty") or 1
-            _dollar = realized * r * _qtye * self._pv
             self.log("EXIT",
-                     f"POSITION CLOSED via {kind} @ {st.avgFillPrice}\n"
-                     f"PnL {realized:+.2f}R · ${_dollar:+,.0f}  "
-                     f"({_qtye} {self._sym}) · session {self.session_realized_r:+.2f}R\n"
-                     f"📈 {self._tv_link()}",
+                     f"POSITION CLOSED via {kind} @ {st.avgFillPrice}  "
+                     f"PnL {realized:+.2f}R · ${_dollar:+,.0f} · "
+                     f"session {self.session_realized_r:+.2f}R",
                      exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized,
                      pnl_usd=round(_dollar, 2), qty=_qtye)
             if self.session_realized_r <= -self.cfg["risk"]["max_daily_loss_r"]:
@@ -818,8 +859,7 @@ class PaperBot:
         self.log("run", f"STARTING TRADES — live loop up ({self._sym})\n"
                  f"window {self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET"
                  f" · mode {self.cfg['session']['mode']}"
-                 f" · max {max_minutes or 'unlimited'} min\n"
-                 f"📈 {self._tv_link()}")
+                 f" · max {max_minutes or 'unlimited'} min")
         t0 = datetime.now(ET)
         last_poll = datetime.min.replace(tzinfo=ET)
         poll_every = timedelta(seconds=20)

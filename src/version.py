@@ -217,6 +217,18 @@ CHANGELOG
          flatten. Previously force-flattens were silently dropped from the session R
          + trades.csv, overstating results. Live-execution only — no engine/strategy
          change, anchor +211.0R green, backtest/paper_sim unaffected.
+  0.9.6  Telegram messages redesigned to the trader's spec (paper_bot only) —
+         curated phone alerts DECOUPLED from the verbose log() stream (which still
+         feeds the jsonl + session report). Sent via new _tg() raw-send: (a) order
+         submitted (submitted_order + entry/tp/sl + stop_price, minimal); (b)
+         POSITION CREATED on entry fill (entry/tp/sl/expected-R) replacing the
+         separate "order filled" alert; (c) POSITION CLOSED headline with R result,
+         margin risked ($=1R), pnl $, total notional $, and session_total_r out of N
+         positions — for TP, SL, AND forced flattens (tagged FORCED); (d) TradingView
+         link shared ONLY on a closed-position alert. notify_kinds reduced to
+         [run,warn,error,KILL] so order/FILL/EXIT/flatten no longer double-route the
+         verbose line; the grace "arming" log moved to kind "arm" (not pushed). No
+         engine/strategy change, anchor +211.0R green, backtest/paper_sim unaffected.
 """
 from __future__ import annotations
 
@@ -226,7 +238,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.5"
+STRATEGY_VERSION = "0.9.6"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

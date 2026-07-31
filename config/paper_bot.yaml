@@ -58,8 +58,9 @@ logging:
     dedup_sec: 300.0             # collapse repeated warn/error alerts: re-alert an
                                  # identical (digit-normalized) issue at most once per
                                  # this window (kills reconnect/naked-loop spam)
-    # Which event kinds notify (non-critical). Safety-critical events
-    # (KILL / flatten / NAKED / STOP NOT HONORED / FLATTEN FAILED) always
-    # notify and bypass this list + the throttle. run=session start/stop,
-    # order=placed/protection, FILL=filled, EXIT=closed+PnL, warn/error=issues.
-    notify_kinds: [order, FILL, EXIT, warn, error, flatten, KILL, run]
+    # Which log KINDS auto-route to Telegram. The trade alerts (order submitted /
+    # position created / position closed) are sent as CURATED messages directly via
+    # _tg(), NOT via these kinds — so order/FILL/EXIT/flatten are intentionally
+    # absent here to avoid double-sending the verbose log line. This list is only
+    # for status + issues: run=session start/stop, warn/error=problems, KILL=stopped.
+    notify_kinds: [run, warn, error, KILL]
