@@ -42,7 +42,11 @@ strategy:
   max_r_vol_mult: 2.0     # OOS: neutral net-R, lower drawdown
 
 risk:
-  max_daily_loss_r: 3.0   # realized-R kill switch per session
+  max_daily_loss_r: 0     # DISABLED (0=off). 10yr sweep (13,137 trades): a daily -3R
+                          # cap cut net R ~24% (-234R) and didn't robustly improve
+                          # ret/DD; no kill-switch config beat "no kill switch". Edge
+                          # is stationary +EV -> trade through drawdowns. (Loss-count
+                          # triggers were strictly harmful.) See scratchpad sweep.
   max_trades_per_session: 60
 
 logging:

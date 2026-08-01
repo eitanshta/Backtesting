@@ -831,7 +831,8 @@ class PaperBot:
                      f"session {self.session_realized_r:+.2f}R",
                      exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized,
                      pnl_usd=round(_dollar, 2), qty=_qtye)
-            if self.session_realized_r <= -self.cfg["risk"]["max_daily_loss_r"]:
+            _mdl = self.cfg["risk"].get("max_daily_loss_r", 0) or 0
+            if _mdl > 0 and self.session_realized_r <= -_mdl:
                 self.killed = True
                 self.log("KILL", f"daily loss limit hit "
                          f"({self.session_realized_r:+.2f}R) — standing down")

@@ -229,6 +229,14 @@ CHANGELOG
          [run,warn,error,KILL] so order/FILL/EXIT/flatten no longer double-route the
          verbose line; the grace "arming" log moved to kind "arm" (not pushed). No
          engine/strategy change, anchor +211.0R green, backtest/paper_sim unaffected.
+  0.9.7  Kill switch DISABLED (max_daily_loss_r: 0). A 10yr sweep (13,137 trades
+         2018-2026, both calendar halves) showed NO kill-switch config robustly
+         beats "no kill switch": the deployed daily -3R cap cut net R ~24% (-234R)
+         and didn't reliably improve ret/DD (worse in the first half); loss-COUNT
+         triggers were strictly harmful (delete good trades in a stationary ~53%-WR
+         process). The edge is stationary +EV, so trade through drawdowns. Code
+         treats max_daily_loss_r<=0 as OFF (guarded so 0 can't fire on a loss).
+         Live-only guard change; no engine/strategy change, anchor +211.0R green.
 """
 from __future__ import annotations
 
@@ -238,7 +246,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.6"
+STRATEGY_VERSION = "0.9.7"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
