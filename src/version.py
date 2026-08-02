@@ -237,6 +237,16 @@ CHANGELOG
          process). The edge is stationary +EV, so trade through drawdowns. Code
          treats max_daily_loss_r<=0 as OFF (guarded so 0 can't fire on a loss).
          Live-only guard change; no engine/strategy change, anchor +211.0R green.
+  0.9.8  session_supervisor --restart: auto-relaunch the bot for the remainder of
+         the session after an UNEXPECTED death (a clean BOT DONE stays terminal),
+         so an overnight run survives a crash without a human. Safe because
+         paper_bot.start() clean-slates (cancel leftovers + market-flatten strays)
+         before warming up. Guards: never relaunch while the CME is closed (weekend
+         / Fri 17:00+ / the Mon-Thu 17:00-18:00 ET maintenance halt — a clean-slate
+         flatten cannot fill in a halt and left stuck orders on 2026-07-31), never
+         while TWS is unreachable (alert + poll the port; that needs a human), and
+         bail out on a crash loop (N deaths within crash-window-sec of launch).
+         Launcher-only change; no engine/strategy change, anchor +211.0R green.
 """
 from __future__ import annotations
 
@@ -246,7 +256,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.7"
+STRATEGY_VERSION = "0.9.8"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
