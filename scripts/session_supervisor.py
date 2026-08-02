@@ -147,7 +147,49 @@ def main():
     host, port = cfg["connection"]["host"], int(cfg["connection"]["port"])
     launches = crashes = 0
 
+    def wait_until_launchable() -> str:
+        """Block until launching is actually safe. Runs before EVERY launch,
+        including the first — on 2026-08-02 the first launch went straight into a
+        dead TWS and dumped a raw ConnectionRefusedError traceback instead of
+        waiting. Returns 'ok', 'over' (out of session), or 'tws' (we waited out a
+        TWS outage — a human-fixable stoppage, not a code fault)."""
+        warned_tws = warned_closed = waited_tws = False
+        while True:
+            if datetime.now(ET) >= hard_stop - timedelta(minutes=2):
+                return "over"
+            why = market_closed()
+            if why:
+                if not warned_closed:
+                    warned_closed = True
+                    alert(f"holding off the launch — {why}. A clean-slate flatten "
+                          f"cannot fill with no market; I resume at the reopen.")
+                time.sleep(60.0)
+                continue
+            if not tws_up(host, port):
+                waited_tws = True
+                if not warned_tws:
+                    warned_tws = True
+                    alert(f"🚨 TWS IS DOWN (nothing on {host}:{port}) — I cannot "
+                          f"start the bot until Trader Workstation is back up and "
+                          f"logged into the paper account. Polling every 60s; I "
+                          f"launch the moment it answers.")
+                time.sleep(60.0)
+                continue
+            if warned_tws:
+                alert("TWS is back — launching the session.")
+                time.sleep(10.0)   # let TWS settle before the clean-slate connect
+            return "tws" if waited_tws else "ok"
+
     while True:
+        gate = wait_until_launchable()
+        if gate == "over":
+            alert(f"session window is over ({hard_stop:%H:%M} ET) — supervisor exiting.")
+            return 0
+        if gate == "tws":
+            # An outage we waited out is not a crash loop: the previous death was
+            # "TWS wasn't there", which says nothing about the bot's own health.
+            crashes = 0
+
         remaining = (hard_stop - datetime.now(ET)).total_seconds() / 60.0
         if remaining <= 2.0:
             alert(f"session window is over ({hard_stop:%H:%M} ET) — supervisor exiting.")
@@ -224,33 +266,8 @@ def main():
         if launches > args.max_restarts:
             alert(f"🚨 restart budget spent ({args.max_restarts}) — NOT restarting.")
             return 1
-
-        # Wait out anything that makes a relaunch unsafe or pointless.
-        warned_tws = warned_closed = False
-        while True:
-            if datetime.now(ET) >= hard_stop - timedelta(minutes=2):
-                alert("session window ended while waiting to restart — done.")
-                return 0
-            why = market_closed()
-            if why:
-                if not warned_closed:
-                    warned_closed = True
-                    alert(f"holding off the restart — {why}. A clean-slate flatten "
-                          f"cannot fill with no market; I resume at the reopen.")
-                time.sleep(60.0)
-                continue
-            if not tws_up(host, port):
-                if not warned_tws:
-                    warned_tws = True
-                    alert(f"🚨 TWS IS DOWN (nothing on {host}:{port}) — I cannot "
-                          f"restart the bot until Trader Workstation is back up "
-                          f"and logged into the paper account. Polling every 60s.")
-                time.sleep(60.0)
-                continue
-            if warned_tws:
-                alert("TWS is back — restarting the session.")
-            break
-        time.sleep(10.0)   # let TWS settle before the clean-slate reconnect
+        # Loop back to wait_until_launchable(), which holds for a halt/TWS outage.
+        time.sleep(5.0)
 
 
 if __name__ == "__main__":

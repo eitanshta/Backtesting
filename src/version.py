@@ -247,6 +247,16 @@ CHANGELOG
          while TWS is unreachable (alert + poll the port; that needs a human), and
          bail out on a crash loop (N deaths within crash-window-sec of launch).
          Launcher-only change; no engine/strategy change, anchor +211.0R green.
+  0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
+         dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
+         AutoRestart only re-authenticates on weeknights) and dumped a raw
+         ConnectionRefusedError traceback, because the market/TWS checks only ran
+         AFTER a death, not before the first launch. wait_until_launchable() now
+         runs before EVERY launch. It also reports whether it waited out a TWS
+         outage, and that resets the crash counter: "TWS wasn't there" says
+         nothing about the bot's health, so it must not consume the crash-loop
+         budget (4 such deaths would previously have ended the night).
+         Launcher-only change; no engine/strategy change, anchor +211.0R green.
 """
 from __future__ import annotations
 
@@ -256,7 +266,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.8"
+STRATEGY_VERSION = "0.9.9"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
