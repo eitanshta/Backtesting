@@ -247,6 +247,24 @@ CHANGELOG
          while TWS is unreachable (alert + poll the port; that needs a human), and
          bail out on a crash loop (N deaths within crash-window-sec of launch).
          Launcher-only change; no engine/strategy change, anchor +211.0R green.
+  0.9.10 Alerting truthfulness (paper_bot only; no engine/strategy change). Four
+         fixes, all so that a pushed alert MEANS something:
+         - Reconnect spam: a multi-hour TWS outage pushed a warn every 30s (~240
+           alerts on 2026-08-03). Per-attempt failures now log at kind "retry"
+           (NOT in notify_kinds) — one alert on disconnect, one on reconnect, which
+           is now kind "run" so the recovery actually reaches the phone (it was
+           "startup", i.e. silent — you were told it broke but never that it healed).
+         - IBKR 1102 (connectivity RESTORED) logged as "run" instead of "warn"; good
+           news should not arrive styled as a problem. 1100 (lost) stays "warn".
+         - False naked-position push on EVERY closed trade: when a protective leg
+           fills, OCA cancels its sibling, and if that is processed before the fill
+           is booked, position_side is still set -> "protective mtls-sl Cancelled
+           while in short position". Log-only, but it trains the reader to ignore
+           protective-order alerts. Now kind "prot" (not pushed). Coverage intact:
+           _check_protection decides NAKED from broker truth every ~1s and alerts.
+         - touch log claimed "resting limit fills at broker" whenever we were flat,
+           without checking an entry order existed — which reads in a post-mortem as
+           proof of a live order that could fill unattended. Now states the truth.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -266,7 +284,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.9"
+STRATEGY_VERSION = "0.9.10"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

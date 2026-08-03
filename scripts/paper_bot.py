@@ -217,7 +217,13 @@ class PaperBot:
         harder case where the socket itself closes. Returns True when connected."""
         if self.ib.isConnected():
             return True
-        self.log("warn", "socket disconnected — reconnecting…")
+        # ONE alert going down, ONE coming back up. The per-attempt failures are
+        # logged at kind "retry", deliberately NOT in logging.telegram.notify_kinds:
+        # a multi-hour TWS outage otherwise pushes a phone alert every 30s (observed
+        # 2026-08-03, ~240 retry alerts for a single outage). Retry detail stays in
+        # stdout + events.jsonl for forensics; only the transitions are pushed.
+        self.log("warn", "socket disconnected — reconnecting… (retries are silent; "
+                         "I alert again the moment the link is back)")
         backoff = 5
         for attempt in range(1, 100000):
             if self.killed:
@@ -232,11 +238,12 @@ class PaperBot:
                 import time; time.sleep(backoff)
             try:
                 self._connect()
-                self.log("startup", f"reconnected (attempt {attempt})")
+                self.log("run", f"RECONNECTED after {attempt} attempt(s) — "
+                                f"resyncing from broker truth")
                 self._resync()
                 return True
             except Exception as e:
-                self.log("warn", f"reconnect attempt {attempt} failed: {e}")
+                self.log("retry", f"reconnect attempt {attempt} failed: {e}")
                 backoff = min(backoff * 2, 30)
         return False
 
@@ -344,10 +351,17 @@ class PaperBot:
         elif et == "rejected":
             self.log("rejected", f"{ev['side']} R={ev['r']:.2f} < floor")
         elif et == "touch":
+            # Say what is ACTUALLY true. The old text claimed "resting limit fills
+            # at broker" purely because we were flat, without checking that an entry
+            # order existed — which reads in a post-mortem as evidence of a live
+            # order that could fill unattended. It never was evidence.
             busy = self.position_side is not None
-            self.log("touch", f"{ev['side']} line touched "
-                     f"({'in position' if busy else 'resting limit fills at broker'})",
-                     side=ev["side"], line=ev["line"], busy=busy)
+            resting = self._has_resting_entry()
+            where = ("in position" if busy else
+                     "resting limit should fill at broker" if resting else
+                     "no resting entry — nothing to fill")
+            self.log("touch", f"{ev['side']} line touched ({where})",
+                     side=ev["side"], line=ev["line"], busy=busy, resting=resting)
         elif et == "pending_replaced":
             self.log("replaced", f"pending {ev['old_side']} replaced by newer sweep")
             self._cancel_resting_entry("replaced")
@@ -560,7 +574,12 @@ class PaperBot:
                 self._data_degraded_until = time.monotonic() + 120.0
             if errorCode in self._BENIGN_IB_CODES:
                 return
-            kind = "warn" if errorCode in (1100, 1102) else "error"
+            if errorCode == 1102:
+                kind = "run"     # connectivity RESTORED — good news, not a warning
+            elif errorCode == 1100:
+                kind = "warn"    # connectivity LOST
+            else:
+                kind = "error"
             self.log(kind, f"IBKR {errorCode}: {errorString}")
         except Exception:
             pass
@@ -839,11 +858,20 @@ class PaperBot:
                 self._flatten("kill_switch")
         elif st.status in ("Cancelled", "ApiCancelled", "Inactive") \
                 and ref in ("mtls-tp", "mtls-sl") and self.position_side is not None:
-            # A protective leg died while we still hold the position. Usually this
-            # is the OCA survivor being cancelled as its partner fills (benign, the
-            # fill event resets us flat); but if BOTH legs die we are naked, so
-            # surface it — the next bar's _check_protection watchdog re-evaluates.
-            self.log("warn", f"protective {ref} {st.status} while in "
+            # A protective leg died while we still hold the position. The dominant
+            # case is BENIGN: the OCA survivor is cancelled as its partner fills,
+            # and the partner's Filled event (sometimes processed a moment LATER)
+            # resets us flat. Alerting here fired a false "naked position" push on
+            # EVERY closed trade (observed 2026-08-03 on a clean +1R TP), which is
+            # exactly how a real naked alert gets ignored — so this is logged at
+            # kind "prot", which is NOT in notify_kinds.
+            # Coverage is not lost: _check_protection() runs every loop (~1s) and
+            # decides NAKED from BROKER truth (_broker_position + working legs),
+            # re-attaches, then flattens if that fails — and it DOES alert.
+            # Do NOT instead test "did the sibling leg fill?": handler ordering
+            # between the fill and the OCA cancel is not guaranteed, so that check
+            # is racy. Downgrading the kind is order-independent.
+            self.log("prot", f"protective {ref} {st.status} while in "
                      f"{self.position_side} position (orderId {trade.order.orderId})")
 
     def _record_trade(self, exit_px, kind, realized):
