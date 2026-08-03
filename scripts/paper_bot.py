@@ -90,6 +90,16 @@ class PaperBot:
         self._oca_seq = 0                 # monotonic => UNIQUE OCA group per protection
         self._last_flatten_px = None      # fill price of the most recent market-flatten
         self._closed_count = 0            # positions closed this session (for the alert)
+        # Idle heartbeat: prove the bot is alive during a quiet stretch. Since
+        # submitted entries are no longer pushed (v0.9.11), a resting order is
+        # invisible on the phone, so silence is ambiguous — "quiet market" and
+        # "dead bot" look identical. _hb_last is the last time the user actually
+        # received a message: ANY trade alert resets it, so the heartbeat only ever
+        # fires after a genuinely silent stretch (never alongside a fill).
+        _tg_cfg = (cfg.get("logging", {}) or {}).get("telegram", {}) or {}
+        self._hb_every_s = float(_tg_cfg.get("heartbeat_min", 0) or 0) * 60.0
+        self._hb_last = time.monotonic()
+        self._hb_setups = 0               # setups seen since the last message sent
         self._start_dt = datetime.now(ET)
         # Telegram notifier (no-op unless logging.telegram.enabled + creds present).
         self.notifier = TelegramNotifier.from_config(cfg)
@@ -340,6 +350,7 @@ class PaperBot:
         """
         et = ev["type"]
         if et == "setup":
+            self._hb_setups += 1
             self.log("setup", f"{ev['side']} line={ev['line']}",
                      side=ev["side"], line=ev["line"])
         elif et == "armed":
@@ -531,6 +542,10 @@ class PaperBot:
         n = getattr(self, "notifier", None)
         if n is not None:
             n.send(text)
+        # A real message just went out, so the quiet window restarts here and the
+        # setup tally starts over ("setups since the last update").
+        self._hb_last = time.monotonic()
+        self._hb_setups = 0
 
     def _init_margin_usd(self):
         """Account initial-margin requirement in USD, straight from IBKR, or None.
@@ -548,6 +563,32 @@ class PaperBot:
         except Exception:
             pass
         return None
+
+    def _maybe_heartbeat(self, now_et) -> None:
+        """Send an 'alive' ping after heartbeat_min minutes of TOTAL Telegram
+        silence. Any trade alert resets the clock via _tg(), so this never arrives
+        next to a fill — it only appears when there is genuinely nothing to report.
+        Only inside the trading window: outside it, quiet is expected, not news."""
+        if self._hb_every_s <= 0 or self.killed:
+            return
+        if not self.in_window(now_et):
+            return
+        if time.monotonic() - self._hb_last < self._hb_every_s:
+            return
+        if self.position_side is not None:
+            state = f"in {self.position_side} position"
+        elif self._has_resting_entry():
+            entry = (self.active or {}).get("line")
+            state = f"flat · resting entry @ {entry}"
+        else:
+            state = "flat · no resting entry"
+        mins = int(self._hb_every_s // 60)
+        self._tg(f"💤 Heartbeat — quiet {mins}m, bot alive\n"
+                 f"setups since last update: {self._hb_setups}\n"
+                 f"state: {state}\n"
+                 f"vol24: {self.vol24():.2f}pt\n"
+                 f"session_total_r: {self.session_realized_r:+.2f}R "
+                 f"out of {self._closed_count} positions")
 
     def _closed_msg(self, outcome: str, exit_px, realized_r: float) -> str:
         """Build the closed-position alert.
@@ -937,6 +978,7 @@ class PaperBot:
                     if not self._ensure_connected():   # reconnect+resync if socket dropped
                         continue
                     self._check_protection()           # bug #4 backstop: never run naked
+                    self._maybe_heartbeat(now)         # alive-ping on a silent stretch
                     if now - last_poll >= poll_every:
                         last_poll = now
                         self._poll_bars()

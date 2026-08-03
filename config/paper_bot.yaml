@@ -59,6 +59,14 @@ logging:
     enabled: true
     timeout_sec: 4.0
     min_interval_sec: 1.1        # throttle: >= this many seconds between sends
+    heartbeat_min: 20            # idle "bot alive" ping after this many minutes of
+                                 # TOTAL Telegram silence (0 = off). Any trade alert
+                                 # resets the clock, so it never lands next to a
+                                 # fill — it only speaks when there is nothing to
+                                 # report. Needed because submitted entries are no
+                                 # longer pushed (v0.9.11), which makes a resting
+                                 # order invisible: without this, "quiet market" and
+                                 # "dead bot" look identical on the phone.
     dedup_sec: 300.0             # collapse repeated warn/error alerts: re-alert an
                                  # identical (digit-normalized) issue at most once per
                                  # this window (kills reconnect/naked-loop spam)

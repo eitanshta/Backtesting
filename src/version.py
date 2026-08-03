@@ -301,6 +301,20 @@ CHANGELOG
          this position's) and reading it at close would return ~0 with the position
          already liquidated. Best-effort: an unavailable value just omits the line.
          Alerting only; no engine/strategy change, anchor +211.0R.
+  0.9.14 Idle heartbeat (logging.telegram.heartbeat_min, default 20; 0 = off): an
+         "alive" ping after that many minutes of TOTAL Telegram silence, carrying
+         setups-since-the-last-update, position/resting-entry state, vol24 and the
+         session R. ANY trade alert resets the clock (via _tg), so a heartbeat can
+         never land beside a fill — it speaks only when there is nothing to report.
+         Suppressed outside the trading window and when killed. Needed because
+         v0.9.11 stopped pushing submitted entries, which makes a resting order
+         invisible on the phone: without this, "quiet market" and "dead bot" are
+         indistinguishable (a real 24-minute silent stretch prompted exactly that
+         question, while a BUY limit was in fact working 6.25pt below market).
+         +9 tests (78 total) pinning the interval, the fill-resets-the-clock rule,
+         the window/kill/disabled guards, and the state lines. Live-bot alerting
+         only — no engine/strategy change and no RULE 2 parity need (backtest has
+         no notifier); anchor +211.0R.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -320,7 +334,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.13"
+STRATEGY_VERSION = "0.9.14"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
