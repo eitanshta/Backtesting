@@ -265,6 +265,14 @@ CHANGELOG
          - touch log claimed "resting limit fills at broker" whenever we were flat,
            without checking an entry order existed — which reads in a post-mortem as
            proof of a live order that could fill unattended. Now states the truth.
+  0.9.11 Telegram now pushes ONLY the two events that represent real money: entry
+         FILL ("position created", carrying the entry price + the TP/SL it is about
+         to attach + expected R) and exit fill ("position closed", carrying R, $ PnL,
+         margin, notional and the session total). The submitted-entry alert is gone —
+         most resting entries never fill (same_side_replace rolls the line to a newer
+         sweep and cancels them; 4 of 5 on 2026-08-03), so pushing them buried the
+         alerts that matter. Submissions are still logged + persisted to
+         events.jsonl. Alerting only; no engine/strategy change, anchor +211.0R.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -284,7 +292,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.10"
+STRATEGY_VERSION = "0.9.11"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

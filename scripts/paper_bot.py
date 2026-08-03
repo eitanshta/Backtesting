@@ -607,10 +607,11 @@ class PaperBot:
                  f"R {st['r']:.2f}pt · notional ${notional:,.0f}",
                  **{k: st[k] for k in ("side", "line", "stop", "tp", "r")},
                  qty=qty, candle=candle, notional=round(notional, 2))
-        # Telegram: minimal order-submitted alert (no TV link — that's closed-only).
-        self._tg(f"📝 submitted_order: {action} {qty} {self._sym}\n"
-                 f"entry {st['line']} / tp {st['tp']} / sl {st['stop']}\n"
-                 f"stop_price: {st['stop']}")
+        # NO Telegram alert for a submitted entry. Most resting entries never fill —
+        # same_side_replace rolls the line to a newer sweep and cancels them (4 of 5
+        # on 2026-08-03) — so pushing them buries the two alerts that represent real
+        # money: the entry FILL (position created) and the exit fill (position
+        # closed). The submission is still logged + persisted to events.jsonl.
 
     def _place_protection(self):
         """After an entry fill, attach the TP (limit) + SL (stop) as an OCA pair of
