@@ -532,9 +532,34 @@ class PaperBot:
         if n is not None:
             n.send(text)
 
+    def _init_margin_usd(self):
+        """Account initial-margin requirement in USD, straight from IBKR, or None.
+
+        Read at ENTRY-FILL time and stashed in self.active: the strategy holds one
+        position at a time, so while it is open the account-level requirement IS
+        this position's. Reading it at CLOSE time would return ~0 (the position is
+        being liquidated). Best-effort — a missing value just omits the line.
+        """
+        try:
+            for tag in ("FullInitMarginReq", "InitMarginReq"):
+                for v in self.ib.accountValues():
+                    if v.tag == tag and v.currency in ("USD", ""):
+                        return float(v.value)
+        except Exception:
+            pass
+        return None
+
     def _closed_msg(self, outcome: str, exit_px, realized_r: float) -> str:
-        """Build the closed-position alert. margin risked = the $ at risk (1R =
-        R_pts * qty * $/pt); pnl = realized_R * that; notional = entry * qty * $/pt."""
+        """Build the closed-position alert.
+
+        Three DIFFERENT dollar figures, kept distinct because conflating them is
+        genuinely confusing (it caused a real "why is 3 MNQ worth $173k?" question):
+          risk        = what a stop-out costs  = R_pts * qty * $/pt   (e.g. $48)
+          init margin = cash IBKR reserves     (broker truth, ~$19k for 3 MNQ)
+          notional    = index value controlled = entry * qty * $/pt   (~$174k)
+        The old label "margin risked" showed RISK while calling it margin — off by
+        ~400x from the real requirement. pnl = realized_R * risk.
+        """
         r_pts = self.active.get("r") or 1
         qty = self.active.get("qty") or 1
         entry = self.entry_fill_px or self.active.get("line") or exit_px
@@ -542,9 +567,14 @@ class PaperBot:
         pnl = realized_r * r_pts * qty * self._pv
         notional = abs(float(entry) * qty * self._pv)
         head = "✅ POSITION CLOSED" if realized_r > 0 else "🔴 POSITION CLOSED"
+        margin = self.active.get("init_margin")
+        margin_line = (f"init margin: ${margin:,.0f}\n"
+                       if isinstance(margin, (int, float)) and margin > 0 else "")
         return (f"{head} — {outcome}\n"
                 f"R result: {realized_r:+.2f}\n"
-                f"margin risked: ${risk:,.0f}\n"
+                f"risk: ${risk:,.0f} ({r_pts:.2f}pt stop × {qty} contract"
+                f"{'s' if qty != 1 else ''})\n"
+                f"{margin_line}"
                 f"pnl: ${pnl:+,.0f}\n"
                 f"total notional: ${notional:,.0f}\n"
                 f"session_total_r: {self.session_realized_r:+.2f}R "
@@ -797,6 +827,9 @@ class PaperBot:
             _qtyf = self.active.get("qty")
             _candle = f"{self.last_bar_dt:%Y-%m-%d %H:%M}" if self.last_bar_dt else "?"
             _notional = self._notional(st.avgFillPrice, _qtyf or 1)
+            # Capture the broker's initial-margin requirement NOW, while this is the
+            # only open position — at close time it has already been released.
+            self.active["init_margin"] = self._init_margin_usd()
             self.log("FILL",
                      f"ORDER FILLED: {self.position_side} {_qtyf} {self._sym} "
                      f"@ {st.avgFillPrice}\n"

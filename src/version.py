@@ -286,6 +286,21 @@ CHANGELOG
          misreport when a fill happened. +2 tests (69 total) pinning the stamp
          format, the add_time opt-out, and that stamping precedes dispatch.
          Alerting only; no engine/strategy change, anchor +211.0R.
+  0.9.13 Closed-position alert now separates the three dollar figures that were
+         being conflated. The line "margin risked: $48" showed the $ AT RISK while
+         calling it margin — the real requirement for that trade was ~$19,000, so
+         the label was off by ~400x and prompted a genuine "why is 3 MNQ worth
+         $173k?" question. Now:
+           risk: $48 (8.00pt stop x 3 contracts)   <- what a stop-out costs
+           init margin: $19,086                     <- cash IBKR reserves (broker)
+           total notional: $173,559                 <- index value controlled
+         notional was never wrong: MNQ is $2/index point, so 3 @ 28,926.5 really is
+         $173,559 of exposure — it is leverage, not cash. init margin is read from
+         IBKR accountValues at ENTRY-FILL time and stashed in self.active, because
+         the strategy holds one position at a time (so the account-level figure IS
+         this position's) and reading it at close would return ~0 with the position
+         already liquidated. Best-effort: an unavailable value just omits the line.
+         Alerting only; no engine/strategy change, anchor +211.0R.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -305,7 +320,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.12"
+STRATEGY_VERSION = "0.9.13"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
