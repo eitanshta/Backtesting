@@ -273,6 +273,19 @@ CHANGELOG
          sweep and cancels them; 4 of 5 on 2026-08-03), so pushing them buried the
          alerts that matter. Submissions are still logged + persisted to
          events.jsonl. Alerting only; no engine/strategy change, anchor +211.0R.
+  0.9.12 Every Telegram message now carries the ET time OF THE EVENT. send_event
+         (run/warn/error/KILL) already stamped via _format, but raw send() did not
+         — which covered the three alerts that matter most (position created,
+         position closed, forced close) AND every session_supervisor alert, all of
+         which arrived with no time at all. send() now appends the stamp, with
+         add_time=False for callers that carry their own (the --test CLI line), and
+         the session-report caption is stamped explicitly since send_document
+         bypasses send(). The stamp is taken on the CALLER's thread, not in the
+         worker: sends are queued and rate-limited and critical events jump the
+         queue, so a delivery-time stamp could be many seconds late and would
+         misreport when a fill happened. +2 tests (69 total) pinning the stamp
+         format, the add_time opt-out, and that stamping precedes dispatch.
+         Alerting only; no engine/strategy change, anchor +211.0R.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -292,7 +305,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.11"
+STRATEGY_VERSION = "0.9.12"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

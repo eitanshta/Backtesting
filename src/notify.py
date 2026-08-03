@@ -113,13 +113,24 @@ class TelegramNotifier:
             self._thread.start()
 
     # ---------------------------------------------------------------- public
-    def send(self, text: str) -> bool:
+    def send(self, text: str, add_time: bool = True) -> bool:
         """Best-effort send of a raw message. Never raises. Returns True if the
         message was delivered (sync) or accepted onto the queue (async); False
-        if disabled, dropped, or the send failed."""
+        if disabled, dropped, or the send failed.
+
+        The ET timestamp is appended HERE, on the CALLER's thread, so it records
+        when the EVENT happened — not when the worker got around to delivering it.
+        Sends are queued and rate-limited (min_interval_sec), and critical events
+        jump the queue, so a stamp applied at delivery time could be many seconds
+        late and would misreport when a fill actually occurred.
+
+        Pass add_time=False when the text already carries its own timestamp.
+        """
         if not self.enabled:
             return False
         try:
+            if add_time:
+                text = f"{text}\n🕐 {datetime.now(_ET).strftime('%H:%M:%S')} ET"
             return self._dispatch(text, critical=False)
         except Exception:
             return False
@@ -454,10 +465,11 @@ def _cli(argv=None) -> int:
                          async_send=False, start_worker=False)
     if args.test:
         stamp = datetime.now(_ET).strftime("%Y-%m-%d %H:%M:%S")
-        text = f"✅ MTLS paper bot — Telegram pipe OK ({stamp} ET)"
+        # Already carries a full date+time stamp — don't let send() append a second.
+        ok = n.send(f"✅ MTLS paper bot — Telegram pipe OK ({stamp} ET)",
+                    add_time=False)
     else:
-        text = args.send
-    ok = n.send(text)
+        ok = n.send(args.send)
     print("Sent OK." if ok else "Send FAILED (check token/chat_id/network).")
     return 0 if ok else 1
 

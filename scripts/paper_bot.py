@@ -948,7 +948,12 @@ class PaperBot:
         try:
             zip_path = self._build_report_zip()
             if zip_path:
-                n.send_document(zip_path, caption=f"📄 Session report — {summary}")
+                # send_document bypasses send(), so stamp the caption explicitly —
+                # every Telegram message carries the ET time of its event.
+                _et = datetime.now(ET).strftime("%H:%M:%S")
+                n.send_document(zip_path,
+                                caption=f"📄 Session report — {summary}\n"
+                                        f"🕐 {_et} ET")
             else:
                 n.send(f"📄 (session report unavailable) — {summary}")
         except Exception:

@@ -1,5 +1,6 @@
 """Unit tests for src/notify.py — no network. The HTTP call (_do_send or the
 module-level urlopen) is always mocked, so nothing ever leaves the machine."""
+import re
 import sys
 from pathlib import Path
 
@@ -51,7 +52,37 @@ def test_send_calls_do_send(monkeypatch):
     sent = []
     monkeypatch.setattr(n, "_do_send", lambda t: sent.append(t) or True)
     assert n.send("hello") is True
-    assert sent == ["hello"]
+    # send() stamps the ET time of the event onto every raw message.
+    assert len(sent) == 1
+    assert sent[0].startswith("hello\n🕐 ")
+    assert re.search(r"🕐 \d{2}:\d{2}:\d{2} ET$", sent[0])
+
+
+def test_send_add_time_false_leaves_text_untouched(monkeypatch):
+    """Callers that already carry their own stamp (e.g. the --test CLI message)
+    must not get a second one appended."""
+    n = _n()
+    sent = []
+    monkeypatch.setattr(n, "_do_send", lambda t: sent.append(t) or True)
+    assert n.send("already 2026-08-03 16:00:00 ET", add_time=False) is True
+    assert sent == ["already 2026-08-03 16:00:00 ET"]
+
+
+def test_send_stamps_at_call_time_not_delivery(monkeypatch):
+    """The stamp must be applied when the EVENT happens, not when the throttled
+    worker delivers it — otherwise a queued fill alert misreports its own time."""
+    n = _n()
+    captured = {}
+
+    def _fake_dispatch(text, critical):
+        captured["text"] = text
+        return True
+
+    monkeypatch.setattr(n, "_dispatch", _fake_dispatch)
+    n.send("fill happened")
+    # The text handed to the dispatch/queue layer ALREADY contains the stamp,
+    # so the worker cannot influence it later.
+    assert re.search(r"🕐 \d{2}:\d{2}:\d{2} ET$", captured["text"])
 
 
 def test_send_returns_false_when_do_send_fails(monkeypatch):
