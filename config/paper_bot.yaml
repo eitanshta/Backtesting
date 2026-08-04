@@ -41,6 +41,18 @@ strategy:
   same_side_replace: true # OOS: better in both halves
   max_r_vol_mult: 2.0     # OOS: neutral net-R, lower drawdown
 
+safety:
+  # PULL-based fill reconciliation interval (seconds; 0 = off). The orderStatus
+  # PUSH stream is not reliable: on 2026-08-04 an IBKR<->TWS 1100 blackout
+  # swallowed a resting entry's fill event, so position_side stayed None, which
+  # silently disabled the naked-position watchdog (_check_protection returns early
+  # when flat) while a real unprotected short ran. Every this-many seconds the bot
+  # re-reads its OWN fills from the broker (reqExecutions) and finishes handling
+  # anything the push missed — entry or exit. Keyed on orders, NOT ib.positions(),
+  # because that cache lags and a phantom there could trigger a market order that
+  # opens an opposite position.
+  reconcile_sec: 20
+
 risk:
   max_daily_loss_r: 0     # DISABLED (0=off). 10yr sweep (13,137 trades): a daily -3R
                           # cap cut net R ~24% (-234R) and didn't robustly improve

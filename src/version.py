@@ -315,6 +315,31 @@ CHANGELOG
          the window/kill/disabled guards, and the state lines. Live-bot alerting
          only — no engine/strategy change and no RULE 2 parity need (backtest has
          no notifier); anchor +211.0R.
+  0.9.15 PULL-based fill reconciliation — fixes a NAKED-POSITION hole that all the
+         v0.8.x/v0.9.x hardening missed because it assumed the bot KNOWS it holds a
+         position. On 2026-08-04 a resting entry filled DURING an IBKR<->TWS 1100
+         blackout; the orderStatus push event was lost, so position_side stayed
+         None, which silently DISABLED the naked watchdog (_check_protection returns
+         early when flat) while a real unprotected short ran to ~-1.5R. _resync()
+         would have caught it but only runs on a SOCKET reconnect — the socket never
+         dropped, only the IBKR link. Compounding it, _cancel_resting_entry() clears
+         entry_trade even when the cancel FAILS because the order already filled
+         (Error 10147), discarding the last handle to it.
+         Now, every safety.reconcile_sec (default 20; 0 = off) the bot re-reads its
+         OWN fills from the broker via reqExecutions and finishes anything the push
+         missed — entry (adopt + attach protection) or exit (book it). Keyed on our
+         orders, deliberately NOT on ib.positions(), which LAGS: a phantom there
+         could provoke a market order that OPENS an opposite position. Uses
+         reqExecutions rather than cached Trade objects because a missed push leaves
+         Trade.orderStatus stale at "Submitted", and reqAllOpenOrders cannot see a
+         filled order at all. _seen_fills (permIds, written by BOTH the push and pull
+         paths, primed at start/resync) makes every fill process exactly once and
+         stops a historical fill being re-adopted once flat. A fill whose levels no
+         longer match self.active is FLATTENED, never protected from guessed levels.
+         1102 forces an immediate reconcile. Entry/exit booking refactored into
+         _adopt_missed_entry/_book_exit so push and pull share one code path.
+         +13 tests (91 total). Live-bot only; no engine/strategy change, anchor
+         +211.0R green.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -334,7 +359,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.14"
+STRATEGY_VERSION = "0.9.15"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

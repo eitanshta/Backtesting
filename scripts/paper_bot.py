@@ -34,7 +34,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.state_machine import SweepStateMachine
 from src.notify import TelegramNotifier
 
-from ib_async import IB, ContFuture, LimitOrder, MarketOrder, Order, util
+from ib_async import (IB, ContFuture, ExecutionFilter, LimitOrder, MarketOrder,
+                      Order, util)
 
 ET = ZoneInfo("America/New_York")
 IL = ZoneInfo("Asia/Jerusalem")
@@ -96,6 +97,14 @@ class PaperBot:
         # "dead bot" look identical. _hb_last is the last time the user actually
         # received a message: ANY trade alert resets it, so the heartbeat only ever
         # fires after a genuinely silent stretch (never alongside a fill).
+        # PULL-based fill reconciliation. The orderStatus PUSH stream is NOT
+        # reliable: an IBKR<->TWS 1100 blackout swallows fill events entirely
+        # (2026-08-04, see _reconcile_fills). _seen_fills holds the permIds we have
+        # already accounted for — populated by BOTH the push handlers and the
+        # reconciler, so a fill is processed exactly once whichever path sees it.
+        self._seen_fills: set[int] = set()
+        self._reconcile_s = float((cfg.get("safety", {}) or {}).get("reconcile_sec", 20) or 0)
+        self._last_reconcile = time.monotonic()
         _tg_cfg = (cfg.get("logging", {}) or {}).get("telegram", {}) or {}
         self._hb_every_s = float(_tg_cfg.get("heartbeat_min", 0) or 0) * 60.0
         self._hb_last = time.monotonic()
@@ -218,6 +227,7 @@ class PaperBot:
         if self._broker_position() != 0:
             self.log("startup", f"leftover position {self._broker_position()} — flattening")
             self._market_flatten("startup_clean_slate")
+        self._prime_seen_fills()   # the book is clean-slated now: all fills = history
         self._warmup()
 
     def _ensure_connected(self) -> bool:
@@ -294,6 +304,7 @@ class PaperBot:
                 if "stop" in active:
                     active["r"] = abs(entry - active["stop"]) or 1
             self.active = active
+        self._prime_seen_fills()   # state now mirrors the broker; older fills = history
         self._warmup()
         self.log("startup", f"resynced: position={self.position_side or 'flat'}, "
                  f"resting_entry={'yes' if self.entry_trade else 'no'}, "
@@ -564,6 +575,130 @@ class PaperBot:
             pass
         return None
 
+    def _our_fills(self):
+        """Broker-authoritative fills for our contract, one entry per ORDER.
+
+        Uses reqExecutions (a fresh PULL) rather than the cached Trade objects:
+        when a push event is missed the local Trade.orderStatus stays stale at
+        "Submitted", and reqAllOpenOrders cannot help either because a filled
+        order is no longer open. Returns {permId: (ref, avg_price, cum_qty, action)}
+        taking the execution with the highest cumQty per order, so a fill split
+        across executions reports the ORDER average, not the first slice.
+        """
+        out: dict[int, tuple] = {}
+        cid = self.contract.conId if self.contract else None
+        for f in self.ib.reqExecutions(ExecutionFilter()):
+            ex = f.execution
+            if f.contract.conId != cid or not ex.permId:
+                continue
+            prev = out.get(ex.permId)
+            if prev is not None and prev[2] >= ex.cumQty:
+                continue
+            out[ex.permId] = (ex.orderRef or "", ex.avgPrice, ex.cumQty, ex.side)
+        return out
+
+    def _prime_seen_fills(self):
+        """Mark every fill that already exists at the broker as accounted for.
+
+        Without this, a fresh start (or a resync) would see the whole day's
+        earlier fills as "missed" and try to adopt a long-closed trade. start()
+        has already clean-slated the book by the time this runs, so anything
+        visible here is history.
+        """
+        try:
+            self._seen_fills |= set(self._our_fills().keys())
+            self.log("startup", f"reconciler primed on {len(self._seen_fills)} "
+                                f"existing fill(s)")
+        except Exception as e:
+            self.log("warn", f"could not prime fill reconciler: {e}")
+
+    def _reconcile_fills(self):
+        """Catch fills whose push event never arrived, and finish handling them.
+
+        WHY: on 2026-08-04 a resting entry filled DURING a 1100 IBKR<->TWS
+        blackout. The orderStatus event was lost, so position_side stayed None —
+        which silently disabled _check_protection (it returns early when flat) —
+        and a genuinely naked short ran until a human spotted it. _resync() would
+        have caught it but only runs on a SOCKET reconnect, and the socket never
+        dropped; only the IBKR link did.
+
+        Keyed on OUR OWN ORDERS, deliberately not on ib.positions(): that cache
+        LAGS, so a phantom position there could provoke a market order that OPENS
+        an opposite position. An order's fill is authoritative and carries its
+        price, which is exactly what we need to manage it.
+        """
+        if self._reconcile_s <= 0 or self.killed or self._flattening:
+            return
+        if time.monotonic() - self._last_reconcile < self._reconcile_s:
+            return
+        self._last_reconcile = time.monotonic()
+        try:
+            fills = self._our_fills()
+        except Exception as e:
+            self.log("retry", f"reconcile: reqExecutions failed: {e}")
+            return
+        for pid, (ref, avg_px, qty, side) in fills.items():
+            if pid in self._seen_fills or not avg_px:
+                continue
+            if ref == "mtls-entry" and self.position_side is None:
+                self.log("warn", f"MISSED entry fill (permId {pid}) {side} {qty} "
+                                 f"@ {avg_px} — push event lost; reconciling")
+                self._adopt_missed_entry(pid, avg_px, qty, side)
+            elif ref in ("mtls-tp", "mtls-sl") and self.position_side is not None:
+                self.log("warn", f"MISSED exit fill ({ref}, permId {pid}) @ "
+                                 f"{avg_px} — push event lost; reconciling")
+                self._book_exit(pid, ref, avg_px)
+            else:
+                # Not actionable in our current state (e.g. an exit fill while we
+                # already think we are flat) — mark it so we do not re-examine it
+                # every cycle, but leave state alone.
+                self._seen_fills.add(pid)
+
+    def _adopt_missed_entry(self, pid, avg_px, qty, side):
+        """Bring a missed entry fill under management — or flatten it.
+
+        Only adopt when self.active still describes THIS order, verified by price:
+        _cancel_resting_entry() clears entry_trade even when the cancel FAILS
+        because the order had already filled (Error 10147, observed 2026-08-04),
+        so the handle is not a trustworthy identity. If active has since moved to
+        a newer sweep, the stop/TP belonging to this fill are unknowable —
+        guessing them is precisely how a position ends up mis-protected, so
+        flatten instead and say so.
+        """
+        line = (self.active or {}).get("line")
+        matches = line is not None and abs(float(avg_px) - float(line)) <= max(
+            2.0, float(self.cfg["strategy"]["tick"]) * 4)
+        self._seen_fills.add(pid)
+        self.position_side = "long" if str(side).upper().startswith("B") else "short"
+        self.entry_fill_px = avg_px
+        if not matches:
+            self.log("warn", f"missed fill @ {avg_px} does not match the current "
+                             f"setup (line {line}) — levels unknowable, flattening")
+            self._flatten("missed_fill_unknown_levels")
+            return
+        self.session_trades += 1
+        self.active["qty"] = qty or self.active.get("qty") or 1
+        self.active["init_margin"] = self._init_margin_usd()
+        self.log("FILL", f"ORDER FILLED (reconciled): {self.position_side} {qty} "
+                         f"{self._sym} @ {avg_px}",
+                 fill_px=avg_px, side=self.position_side, qty=qty, reconciled=True)
+        self._tg(f"🟢 Position created (reconciled after a lost fill event): "
+                 f"{self.position_side} {qty} {self._sym}\n"
+                 f"position_entry_price: {avg_px}\n"
+                 f"tp_price: {self.active.get('tp')}\n"
+                 f"sl_price: {self.active.get('stop')}\n"
+                 f"expected R: {self.active.get('r')} pts")
+        stop = self.active.get("stop")
+        broken = stop is not None and (
+            (self.position_side == "long" and avg_px <= stop) or
+            (self.position_side == "short" and avg_px >= stop))
+        if broken:
+            self.log("warn", f"reconciled fill {avg_px} is already beyond its stop "
+                             f"{stop} — flattening (no valid R)")
+            self._flatten("broken_bracket")
+        else:
+            self._place_protection()
+
     def _maybe_heartbeat(self, now_et) -> None:
         """Send an 'alive' ping after heartbeat_min minutes of TOTAL Telegram
         silence. Any trade alert resets the clock via _tg(), so this never arrives
@@ -646,6 +781,13 @@ class PaperBot:
             if errorCode in self._BENIGN_IB_CODES:
                 return
             if errorCode == 1102:
+                # Connectivity is back. Fill events that occurred DURING the outage
+                # were never delivered, so force the next loop tick to reconcile
+                # instead of waiting out the normal interval (2026-08-04: a resting
+                # entry filled mid-blackout and went unmanaged). Setting the clock
+                # back is safe here; doing the resync inline from an error handler
+                # would re-enter the event loop.
+                self._last_reconcile = 0.0
                 kind = "run"     # connectivity RESTORED — good news, not a warning
             elif errorCode == 1100:
                 kind = "warn"    # connectivity LOST
@@ -862,6 +1004,11 @@ class PaperBot:
         st = trade.orderStatus
         ref = trade.order.orderRef or ""
         if st.status == "Filled" and ref == "mtls-entry" and self.position_side is None:
+            # Mark it accounted for so _reconcile_fills() never re-adopts this fill
+            # after the position later closes and we are flat again.
+            _pid = trade.order.permId or trade.order.orderId
+            if _pid:
+                self._seen_fills.add(_pid)
             self.position_side = self.active.get("side")
             self.entry_fill_px = st.avgFillPrice
             self.session_trades += 1
@@ -900,37 +1047,8 @@ class PaperBot:
                 self._place_protection()   # attach TP/SL now that we're filled (bug #4 fix)
         elif st.status == "Filled" and ref in ("mtls-tp", "mtls-sl") \
                 and self.position_side is not None:
-            kind = "TP" if ref == "mtls-tp" else "SL"
-            r = self.active.get("r") or 1
-            entry = self.entry_fill_px or self.active.get("line")
-            sgn = 1 if self.position_side == "long" else -1
-            realized = sgn * (st.avgFillPrice - entry) / r
-            self.session_realized_r += realized
-            self._closed_count += 1
-            self._record_trade(st.avgFillPrice, kind, realized)
-            _qtye = self.active.get("qty") or 1
-            _dollar = realized * r * _qtye * self._pv
-            # Telegram: curated closed-position alert (built while active/entry are
-            # still set) — BEFORE we reset trading state below.
-            self._tg(self._closed_msg(kind, st.avgFillPrice, realized))
-            # Reset trading state BEFORE logging: a logging error must never
-            # strand position_side (which would freeze further trading and cause
-            # a phantom market order at the session-end flatten).
-            self.position_side = None
-            self.entry_trade = None
-            self.bracket_trades = []
-            self.log("EXIT",
-                     f"POSITION CLOSED via {kind} @ {st.avgFillPrice}  "
-                     f"PnL {realized:+.2f}R · ${_dollar:+,.0f} · "
-                     f"session {self.session_realized_r:+.2f}R",
-                     exit_px=st.avgFillPrice, exit_kind=kind, realized_r=realized,
-                     pnl_usd=round(_dollar, 2), qty=_qtye)
-            _mdl = self.cfg["risk"].get("max_daily_loss_r", 0) or 0
-            if _mdl > 0 and self.session_realized_r <= -_mdl:
-                self.killed = True
-                self.log("KILL", f"daily loss limit hit "
-                         f"({self.session_realized_r:+.2f}R) — standing down")
-                self._flatten("kill_switch")
+            self._book_exit(trade.order.permId or trade.order.orderId, ref,
+                            st.avgFillPrice)
         elif st.status in ("Cancelled", "ApiCancelled", "Inactive") \
                 and ref in ("mtls-tp", "mtls-sl") and self.position_side is not None:
             # A protective leg died while we still hold the position. The dominant
@@ -948,6 +1066,46 @@ class PaperBot:
             # is racy. Downgrading the kind is order-independent.
             self.log("prot", f"protective {ref} {st.status} while in "
                      f"{self.position_side} position (orderId {trade.order.orderId})")
+
+    def _book_exit(self, pid, ref: str, exit_px) -> None:
+        """Score and record a closed position. Shared by the orderStatus PUSH path
+        and by _reconcile_fills() when that push was lost, so an exit is booked
+        identically either way (and, via _seen_fills, exactly once)."""
+        if self.position_side is None:
+            return
+        if pid:
+            self._seen_fills.add(pid)
+        kind = "TP" if ref == "mtls-tp" else "SL"
+        r = self.active.get("r") or 1
+        entry = self.entry_fill_px or self.active.get("line")
+        sgn = 1 if self.position_side == "long" else -1
+        realized = sgn * (exit_px - entry) / r
+        self.session_realized_r += realized
+        self._closed_count += 1
+        self._record_trade(exit_px, kind, realized)
+        _qtye = self.active.get("qty") or 1
+        _dollar = realized * r * _qtye * self._pv
+        # Telegram: curated closed-position alert (built while active/entry are
+        # still set) — BEFORE we reset trading state below.
+        self._tg(self._closed_msg(kind, exit_px, realized))
+        # Reset trading state BEFORE logging: a logging error must never
+        # strand position_side (which would freeze further trading and cause
+        # a phantom market order at the session-end flatten).
+        self.position_side = None
+        self.entry_trade = None
+        self.bracket_trades = []
+        self.log("EXIT",
+                 f"POSITION CLOSED via {kind} @ {exit_px}  "
+                 f"PnL {realized:+.2f}R · ${_dollar:+,.0f} · "
+                 f"session {self.session_realized_r:+.2f}R",
+                 exit_px=exit_px, exit_kind=kind, realized_r=realized,
+                 pnl_usd=round(_dollar, 2), qty=_qtye)
+        _mdl = self.cfg["risk"].get("max_daily_loss_r", 0) or 0
+        if _mdl > 0 and self.session_realized_r <= -_mdl:
+            self.killed = True
+            self.log("KILL", f"daily loss limit hit "
+                     f"({self.session_realized_r:+.2f}R) — standing down")
+            self._flatten("kill_switch")
 
     def _record_trade(self, exit_px, kind, realized):
         with self.trades_path.open("a", newline="") as f:
@@ -977,6 +1135,7 @@ class PaperBot:
                         break
                     if not self._ensure_connected():   # reconnect+resync if socket dropped
                         continue
+                    self._reconcile_fills()            # catch fills whose push was lost
                     self._check_protection()           # bug #4 backstop: never run naked
                     self._maybe_heartbeat(now)         # alive-ping on a silent stretch
                     if now - last_poll >= poll_every:
