@@ -24,7 +24,7 @@ import json
 import sys
 import time
 from collections import deque
-from datetime import datetime, time as dtime, timedelta
+from datetime import date, datetime, time as dtime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -43,6 +43,29 @@ VOL_WIN = 1440
 # _enforce_stop: a breach beyond max(R, this) is "far" past the stop => flatten
 # immediately (a real non-fire); a smaller breach waits one bar for the SL to fill.
 FAR_STOP_PTS = 8.0
+
+
+def session_date_for(dt_et: datetime, start_et: str, end_et: str) -> date:
+    """The TRADING DAY a timestamp belongs to.
+
+    A SESSION IS A TRADING DAY, not a process run. The strategy's window wraps
+    midnight (16:00 -> 09:30 ET), so a 02:00 ET fill belongs to the session that
+    opened at 16:00 the PREVIOUS calendar day. Keying state, the event log and the
+    report on this — rather than on when the process happened to start — is what
+    lets a restart RESUME the same session. Before this, every restart zeroed the
+    counters, and a restart after midnight split one night across
+    events-<day1>.jsonl and events-<day2>.jsonl so the report saw only half of it
+    (observed 2026-08-03/04, six restarts in one night).
+    """
+    try:
+        sh, sm = (int(x) for x in str(start_et).split(":"))
+        eh, em = (int(x) for x in str(end_et).split(":"))
+    except Exception:
+        return dt_et.date()
+    if (sh, sm) <= (eh, em):
+        return dt_et.date()          # non-wrapping window => plain calendar date
+    return (dt_et.date() if (dt_et.hour, dt_et.minute) >= (sh, sm)
+            else (dt_et - timedelta(days=1)).date())
 
 
 class Bar:
@@ -116,8 +139,15 @@ class PaperBot:
         self._sym = str(cfg.get("instrument", {}).get("symbol", "MNQ"))
         logdir = Path(cfg["logging"]["dir"])
         logdir.mkdir(parents=True, exist_ok=True)
-        self.events_path = logdir / f"events-{self._start_dt:%Y%m%d}.jsonl"
+        # Keyed on the SESSION DATE (the trading day), not the process start, so a
+        # restart appends to the same day's log and resumes the same counters.
+        self._session_date = session_date_for(
+            self._start_dt, cfg["session"]["start_et"], cfg["session"]["end_et"])
+        self.events_path = logdir / f"events-{self._session_date:%Y%m%d}.jsonl"
+        self.state_path = logdir / f"session-{self._session_date:%Y%m%d}.json"
         self.trades_path = logdir / "trades.csv"
+        self._resumed_from = None
+        self._load_session_state()
         if not self.trades_path.exists():
             with self.trades_path.open("w", newline="") as f:
                 csv.writer(f).writerow(
@@ -125,6 +155,43 @@ class PaperBot:
                      "exit_px", "exit_kind", "realized_r", "vol24"])
 
     # ------------------------------------------------------------- helpers
+    # ------------------------------------------------ session (= trading day) state
+    def _load_session_state(self):
+        """Resume this trading day's counters if the bot has already run today.
+
+        Restarting mid-session (crash, redeploy, supervisor auto-restart) must not
+        reset realized R / trade count / closed count: otherwise the running total
+        and every Telegram "session_total_r out of N" silently start from zero and
+        the day's record has to be reassembled by hand. trades.csv is the ledger of
+        record; this file just carries the live counters across a restart.
+        """
+        try:
+            if not self.state_path.exists():
+                return
+            d = json.loads(self.state_path.read_text())
+            if d.get("session_date") != self._session_date.isoformat():
+                return                      # a stale file from another day
+            self.session_realized_r = float(d.get("session_realized_r", 0.0))
+            self.session_trades = int(d.get("session_trades", 0))
+            self._closed_count = int(d.get("closed_count", 0))
+            self._resumed_from = d.get("updated_et")
+        except Exception:
+            pass    # a corrupt state file must never stop the bot from trading
+
+    def _save_session_state(self):
+        """Persist the day's counters after every change. Never raises — bookkeeping
+        must not be able to break trading."""
+        try:
+            self.state_path.write_text(json.dumps({
+                "session_date": self._session_date.isoformat(),
+                "session_realized_r": round(self.session_realized_r, 6),
+                "session_trades": self.session_trades,
+                "closed_count": self._closed_count,
+                "updated_et": datetime.now(ET).isoformat(),
+            }, indent=2))
+        except Exception:
+            pass
+
     def log(self, kind: str, msg: str, **data):
         # Logging must NEVER raise into a caller — especially ib_async order/error
         # event handlers, where an exception would silently strand trading state.
@@ -677,6 +744,7 @@ class PaperBot:
             self._flatten("missed_fill_unknown_levels")
             return
         self.session_trades += 1
+        self._save_session_state()
         self.active["qty"] = qty or self.active.get("qty") or 1
         self.active["init_margin"] = self._init_margin_usd()
         self.log("FILL", f"ORDER FILLED (reconciled): {self.position_side} {qty} "
@@ -983,6 +1051,7 @@ class PaperBot:
                 realized = sgn * (px - entry) / r
                 self.session_realized_r += realized
                 self._closed_count += 1
+                self._save_session_state()
                 self._record_trade(px, f"FORCED:{why}", realized)
                 dollar = realized * r * qty * self._pv
                 self.log("EXIT",
@@ -1012,6 +1081,7 @@ class PaperBot:
             self.position_side = self.active.get("side")
             self.entry_fill_px = st.avgFillPrice
             self.session_trades += 1
+            self._save_session_state()
             _qtyf = self.active.get("qty")
             _candle = f"{self.last_bar_dt:%Y-%m-%d %H:%M}" if self.last_bar_dt else "?"
             _notional = self._notional(st.avgFillPrice, _qtyf or 1)
@@ -1082,6 +1152,7 @@ class PaperBot:
         realized = sgn * (exit_px - entry) / r
         self.session_realized_r += realized
         self._closed_count += 1
+        self._save_session_state()
         self._record_trade(exit_px, kind, realized)
         _qtye = self.active.get("qty") or 1
         _dollar = realized * r * _qtye * self._pv
@@ -1118,6 +1189,14 @@ class PaperBot:
     # ------------------------------------------------------------- main
     def run(self, max_minutes: float | None):
         self.start()
+        if self._resumed_from:
+            self.log("run", f"RESUMED session {self._session_date} — carrying "
+                            f"{self.session_trades} entries · "
+                            f"{self._closed_count} closed · "
+                            f"{self.session_realized_r:+.2f}R "
+                            f"(last saved {self._resumed_from})")
+        else:
+            self.log("startup", f"new session {self._session_date} — counters at zero")
         self.log("run", f"STARTING TRADES — live loop up ({self._sym})\n"
                  f"window {self.cfg['session']['start_et']}-{self.cfg['session']['end_et']} ET"
                  f" · mode {self.cfg['session']['mode']}"
@@ -1204,12 +1283,14 @@ class PaperBot:
         import zipfile
         try:
             root = Path(__file__).resolve().parent.parent
-            day = self._start_dt.strftime("%Y%m%d")
+            # SESSION date, not process start: an overnight run that restarted after
+            # midnight must still report as ONE trading day.
+            day = self._session_date.strftime("%Y%m%d")
             subprocess.run(
                 [sys.executable, str(root / "scripts" / "session_report.py"),
                  "--date", day],
                 cwd=str(root), timeout=180, capture_output=True)
-            date_dir = root / "reports" / "paper" / self._start_dt.strftime("%Y-%m-%d")
+            date_dir = root / "reports" / "paper" / self._session_date.strftime("%Y-%m-%d")
             if not date_dir.is_dir():
                 return None
             zip_path = date_dir.parent / f"session_report_{date_dir.name}.zip"

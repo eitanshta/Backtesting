@@ -340,6 +340,25 @@ CHANGELOG
          _adopt_missed_entry/_book_exit so push and pull share one code path.
          +13 tests (91 total). Live-bot only; no engine/strategy change, anchor
          +211.0R green.
+  0.9.16 A SESSION IS A TRADING DAY, not a process run. session_date_for() buckets
+         wrap-aware (window 16:00->09:30, so a 02:00 ET fill belongs to the 16:00
+         session of the PREVIOUS calendar day), and the event log, a new
+         runs/paper/session-<day>.json state file and the report folder are all
+         keyed on it instead of the process start time. A restart inside the same
+         trading day now RESUMES session_realized_r / session_trades / closed_count
+         (logged as "RESUMED session ... carrying NR"); counters are persisted after
+         every entry fill, exit and forced flatten. Two bugs this kills, both hit on
+         2026-08-03/04 across six restarts in one night: (a) every restart zeroed
+         the running total, so Telegram's "session_total_r out of N" restarted from
+         zero and the day's real figure had to be reassembled by hand; (b) the
+         00:19 restart crossed midnight and split the night across
+         events-20260803.jsonl + events-20260804.jsonl, so the generated report
+         covered only the post-midnight half. session_report.py now buckets by the
+         EVENT FILE's date rather than each run's calendar start date, so one
+         overnight session reports as one day. A state file tagged with a different
+         day is ignored and a corrupt one is harmless; saving never raises.
+         +17 tests (108 total). Live-bot/reporting only; no engine/strategy change,
+         anchor +211.0R green.
   0.9.9  supervisor pre-flight gate. The 2026-08-02 18:00 ET launch fired into a
          dead TWS (weekly Sunday logoff — TWS auto-logs-off 23:45 IL daily and
          AutoRestart only re-authenticates on weeknights) and dumped a raw
@@ -359,7 +378,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.15"
+STRATEGY_VERSION = "0.9.16"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

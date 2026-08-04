@@ -397,6 +397,15 @@ def main():
     outroot = ROOT / args.outdir
     outroot.mkdir(parents=True, exist_ok=True)
 
+    # Every event in events-<YYYYMMDD>.jsonl belongs to ONE trading day by
+    # construction: paper_bot keys the log on the SESSION date, which is wrap-aware
+    # (a 02:00 ET fill belongs to the 16:00 session of the previous calendar day).
+    # So bucket by the FILE's date rather than each run's calendar start date —
+    # otherwise an overnight session that restarted after midnight is reported as
+    # two separate days, and neither shows the real total.
+    _m = re.search(r"events-(\d{8})\.jsonl$", evpath.name)
+    file_day = datetime.strptime(_m.group(1), "%Y%m%d").date() if _m else None
+
     # Group everything by DATE; tag each row/position with its session_id.
     by_date = {}
     for sess in sessions:
@@ -405,7 +414,7 @@ def main():
         for r in setups:
             r["session_id"] = sid
         positions, bars = build_positions(sess["events"])
-        day = sess["start"].date()
+        day = file_day or sess["start"].date()
         agg = by_date.setdefault(day, {"setups": [], "pdf_groups": [], "per_session": []})
         agg["setups"].extend(setups)
         agg["pdf_groups"].append((sid, positions, bars))
