@@ -77,6 +77,12 @@ class PaperSim:
             # be read here, or backtest and live diverge on the same config.
             overext_filter=cfg["strategy"].get("overext_filter", False),
             be_r=cfg["strategy"].get("be_r", 0.0),
+            # Z1 fill-bar TP bound. paper_sim SIMULATES fills off completed 1m
+            # candles, so it has the same same-bar ambiguity the backtest does and
+            # must read the same key. paper_bot.py (real broker fills, real fill
+            # times) has no such ambiguity and drives SweepStateMachine directly,
+            # so there is nothing to plumb there.
+            same_bar_tp=cfg["strategy"].get("same_bar_tp", "allow"),
             trail_after_r=cfg["strategy"].get("trail_after_r", 0.0),
             trail_buffer_r=cfg["strategy"].get("trail_buffer_r", 0.0),
             trail_mode=cfg["strategy"].get("trail_mode", "adverse"),

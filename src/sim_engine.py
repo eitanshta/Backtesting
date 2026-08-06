@@ -65,6 +65,7 @@ class PaperSimEngine:
                  entry_embargo_bars: int = 0,
                  embargo_mode: str = "wait",
                  be_r: float = 0.0,
+                 same_bar_tp: str = "allow",
                  trail_after_r: float = 0.0,
                  trail_buffer_r: float = 0.0,
                  trail_mode: str = "adverse",
@@ -81,6 +82,27 @@ class PaperSimEngine:
         # entry (0 disables). A trade later stopped at entry books a ~0R scratch
         # (outcome "flatten") instead of -1R, removing it from the loss count.
         self.be_r = be_r
+        # SAME-BAR TP resolution (Z1, 2026-08-07). On the FILL bar the engine has
+        # only that bar's OHLC, so it cannot know whether the favourable extreme
+        # printed BEFORE or AFTER the entry filled. Booking a TP off a high that
+        # predates the fill credits a win that was never reachable. Measured: such
+        # trades are 16-18% of all trades but 64-70% of ALL backtest R, and a live
+        # replay (2026-08-05) found only 2 of 7 survived. Same class of
+        # unobservable-path problem as trail_mode — so the same treatment: three
+        # explicit bounds, pick one deliberately.
+        #   "allow"  (default = legacy behaviour, OPTIMISTIC upper bound): any fill
+        #     bar whose range reaches the TP books +1R. What every result before
+        #     v0.9.17 was measured with.
+        #   "guard"  (PRINCIPLED middle): credit the fill-bar TP only when the bar
+        #     OPENED at/through the entry — then the fill is immediate at the open
+        #     and every later tick, including the favourable extreme, is post-fill.
+        #     If the bar opened on the far side, price had to travel to the entry
+        #     first and the extreme may well have preceded it -> defer to later bars.
+        #   "defer"  (PESSIMISTIC lower bound): never book a TP on the fill bar.
+        # The fill-bar SL is NEVER suppressed by any mode: skipping it would make
+        # the model MORE optimistic, and the engine's convention on an unobservable
+        # path is always to take the pessimistic branch (cf. trail_mode="adverse").
+        self.same_bar_tp = same_bar_tp
         # Trailing exit (0 disables). Once favourable excursion reaches
         # +trail_after_r*R the fixed 1R TP is dropped and the stop trails
         # trail_buffer_r*R behind the high-water mark, ratcheting only toward
@@ -308,6 +330,16 @@ class PaperSimEngine:
             sl_hit, tp_hit = bar.h >= p["stop"], bar.l <= p["tp"]
         if p["trail_armed"]:
             tp_hit = False
+        # Z1: the fill-bar TP may be unreachable (see self.same_bar_tp).
+        if tp_hit and self.same_bar_tp != "allow":
+            if self.same_bar_tp == "defer":
+                tp_hit = False
+            else:   # "guard"
+                # Opened at/through the entry => filled at the open => the whole
+                # bar is post-fill, so the TP is genuinely reachable. Otherwise
+                # the extreme may predate the fill: don't credit it here.
+                tp_hit = ((bar.o <= p["entry"]) if p["side"] == "long"
+                          else (bar.o >= p["entry"]))
         if sl_hit:
             self._close(p, p["stop"], "flatten" if p["trail_armed"] else "loss",
                         "trail" if p["trail_armed"] else "SL", bar.dt)

@@ -369,6 +369,24 @@ CHANGELOG
          nothing about the bot's health, so it must not consume the crash-loop
          budget (4 such deaths would previously have ended the night).
          Launcher-only change; no engine/strategy change, anchor +211.0R green.
+  0.10.0 Z1 — `same_bar_tp` fill-bar TP resolution bound (research option,
+         DEFAULT "allow" = legacy behaviour, so every prior result and the
+         +211.0R anchor are byte-unchanged). On the FILL bar the engine has only
+         that bar's OHLC and cannot know whether the favourable extreme printed
+         BEFORE or AFTER the entry filled; "allow" credits it (optimistic),
+         "guard" credits it only when the bar OPENED at/through the entry (so the
+         fill is at the open and the whole bar is post-fill), "defer" never
+         credits it (pessimistic). The fill-bar SL is never suppressed in any mode.
+         WHY: a live replay (2026-08-05, 26/26 setups matched) showed the engine
+         booking TPs off highs that had already printed before the fill. Measured
+         spread on the deployed config, AFTER costs: train +22.6R -> -91.6R,
+         test +109.3R -> -100.5R; WR 53.5/54.8% -> 50.3/50.7%. By the project's
+         OWN C1 rule (bound path-dependent exits; material divergence = not
+         verifiable on 1m data) the strategy's profitability is UNRESOLVED and
+         rests on this assumption. Also reverses the B2 wick promotion: it
+         PROMOTEs under "allow" but SCRAPs under both honest bounds in the test
+         half. Plumbed into backtest_sim + paper_sim (RULE 2); paper_bot has real
+         fills so no ambiguity exists there. tests/test_same_bar_tp.py (14).
 """
 from __future__ import annotations
 
@@ -378,7 +396,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.9.16"
+STRATEGY_VERSION = "0.10.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
