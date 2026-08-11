@@ -404,6 +404,24 @@ CHANGELOG
          entries emit "liq_gated" and leave the slot free — this option exists to
          test SUBSTITUTION, which the post-hoc screen could not. Plumbed into
          backtest_sim + paper_sim (RULE 2). tests/test_liq_filter.py (12); 134 green.
+  0.12.0 Z1 LIVE AUDIT — paper_bot now measures the same-bar-TP assumption from
+         REAL fills, so no tick data is needed to settle the question that decides
+         the strategy's sign. When a filled trade's own 1m bar completes, the bot
+         logs a `z1` record: did that bar's range reach the TP without reaching the
+         stop (i.e. would the BACKTEST book +1.00R), did the bar open at/through
+         the entry (the subset v0.10.0 "guard" credits), and did we ACTUALLY exit
+         at TP inside that bar. verdict = CONFIRMED | ILLUSORY | n/a.
+         scripts/z1_audit.py pools the records across sessions and reports the
+         credit fraction the backtest implicitly assumes to be 100%, with a CI and
+         a refusal to read anything into n<30.
+         Rationale: the same-bar cases are 16-18% of trades but 64-70% of all
+         backtest R, and 1m OHLC cannot order the entry against the extreme —
+         but a live fill can, for free, every session.
+         INSTRUMENTATION ONLY: no trading decision reads it, it cannot raise into
+         the trading loop, and a bar arriving BEFORE the fill minute does not
+         consume the record (a post-blackout backlog can arrive out of order).
+         Engine untouched; anchor +211.0R green; tests/test_z1_audit.py (11),
+         full suite 145 green.
 """
 from __future__ import annotations
 
@@ -413,7 +431,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.11.0"
+STRATEGY_VERSION = "0.12.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

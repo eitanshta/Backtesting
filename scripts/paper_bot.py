@@ -108,6 +108,16 @@ class PaperBot:
         self.session_realized_r = 0.0
         self.session_trades = 0
         self.killed = False
+        # Z1 AUDIT (instrumentation only — never affects trading). The backtest
+        # resolves a trade whose entry and exit fall in the SAME 1m bar using that
+        # bar's full high/low, including price action that may PREDATE the fill. That
+        # assumption carries 64-70% of all backtest R and cannot be checked on 1m
+        # OHLC. It CAN be checked here for free: when a real fill's bar completes we
+        # know both whether the bar's range reached the TP and whether we actually
+        # exited inside that bar. Every live session therefore pays down the single
+        # question that decides the strategy's sign, with no tick data required.
+        # Aggregate with scripts/z1_audit.py.
+        self._z1_pending = None
         self._flattening = False   # True while a flatten is in-flight (suppresses watchdog re-entry)
         self._stop_breach_bar = None      # latched bar dt of a marginal close-beyond-stop
         self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
@@ -414,6 +424,7 @@ class PaperBot:
             in_sess = self.in_window(b.dt) and not self.killed
             self.log("bar", f"{b.dt:%H:%M} O={b.o} H={b.h} L={b.l} C={b.c} "
                      f"{'in' if in_sess else 'OUT-OF'}-session")
+            self._z1_check(b)          # Z1 instrumentation (log-only)
             for ev in self.sm.on_bar(b, in_session=in_sess):
                 self._handle_event(ev, b)
             self._reconcile(b)
@@ -747,6 +758,8 @@ class PaperBot:
         self._save_session_state()
         self.active["qty"] = qty or self.active.get("qty") or 1
         self.active["init_margin"] = self._init_margin_usd()
+        self._z1_arm(self.position_side, avg_px, self.active.get("stop"),
+                     self.active.get("tp"), self.active.get("qty"), reconciled=True)
         self.log("FILL", f"ORDER FILLED (reconciled): {self.position_side} {qty} "
                          f"{self._sym} @ {avg_px}",
                  fill_px=avg_px, side=self.position_side, qty=qty, reconciled=True)
@@ -1088,6 +1101,8 @@ class PaperBot:
             # Capture the broker's initial-margin requirement NOW, while this is the
             # only open position — at close time it has already been released.
             self.active["init_margin"] = self._init_margin_usd()
+            self._z1_arm(self.position_side, st.avgFillPrice,
+                         self.active.get("stop"), self.active.get("tp"), _qtyf)
             self.log("FILL",
                      f"ORDER FILLED: {self.position_side} {_qtyf} {self._sym} "
                      f"@ {st.avgFillPrice}\n"
@@ -1178,7 +1193,76 @@ class PaperBot:
                      f"({self.session_realized_r:+.2f}R) — standing down")
             self._flatten("kill_switch")
 
+    # ------------------------------------------------------------- Z1 audit
+    def _z1_arm(self, side, entry, stop, tp, qty, reconciled=False) -> None:
+        """An entry just filled. Remember the minute it filled in, so that when that
+        1m bar completes we can ask what the backtest would have done with it."""
+        try:
+            now = datetime.now(ET).replace(tzinfo=None, second=0, microsecond=0)
+            self._z1_pending = {
+                "fill_min": now, "side": side, "entry": float(entry),
+                "stop": None if stop is None else float(stop),
+                "tp": None if tp is None else float(tp),
+                "qty": qty, "reconciled": bool(reconciled),
+                "exit_kind": None, "exit_min": None}
+        except Exception:
+            self._z1_pending = None          # instrumentation must never break trading
+
+    def _z1_note_exit(self, exit_px, kind) -> None:
+        p = self._z1_pending
+        if not p or p.get("exit_kind") is not None:
+            return
+        try:
+            p["exit_kind"] = kind
+            p["exit_min"] = datetime.now(ET).replace(tzinfo=None, second=0, microsecond=0)
+            p["exit_px"] = float(exit_px)
+        except Exception:
+            pass
+
+    def _z1_check(self, bar) -> None:
+        """The fill bar has completed: record what the backtest would have booked
+        versus what actually happened. Log-only."""
+        p = self._z1_pending
+        if not p:
+            return
+        # A bar BEFORE the fill minute must not consume the audit — a backlog
+        # delivered after a 1100 blackout can arrive out of order relative to a
+        # reconciled fill, and clearing here would silently lose the record.
+        if bar.dt < p["fill_min"]:
+            return
+        if bar.dt > p["fill_min"]:
+            self._z1_pending = None          # never saw the fill bar; drop it
+            return
+        try:
+            long_ = p["side"] == "long"
+            tp, stop, entry = p["tp"], p["stop"], p["entry"]
+            tp_in = tp is not None and ((bar.h >= tp) if long_ else (bar.l <= tp))
+            sl_in = stop is not None and ((bar.l <= stop) if long_ else (bar.h >= stop))
+            # the "guard" test: did the bar OPEN at/through the entry, so that the
+            # whole bar is post-fill and a TP inside it is genuinely reachable?
+            guard_ok = (bar.o <= entry) if long_ else (bar.o >= entry)
+            exited_in_bar = p["exit_min"] is not None and p["exit_min"] <= bar.dt
+            would_book_tp = bool(tp_in and not sl_in)
+            actual = p["exit_kind"] if exited_in_bar else "still_open"
+            verdict = ("n/a" if not would_book_tp else
+                       "CONFIRMED" if actual == "TP" else "ILLUSORY")
+            self.log("z1",
+                     f"fill-bar audit {bar.dt:%H:%M} {p['side']} @ {entry} — backtest "
+                     f"would book {'TP' if would_book_tp else 'no same-bar TP'}; "
+                     f"actual {actual} -> {verdict}",
+                     fill_min=p["fill_min"].isoformat(), side=p["side"], entry=entry,
+                     stop=stop, tp=tp, qty=p["qty"], reconciled=p["reconciled"],
+                     bar_o=bar.o, bar_h=bar.h, bar_l=bar.l, bar_c=bar.c,
+                     tp_in_bar=tp_in, sl_in_bar=sl_in, guard_ok=guard_ok,
+                     would_book_tp=would_book_tp, exited_in_bar=exited_in_bar,
+                     actual_exit=actual, verdict=verdict)
+        except Exception as e:
+            self.log("warn", f"z1 audit skipped: {e}")
+        finally:
+            self._z1_pending = None
+
     def _record_trade(self, exit_px, kind, realized):
+        self._z1_note_exit(exit_px, kind)
         with self.trades_path.open("a", newline="") as f:
             csv.writer(f).writerow(
                 [datetime.now(ET).isoformat(), self.active.get("side"),
