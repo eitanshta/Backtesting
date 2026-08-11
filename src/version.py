@@ -422,6 +422,23 @@ CHANGELOG
          consume the record (a post-blackout backlog can arrive out of order).
          Engine untouched; anchor +211.0R green; tests/test_z1_audit.py (11),
          full suite 145 green.
+  0.13.0 L1 wired into the LIVE bot + extracted to src/liquidity.py (RULE 2).
+         paper_bot.py drives SweepStateMachine directly, NOT PaperSimEngine, so the
+         v0.11.0 liq_filter had NO effect on real orders — setting the key would
+         have done nothing. Fixed: the level tracker now lives in ONE place
+         (src/liquidity.py, class LiquidityLevels) and BOTH sim_engine and
+         paper_bot drive it, so a live decision is computed by the same code the
+         backtest was validated with. Two copies would drift, and a drifted filter
+         means the backtest stops predicting live.
+         The veto POINT differs by necessity: the engine vetoes at touch, the bot
+         must decide BEFORE placing the resting order. The flag depends only on the
+         SETUP candle, which is already complete at arm time, so the decision is
+         identical; a test pins both paths.
+         Still DEFAULT OFF (no `liq_filter` key in config/paper_bot.yaml). Refactor
+         verified behaviour-preserving: guard+liq reproduces train -76.3R / test
+         -82.0R with identical trade counts (1626 / 2323). Anchor +211.0R green;
+         tests/test_liq_filter.py now covers the shared tracker AND the live-bot
+         veto; full suite 147 green.
 """
 from __future__ import annotations
 
@@ -431,7 +448,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.12.0"
+STRATEGY_VERSION = "0.13.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

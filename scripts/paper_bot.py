@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.liquidity import LiquidityLevels
 from src.state_machine import SweepStateMachine
 from src.notify import TelegramNotifier
 
@@ -118,6 +119,22 @@ class PaperBot:
         # question that decides the strategy's sign, with no tick data required.
         # Aggregate with scripts/z1_audit.py.
         self._z1_pending = None
+        # L1 LIQUIDITY FILTER (research, default OFF). Uses the SAME
+        # src/liquidity.py the backtest does — RULE 2, one implementation, because
+        # a drifted filter means the backtest no longer predicts live. Skips an
+        # entry whose SETUP candle CLOSED THROUGH the opposing latest confirmed
+        # pivot. Evidence + caveats: research/IDEAS.md L1 (in-engine 7/8 cells
+        # positive, 4/4 under same_bar_tp=guard; but coverage is only 8-9% and it
+        # does NOT restore profitability).
+        # The veto POINT differs from the engine by necessity: the engine vetoes at
+        # touch, the live bot must decide BEFORE placing the resting order. The flag
+        # depends only on the SETUP candle, which is already complete when we arm,
+        # so the decision is identical either way.
+        _liqcfg = self.cfg.get("strategy", {}) or {}
+        self._liq_on = bool(_liqcfg.get("liq_filter", False))
+        self._liq = (LiquidityLevels(_liqcfg.get("liq_tf_min", 5),
+                                     _liqcfg.get("liq_pivot_k", 2))
+                     if self._liq_on else None)
         self._flattening = False   # True while a flatten is in-flight (suppresses watchdog re-entry)
         self._stop_breach_bar = None      # latched bar dt of a marginal close-beyond-stop
         self._data_degraded_until = None  # monotonic ts: within window => stop-enforce fast path
@@ -424,6 +441,8 @@ class PaperBot:
             in_sess = self.in_window(b.dt) and not self.killed
             self.log("bar", f"{b.dt:%H:%M} O={b.o} H={b.h} L={b.l} C={b.c} "
                      f"{'in' if in_sess else 'OUT-OF'}-session")
+            if self._liq_on:
+                self._liq.note(b)      # L1 levels (causal: records BEFORE folding b in)
             self._z1_check(b)          # Z1 instrumentation (log-only)
             for ev in self.sm.on_bar(b, in_session=in_sess):
                 self._handle_event(ev, b)
@@ -447,6 +466,15 @@ class PaperBot:
                      f"tp={ev['tp']} R={ev['r']:.2f} vol24={self.vol24():.2f}",
                      side=ev["side"], line=ev["line"], stop=ev["stop"],
                      tp=ev["tp"], r=ev["r"], vol24=self.vol24())
+            if self._liq_on:
+                _lvl = self._liq.blocks(ev["side"], ev.get("setup_dt"))
+                if _lvl is not None:
+                    self.log("liq_gated",
+                             f"{ev['side']} skipped: setup candle closed through "
+                             f"the opposing liquidity level {_lvl}",
+                             side=ev["side"], line=ev["line"], level=_lvl,
+                             setup_dt=str(ev.get("setup_dt")))
+                    return
             self._try_place_entry(ev, b)
         elif et == "rejected":
             self.log("rejected", f"{ev['side']} R={ev['r']:.2f} < floor")
