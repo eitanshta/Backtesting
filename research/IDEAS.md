@@ -632,7 +632,45 @@ are expected by chance. Also underpowered: the trader's core SWEEP case (wick th
 back) is only 1-3% of trades (n=23-82) in every formulation — below the method-law floor, so
 **the sweep-as-reversal mechanic is NOT decidable on this data**, neither confirmed nor dead.
 
-**STATUS: candidate, NOT established.** Three things must clear before it can be promoted:
+### L1 IN-ENGINE (v0.11.0, 2026-08-11) — SUBSTITUTION SURVIVED. 7 of 8 cells positive.
+Built as `liq_filter` (+ `liq_tf_min`, `liq_pivot_k`), default OFF, anchor +211.0R
+byte-unchanged, 134 tests green. Blocked entries emit `liq_gated` and leave the slot free,
+so a later setup can still fill — the real substitution test. Net R after comm+slippage:
+
+| mode | half | liq OFF | liq ON | delta | trades | WR |
+|---|---|---|---|---|---|---|
+| guard | train 25-26 | −91.6R | −76.3R | **+15.3** | 1776→1626 | 50.3→50.6% |
+| guard | test 25-26 | −100.5R | −82.0R | **+18.5** | 2542→2323 | 50.7→50.9% |
+| guard | prior H1 24-25 | −73.7R | −47.3R | **+26.4** | 891→817 | 48.7→49.9% |
+| guard | prior H2 24-25 | −64.8R | −33.8R | **+31.0** | 2153→2008 | 51.2→51.8% |
+| allow | train 25-26 | +22.6R | +26.7R | +4.1 | 1781→1630 | 53.5→53.7% |
+| allow | test 25-26 | +109.3R | +99.6R | **−9.7** | 2545→2326 | 54.8→54.8% |
+| allow | prior H1 | −16.8R | +6.6R | +23.4 | 897→822 | 51.9→53.2% |
+| allow | prior H2 | +106.8R | +119.7R | +12.9 | 2156→2011 | 55.1→55.6% |
+
+**Under `guard`: 4/4 positive, +91.2R total across four halves of TWO independent years —
+PROMOTE on the both-halves gate in BOTH years.** Under `allow`: 3/4, fails test25 (−9.7R) =
+SCRAP. WR improves in 7/8 cells. So its status is CONTINGENT ON Z1: honest resolution ->
+promote, legacy resolution -> scrap.
+
+**Substitution ate ~half the post-hoc gain** (gross +6.3/+7.0R in-engine vs +12.3/+16.0R
+post-hoc) exactly as A3/overext warned — but a real gain survived, and the NET gain is bigger
+than gross because skipping ~8.6% of trades also drops ~8.6% of friction, which dominates
+when friction is ~104-138R per half.
+
+**RANDOM-SKIP NULL (computed from the same runs).** Since friction savings are half the
+story, the null is "skip 8.6% of trades at random": that scales gross and friction alike.
+guard train: gross 12.5x0.916 − friction 104.1x0.916 = −83.9R (gain +7.7 vs +15.3 actual).
+test: −91.9R (+8.6 vs +18.5). H1: −67.6R (+6.1 vs +26.4). H2: −60.5R (+4.3 vs +31.0).
+**The filter beats random skipping in all 4 guard halves by +7.6 / +9.9 / +20.3 / +26.7R**,
+and WR rises (random skipping cannot move WR) — so SELECTION is contributing, not just
+trading less.
+
+**IT DOES NOT RESTORE PROFITABILITY.** Under `guard` the strategy stays net-losing in all
+four halves (−76.3 / −82.0 / −47.3 / −33.8R). L1 roughly halves the loss in the OOS year; it
+does not flip the sign. Z1 remains the dominant open question.
+
+**STATUS: strongest in-engine result since B2 — but NOT deployable yet.** Remaining gaps:
 1. **Coverage 7-9.5% is below the 10-15% method-law floor.** The 4/4-across-two-years
    consistency partly offsets this, but it is not a pass.
 2. **SUBSTITUTION IS UNTESTED — the decisive gap.** These are POST-HOC removals. In-engine,
