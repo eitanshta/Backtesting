@@ -580,6 +580,74 @@ NOT closed: as a pure VARIANCE reducer a partial does work (C2 showed WR→78%, 
 F1 constant-$ sizing already banks ~20% lower max-$-DD with the R-stream byte-identical, so
 paying 35-120R for more smoothness is a bad trade.
 
+## L1 — LIQUIDITY-LEVEL design-space screen (trader's idea, 2026-08-11): best candidate since B2
+Trader's concept: a swing high on the 15m chart is "buy-side liquidity" (resting TP orders);
+price reaching it should reverse. Swing = high above its k neighbours; "everytime there is a
+new swing high/low we mark it" (so LATEST pivot, not largest); the 15m chart is used ONLY to
+produce the price, then any 1m candle breaking it can reverse the setup.
+
+**Screened ~90 variants** over 4 dimensions, all CAUSAL (pivots confirmed only once the k-th
+right neighbour closes; level value shifted one bar), on **4 halves of 2 independent years**
+(2025-26 train/test + 2024-25 prior12mo split 2024-11-27) x **both `same_bar_tp` modes** (Z1):
+  level def: latest_k1/k2 · nearest-UNSWEPT_k1/k2 (consumed on close-through) ·
+             largest over rolling 24/96 15m bars · session extreme
+  event:     sweep (wick through, close back) · close_through · reach
+  pairing:   confirm (short vs buy-side) · **conflict** (long vs buy-side)
+  window:    setup candle · setup->fill life
+  timeframe: 5m / 15m / 30m / 60m, k=1,2
+Probes: scratchpad/liq_{sweep,live,matrix,control,tf,lead}.py.
+
+**LEADER — 5m pivots / conflict / setup candle / CLOSE-THROUGH, k=2.** Flag = our setup
+candle CLOSES through the OPPOSING latest 5m pivot (long setup closing above the latest 5m
+swing high; short closing below the latest swing low). Flagged trades are consistently worse:
+
+| mode | half | cov | n | WR flagged vs rest | gain from skipping |
+|---|---|---|---|---|---|
+| guard | train25 | 8.9% | 158 | 46.2% vs 50.8% | **+12.3R** |
+| guard | test25 | 9.5% | 242 | 46.7% vs 51.2% | **+16.0R** |
+| guard | priorH1 | 9.0% | 80 | 37.5% vs 49.8% | **+20.0R** |
+| guard | priorH2 | 7.1% | 153 | 43.8% vs 51.8% | **+19.0R** |
+| | | | | | **+67.3R, 4/4** |
+
+k=1 is the same shape but weaker (+35.3R, 4/4). Under `allow` both collapse (k=2 +3.3R,
+k=1 −16.7R, signs mixed) — **the filter only shows value once same-bar wins stop being
+credited**, which is coherent with Z1 but see the caveat below.
+
+**TIMEFRAME GRADIENT — monotonic, which argues against a fitted artifact:**
+5m 4/4 negative in ALL FOUR (k x mode) configs -> 15m 4/4 only at k=1 guard, weakening ->
+30m ~zero, test25 flips positive -> **60m consistently POSITIVE (inverted)**. The trader's
+15m sits on the decaying edge; the signal is strongest at 5m and reverses by 60m. (Same
+window-decay shape X2 had — but unlike X2 this holds on a year it was NOT discovered on.)
+
+**BEATS THE MOMENTUM CONTROL (X3-style self-control).** Suspicion: "long setup closed above
+the last swing high" ~ "price is in an uptrend". Controls = plain momentum (close vs close
+15/30/45 bars back), no levels: mom15 6/8 cells, mom30 5/8 (flips positive on priorH1 where
+LIQ is −0.19), mom45 5/8. LIQ close_through is 7/8 at 15m and 8/8 at 5m with larger
+magnitudes -> it carries information momentum alone does not.
+
+**Everything with 8/8 at the top of the raw ranking is an artifact**: `unswept_k1 sweep
+conflict setup` shows exactly −1.07R but at 0.0% coverage (a handful of all-losing trades),
+`largest_96x15m` variants at 0.2-2.9%. With ~90 variants screened, sub-3%-coverage "winners"
+are expected by chance. Also underpowered: the trader's core SWEEP case (wick through, close
+back) is only 1-3% of trades (n=23-82) in every formulation — below the method-law floor, so
+**the sweep-as-reversal mechanic is NOT decidable on this data**, neither confirmed nor dead.
+
+**STATUS: candidate, NOT established.** Three things must clear before it can be promoted:
+1. **Coverage 7-9.5% is below the 10-15% method-law floor.** The 4/4-across-two-years
+   consistency partly offsets this, but it is not a pass.
+2. **SUBSTITUTION IS UNTESTED — the decisive gap.** These are POST-HOC removals. In-engine,
+   skipping a setup frees the single slot for the next one, and the ledger is emphatic that
+   pure entry filters wash out that way (A3, overext). Needs a config-gated engine option
+   (level tracking in the state machine) and the both-halves gate run properly.
+3. **Z1 circularity — CHECKED, it is NOT circular (2026-08-11).** Restricted to MULTI-BAR
+   (verifiable) trades only, the skip gain survives at **+34.3R vs +67.3R, still 4/4
+   positive** (train +1.3 / test +1.0 / priorH1 +19.0 / priorH2 +13.0), and the WR deficit
+   holds in all four halves (49.7 vs 53.5 · 49.8 vs 54.0 · 37.7 vs 51.4 · 45.5 vs 54.9 =
+   −3.8 to −13.7pt). So the flag carries information beyond same-bar resolution. BUT the
+   R value is CONCENTRATED: the 2024-25 year keeps +19.0/+13.0 while 2025-26 collapses to
+   +1.3/+1.0 — i.e. directionally consistent everywhere, economically material in one year
+   of two. Read it as a genuine but weak effect, not a banked edge.
+
 ## What we already know (don't waste an idea re-discovering)
 - WR has a **structural ceiling ~53–55%**; WR and net-R are coupled in this
   symmetric ±1R single-position system. Ideas aimed purely at WR are dead ends.

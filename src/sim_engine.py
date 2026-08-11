@@ -66,6 +66,9 @@ class PaperSimEngine:
                  embargo_mode: str = "wait",
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow",
+                 liq_filter: bool = False,
+                 liq_tf_min: int = 5,
+                 liq_pivot_k: int = 2,
                  trail_after_r: float = 0.0,
                  trail_buffer_r: float = 0.0,
                  trail_mode: str = "adverse",
@@ -103,6 +106,35 @@ class PaperSimEngine:
         # the model MORE optimistic, and the engine's convention on an unobservable
         # path is always to take the pessimistic branch (cf. trail_mode="adverse").
         self.same_bar_tp = same_bar_tp
+        # L1 LIQUIDITY FILTER (research option, default OFF). The trader's concept:
+        # a swing high holds resting buy-side liquidity, so price reaching it should
+        # reverse. Screened 2026-08-11 across ~90 variants on 4 halves of 2 years x
+        # both same_bar_tp modes; the only formulation that held was:
+        #   level  = latest CONFIRMED pivot on liq_tf_min-minute bars (high above its
+        #            liq_pivot_k neighbours each side), 5m/k=2 strongest
+        #   flag   = our SETUP candle CLOSES THROUGH the OPPOSING level (a long setup
+        #            closing above the latest swing high, a short below the swing low)
+        #   action = skip the entry (post-hoc: +67.3R over 4 halves under "guard",
+        #            +34.3R restricted to verifiable multi-bar trades, 4/4 both times)
+        # Timeframe gradient was monotonic (5m strong -> 30m zero -> 60m INVERTED) and
+        # it beat plain-momentum controls, so it is not merely a trend proxy. NOT yet
+        # established: coverage is only 7-9.5% (below the 10-15% method-law floor) and
+        # the post-hoc gain concentrates in 2024-25. THIS OPTION IS THE SUBSTITUTION
+        # TEST the screen could not do: skipping in-engine frees the single slot for a
+        # later setup, which is how A3/overext washed out.
+        # Levels are strictly causal: a pivot is usable only once the k-th right
+        # neighbour TF bar has CLOSED, and the level compared against a setup candle
+        # always predates that candle.
+        self._liq_on = bool(liq_filter) and liq_tf_min > 0 and liq_pivot_k > 0
+        self._liq_tf = int(liq_tf_min)
+        self._liq_k = int(liq_pivot_k)
+        self._liq_tf_bars: list = []      # recent COMPLETED TF bars: (start, high, low)
+        self._liq_cur = None              # forming TF bar: [start, high, low]
+        self._liq_hi = None               # latest confirmed pivot high (buy-side)
+        self._liq_lo = None               # latest confirmed pivot low  (sell-side)
+        self._liq_hist: dict = {}         # setup-candle dt -> (close, hi_level, lo_level)
+        self._liq_seen: deque = deque()   # dt insertion order, for pruning
+        self.n_liq_gated = 0
         # Trailing exit (0 disables). Once favourable excursion reaches
         # +trail_after_r*R the fixed 1R TP is dropped and the stop trails
         # trail_buffer_r*R behind the high-water mark, ratcheting only toward
@@ -188,12 +220,62 @@ class PaperSimEngine:
         if self.on_event:
             self.on_event(kind, data)
 
+    # ------------------------------------------------------- L1 liquidity levels
+    def _liq_note(self, bar) -> None:
+        """Record this completed 1m bar's close against the levels that PREDATE it,
+        then fold the bar into the TF aggregation. Order matters: recording first is
+        what keeps the level causal for a setup forming on this bar."""
+        self._liq_hist[bar.dt] = (bar.c, self._liq_hi, self._liq_lo)
+        self._liq_seen.append(bar.dt)
+        while len(self._liq_seen) > 3000:          # setups are always recent
+            self._liq_hist.pop(self._liq_seen.popleft(), None)
+
+        start = bar.dt.replace(second=0, microsecond=0)
+        start -= timedelta(minutes=start.minute % self._liq_tf)
+        if self._liq_cur is None or self._liq_cur[0] != start:
+            if self._liq_cur is not None:
+                self._liq_tf_bars.append(tuple(self._liq_cur))
+                self._liq_confirm()
+            self._liq_cur = [start, bar.h, bar.l]
+        else:
+            self._liq_cur[1] = max(self._liq_cur[1], bar.h)
+            self._liq_cur[2] = min(self._liq_cur[2], bar.l)
+
+    def _liq_confirm(self) -> None:
+        """A pivot k bars back is now decidable, because its k-th right neighbour
+        just closed."""
+        tf, k = self._liq_tf_bars, self._liq_k
+        i = len(tf) - 1 - k
+        if i >= k:
+            nb = [tf[j] for j in range(i - k, i + k + 1) if j != i]
+            if all(tf[i][1] > x[1] for x in nb):
+                self._liq_hi = tf[i][1]
+            if all(tf[i][2] < x[2] for x in nb):
+                self._liq_lo = tf[i][2]
+        keep = 2 * k + 2
+        if len(tf) > keep:
+            del tf[:-keep]
+
+    def _liq_blocks(self, ev) -> float | None:
+        """The opposing level, if this setup's candle closed THROUGH it — else None."""
+        rec = self._liq_hist.get(ev["setup_dt"])
+        if rec is None:
+            return None
+        close, hi, lo = rec
+        lvl = hi if ev["side"] == "long" else lo
+        if lvl is None:
+            return None
+        through = (close > lvl) if ev["side"] == "long" else (close < lvl)
+        return lvl if through else None
+
     # ----------------------------------------------------------------- bar
     def on_bar(self, bar, warmup: bool = False) -> None:
         """Advance one COMPLETED bar (needs .dt/.o/.h/.l/.c). warmup=True only
         seeds the machine + vol buffer (no trading, no logging) — used to rebuild
         context from history before going live."""
         self._update_vol(bar)
+        if self._liq_on:
+            self._liq_note(bar)
         if warmup:
             self.sm.on_bar(bar, in_session=self.in_session(bar.dt))
             self.last_bar = bar
@@ -308,6 +390,13 @@ class PaperSimEngine:
             self._emit("gated", side=ev["side"], line=ev["line"],
                        vol24=round(self.vol24(), 2), gate=self.vol_gate_pts)
             return
+        if self._liq_on:
+            lvl = self._liq_blocks(ev)
+            if lvl is not None:
+                self.n_liq_gated += 1
+                self._emit("liq_gated", side=ev["side"], line=ev["line"],
+                           level=lvl, setup_dt=ev["setup_dt"])
+                return
         self._open(ev, bar)
 
     def _open(self, ev, bar) -> None:

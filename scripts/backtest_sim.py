@@ -73,6 +73,9 @@ def run(bars, cfg, **override):
         overext_filter=st.get("overext_filter", False),
         be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too
         same_bar_tp=st.get("same_bar_tp", "allow"),   # Z1 fill-bar TP bound
+        liq_filter=st.get("liq_filter", False),       # L1 liquidity-level skip
+        liq_tf_min=st.get("liq_tf_min", 5),
+        liq_pivot_k=st.get("liq_pivot_k", 2),
         trail_after_r=st.get("trail_after_r", 0.0),
         trail_buffer_r=st.get("trail_buffer_r", 0.0),
         trail_mode=st.get("trail_mode", "adverse"),

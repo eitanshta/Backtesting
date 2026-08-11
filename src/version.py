@@ -387,6 +387,23 @@ CHANGELOG
          PROMOTEs under "allow" but SCRAPs under both honest bounds in the test
          half. Plumbed into backtest_sim + paper_sim (RULE 2); paper_bot has real
          fills so no ambiguity exists there. tests/test_same_bar_tp.py (14).
+  0.11.0 L1 — `liq_filter` liquidity-level entry skip (research option, DEFAULT
+         OFF, anchor +211.0R byte-unchanged). Trader's concept: a swing high holds
+         resting buy-side liquidity. Of ~90 screened variants (level def x event x
+         pairing x window x timeframe, on 4 halves of 2 independent years x both
+         same_bar_tp modes) the only formulation that held was: level = latest
+         CONFIRMED pivot on `liq_tf_min`-minute bars (high above its `liq_pivot_k`
+         neighbours each side; 5m/k=2 strongest), flag = our SETUP candle CLOSES
+         THROUGH the OPPOSING level, action = skip the entry. Post-hoc: +67.3R
+         over 4 halves under "guard" (+34.3R restricted to verifiable multi-bar
+         trades), 4/4 both times, WR deficit -3.8 to -13.7pt; it beat plain
+         momentum controls and showed a monotonic timeframe decay (5m strong ->
+         30m zero -> 60m INVERTED), so it is not a trend proxy. Levels are
+         strictly causal (a pivot is usable only once its k-th right neighbour TF
+         bar CLOSED; the level compared to a setup candle predates it). Blocked
+         entries emit "liq_gated" and leave the slot free — this option exists to
+         test SUBSTITUTION, which the post-hoc screen could not. Plumbed into
+         backtest_sim + paper_sim (RULE 2). tests/test_liq_filter.py (12); 134 green.
 """
 from __future__ import annotations
 
@@ -396,7 +413,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.10.0"
+STRATEGY_VERSION = "0.11.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
