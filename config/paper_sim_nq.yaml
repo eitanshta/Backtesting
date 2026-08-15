@@ -31,7 +31,14 @@ strategy:
   min_r_pts: 8.0           # OOS: floor 8 robust; lower floors overfit
   vol_gate_pts: 7.75       # OOS: train-critical + halves drawdown
   same_side_replace: true  # OOS: better in both halves
-  max_r_vol_mult: 2.0      # OOS: neutral net-R, lower drawdown
+  max_r_vol_mult: 2.0
+
+  # L1 liquidity filter — ENABLED 2026-08-15 to match config/paper_bot.yaml.
+  # RULE 2: the live bot trades with this on, so the backtest must too, or the
+  # backtest stops predicting live. Evidence + limits: research/IDEAS.md L1.
+  liq_filter: true
+  liq_tf_min: 5
+  liq_pivot_k: 2      # OOS: neutral net-R, lower drawdown
 
 logging:
   dir: "runs/paper_sim"

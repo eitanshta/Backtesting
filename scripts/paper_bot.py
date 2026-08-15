@@ -119,6 +119,7 @@ class PaperBot:
         # question that decides the strategy's sign, with no tick data required.
         # Aggregate with scripts/z1_audit.py.
         self._z1_pending = None
+        self._fa_pending = None    # fill-quality audit (F2), see _fa_arm
         # L1 LIQUIDITY FILTER (research, default OFF). Uses the SAME
         # src/liquidity.py the backtest does — RULE 2, one implementation, because
         # a drifted filter means the backtest no longer predicts live. Skips an
@@ -444,6 +445,7 @@ class PaperBot:
             if self._liq_on:
                 self._liq.note(b)      # L1 levels (causal: records BEFORE folding b in)
             self._z1_check(b)          # Z1 instrumentation (log-only)
+            self._fa_check(b)          # fill-quality audit (log-only)
             for ev in self.sm.on_bar(b, in_session=in_sess):
                 self._handle_event(ev, b)
             self._reconcile(b)
@@ -1289,8 +1291,74 @@ class PaperBot:
         finally:
             self._z1_pending = None
 
+    # -------------------------------------------------- fill-quality audit (F2)
+    def _fa_arm(self, exit_px, kind, realized) -> None:
+        """An exit just happened. Remember the minute, so that when THAT 1m bar
+        closes we can ask whether the fill was even possible.
+
+        WHY: IBKR's paper engine fabricates the second lot of a SPLIT multi-lot
+        stop at a fixed ~30pt offset, at prices the market never traded. Measured
+        2026-08-14 over 2026-08-03..08-13: 12 of 81 stops, -21.74R — 75% of the
+        entire live-vs-backtest gap, and it was found by hand, one odd decimal at a
+        time. This makes it automatic. Booked R is NEVER changed: the bot's
+        accounting faithfully reports what the broker said, and the broker is what
+        is wrong. We only annotate."""
+        try:
+            self._fa_pending = {
+                "min": datetime.now(ET).replace(tzinfo=None, second=0, microsecond=0),
+                "exit_px": float(exit_px), "kind": kind, "realized": float(realized),
+                "side": self.active.get("side"), "entry": self.entry_fill_px,
+                "r": self.active.get("r"), "qty": self.active.get("qty")}
+        except Exception:
+            self._fa_pending = None       # instrumentation must never break trading
+
+    def _fa_check(self, bar) -> None:
+        p = getattr(self, "_fa_pending", None)
+        if not p:
+            return
+        if bar.dt < p["min"]:
+            return                        # a backlog bar can precede it; keep waiting
+        if bar.dt > p["min"]:
+            self._fa_pending = None       # never saw the exit bar
+            return
+        try:
+            px = p["exit_px"]
+            out = (px - bar.h) if px > bar.h else (bar.l - px) if px < bar.l else 0.0
+            impossible = out > 1e-9
+            fields = dict(exit_px=px, exit_kind=p["kind"], side=p["side"],
+                          entry=p["entry"], r=p["r"], qty=p["qty"],
+                          booked_r=p["realized"], bar_o=bar.o, bar_h=bar.h,
+                          bar_l=bar.l, bar_c=bar.c, outside_by=round(out, 4),
+                          impossible=impossible)
+            if impossible:
+                # truthful bound: clamp the fill back to the bar edge it violated
+                edge = bar.h if px > bar.h else bar.l
+                e, r = p["entry"], p["r"]
+                true_r = None
+                if e is not None and r:
+                    true_r = ((edge - e) if p["side"] == "long" else (e - edge)) / r
+                fields["clamped_px"] = edge
+                fields["true_r_bound"] = None if true_r is None else round(true_r, 3)
+                fields["fiction_r"] = (None if true_r is None
+                                       else round(p["realized"] - true_r, 3))
+                self.log("fill_audit",
+                         f"IMPOSSIBLE FILL {p['kind']} @ {px} — outside the {bar.dt:%H:%M} "
+                         f"bar [{bar.l}, {bar.h}] by {out:.2f}pt. Booked "
+                         f"{p['realized']:+.2f}R; truthful bound "
+                         f"{'?' if true_r is None else format(true_r, '+.2f')}R. "
+                         f"Broker fiction — booked R left unchanged.", **fields)
+            else:
+                self.log("fill_audit",
+                         f"fill ok {p['kind']} @ {px} inside the {bar.dt:%H:%M} bar",
+                         **fields)
+        except Exception as e:
+            self.log("warn", f"fill audit skipped: {e}")
+        finally:
+            self._fa_pending = None
+
     def _record_trade(self, exit_px, kind, realized):
         self._z1_note_exit(exit_px, kind)
+        self._fa_arm(exit_px, kind, realized)
         with self.trades_path.open("a", newline="") as f:
             csv.writer(f).writerow(
                 [datetime.now(ET).isoformat(), self.active.get("side"),

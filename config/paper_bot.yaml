@@ -17,8 +17,14 @@ sizing:
   account_usd: 10000.0  # pretend account for scaling
   risk_pct: 0.5         # VALIDATED backtest sizing: 0.5% of account/trade (was 2.0)
   point_value: 2.0      # MNQ = $2/pt
-  max_contracts: 5      # capped to TWS precautionary Size Limit (=5); real 2% wants more
-                        # but TWS preset rejects >5. Effective risk ~0.9-1.5% (R-dependent).
+  max_contracts: 1      # 1 LOT ON PURPOSE (2026-08-15). IBKR's paper engine fabricates
+                        # the 2nd lot of a SPLIT multi-lot stop at a fixed ~30pt offset, at
+                        # prices the market never traded: 12 of 81 stops = -21.74R, which was
+                        # 75% of the whole live-vs-backtest gap. A split needs qty>=2, so one
+                        # lot makes it STRUCTURALLY impossible. Costs nothing we measure — R
+                        # accounting is per-R, not per-contract; only $ exposure shrinks.
+                        # Raise again only once the artifact is fixed or we leave this account.
+                        # (TWS precautionary Size Limit is 5, so 5 was the previous ceiling.)
 
 session:
   # Trading window in ET. Wrap-around supported (start > end = overnight).
@@ -40,6 +46,32 @@ strategy:
   vol_gate_pts: 7.75      # vol24 (mean 1m TR, ~24h) must be >= this; 0 disables
   same_side_replace: true # OOS: better in both halves
   max_r_vol_mult: 2.0     # OOS: neutral net-R, lower drawdown
+
+  # ---- L1 liquidity filter (ENABLED 2026-08-15) -----------------------------
+  # Skip an entry whose SETUP candle CLOSED THROUGH the opposing latest confirmed
+  # 5m swing level (a long setup closing above the latest swing high, a short
+  # below the latest swing low). Trader's "liquidity sweep" concept, reduced to
+  # the one formulation that survived a ~90-variant screen.
+  # EVIDENCE (research/IDEAS.md L1): in-engine, 7 of 8 cells positive across 4
+  # halves of 2 independent years x both fill-resolution bounds. Under the honest
+  # `same_bar_tp=guard` bound it is 4/4 (+15.3 / +18.5 / +26.4 / +31.0R net) —
+  # a PROMOTE on the both-halves gate in BOTH years, including the fresh 2024-25
+  # year it was not discovered on. It also beat a random-skip null in all four
+  # halves and beat plain-momentum controls, and the timeframe response is
+  # monotonic (5m strong -> 30m zero -> 60m INVERTED), so it is not a trend proxy.
+  # KNOWN LIMITS, stated plainly: under the legacy `allow` bound it FAILS one half
+  # (test25 -9.7R); coverage is only 8-9% of setups, below the 10-15% method-law
+  # floor; and it does NOT make the strategy profitable — it reduces the loss.
+  liq_filter: true
+  liq_tf_min: 5           # 5m pivots — the trader's 15m is on the decaying edge
+  liq_pivot_k: 2          # swing high must exceed its 2 neighbours each side
+
+  # Fill-bar TP resolution for the BACKTEST/paper_sim only — inert here, because
+  # paper_bot takes REAL broker fills at real times and has no same-bar ambiguity.
+  # Left at the legacy `allow` so backtest reports stay comparable with the whole
+  # reports/ archive. The L1 evidence above rests on `guard`, so when re-evaluating
+  # L1 (or anything else) run BOTH bounds — see src/version.py 0.10.0 and IDEAS.md Z1.
+  same_bar_tp: "allow"
 
 safety:
   # PULL-based fill reconciliation interval (seconds; 0 = off). The orderStatus

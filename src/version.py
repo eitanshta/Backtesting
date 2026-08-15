@@ -439,6 +439,34 @@ CHANGELOG
          -82.0R with identical trade counts (1626 / 2323). Anchor +211.0R green;
          tests/test_liq_filter.py now covers the shared tracker AND the live-bot
          veto; full suite 147 green.
+  0.14.0 DEPLOY L1 + single-lot sizing + automatic fill-quality audit (F2).
+         (a) `liq_filter: true` (5m pivots, k=2) turned ON in config/paper_bot.yaml
+             AND config/paper_sim*.yaml — RULE 2, the live bot and the backtest must
+             trade the same rules. Evidence: in-engine 7/8 cells positive over 4
+             halves of 2 independent years; 4/4 under the honest same_bar_tp=guard
+             bound (+15.3/+18.5/+26.4/+31.0R net), beating a random-skip null in all
+             four and plain-momentum controls. LIMITS ON THE RECORD: under the legacy
+             `allow` bound it FAILS one half (test25 -9.7R), coverage is 8-9% (below
+             the 10-15% method-law floor), and it reduces the loss rather than making
+             the strategy profitable.
+         (b) `sizing.max_contracts: 5 -> 1`. IBKR paper fabricates the 2nd lot of a
+             SPLIT multi-lot stop at a fixed ~30pt offset: 12 of 81 stops = -21.74R,
+             75% of the ENTIRE live-vs-backtest gap. A split needs qty>=2, so one lot
+             makes it structurally impossible. R accounting is per-R, so nothing we
+             measure changes — only $ exposure.
+         (c) NEW `fill_audit` event: when each exit's own 1m bar closes, paper_bot
+             compares the fill against that bar's range and logs whether it was even
+             possible, with a truthful clamped-to-the-bar R bound and the implied
+             fiction. Booked R is NEVER modified — our accounting faithfully reports
+             what the broker said; the broker is what is wrong. scripts/fill_audit.py
+             pools it and shouts if an impossible fill ever appears on a 1-LOT exit
+             (which would falsify the single-lot theory).
+         Instrumentation only for (c): cannot raise into the trading loop, and a bar
+         arriving BEFORE the exit minute does not consume the record. same_bar_tp is
+         pinned to "allow" in the configs so backtest reports stay comparable with the
+         reports/ archive; L1's evidence rests on "guard", so evaluate under BOTH.
+         Engine untouched; anchor +211.0R green; tests/test_fill_audit.py (10);
+         full suite 157 green.
 """
 from __future__ import annotations
 
@@ -448,7 +476,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.13.0"
+STRATEGY_VERSION = "0.14.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
