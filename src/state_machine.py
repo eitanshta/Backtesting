@@ -57,6 +57,31 @@ def sweep_of(prev, cur):
     return None
 
 
+# Human-readable rejection reasons — ONE definition so every logger says the same
+# thing. Both paper_bot and paper_sim hardcoded "< floor" (fixed v0.14.1), which
+# reported an ABOVE-cap rejection as a below-floor one: exactly backwards. Observed
+# live 2026-08-17 02:05 — "long R=17.50 < floor" against a floor of 8.0, when the
+# real cause was max_r_vol_mult 2.0 x vol24 7.44 = 14.88, i.e. the setup was too
+# WIDE, not too tight.
+REJECT_REASONS = {
+    "below_floor":   "below the min_r_pts floor",
+    "above_cap":     "above the max_r_pts cap",
+    "above_vol_cap": "above max_r_vol_mult x vol24 — too WIDE for current vol",
+    "filter":        "blocked by an entry filter",
+    "overext":       "overextended (overext_filter)",
+}
+
+
+def reject_msg(side, r, reason) -> str:
+    """One line describing WHY a setup was declined, naming the actual rule."""
+    try:
+        rs = f"{float(r):.2f}"
+    except (TypeError, ValueError):
+        rs = str(r)
+    why = REJECT_REASONS.get(reason, f"reason={reason!r}")
+    return f"{side} R={rs} {why}"
+
+
 class SweepStateMachine:
     def __init__(self, *, tick: float = 0.25, min_successive: int = 1,
                  min_r_pts: float = 0.0, max_r_pts: float = 0.0,

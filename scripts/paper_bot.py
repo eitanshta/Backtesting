@@ -32,7 +32,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.liquidity import LiquidityLevels
-from src.state_machine import SweepStateMachine
+from src.state_machine import SweepStateMachine, reject_msg
 from src.notify import TelegramNotifier
 
 from ib_async import (IB, ContFuture, ExecutionFilter, LimitOrder, MarketOrder,
@@ -479,7 +479,8 @@ class PaperBot:
                     return
             self._try_place_entry(ev, b)
         elif et == "rejected":
-            self.log("rejected", f"{ev['side']} R={ev['r']:.2f} < floor")
+            self.log("rejected", reject_msg(ev["side"], ev["r"], ev.get("reason")),
+                     side=ev["side"], r=ev["r"], reason=ev.get("reason"))
         elif et == "touch":
             # Say what is ACTUALLY true. The old text claimed "resting limit fills
             # at broker" purely because we were flat, without checking that an entry

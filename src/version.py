@@ -467,6 +467,20 @@ CHANGELOG
          reports/ archive; L1's evidence rests on "guard", so evaluate under BOTH.
          Engine untouched; anchor +211.0R green; tests/test_fill_audit.py (10);
          full suite 157 green.
+  0.14.1 LOG-TRUTHFULNESS FIX: rejection messages named the wrong rule. Both
+         paper_bot and paper_sim hardcoded "R=... < floor" for EVERY rejection,
+         ignoring the `reason` the state machine already puts in the event. Caught
+         live 2026-08-17 02:05: "long R=17.50 < floor" against a floor of 8.0 — the
+         real cause was max_r_vol_mult 2.0 x vol24 7.44 = 14.88, so the setup was
+         too WIDE, not too tight. The log stated the opposite of what happened, and
+         it had already been used to characterise which gate was filtering a quiet
+         session. Now one shared `REJECT_REASONS` + `reject_msg()` in
+         src/state_machine.py (one definition, so the two loggers cannot drift)
+         distinguishes below_floor / above_cap / above_vol_cap / filter / overext,
+         surfaces an unknown reason instead of swallowing it, and emits `reason` as
+         a structured field for aggregation. Logging only — no strategy, engine or
+         order behaviour changes; anchor +211.0R green; tests/test_reject_msg.py
+         (11), full suite 168 green.
 """
 from __future__ import annotations
 
@@ -476,7 +490,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.14.0"
+STRATEGY_VERSION = "0.14.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

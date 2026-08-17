@@ -34,6 +34,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
+from src.state_machine import reject_msg
 from src.version import code_version
 
 from ib_async import IB, ContFuture
@@ -154,7 +155,8 @@ class PaperSim:
             self.log("gated", f"{data['side']} skipped: vol24 {data['vol24']} "
                      f"< {data['gate']}", **data)
         elif kind == "rejected":
-            self.log("rejected", f"{data.get('side')} R={data.get('r', 0):.2f} < floor", **data)
+            self.log("rejected", reject_msg(data.get("side"), data.get("r", 0),
+                                            data.get("reason")), **data)
         # 'skipped' (overlap) and 'reset'/'pending_replaced' are routine; JSONL only
         elif kind in ("skipped", "reset", "pending_replaced"):
             self.log(kind, data.get("reason", kind), **data)
