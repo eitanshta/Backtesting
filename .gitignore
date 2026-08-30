@@ -14,3 +14,6 @@ reports/*/
 .pytest_cache/
 .DS_Store
 *.egg-info/
+# Purchased order-flow payloads are large; manifests carry their sha256.
+data/orderflow/*.dbn.zst
+data/orderflow/*.parquet

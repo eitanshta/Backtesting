@@ -1,0 +1,336 @@
+"""Completed-bar strategy decisions with tick-ordered execution.
+
+Ported to main from the execution-audit worktree (2026-08-30). The shared
+SweepStateMachine still owns setup, breakout, replacement and stop construction;
+this engine replaces ONLY the 1-minute OHLC touch/bracket walk. Fills and bracket
+exits follow the observed trade-event order inside each minute, so a fill-bar TP
+is credited if and only if it actually printed AFTER the fill.
+
+WHY THIS EXISTS. `PaperSimEngine` resolves the fill bar from OHLC alone, which
+cannot say whether the target extreme preceded or followed the resting-limit fill.
+`same_bar_tp="allow"` credits it (optimistic), `"guard"`/`"defer"` withhold it
+(pessimistic). Databento event data settles it directly. Measured on three months
+(Sept 2022, Mar 2026, Jun 2026), tick truth lands ON or just above the `guard`
+bound and far below `allow` — see research/IDEAS.md.
+
+DIFFERENCES FROM PaperSimEngine THAT ARE DELIBERATE, NOT BUGS:
+  - A touch arriving on the same minute a position closed is skipped, exactly as
+    the bar engine skips a fill on the exit bar. Tick order could now resolve it,
+    but keeping the rule makes hybrid-vs-bar an execution-only comparison.
+  - The entry is credited when a trade prints AT or through the limit. A resting
+    limit really needs someone to trade THROUGH it (queue position), so this is
+    the optimistic side of the entry question — real execution is no better.
+  - Bracket exits fill at the exact stop/target price. Slippage is applied later,
+    in src.perf, on the same convention the bar engine uses.
+"""
+from __future__ import annotations
+
+from collections import deque
+from datetime import timedelta
+from typing import Callable, Sequence
+
+from src.liquidity import LiquidityLevels
+from src.sim_engine import MAX_HOLD_BARS, SESSION_GAP_MIN, VOL_MIN_SAMPLES, VOL_WIN
+from src.state_machine import SweepStateMachine
+
+
+class HybridTickEngine:
+    """Single-position hybrid replay driven by completed bars and trade ticks.
+
+    ``on_bar`` receives the bar labelled by its interval start plus parallel
+    arrays of nanosecond offsets and trade prices inside that minute. Offsets
+    must be chronological and in ``[0, 60 seconds)``.
+    """
+
+    def __init__(
+        self,
+        *,
+        in_session: Callable,
+        tick: float = 0.25,
+        min_successive: int = 1,
+        min_r_pts: float = 0.0,
+        max_r_pts: float = 0.0,
+        max_r_vol_mult: float = 0.0,
+        vol_gate_pts: float = 0.0,
+        max_hold_bars: int = MAX_HOLD_BARS,
+        stop_mode: str = "extreme",
+        wick_stop_ticks: int = 1,
+        same_side_replace: bool = False,
+        overext_filter: bool = False,
+        liq_filter: bool = False,
+        liq_tf_min: int = 5,
+        liq_pivot_k: int = 2,
+        extra_arm_filter: Callable | None = None,
+        extra_touch_filter: Callable | None = None,
+        entry_embargo_bars: int = 0,
+        embargo_mode: str = "wait",
+        on_trade: Callable | None = None,
+        on_event: Callable | None = None,
+    ):
+        self.in_session = in_session
+        self.tick = tick
+        self.vol_gate_pts = vol_gate_pts
+        self.max_hold_bars = max_hold_bars
+        self.extra_touch_filter = extra_touch_filter
+        self.on_trade = on_trade
+        self.on_event = on_event
+        # L1 liquidity filter — same tracker and same call sites as PaperSimEngine
+        # (src/sim_engine.py), so a hybrid run gates identically to the bar run.
+        self._liq_on = bool(liq_filter) and liq_tf_min > 0 and liq_pivot_k > 0
+        self._liq = LiquidityLevels(liq_tf_min, liq_pivot_k) if self._liq_on else None
+        self.n_liq_gated = 0
+        self.sm = SweepStateMachine(
+            tick=tick,
+            min_successive=min_successive,
+            min_r_pts=min_r_pts,
+            max_r_pts=max_r_pts,
+            max_r_vol_mult=max_r_vol_mult,
+            vol_fn=self.vol24,
+            extra_arm_filter=extra_arm_filter,
+            stop_mode=stop_mode,
+            wick_stop_ticks=wick_stop_ticks,
+            same_side_replace=same_side_replace,
+            overext_filter=overext_filter,
+            entry_embargo_bars=entry_embargo_bars,
+            embargo_mode=embargo_mode,
+        )
+        self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
+        self.prev_close: float | None = None
+        self.position: dict | None = None
+        self.last_bar = None
+        self.trades: list[dict] = []
+        self.realized_r = 0.0
+        self.n_win = self.n_loss = self.n_flat = 0
+        self.unmatched_bar_touches = 0
+
+    @property
+    def pos(self):
+        return self.position
+
+    def vol24(self) -> float:
+        if len(self.tr_window) < VOL_MIN_SAMPLES:
+            return 0.0
+        return sum(self.tr_window) / len(self.tr_window)
+
+    def _update_vol(self, bar) -> None:
+        if self.prev_close is not None:
+            tr = max(
+                bar.h - bar.l,
+                abs(bar.h - self.prev_close),
+                abs(bar.l - self.prev_close),
+            )
+            self.tr_window.append(tr)
+        self.prev_close = bar.c
+
+    def _emit(self, kind: str, **data) -> None:
+        if self.on_event:
+            self.on_event(kind, data)
+
+    @staticmethod
+    def _event_dt(bar_dt, offset_ns: int):
+        return bar_dt + timedelta(microseconds=int(offset_ns) / 1_000)
+
+    @staticmethod
+    def _first_true(values: Sequence[bool]) -> int | None:
+        for index, value in enumerate(values):
+            if value:
+                return index
+        return None
+
+    def warmup_bar(self, bar) -> None:
+        """Seed volatility, liquidity levels and setup state without trading."""
+        self._update_vol(bar)
+        if self._liq_on:
+            self._liq.note(bar)
+        self.sm.on_bar(bar, in_session=self.in_session(bar.dt))
+        self.last_bar = bar
+
+    def on_bar(self, bar, offsets_ns, prices) -> None:
+        """Process one interval's ticks, then close its completed strategy bar."""
+        if len(offsets_ns) != len(prices):
+            raise ValueError("offset and price arrays must have equal length")
+        if any(offset < 0 or offset >= 60_000_000_000 for offset in offsets_ns):
+            raise ValueError("tick offsets must fall inside the bar minute")
+
+        # Record this bar against the levels that PREDATE it, exactly as
+        # PaperSimEngine.on_bar does, so `blocks()` stays causal.
+        if self._liq_on:
+            self._liq.note(bar)
+
+        gap = self.last_bar is not None and (
+            bar.dt - self.last_bar.dt
+        ) > timedelta(minutes=SESSION_GAP_MIN)
+        active = self.in_session(bar.dt)
+
+        # Boundary actions happen before this minute's first trade.
+        if gap:
+            if self.position is not None:
+                self._close(
+                    self.last_bar.c, "flatten", "session_gap",
+                    self.last_bar.dt, self.position["span"],
+                )
+            self.sm._clear()
+        if not active:
+            if self.position is not None:
+                self._close(bar.o, "flatten", "session_end", bar.dt, self.position["span"])
+            self.sm._clear()
+
+        carried_position = self.position is not None
+        if carried_position:
+            self.position["span"] += 1
+
+        pending = None
+        if active and self.sm.state and self.sm.state[0] == "PENDING":
+            pending = dict(self.sm.state[1])
+
+        closed_this_bar = False
+        if active and self.position is not None and len(prices):
+            exit_index, outcome, kind = self._first_exit(self.position, prices, 0)
+            if exit_index is not None:
+                exit_dt = self._event_dt(bar.dt, int(offsets_ns[exit_index]))
+                exit_px = self.position["stop"] if outcome == "loss" else self.position["tp"]
+                self._close(exit_px, outcome, kind, exit_dt, self.position["span"])
+                closed_this_bar = True
+
+        touch_index = None
+        if pending is not None and len(prices):
+            if pending["side"] == "long":
+                touch_index = self._first_true(prices <= pending["line"])
+            else:
+                touch_index = self._first_true(prices >= pending["line"])
+
+        if touch_index is not None:
+            # The pending lifecycle is complete whether it fills or is skipped.
+            self.sm.state = None
+            touch_dt = self._event_dt(bar.dt, int(offsets_ns[touch_index]))
+            candidate = {
+                **pending,
+                "entry": pending["line"],
+                "fill_dt": touch_dt,
+                "touch_offset_ns": int(offsets_ns[touch_index]),
+            }
+            liq_level = None
+            if self._liq_on:
+                liq_level = self._liq.blocks(pending["side"], pending["setup_dt"])
+            if carried_position:
+                reason = "just_exited" if closed_this_bar else "at_capacity"
+                self._emit("skipped", side=pending["side"], line=pending["line"], reason=reason)
+            elif self.vol_gate_pts > 0 and self.vol24() < self.vol_gate_pts:
+                self._emit(
+                    "gated", side=pending["side"], line=pending["line"],
+                    vol24=round(self.vol24(), 2), gate=self.vol_gate_pts,
+                )
+            elif liq_level is not None:
+                self.n_liq_gated += 1
+                self._emit(
+                    "liq_gated", side=pending["side"], line=pending["line"],
+                    level=liq_level, setup_dt=pending["setup_dt"],
+                )
+            elif self.extra_touch_filter is not None and not self.extra_touch_filter(candidate):
+                self._emit("touch_filtered", side=pending["side"], line=pending["line"], fill_dt=touch_dt)
+            else:
+                self._open(candidate)
+                exit_index, outcome, kind = self._first_exit(self.position, prices, touch_index)
+                if exit_index is not None:
+                    exit_dt = self._event_dt(bar.dt, int(offsets_ns[exit_index]))
+                    exit_px = self.position["stop"] if outcome == "loss" else self.position["tp"]
+                    self._close(exit_px, outcome, kind, exit_dt, self.position["span"])
+
+        # Brackets take priority over the bar-count cap, matching PaperSimEngine.
+        if active and self.position is not None and self.position["span"] >= self.max_hold_bars:
+            self._close(bar.c, "flatten", "max_hold", bar.dt, self.position["span"])
+
+        # Only now is this bar complete and eligible for volatility/setup logic.
+        self._update_vol(bar)
+        events = self.sm.on_bar(bar, in_session=active)
+        for event in events:
+            if event["type"] == "touch":
+                # OHLC says the line traded but the tick stream did not. Never
+                # invent a fill — count it so the diagnostic is visible.
+                self.unmatched_bar_touches += 1
+                self._emit(
+                    "unmatched_touch", side=event["side"], line=event["line"], dt=bar.dt,
+                )
+            else:
+                self._emit(event["type"], **{k: v for k, v in event.items() if k != "type"})
+        self.last_bar = bar
+
+    def _first_exit(self, position: dict, prices, start: int):
+        sample = prices[start:]
+        if position["side"] == "long":
+            stop_index = self._first_true(sample <= position["stop"])
+            tp_index = self._first_true(sample >= position["tp"])
+        else:
+            stop_index = self._first_true(sample >= position["stop"])
+            tp_index = self._first_true(sample <= position["tp"])
+        if stop_index is None and tp_index is None:
+            return None, None, None
+        if tp_index is not None and (stop_index is None or tp_index < stop_index):
+            return start + tp_index, "win", "TP"
+        return start + stop_index, "loss", "SL"
+
+    def _open(self, candidate: dict) -> None:
+        self.position = {
+            "side": candidate["side"],
+            "entry": candidate["line"],
+            "stop": candidate["stop"],
+            "tp": candidate["tp"],
+            "r": candidate["r"],
+            "setup_dt": candidate["setup_dt"],
+            "breakout_dt": candidate["breakout_dt"],
+            "stop_dt": candidate.get("stop_dt"),
+            "fill_dt": candidate["fill_dt"],
+            "touch_offset_ns": candidate["touch_offset_ns"],
+            "vol24": round(self.vol24(), 2),
+            "span": 1,
+        }
+        self._emit(
+            "open", side=self.position["side"], entry=self.position["entry"],
+            stop=self.position["stop"], tp=self.position["tp"], r=self.position["r"],
+            setup_dt=self.position["setup_dt"], breakout_dt=self.position["breakout_dt"],
+            stop_dt=self.position["stop_dt"], fill_dt=self.position["fill_dt"],
+        )
+
+    def _close(self, px, outcome: str, kind: str, exit_dt, bars_held: int) -> None:
+        position = self.position
+        if position is None:
+            return
+        if outcome == "loss":
+            rr = -1.0
+        elif outcome == "win":
+            rr = 1.0
+        else:
+            rr = (
+                (px - position["entry"])
+                if position["side"] == "long"
+                else (position["entry"] - px)
+            ) / position["r"]
+        trade = {
+            **position,
+            "exit_px": px,
+            "exit_kind": kind,
+            "outcome": outcome,
+            "rr": rr,
+            "exit_dt": exit_dt,
+            "bars_held": bars_held,
+        }
+        self.position = None
+        self.trades.append(trade)
+        self.realized_r += rr
+        if outcome == "win":
+            self.n_win += 1
+        elif outcome == "loss":
+            self.n_loss += 1
+        else:
+            self.n_flat += 1
+        if self.on_trade:
+            self.on_trade(trade)
+
+    def finalize(self, final_price=None, final_dt=None) -> None:
+        if self.position is None:
+            return
+        if final_price is None:
+            final_price = self.last_bar.c
+        if final_dt is None:
+            final_dt = self.last_bar.dt
+        self._close(final_price, "flatten", "data_end", final_dt, self.position["span"])

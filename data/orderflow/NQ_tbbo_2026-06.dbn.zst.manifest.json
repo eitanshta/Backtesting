@@ -1,0 +1,18 @@
+{
+  "downloaded_at_utc": "2026-08-18T11:17:39.504178+00:00",
+  "request": {
+    "dataset": "GLBX.MDP3",
+    "symbols": [
+      "NQ.v.0"
+    ],
+    "stype_in": "continuous",
+    "schema": "tbbo",
+    "start": "2026-06-01T00:00:00Z",
+    "end": "2026-07-01T00:00:00Z"
+  },
+  "estimated_cost_usd": 19.251871705055,
+  "cost_ceiling_usd": 20.0,
+  "record_count": 9228366,
+  "file_size_bytes": 227143614,
+  "sha256": "5a8b197ed3f43a937f5b64c51c3482494ee624de3b3943abd7ef2ec1ae414617"
+}

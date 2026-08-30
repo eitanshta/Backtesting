@@ -1,0 +1,18 @@
+{
+  "downloaded_at_utc": "2026-08-18T12:00:04.403434+00:00",
+  "request": {
+    "dataset": "GLBX.MDP3",
+    "symbols": [
+      "NQ.v.0"
+    ],
+    "stype_in": "continuous",
+    "schema": "trades",
+    "start": "2022-09-01T00:00:00Z",
+    "end": "2022-10-01T00:00:00Z"
+  },
+  "estimated_cost_usd": 12.489418029785,
+  "cost_ceiling_usd": 12.75,
+  "record_count": 9977984,
+  "file_size_bytes": 193598443,
+  "sha256": "108f9f14dd3cc044dba78aca625e90fa4de36b2eba8cee9803a8fe02469c522e"
+}

@@ -481,6 +481,22 @@ CHANGELOG
          a structured field for aggregation. Logging only — no strategy, engine or
          order behaviour changes; anchor +211.0R green; tests/test_reject_msg.py
          (11), full suite 168 green.
+  0.15.0 HYBRID TICK EXECUTION (ported from the execution-audit worktree).
+         `src/hybrid_engine.py` replays the SAME completed-bar decisions with
+         Databento trade-event ordering, so the fill-bar TP is credited only when
+         it actually printed AFTER the resting-limit fill — the question Z1
+         (v0.10.0) opened and could not settle from 1m OHLC. Purchased ticks
+         (Sept 2022 / Mar 2026 / Jun 2026, ~$43) show tick truth sits ON or just
+         above the `same_bar_tp="guard"` bound and FAR below "allow": March 2026
+         reports +77.1R on legacy bars and +6.3R on ticks. Applied to the decade,
+         guard turns 13,137 trades / 53.67% / +663.0R into 13,108 / 50.40% /
+         -199.8R — independently reproduced here digit-for-digit, and matched
+         trade-for-trade against the tick replay on all 200 Sept-2022 trades.
+         Engine additions are research-only: HybridTickEngine is a separate class,
+         PaperSimEngine is untouched and still defaults to same_bar_tp="allow",
+         so the +211.0R anchor is byte-unchanged. L1 is wired into the hybrid
+         engine at the same call sites as the bar engine (RULE 2), which is what
+         makes the deployed-config re-run possible.
 """
 from __future__ import annotations
 
@@ -490,7 +506,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.14.1"
+STRATEGY_VERSION = "0.15.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

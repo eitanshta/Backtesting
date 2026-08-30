@@ -1,0 +1,186 @@
+"""Replay completed-bar MTLS decisions with exact tick execution ordering.
+
+Three ledgers over the SAME bars and the SAME config, so any difference is
+execution and nothing else:
+  bar_engine   — PaperSimEngine, same_bar_tp="allow"  (legacy, optimistic)
+  guard_bar    — PaperSimEngine, same_bar_tp="guard"  (bar-only pessimistic bound)
+  hybrid       — HybridTickEngine, Databento trade order (the measurement)
+
+Usage:
+  python scripts/backtest_hybrid.py --bars data/NQ_1m_10yr.csv \
+      --ticks data/orderflow/NQ_trades_2026-03.dbn.zst \
+      --start "2026-02-28 19:00:00" --end "2026-03-31 20:00:00" \
+      --output-dir reports/hybrid_march_2026
+Add --liq/--no-liq to force the L1 filter on or off (default: follow the config).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from datetime import time as dtime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+from databento import DBNStore
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.backtest_sim import run as run_bar_engine
+from scripts.signal_scanner import load_bars
+from src import perf
+from src.hybrid_engine import HybridTickEngine
+
+
+def utc_ns_from_et(value) -> int:
+    stamp = pd.Timestamp(value)
+    return int(stamp.tz_localize("America/New_York").tz_convert("UTC").value)
+
+
+class TradeTickStore:
+    """Minimal event arrays accepted from either trades or TBBO DBN schemas."""
+
+    def __init__(self, path: Path):
+        frame = DBNStore.from_file(path).to_df()
+        self.ts = pd.to_datetime(frame["ts_event"], utc=True).astype("int64").to_numpy()
+        self.price = frame["price"].to_numpy(dtype="float64")
+
+
+def window_pred(cfg):
+    session = cfg["session"]
+    start = dtime(*map(int, session["start_et"].split(":")))
+    end = dtime(*map(int, session["end_et"].split(":")))
+    return lambda dt: True if session["mode"] == "always" else (
+        (start <= dt.time() < end)
+        if start <= end
+        else (dt.time() >= start or dt.time() < end)
+    )
+
+
+def summarize(trades):
+    result = perf.summarize(
+        trades, point_value=20.0, tick=0.25, commission_rt=2.86,
+        slippage_ticks=1.0, risk_pct=0.5,
+    )
+    return {key: result[key] for key in (
+        "trades", "wins", "losses", "flats", "win_rate", "gross_R",
+        "net_full_R", "net_dd_R",
+    )}
+
+
+def build_engine(cfg, *, liq: bool | None = None):
+    st = cfg["strategy"]
+    return HybridTickEngine(
+        in_session=window_pred(cfg),
+        tick=st["tick"],
+        min_successive=st["min_successive_sweeps"],
+        min_r_pts=st["min_r_pts"],
+        max_r_pts=st.get("max_r_pts", 0.0),
+        max_r_vol_mult=st.get("max_r_vol_mult", 0.0),
+        vol_gate_pts=st["vol_gate_pts"],
+        stop_mode=st.get("stop_mode", "extreme"),
+        wick_stop_ticks=st.get("wick_stop_ticks", 1),
+        same_side_replace=st.get("same_side_replace", False),
+        overext_filter=st.get("overext_filter", False),
+        liq_filter=st.get("liq_filter", False) if liq is None else liq,
+        liq_tf_min=st.get("liq_tf_min", 5),
+        liq_pivot_k=st.get("liq_pivot_k", 2),
+        entry_embargo_bars=st.get("entry_embargo_bars", 0),
+        embargo_mode=st.get("embargo_mode", "wait"),
+    )
+
+
+def replay(bars, ticks, cfg, start, end, *, liq: bool | None = None):
+    engine = build_engine(cfg, liq=liq)
+    active_bars = tickless_bars = tick_records = 0
+    last_tick_price = last_tick_dt = None
+    for bar in bars:
+        stamp = pd.Timestamp(bar.dt)
+        if stamp < start:
+            engine.warmup_bar(bar)
+            continue
+        if stamp >= end:
+            break
+        minute_start_ns = utc_ns_from_et(bar.dt)
+        lo = int(np.searchsorted(ticks.ts, minute_start_ns, side="left"))
+        hi = int(np.searchsorted(ticks.ts, minute_start_ns + 60_000_000_000, side="left"))
+        offsets = ticks.ts[lo:hi] - minute_start_ns
+        prices = ticks.price[lo:hi]
+        active_bars += 1
+        tick_records += len(prices)
+        if len(prices) == 0:
+            tickless_bars += 1
+        else:
+            last_tick_price = float(prices[-1])
+            last_tick_dt = bar.dt + pd.Timedelta(nanoseconds=int(offsets[-1])).to_pytimedelta()
+        engine.on_bar(bar, offsets, prices)
+    engine.finalize(last_tick_price, last_tick_dt)
+    diagnostics = {
+        "active_bars": active_bars,
+        "tick_records": tick_records,
+        "tickless_bars": tickless_bars,
+        "unmatched_bar_touches": engine.unmatched_bar_touches,
+        "liq_gated": engine.n_liq_gated,
+    }
+    return engine.trades, diagnostics
+
+
+def write_trades(path: Path, trades):
+    columns = [
+        "fill_dt", "side", "entry", "stop", "tp", "r", "exit_dt", "exit_px",
+        "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
+        "breakout_dt", "stop_dt", "touch_offset_ns",
+    ]
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(trades)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bars", required=True)
+    ap.add_argument("--ticks", required=True, type=Path)
+    ap.add_argument("--config", default="config/paper_sim_nq.yaml")
+    ap.add_argument("--start", required=True)
+    ap.add_argument("--end", required=True)
+    ap.add_argument("--output-dir", required=True, type=Path)
+    liq = ap.add_mutually_exclusive_group()
+    liq.add_argument("--liq", dest="liq", action="store_true", default=None,
+                     help="force the L1 liquidity filter ON")
+    liq.add_argument("--no-liq", dest="liq", action="store_false",
+                     help="force the L1 liquidity filter OFF")
+    args = ap.parse_args()
+
+    start, end = pd.Timestamp(args.start), pd.Timestamp(args.end)
+    cfg = yaml.safe_load(Path(args.config).read_text())
+    bars = load_bars(args.bars)
+    ticks = TradeTickStore(args.ticks)
+
+    hybrid, diagnostics = replay(bars, ticks, cfg, start, end, liq=args.liq)
+    override = {} if args.liq is None else {"liq_filter": args.liq}
+    legacy, _, _ = run_bar_engine(bars, cfg, same_bar_tp="allow", **override)
+    guard, _, _ = run_bar_engine(bars, cfg, same_bar_tp="guard", **override)
+    in_window = lambda ts: [t for t in ts if start <= pd.Timestamp(t["fill_dt"]) < end]
+
+    liq_on = cfg["strategy"].get("liq_filter", False) if args.liq is None else args.liq
+    result = {
+        "status": "hybrid_tick_execution_baseline",
+        "window_et": [str(start), str(end)],
+        "liq_filter": liq_on,
+        "code_version": __import__("src.version", fromlist=["code_version"]).code_version(),
+        "bar_engine_allow": summarize(in_window(legacy)),
+        "bar_engine_guard": summarize(in_window(guard)),
+        "hybrid_engine": summarize(hybrid),
+        "diagnostics": diagnostics,
+    }
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    write_trades(args.output_dir / "trades.csv", hybrid)
+    (args.output_dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
