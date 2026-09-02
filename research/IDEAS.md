@@ -1109,3 +1109,20 @@ Net/trade -0.048R in both — no better than FVG alone (-0.052). The three-month
 selection over ~60 cells. WR is pinned at 48.2-48.3% in EVERY variant tested today (basics,
 FVG, FVG+eaten, FVG+nowick, FVG+swing, +EMA): the gates change WHICH 1R coin-flips are taken,
 not the coin. Trend gate: REJECTED (alone and stacked). FVG + swing>=1: NOT promoted.
+
+## T6 — swing-count OR fair-value-gap (`setup_gate_mode: or`, v0.20.0), trader basics, tick-resolved
+Trader: "either X swing highs or a close inside the FVG, so they don't contradict each other".
+
+| rule | Sep 2022 | Mar 2026 | Jun 2026 | pooled (trades) |
+|---|---|---|---|---|
+| basics | -45.8 | +2.3 | -167.9 | -211.4 (3,289) |
+| FVG only | -2.4 | -15.9 | -10.1 | -28.4 (1,385) |
+| swing>=1 OR FVG | -9.6 | -11.3 | -136.3 | -157.2 (3,117) |
+| swing>=2 OR FVG | +33.8 | -23.7 | -67.4 | -57.3 (2,443) |
+| swing>=3 OR FVG | -0.4 | +2.5 | -43.4 | -41.3 (1,729) |
+
+The OR admits every swing-count setup on top of the FVG set; those extra trades are the same
+~48%-WR coin-flips the swing-count sweep (T2) already showed, so the union is worse than FVG
+alone in Mar and Jun at every X; Sep 2022 alone likes X>=2 (+33.8, its best cell of the day) but
+that cell is -23.7 / -67.4 in the two 2026 months. Pooled every OR cell is worse than FVG alone.
+NOT promoted.
