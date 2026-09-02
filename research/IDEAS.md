@@ -1058,3 +1058,18 @@ positive. The three-month tick result (+12/+15R) was the June rescue plus a good
 same shape as L1. NOT promoted as an edge; it is the natural candidate to combine with the
 friction levers (R floor / vol gate), which is the only remaining route to a positive sign.
 Charts for the trader: `scripts/export_setup_charts.py` -> `reports/setup_charts/mar2026_losses/`.
+
+## T4 — stop buffer above/below the swing (`swing_stop_ticks`), trader basics, tick-resolved
+Prompted by chart review (2026-03-01 20:51 short: TP would have hit only with a ZERO buffer, by one tick).
+
+| buffer | Sep 2022 net (medR) | Mar 2026 net (medR) | Jun 2026 net (medR) | pooled |
+|---|---|---|---|---|
+| 0 ticks | -63.4 (5.25pt) | -47.8 (10.5) | -209.4 (11.25) | -320.6 |
+| 1 tick | -65.8 (5.5) | -43.8 (10.75) | -201.7 (11.5) | -311.3 |
+| 4 ticks (1pt) | -51.1 (6.25) | -14.7 (11.5) | -204.5 (12.5) | -270.3 |
+| **12 ticks (3pt)** | **-45.8** (8.5) | **+2.3** (13.75) | **-167.9** (14.75) | **-211.4** |
+
+The 3-point buffer the trader gave is the best of the four in all three months. Tighter stops
+raise GROSS in Sep 2022 (+19R at zero buffer) but the smaller R makes friction a bigger fraction
+of each trade and net is worse everywhere. The single chart was a knife-edge, not a rule.
+Artifacts: `reports/param_sweep/swing_stop_ticks_*.json`.

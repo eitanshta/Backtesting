@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.18.2 scripts/sweep_param.py — generic one-key tick-resolved sweep. Stop-buffer
+         sweep (swing_stop_ticks 0/1/4/12) on the 3 tick months: 12 ticks best net
+         in every month; tighter buffers raise gross in Sep but lose more to friction.
   0.18.1 scripts/export_setup_charts.py — annotated 1m charts of individual setups
          (setup, counted swings, last FVG, trigger, entry, stop swing, SL/TP, exit)
          for review with the trader; SweepStateMachine.swing_pivots() exposes the
@@ -531,7 +534,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.18.1"
+STRATEGY_VERSION = "0.18.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
