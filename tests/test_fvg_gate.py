@@ -156,3 +156,37 @@ def test_or_mode_passes_when_either_gate_passes():
     evs = run(sm_or2, bars_from(rows2))
     f = [e for e in evs if e["type"] == "setup_filtered"]
     assert sm_or2.state is None and f and f[-1]["gate"] == "swing_or_fvg"
+
+
+def test_attempts_count_wicks_into_the_zone_but_not_closes_through():
+    # gap [9, 10]; then two candles poke into the zone without closing above 10, one stays away
+    rows = DOWN_GAP + [(8, 9.4, 7.8, 8.3),        # wick into zone -> attempt 1
+                       (8.3, 8.6, 7.9, 8.2),      # stays below -> no attempt
+                       (8.2, 9.9, 8.0, 8.4),      # wick into zone -> attempt 2
+                       (8.4, 9.8, 8.1, 9.6)]      # short sweep (close 9.6 > prev high 9.9? no) -> make it a sweep below
+    sm = SweepStateMachine(tick=0.25)
+    run(sm, bars_from(rows[:-1]))
+    assert sm.last_fvg["attempts"] == 2 and sm.last_fvg["broken"] is False
+    # a setup candle now sees 2 prior attempts (its own touch is not counted for itself)
+    sweep = Bar(T0 + timedelta(minutes=6), 8.4, 9.95, 8.1, 9.92)   # close 9.92 > prev high 9.9
+    sm.on_bar(sweep, in_session=True)
+    st = sm.state[1]
+    assert st["side"] == "short" and st["fvg_in"] is True and st["fvg_attempts"] == 2
+    assert sm.last_fvg["attempts"] == 3          # and it is counted for whoever comes next
+
+
+def test_attempt_gates():
+    rows = DOWN_GAP + [(8, 9.4, 7.8, 8.3), (8.3, 8.6, 7.9, 8.2), (8.2, 9.9, 8.0, 8.4)]
+    sweep = Bar(T0 + timedelta(minutes=6), 8.4, 9.95, 8.1, 9.92)
+    for kw, why, blocked in [({"fvg_min_attempts": 3}, "too_few_attempts", True),
+                             ({"fvg_max_attempts": 1}, "too_many_attempts", True),
+                             ({"fvg_max_attempts": -1}, "too_many_attempts", True),
+                             ({"fvg_min_attempts": 2}, None, False),
+                             ({"fvg_max_attempts": 2}, None, False)]:
+        sm = SweepStateMachine(tick=0.25, **kw)
+        evs = run(sm, bars_from(rows)) + sm.on_bar(sweep, in_session=True)
+        f = [e for e in evs if e["type"] == "setup_filtered"]
+        if blocked:
+            assert f and f[-1]["why"] == why and sm.state is None, kw
+        else:
+            assert sm.state is not None and sm.state[0] == "SETUP", kw

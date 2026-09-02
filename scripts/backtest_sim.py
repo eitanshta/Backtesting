@@ -76,6 +76,8 @@ def run(bars, cfg, **override):
         fvg_max_eaten=st.get("fvg_max_eaten", 0.0),
         fvg_min_size_pts=st.get("fvg_min_size_pts", 0.0),
         fvg_reject_wick_break=st.get("fvg_reject_wick_break", False),
+        fvg_min_attempts=st.get("fvg_min_attempts", 0),
+        fvg_max_attempts=st.get("fvg_max_attempts", 0),
         trend_ema_len=st.get("trend_ema_len", 0),
         setup_gate_mode=st.get("setup_gate_mode", "and"),
         same_side_replace=st.get("same_side_replace", False),

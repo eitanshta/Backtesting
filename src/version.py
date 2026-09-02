@@ -7,6 +7,11 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.21.0 FVG attempts (trader's indicator): count of candles that wicked into the
+         active gap without closing through it; recorded per trade (fvg_attempts),
+         gates fvg_min_attempts / fvg_max_attempts (default OFF). Per-candle flag
+         export (scripts/export_candle_flags.py): is_setup, target, swings, sweep,
+         trigger, touch, active FVG + attempts, in_fvg, ema, reset — ET-stamped.
   0.20.0 setup_gate_mode "or": with BOTH the swing-count gate and the FVG gate on, a
          sweep is a setup if it passes EITHER (trader: "3 swing highs OR a close
          inside the FVG"). Default "and" keeps every prior result byte-identical.
@@ -541,7 +546,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.20.0"
+STRATEGY_VERSION = "0.21.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

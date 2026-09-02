@@ -80,6 +80,8 @@ class PaperSim:
             fvg_max_eaten=cfg["strategy"].get("fvg_max_eaten", 0.0),
             fvg_min_size_pts=cfg["strategy"].get("fvg_min_size_pts", 0.0),
             fvg_reject_wick_break=cfg["strategy"].get("fvg_reject_wick_break", False),
+            fvg_min_attempts=cfg["strategy"].get("fvg_min_attempts", 0),
+            fvg_max_attempts=cfg["strategy"].get("fvg_max_attempts", 0),
             trend_ema_len=cfg["strategy"].get("trend_ema_len", 0),
             setup_gate_mode=cfg["strategy"].get("setup_gate_mode", "and"),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),

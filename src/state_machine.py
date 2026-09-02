@@ -79,8 +79,14 @@ Fair-value-gap setup gate (trader's indicator, 2026-09-02; default OFF):
   fvg_eaten (fraction of the zone the setup close has consumed in the setup's
   own direction: 0 = just entered, 1 = at the far edge), fvg_wick_broke (the
   setup wick poked past the far edge in its direction), fvg_age_min.
+  fvg_attempts (trader, 2026-09-02) = how many candles BEFORE the setup candle
+  "tried to break" the active gap: their wick reached into the zone (down-gap:
+  high >= bottom; up-gap: low <= top) without CLOSING through the far side. Each
+  candle counts once; the setup candle itself is not counted for its own setup.
   Gates: fvg_filter (require fvg_in), fvg_max_eaten (0=off), fvg_min_size_pts
-  (0=off), fvg_reject_wick_break. A failing sweep is not a setup (setup_filtered).
+  (0=off), fvg_reject_wick_break, fvg_min_attempts (0=off), fvg_max_attempts
+  (0=off; -1 = allow only ZERO prior attempts). A failing sweep is not a setup
+  (setup_filtered).
 
 setup_gate_mode ("and" default | "or"): how the swing-count gate and the FVG gate
   combine when BOTH are switched on. "and" = a sweep must pass both; "or" (trader,
@@ -144,6 +150,7 @@ class SweepStateMachine:
                  swing_count_window_min: int = 0, swing_count_min: int = 0,
                  fvg_filter: bool = False, fvg_max_eaten: float = 0.0,
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
+                 fvg_min_attempts: int = 0, fvg_max_attempts: int = 0,
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
@@ -178,6 +185,8 @@ class SweepStateMachine:
         self.fvg_max_eaten = fvg_max_eaten
         self.fvg_min_size_pts = fvg_min_size_pts
         self.fvg_reject_wick_break = fvg_reject_wick_break
+        self.fvg_min_attempts = fvg_min_attempts     # 0 = off
+        self.fvg_max_attempts = fvg_max_attempts     # 0 = off, -1 = require zero attempts
         self.last_fvg = None         # {"lo","hi","dt","kind","broken"} — the LAST gap, any direction
         # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
         self.trend_ema_len = trend_ema_len
@@ -369,7 +378,8 @@ class SweepStateMachine:
         swing_count = None
         swing_fail = None            # OR mode: the swing gate's verdict, decided together with FVG
         fvg_gate_on = (self.fvg_filter or self.fvg_max_eaten > 0 or self.fvg_min_size_pts > 0
-                       or self.fvg_reject_wick_break)
+                       or self.fvg_reject_wick_break or self.fvg_min_attempts > 0
+                       or self.fvg_max_attempts != 0)
         or_mode = self.setup_gate_mode == "or" and self.swing_count_window_min > 0 \
             and self.swing_count_min > 0 and fvg_gate_on
         if not consumed and side is not None and self.run_len >= self.min_successive \
@@ -506,13 +516,19 @@ class SweepStateMachine:
             if (g["kind"] == "down" and bar.c > g["hi"]) or \
                (g["kind"] == "up" and bar.c < g["lo"]):
                 g["broken"] = True
+                g["broken_dt"] = bar.dt
+            elif (g["kind"] == "down" and bar.h >= g["lo"]) or \
+                 (g["kind"] == "up" and bar.l <= g["hi"]):
+                g["attempts"] += 1           # reached into the zone, did not close through
         if len(self.recent) < 3:
             return
         c1, c3 = self.recent[-3], self.recent[-1]
         if c3.h < c1.l:                      # down move: zone above price
-            self.last_fvg = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False}
+            self.last_fvg = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False,
+                             "attempts": 0, "broken_dt": None}
         elif c3.l > c1.h:                    # up move: zone below price
-            self.last_fvg = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False}
+            self.last_fvg = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False,
+                             "attempts": 0, "broken_dt": None}
 
     def _fvg_features(self, bar, side) -> dict:
         """How this candle sits relative to THE LAST unbroken gap (any direction).
@@ -521,10 +537,12 @@ class SweepStateMachine:
         Always returns the full feature dict (None values = no usable gap)."""
         g = self.last_fvg
         out = {"fvg_in": False, "fvg_kind": None, "fvg_lo": None, "fvg_hi": None,
-               "fvg_size": None, "fvg_eaten": None, "fvg_wick_broke": None, "fvg_age_min": None}
+               "fvg_size": None, "fvg_eaten": None, "fvg_wick_broke": None, "fvg_age_min": None,
+               "fvg_attempts": None}
         if g is None or g["broken"]:
             return out
         out["fvg_kind"], out["fvg_lo"], out["fvg_hi"] = g["kind"], g["lo"], g["hi"]
+        out["fvg_attempts"] = g["attempts"]
         size = g["hi"] - g["lo"]
         if size <= 0:
             return out
@@ -543,7 +561,8 @@ class SweepStateMachine:
     def _fvg_reject(self, f) -> str | None:
         """None = passes the FVG gates (or gates off); else the reason."""
         if not (self.fvg_filter or self.fvg_max_eaten > 0 or self.fvg_min_size_pts > 0
-                or self.fvg_reject_wick_break):
+                or self.fvg_reject_wick_break or self.fvg_min_attempts > 0
+                or self.fvg_max_attempts != 0):
             return None
         if not f["fvg_in"]:
             return "not_in_fvg"
@@ -553,6 +572,10 @@ class SweepStateMachine:
             return "gap_too_small"
         if self.fvg_reject_wick_break and f["fvg_wick_broke"]:
             return "wick_broke"
+        if self.fvg_min_attempts > 0 and f["fvg_attempts"] < self.fvg_min_attempts:
+            return "too_few_attempts"
+        if self.fvg_max_attempts != 0 and f["fvg_attempts"] > max(self.fvg_max_attempts, 0):
+            return "too_many_attempts"
         return None
 
     # ------------------------------------------------------------------
