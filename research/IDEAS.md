@@ -1149,3 +1149,14 @@ often found it with exactly one prior attempt (436 of ~870).
 while the other two months are positive; WR 54.8 / 50.6 / 54.9. Fresh gaps (0 attempts) are
 the WORST bucket outside Sep 2022, and the >= 2 buckets fade — the signal, if real, is
 "the gap has been tested once and held". Decade guard check with per-year signs running.
+
+**Decade check (bar engine, guard, NQ economics):**
+
+| config | trades | WR | gross | net | years net>0 | years beating random-skip |
+|---|---|---|---|---|---|---|
+| FVG + exactly 1 attempt | 19,601 | 48.0% | -289R | -1,097R | 0/11 | 8/11 (margins <= 34R) |
+| FVG + <= 3 attempts | 43,239 | 48.1% | -587R | -2,285R | 0/11 | 9/11 |
+
+Net/trade -0.056 (exactly 1) vs -0.052 (FVG alone): the three-month +25.2R does not survive.
+WR 48.0% — the seventh variant today pinned within 48.0-48.3%. NOT promoted. The attempts
+count is a fine descriptive feature (kept on every trade + candle flag) but not a gate.
