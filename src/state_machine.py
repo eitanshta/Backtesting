@@ -42,6 +42,15 @@ Stop placement (stop_mode):
              is no fallback, because the trader has no such rule.
 TP at 1R; optional min-R floor and min-successive-sweeps requirements.
 
+Swing-count setup gate (trader's indicator, 2026-09-02; default OFF):
+  a SHORT setup candle qualifies only if it CLOSES above at least
+  `swing_count_min` swing-high candles inside the `swing_count_window_min`
+  minutes before it (LONG: closes below that many swing lows). Swing = strictly
+  beyond its single neighbour on each side, fully confirmed before the setup
+  candle. A sweep that fails the gate is NOT a setup: it is neither installed nor
+  does it replace a live one (event "setup_filtered"). The count is stored on the
+  setup (`swing_count`) and travels to the trade record for post-hoc analysis.
+
 Per-bar evaluation order (matches engine spec §2): touch-fill -> breakout ->
 new-sweep install/replace. The breakout bar is consumed (no same-bar re-setup).
 
@@ -54,6 +63,7 @@ Event types:
   rejected          - breakout happened but min-R floor rejected the trade
   setup             - new setup installed (replaces SETUP or PENDING alike)
   pending_replaced  - a pending entry was cancelled by a newer sweep
+  setup_filtered    - a sweep failed the swing-count gate (not installed)
 """
 from __future__ import annotations
 
@@ -104,6 +114,7 @@ class SweepStateMachine:
                  max_r_vol_mult: float = 0.0, vol_fn=None,
                  extra_arm_filter=None, stop_mode: str = "extreme",
                  wick_stop_ticks: int = 1, swing_stop_ticks: int = 1,
+                 swing_count_window_min: int = 0, swing_count_min: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
@@ -127,6 +138,10 @@ class SweepStateMachine:
         # Default 1 keeps the old "swing" mode byte-identical; the trader's number
         # is 3 points = 12 ticks on NQ (config/trader_basics.yaml).
         self.swing_stop_ticks = swing_stop_ticks
+        # Swing-count setup gate (trader's indicator 2026-09-02). window 0 = OFF
+        # (nothing counted, anchor untouched); window>0 with min 0 = count only.
+        self.swing_count_window_min = swing_count_window_min
+        self.swing_count_min = swing_count_min
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -301,6 +316,17 @@ class SweepStateMachine:
         # same_side_replace: an opposite-side sweep must NOT replace the current
         # setup/pending — it just gets ignored and the existing one lives on.
         blocked = self.same_side_replace and cur_side is not None and cur_side != side
+        swing_count = None
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.swing_count_window_min > 0:
+            swing_count = self._swing_count(bar, side)
+            if swing_count < self.swing_count_min:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "swing_count": swing_count,
+                               "window_min": self.swing_count_window_min,
+                               "need": self.swing_count_min})
+                blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked:
             if self.state and self.state[0] == "PENDING":
@@ -314,6 +340,7 @@ class SweepStateMachine:
                   # which becomes the running extreme over [setup..breakout].
                   "setup_wick": bar.l if side == "long" else bar.h,
                   "ext_dt": bar.dt,
+                  "swing_count": swing_count,
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)
             events.append({"type": "setup", "dt": bar.dt, "side": side,
@@ -384,6 +411,33 @@ class SweepStateMachine:
                 if c.l < lft.l and c.l < rgt.l and c.l < line:
                     return c.l - self.swing_stop_ticks * self.tick, c.dt
         return None
+
+    # ------------------------------------------------------------------
+    def _swing_count(self, bar, side) -> int:
+        """Number of swing-high candles (short) / swing-low candles (long) inside
+        the last `swing_count_window_min` minutes BEFORE the setup candle `bar`
+        that the setup candle closed beyond. `bar` is the newest entry in
+        self.recent. A pivot needs a right neighbour that is itself before the
+        setup candle (the setup candle can never confirm one: it closed beyond
+        the previous candle's extreme, so it is higher/lower than it)."""
+        bars = list(self.recent)
+        n = len(bars)
+        if n < 4:
+            return 0
+        cutoff = bar.dt - timedelta(minutes=self.swing_count_window_min)
+        count = 0
+        for k in range(n - 3, 0, -1):            # centre <= setup-2, down to index 1
+            c = bars[k]
+            if c.dt < cutoff:
+                break
+            lft, rgt = bars[k - 1], bars[k + 1]
+            if side == "short":
+                if c.h > lft.h and c.h > rgt.h and c.h < bar.c:
+                    count += 1
+            else:
+                if c.l < lft.l and c.l < rgt.l and c.l > bar.c:
+                    count += 1
+        return count
 
     # ------------------------------------------------------------------
     def entry_stop(self, st, bars):

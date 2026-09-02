@@ -95,6 +95,8 @@ class PaperBot:
             stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
             wick_stop_ticks=cfg["strategy"].get("wick_stop_ticks", 1),
             swing_stop_ticks=cfg["strategy"].get("swing_stop_ticks", 1),
+            swing_count_window_min=cfg["strategy"].get("swing_count_window_min", 0),
+            swing_count_min=cfg["strategy"].get("swing_count_min", 0),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24,
         )
@@ -295,6 +297,8 @@ class PaperBot:
             stop_mode=self.cfg["strategy"].get("stop_mode", "extreme"),
             wick_stop_ticks=self.cfg["strategy"].get("wick_stop_ticks", 1),
             swing_stop_ticks=self.cfg["strategy"].get("swing_stop_ticks", 1),
+            swing_count_window_min=self.cfg["strategy"].get("swing_count_window_min", 0),
+            swing_count_min=self.cfg["strategy"].get("swing_count_min", 0),
             same_side_replace=self.cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24)
         self.tr_window.clear()

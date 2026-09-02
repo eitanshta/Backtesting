@@ -83,6 +83,8 @@ def build_engine(cfg, *, liq: bool | None = None):
         stop_mode=st.get("stop_mode", "extreme"),
         wick_stop_ticks=st.get("wick_stop_ticks", 1),
         swing_stop_ticks=st.get("swing_stop_ticks", 1),
+        swing_count_window_min=st.get("swing_count_window_min", 0),
+        swing_count_min=st.get("swing_count_min", 0),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         liq_filter=st.get("liq_filter", False) if liq is None else liq,
@@ -132,7 +134,7 @@ def write_trades(path: Path, trades):
     columns = [
         "fill_dt", "side", "entry", "stop", "tp", "r", "exit_dt", "exit_px",
         "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
-        "breakout_dt", "stop_dt", "touch_offset_ns",
+        "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

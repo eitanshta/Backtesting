@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.17.0 Swing-count setup gate (trader's indicator, 2026-09-02): a setup candle
+         qualifies only if it closes beyond >= swing_count_min swing highs/lows
+         inside swing_count_window_min minutes before it; a failing sweep is not a
+         setup (not installed, does not replace). Default OFF; count recorded on
+         every trade (swing_count). scripts/sweep_swing_count.py sweeps the grid
+         on tick-resolved execution, loading each month once. Anchor untouched.
   0.16.0 stop_mode="swing_entry" — the trader's stop as re-confirmed in person on
          2026-09-02: decided at the ENTRY (not the break), swing_stop_ticks (12 =
          3pt) beyond the FIRST swing high/low to the left of the entry candle, no
@@ -513,7 +519,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.16.0"
+STRATEGY_VERSION = "0.17.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

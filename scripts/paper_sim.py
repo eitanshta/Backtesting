@@ -74,6 +74,8 @@ class PaperSim:
             stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
             wick_stop_ticks=cfg["strategy"].get("wick_stop_ticks", 1),
             swing_stop_ticks=cfg["strategy"].get("swing_stop_ticks", 1),
+            swing_count_window_min=cfg["strategy"].get("swing_count_window_min", 0),
+            swing_count_min=cfg["strategy"].get("swing_count_min", 0),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             # parity: every engine option backtest_sim reads from config must also
             # be read here, or backtest and live diverge on the same config.

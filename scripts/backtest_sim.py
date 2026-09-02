@@ -70,6 +70,8 @@ def run(bars, cfg, **override):
         vol_gate_pts=st["vol_gate_pts"], stop_mode=st.get("stop_mode", "extreme"),
         wick_stop_ticks=st.get("wick_stop_ticks", 1),
         swing_stop_ticks=st.get("swing_stop_ticks", 1),
+        swing_count_window_min=st.get("swing_count_window_min", 0),
+        swing_count_min=st.get("swing_count_min", 0),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too
