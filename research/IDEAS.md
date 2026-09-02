@@ -1126,3 +1126,26 @@ The OR admits every swing-count setup on top of the FVG set; those extra trades 
 alone in Mar and Jun at every X; Sep 2022 alone likes X>=2 (+33.8, its best cell of the day) but
 that cell is -23.7 / -67.4 in the two 2026 months. Pooled every OR cell is worse than FVG alone.
 NOT promoted.
+
+## T7 — FVG attempts (candles that wicked into the active gap without closing through), v0.21.0
+Trader's indicator. Gate on the count of prior attempts, FVG gate on, trader basics, tick-resolved
+(`reports/grid_sweep/fvg_attempts_*.json`). March 2026 candle flags: gaps that eventually broke
+had survived 0 attempts in 43% of cases, 1 in 26%, 2 in 14%; setups closing inside a gap most
+often found it with exactly one prior attempt (436 of ~870).
+
+| attempts before the setup | Sep 2022 | Mar 2026 | Jun 2026 | pooled (trades) | net/trade |
+|---|---|---|---|---|---|
+| any (FVG only) | -2.4 | -15.9 | -10.1 | -28.4 (1,385) | -0.021 |
+| exactly 0 | +18.2 | -31.6 | -20.5 | -33.9 (1,061) | -0.032 |
+| <= 1 | +11.3 | -22.8 | -18.3 | -29.8 (1,222) | -0.024 |
+| <= 3 | +8.2 | -21.7 | +0.6 | -12.9 (1,337) | -0.010 |
+| >= 1 | -1.5 | -5.3 | -1.6 | -8.4 (849) | -0.010 |
+| **exactly 1** | **+12.9** | **-0.8** | **+13.1** | **+25.2 (499)** | **+0.051** |
+| 1..3 | +0.3 | -0.5 | +6.1 | +5.9 (752) | +0.008 |
+| >= 2 | +1.9 | -4.8 | -8.4 | -11.3 (567) | -0.020 |
+| 2..3 | +8.7 | -4.6 | +4.6 | +8.7 (420) | +0.021 |
+
+"Exactly one prior attempt" is the first cell today where March is flat rather than negative
+while the other two months are positive; WR 54.8 / 50.6 / 54.9. Fresh gaps (0 attempts) are
+the WORST bucket outside Sep 2022, and the >= 2 buckets fade — the signal, if real, is
+"the gap has been tested once and held". Decade guard check with per-year signs running.
