@@ -1183,3 +1183,29 @@ The whole range is negative. Even the optimistic bound (every ambiguous TP credi
 FVG gate at -1,552R net with WR 49.0%; only 2026 is positive there. The fill-candle question
 moves ~0.8-1.7 WR points and ~500-1,200R over a decade — real, and now shown honestly as a
 range — but it does not change the sign of anything tested today.
+
+## T8 — liquidity sweep (HTF swing = liquidity price; wick to it, close inside = sweep), v0.23.0
+Trader's indicator. Gate: the setup candle is a liquidity sweep in its direction (lookback 0) or one
+happened within the previous 3 / 10 candles; timeframes 5m and 15m; with and without the FVG gate.
+Coverage is thin: in March 2026 only 162 of 7,220 short sweeps were 15m liquidity sweeps (2.2%).
+Tick-resolved, trader basics (`reports/grid_sweep/liq_sweep_*.json`):
+
+| FVG | tf | lookback | Sep 2022 | Mar 2026 | Jun 2026 | pooled (trades) | net/trade |
+|---|---|---|---|---|---|---|---|
+| off | 5m | 0 | -3.3 | -4.4 | -19.3 | -27.0 (839) | -0.032 |
+| off | 5m | 3 | +36.7 | -12.1 | -30.8 | -6.2 (1,511) | -0.004 |
+| off | 5m | 10 | +32.2 | -19.8 | -70.6 | -58.2 (1,987) | -0.029 |
+| off | 15m | 0 | +5.1 | -3.5 | -24.1 | -22.5 (498) | -0.045 |
+| off | 15m | 3 | +44.3 | -20.5 | -30.8 | -7.0 (839) | -0.008 |
+| off | 15m | 10 | +19.7 | -23.3 | -70.6 | -74.2 (1,186) | -0.063 |
+| on | 5m | 3 | +6.4 | -3.5 | +4.5 | +7.4 (88) | +0.084 |
+| on | 5m | 10 | -0.9 | +6.9 | +4.4 | +10.4 (445) | +0.023 |
+| on | 15m | 3 | +2.7 | -1.2 | +4.9 | +6.4 (33) | +0.194 |
+| on | 15m | 10 | +2.9 | -4.5 | -8.1 | -9.7 (227) | -0.043 |
+| on | any | 0 | ~0 | ~0 | -4.1 | 2-9 trades | — |
+
+Alone it is a loss-reducer with WR 43-50% and negative in both 2026 months at every setting;
+Sep 2022 likes the 3-candle lookback (+37/+44), the same month that liked every other filter.
+Stacked on FVG the sample collapses (a sweep candle closes BELOW the level, an FVG setup closes
+INSIDE a gap — rarely the same candle); the +10.4R cell is 445 trades / 3 months. Decade check
+(50% fill-candle credit) of 5m/lb3 alone and 5m/lb10+FVG running.
