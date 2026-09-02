@@ -82,6 +82,11 @@ Fair-value-gap setup gate (trader's indicator, 2026-09-02; default OFF):
   Gates: fvg_filter (require fvg_in), fvg_max_eaten (0=off), fvg_min_size_pts
   (0=off), fvg_reject_wick_break. A failing sweep is not a setup (setup_filtered).
 
+setup_gate_mode ("and" default | "or"): how the swing-count gate and the FVG gate
+  combine when BOTH are switched on. "and" = a sweep must pass both; "or" (trader,
+  2026-09-02: "either 3 swing highs or a close inside the FVG") = it is a setup if
+  it passes EITHER. The trend gate is independent of this and always applies.
+
 Trend gate (trader's request, 2026-09-02; default OFF): trend_ema_len>0 keeps an
   EMA of closes over that many 1m bars. A SHORT sweep whose close is ABOVE the
   EMA (trend up) is not a setup; a LONG sweep closing BELOW it (trend down) is
@@ -139,7 +144,7 @@ class SweepStateMachine:
                  swing_count_window_min: int = 0, swing_count_min: int = 0,
                  fvg_filter: bool = False, fvg_max_eaten: float = 0.0,
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
-                 trend_ema_len: int = 0,
+                 trend_ema_len: int = 0, setup_gate_mode: str = "and",
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
@@ -177,6 +182,8 @@ class SweepStateMachine:
         # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
         self.trend_ema_len = trend_ema_len
         self.ema = None
+        assert setup_gate_mode in ("and", "or"), setup_gate_mode
+        self.setup_gate_mode = setup_gate_mode
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -360,16 +367,23 @@ class SweepStateMachine:
         # setup/pending — it just gets ignored and the existing one lives on.
         blocked = self.same_side_replace and cur_side is not None and cur_side != side
         swing_count = None
+        swing_fail = None            # OR mode: the swing gate's verdict, decided together with FVG
+        fvg_gate_on = (self.fvg_filter or self.fvg_max_eaten > 0 or self.fvg_min_size_pts > 0
+                       or self.fvg_reject_wick_break)
+        or_mode = self.setup_gate_mode == "or" and self.swing_count_window_min > 0 \
+            and self.swing_count_min > 0 and fvg_gate_on
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.swing_count_window_min > 0:
             swing_count = self._swing_count(bar, side)
             if swing_count < self.swing_count_min:
-                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
-                               "line": bar.h if side == "long" else bar.l,
-                               "swing_count": swing_count,
-                               "window_min": self.swing_count_window_min,
-                               "need": self.swing_count_min})
-                blocked = True
+                swing_fail = {"type": "setup_filtered", "dt": bar.dt, "side": side,
+                              "line": bar.h if side == "long" else bar.l,
+                              "swing_count": swing_count,
+                              "window_min": self.swing_count_window_min,
+                              "need": self.swing_count_min}
+                if not or_mode:
+                    events.append(swing_fail)
+                    blocked = True
         ema_dist = None
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.trend_ema_len > 0 and self.ema is not None:
@@ -386,7 +400,12 @@ class SweepStateMachine:
                 and not blocked:
             fvg = fvg_short if side == "short" else fvg_long
             why = self._fvg_reject(fvg)
-            if why is not None:
+            if or_mode:
+                # OR: a setup if EITHER gate passes; filtered only when both fail
+                if why is not None and swing_fail is not None:
+                    events.append({**swing_fail, "gate": "swing_or_fvg", "why": why, **fvg})
+                    blocked = True
+            elif why is not None:
                 events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
                                "line": bar.h if side == "long" else bar.l,
                                "gate": "fvg", "why": why, **fvg})

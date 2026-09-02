@@ -81,6 +81,7 @@ class PaperSim:
             fvg_min_size_pts=cfg["strategy"].get("fvg_min_size_pts", 0.0),
             fvg_reject_wick_break=cfg["strategy"].get("fvg_reject_wick_break", False),
             trend_ema_len=cfg["strategy"].get("trend_ema_len", 0),
+            setup_gate_mode=cfg["strategy"].get("setup_gate_mode", "and"),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             # parity: every engine option backtest_sim reads from config must also
             # be read here, or backtest and live diverge on the same config.

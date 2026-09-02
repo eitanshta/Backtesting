@@ -90,6 +90,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         fvg_min_size_pts=st.get("fvg_min_size_pts", 0.0),
         fvg_reject_wick_break=st.get("fvg_reject_wick_break", False),
         trend_ema_len=st.get("trend_ema_len", 0),
+        setup_gate_mode=st.get("setup_gate_mode", "and"),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         liq_filter=st.get("liq_filter", False) if liq is None else liq,

@@ -137,3 +137,22 @@ def test_direction_agnostic_short_setup_inside_an_up_gap():
     st = sm2.state[1]
     assert st["side"] == "short" and st["fvg_in"] is True and st["fvg_kind"] == "up"
     assert abs(st["fvg_eaten"] - 0.95) < 1e-9
+
+
+def test_or_mode_passes_when_either_gate_passes():
+    # DOWN_GAP + quiet + short sweep INSIDE the gap, but with ZERO qualifying swing highs
+    rows = DOWN_GAP + [QUIET, (8.2, 9.8, 8.0, 9.5)]
+    sm_and = SweepStateMachine(tick=0.25, fvg_filter=True, swing_count_window_min=10, swing_count_min=3)
+    run(sm_and, bars_from(rows))
+    assert sm_and.state is None                        # AND: fails the swing gate
+    sm_or = SweepStateMachine(tick=0.25, fvg_filter=True, swing_count_window_min=10, swing_count_min=3,
+                              setup_gate_mode="or")
+    run(sm_or, bars_from(rows))
+    assert sm_or.state is not None and sm_or.state[1]["fvg_in"] is True   # OR: FVG alone suffices
+    # OR with NEITHER passing: close outside the gap and no swings -> filtered
+    rows2 = DOWN_GAP + [QUIET, (8.2, 10.6, 8.0, 10.5)]
+    sm_or2 = SweepStateMachine(tick=0.25, fvg_filter=True, swing_count_window_min=10, swing_count_min=3,
+                               setup_gate_mode="or")
+    evs = run(sm_or2, bars_from(rows2))
+    f = [e for e in evs if e["type"] == "setup_filtered"]
+    assert sm_or2.state is None and f and f[-1]["gate"] == "swing_or_fvg"

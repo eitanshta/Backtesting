@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.20.0 setup_gate_mode "or": with BOTH the swing-count gate and the FVG gate on, a
+         sweep is a setup if it passes EITHER (trader: "3 swing highs OR a close
+         inside the FVG"). Default "and" keeps every prior result byte-identical.
   0.19.0 Trend gate (trader's request 2026-09-02): trend_ema_len>0 -> no SHORT setup
          with the sweep close above the EMA of closes, no LONG below it; ema_dist
          recorded on every trade. Default OFF (anchor untouched). scripts/sweep_grid.py
@@ -538,7 +541,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.19.0"
+STRATEGY_VERSION = "0.20.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
