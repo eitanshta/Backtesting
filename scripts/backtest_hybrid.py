@@ -96,6 +96,9 @@ def build_engine(cfg, *, liq: bool | None = None):
         fvg_max_attempts=st.get("fvg_max_attempts", 0),
         trend_ema_len=st.get("trend_ema_len", 0),
         setup_gate_mode=st.get("setup_gate_mode", "and"),
+        liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0),
+        liq_sweep_filter=st.get("liq_sweep_filter", False),
+        liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         liq_filter=st.get("liq_filter", False) if liq is None else liq,
@@ -146,7 +149,7 @@ def write_trades(path: Path, trades):
         "fill_dt", "side", "entry", "stop", "tp", "r", "exit_dt", "exit_px",
         "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
         "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
-        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist",
+        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "liq_swept", "liq_level", "liq_sweep_age",
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

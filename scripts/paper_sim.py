@@ -84,6 +84,9 @@ class PaperSim:
             fvg_max_attempts=cfg["strategy"].get("fvg_max_attempts", 0),
             trend_ema_len=cfg["strategy"].get("trend_ema_len", 0),
             setup_gate_mode=cfg["strategy"].get("setup_gate_mode", "and"),
+            liq_sweep_tf_min=cfg["strategy"].get("liq_sweep_tf_min", 0),
+            liq_sweep_filter=cfg["strategy"].get("liq_sweep_filter", False),
+            liq_sweep_lookback=cfg["strategy"].get("liq_sweep_lookback", 0),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             # parity: every engine option backtest_sim reads from config must also
             # be read here, or backtest and live diverge on the same config.

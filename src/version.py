@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.23.0 Liquidity-sweep indicator (trader, 2026-09-02): LiquiditySweeps tracker
+         (src/liquidity.py) — HTF swing high/low = liquidity price; 1m close through
+         it = break -> replaced by the closest swing beyond price; 1m wick to it with
+         close inside = sweep. Setup gate liq_sweep_filter (+ liq_sweep_tf_min,
+         liq_sweep_lookback), features liq_swept/level/age on every trade, per-candle
+         flags. Owned by the state machine so all entry points feed it identically.
   0.22.0 same_bar_tp="frac" + same_bar_tp_frac: credit a fixed, deterministic share
          of the AMBIGUOUS fill-bar TPs (TP in range, bar did not open through the
          entry) so bar-only runs can show a pessimistic RANGE (0/20/50/100%) instead
@@ -551,7 +557,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.22.0"
+STRATEGY_VERSION = "0.23.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -80,6 +80,9 @@ def run(bars, cfg, **override):
         fvg_max_attempts=st.get("fvg_max_attempts", 0),
         trend_ema_len=st.get("trend_ema_len", 0),
         setup_gate_mode=st.get("setup_gate_mode", "and"),
+        liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0),
+        liq_sweep_filter=st.get("liq_sweep_filter", False),
+        liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too

@@ -93,6 +93,14 @@ setup_gate_mode ("and" default | "or"): how the swing-count gate and the FVG gat
   2026-09-02: "either 3 swing highs or a close inside the FVG") = it is a setup if
   it passes EITHER. The trend gate is independent of this and always applies.
 
+Liquidity-sweep gate (trader's indicator, 2026-09-02; default OFF): liq_sweep_tf_min>0
+  runs a LiquiditySweeps tracker (src/liquidity.py) on that timeframe. A SHORT
+  sweep qualifies only if it IS a liquidity sweep of the level above (its high
+  reached the liquidity price, its close stayed below) or one happened within the
+  previous liq_sweep_lookback 1m candles; LONG mirrors with the level below.
+  Recorded on every setup: liq_swept, liq_level, liq_sweep_age (bars).
+  Gate: liq_sweep_filter.
+
 Trend gate (trader's request, 2026-09-02; default OFF): trend_ema_len>0 keeps an
   EMA of closes over that many 1m bars. A SHORT sweep whose close is ABOVE the
   EMA (trend up) is not a setup; a LONG sweep closing BELOW it (trend down) is
@@ -102,6 +110,8 @@ from __future__ import annotations
 
 from collections import deque
 from datetime import timedelta
+
+from src.liquidity import LiquiditySweeps
 
 SESSION_GAP_MIN = 90
 
@@ -152,6 +162,8 @@ class SweepStateMachine:
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
                  fvg_min_attempts: int = 0, fvg_max_attempts: int = 0,
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
+                 liq_sweep_tf_min: int = 0, liq_sweep_filter: bool = False,
+                 liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
@@ -193,6 +205,12 @@ class SweepStateMachine:
         self.ema = None
         assert setup_gate_mode in ("and", "or"), setup_gate_mode
         self.setup_gate_mode = setup_gate_mode
+        # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
+        # replay and live bot feed it identically. tf 0 = OFF (anchor untouched).
+        self.liq_sweep_tf_min = liq_sweep_tf_min
+        self.liq_sweep_filter = liq_sweep_filter
+        self.liq_sweep_lookback = liq_sweep_lookback
+        self.liq = LiquiditySweeps(liq_sweep_tf_min, 1) if liq_sweep_tf_min > 0 else None
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -241,6 +259,8 @@ class SweepStateMachine:
         fvg_short = self._fvg_features(bar, "short")
         fvg_long = self._fvg_features(bar, "long")
         self._fvg_update(bar)
+        if self.liq is not None:
+            self.liq.note(bar)          # judged against the levels standing before this bar
         if self.trend_ema_len > 0:
             k = 2.0 / (self.trend_ema_len + 1)
             self.ema = bar.c if self.ema is None else self.ema + k * (bar.c - self.ema)
@@ -394,6 +414,17 @@ class SweepStateMachine:
                 if not or_mode:
                     events.append(swing_fail)
                     blocked = True
+        liq_feat = {"liq_swept": None, "liq_level": None, "liq_sweep_age": None}
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.liq is not None:
+            swept, lvl, age = self.liq.swept(side, bar.dt, self.liq_sweep_lookback,
+                                             list(self.recent)[:-1])
+            liq_feat = {"liq_swept": swept, "liq_level": lvl, "liq_sweep_age": age}
+            if self.liq_sweep_filter and not swept:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "liq_sweep", "why": "no_liquidity_sweep", **liq_feat})
+                blocked = True
         ema_dist = None
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.trend_ema_len > 0 and self.ema is not None:
@@ -435,7 +466,7 @@ class SweepStateMachine:
                   "ext_dt": bar.dt,
                   "swing_count": swing_count,
                   **(fvg or {}),
-                  "ema_dist": ema_dist,
+                  "ema_dist": ema_dist, **liq_feat,
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)
             events.append({"type": "setup", "dt": bar.dt, "side": side,

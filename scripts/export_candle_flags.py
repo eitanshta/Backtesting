@@ -23,6 +23,8 @@ Columns:
   in_fvg                         this candle's CLOSE is inside the active (unbroken) gap
   fvg_attempt                    this candle's wick reached into the gap without closing through
   ema                            EMA of closes when trend_ema_len > 0
+  liq_price_above / below        the HTF liquidity prices standing before this candle (liq_sweep_tf_min > 0)
+  liq_sweep_high / low           this candle swept the level (wick reached it, close stayed inside)
   reset                          session gap / out-of-window: state cleared
 
 Usage:
@@ -62,6 +64,8 @@ def build_machine(cfg):
         fvg_reject_wick_break=st.get("fvg_reject_wick_break", False),
         fvg_min_attempts=st.get("fvg_min_attempts", 0), fvg_max_attempts=st.get("fvg_max_attempts", 0),
         trend_ema_len=st.get("trend_ema_len", 0), setup_gate_mode=st.get("setup_gate_mode", "and"),
+        liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0), liq_sweep_filter=st.get("liq_sweep_filter", False),
+        liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
     )
 
 
@@ -122,6 +126,10 @@ def main():
             "in_fvg": int(prev_gap is not None and not prev_gap["broken"] and prev_gap["lo"] <= b.c <= prev_gap["hi"]),
             "fvg_attempt": int(prev_gap is not None and not prev_gap["broken"] and g is prev_gap and False),
             "ema": round(sm.ema, 2) if sm.ema is not None else "",
+            "liq_price_above": (sm.liq.hist.get(b.dt) or (None,))[0] if sm.liq else "",
+            "liq_price_below": (sm.liq.hist.get(b.dt) or (None, None))[1] if sm.liq else "",
+            "liq_sweep_high": int((sm.liq.hist.get(b.dt) or (0, 0, False))[2]) if sm.liq else "",
+            "liq_sweep_low": int((sm.liq.hist.get(b.dt) or (0, 0, 0, False))[3]) if sm.liq else "",
             "reset": int("reset" in kinds),
         }
         if row["fvg_broken_by_this"]:
