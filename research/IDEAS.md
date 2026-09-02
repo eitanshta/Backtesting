@@ -1073,3 +1073,27 @@ The 3-point buffer the trader gave is the best of the four in all three months. 
 raise GROSS in Sep 2022 (+19R at zero buffer) but the smaller R makes friction a bigger fraction
 of each trade and net is worse everywhere. The single chart was a knife-edge, not a rule.
 Artifacts: `reports/param_sweep/swing_stop_ticks_*.json`.
+
+## T5 — EMA trend gate (no shorts above / longs below the EMA), alone and stacked on FVG + swing-count
+Trader's request. `trend_ema_len` in {50, 200, 600} 1m bars, tick-resolved, trader basics.
+
+**Alone** (basics -211.4 pooled): EMA50 -147.5 (Sep -63.2 / Mar -7.3 / Jun -77.0), EMA200 -183.0,
+EMA600 -168.6. It rescues June (-168 -> -77) and hurts BOTH other months (Sep -46 -> -63..-93).
+Same verdict as A3 in June: a trend filter fights a fade strategy; the June gain is regime.
+
+**Stacked** (FVG on, W=10; `reports/grid_sweep/trend_x_swing_*.json`), pooled net over 3 months:
+
+| swing X>= | no trend | EMA50 | EMA200 | EMA600 |
+|---|---|---|---|---|
+| 0 | -28.4 (1,385) | -17.4 (1,083) | -23.0 (980) | -23.8 (972) |
+| **1** | **+21.3 (515) — Sep +18.7, Mar +9.6, Jun -7.0; WR 53.2%** | -4.5 (321) | -1.4 (322) | -6.1 (301) |
+| 2 | -5.6 (140) | -8.4 | -12.5 | -14.4 |
+| 3 | -6.6 (31) | -6.2 | -6.2 | -8.3 |
+
+Findings: (a) the trend gate removes the winners wherever the other gates already work — at X>=1
+it turns +21.3 into -1..-6, killing Sep (+18.7 -> -7.4); (b) FVG and swing-count are close to
+mutually exclusive (a close inside a gap rarely also clears swing highs in the last 10 min), so
+stacking them collapses the sample: X>=2 leaves ~45 trades/month, X>=3 ~10; (c) the one cell
+that is positive in 2 of 3 months with the third near flat is **FVG + at least 1 swing high,
+no trend** (515 trades, +0.041R/trade). It is one cell out of ~60 examined today, so it must
+pass the decade per-year check before it means anything (running).
