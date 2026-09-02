@@ -17,7 +17,9 @@ Columns:
   pending_stop / pending_tp / pending_r   the resting order's bracket (provisional until the fill)
   is_entry_touch                 this candle touched the target (fills the resting entry)
   fvg_formed                     this candle is candle 3 of a new fair value gap
-  active_fvg_lo / hi / kind / formed_at / attempts / broken_by_this
+  active_fvg_lo / hi / kind / formed_at / attempts   the live (unbroken) gap after this candle
+  fvg_broken_by_this + broken_fvg_lo / hi / attempts  this candle CLOSED through the gap that was
+                                 active before it (how many attempts it had survived)
   in_fvg                         this candle's CLOSE is inside the active (unbroken) gap
   fvg_attempt                    this candle's wick reached into the gap without closing through
   ema                            EMA of closes when trend_ema_len > 0
@@ -111,12 +113,20 @@ def main():
             "active_fvg_kind": g["kind"] if g and not g["broken"] else "",
             "active_fvg_formed_at": g["dt"].strftime("%H:%M") if g and not g["broken"] else "",
             "active_fvg_attempts": g["attempts"] if g and not g["broken"] else "",
-            "fvg_broken_by_this": int(g is not None and g.get("broken_dt") == b.dt),
+            # the gap that was active BEFORE this candle got closed through by it
+            # (also true when the same candle formed a replacement gap)
+            "fvg_broken_by_this": int(prev_gap is not None and not prev_gap["broken"] and (
+                (prev_gap["kind"] == "down" and b.c > prev_gap["hi"]) or
+                (prev_gap["kind"] == "up" and b.c < prev_gap["lo"]))),
+            "broken_fvg_lo": "", "broken_fvg_hi": "", "broken_fvg_attempts": "",
             "in_fvg": int(prev_gap is not None and not prev_gap["broken"] and prev_gap["lo"] <= b.c <= prev_gap["hi"]),
             "fvg_attempt": int(prev_gap is not None and not prev_gap["broken"] and g is prev_gap and False),
             "ema": round(sm.ema, 2) if sm.ema is not None else "",
             "reset": int("reset" in kinds),
         }
+        if row["fvg_broken_by_this"]:
+            row["broken_fvg_lo"], row["broken_fvg_hi"] = prev_gap["lo"], prev_gap["hi"]
+            row["broken_fvg_attempts"] = prev_gap["attempts"]
         # attempt = the active gap's counter went up on this candle
         if prev_gap is not None and g is not None and g["dt"] == prev_gap["dt"]:
             row["fvg_attempt"] = int(g["attempts"] > prev_gap["attempts"])

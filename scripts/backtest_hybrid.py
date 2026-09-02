@@ -60,6 +60,9 @@ def window_pred(cfg):
 
 
 def summarize(trades):
+    keys = ("trades", "wins", "losses", "flats", "win_rate", "gross_R", "net_full_R", "net_dd_R")
+    if not trades:                      # an over-constrained gate cell: zero trades, not a crash
+        return {k: 0 for k in keys}
     result = perf.summarize(
         trades, point_value=20.0, tick=0.25, commission_rt=2.86,
         slippage_ticks=1.0, risk_pct=0.5,
