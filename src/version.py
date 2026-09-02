@@ -7,6 +7,11 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.22.0 same_bar_tp="frac" + same_bar_tp_frac: credit a fixed, deterministic share
+         of the AMBIGUOUS fill-bar TPs (TP in range, bar did not open through the
+         entry) so bar-only runs can show a pessimistic RANGE (0/20/50/100%) instead
+         of one bound. Tick data on the 3 months says the true share is 51% (93 of
+         184 ambiguous cases printed the TP after the fill; 12% hit the SL; 38% ran on).
   0.21.0 FVG attempts (trader's indicator): count of candles that wicked into the
          active gap without closing through it; recorded per trade (fvg_attempts),
          gates fvg_min_attempts / fvg_max_attempts (default OFF). Per-candle flag
@@ -546,7 +551,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.21.0"
+STRATEGY_VERSION = "0.22.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

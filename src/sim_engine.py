@@ -72,7 +72,7 @@ class PaperSimEngine:
                  entry_embargo_bars: int = 0,
                  embargo_mode: str = "wait",
                  be_r: float = 0.0,
-                 same_bar_tp: str = "allow",
+                 same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
                  liq_filter: bool = False,
                  liq_tf_min: int = 5,
                  liq_pivot_k: int = 2,
@@ -112,7 +112,14 @@ class PaperSimEngine:
         # The fill-bar SL is NEVER suppressed by any mode: skipping it would make
         # the model MORE optimistic, and the engine's convention on an unobservable
         # path is always to take the pessimistic branch (cf. trail_mode="adverse").
+        #   "frac"   (RANGE view, 2026-09-02): credit exactly `same_bar_tp_frac` of the
+        #            ambiguous fill-bar TPs, deterministically (the k-th ambiguous case
+        #            is credited when floor(k*p) advances), so 0.0 == "defer"-like and
+        #            1.0 == "allow"; measured on tick data the true share is ~51%.
         self.same_bar_tp = same_bar_tp
+        self.same_bar_tp_frac = same_bar_tp_frac
+        self._ambiguous_tp_cases = 0
+        self._ambiguous_tp_credited = 0
         # L1 LIQUIDITY FILTER (research option, default OFF). The trader's concept:
         # a swing high holds resting buy-side liquidity, so price reaching it should
         # reverse. Screened 2026-08-11 across ~90 variants on 4 halves of 2 years x
@@ -389,12 +396,22 @@ class PaperSimEngine:
         if tp_hit and self.same_bar_tp != "allow":
             if self.same_bar_tp == "defer":
                 tp_hit = False
-            else:   # "guard"
+            else:   # "guard" | "frac"
                 # Opened at/through the entry => filled at the open => the whole
                 # bar is post-fill, so the TP is genuinely reachable. Otherwise
-                # the extreme may predate the fill: don't credit it here.
-                tp_hit = ((bar.o <= p["entry"]) if p["side"] == "long"
-                          else (bar.o >= p["entry"]))
+                # the extreme may predate the fill: don't credit it here ("guard"),
+                # or credit a fixed share of such cases ("frac").
+                opened_through = ((bar.o <= p["entry"]) if p["side"] == "long"
+                                  else (bar.o >= p["entry"]))
+                if opened_through:
+                    tp_hit = True
+                elif self.same_bar_tp == "frac":
+                    self._ambiguous_tp_cases += 1
+                    k, q = self._ambiguous_tp_cases, self.same_bar_tp_frac
+                    tp_hit = int(k * q + 1e-9) > int((k - 1) * q + 1e-9)
+                    self._ambiguous_tp_credited += int(tp_hit)
+                else:
+                    tp_hit = False
         if sl_hit:
             self._close(p, p["stop"], "flatten" if p["trail_armed"] else "loss",
                         "trail" if p["trail_armed"] else "SL", bar.dt)

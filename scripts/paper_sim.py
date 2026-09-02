@@ -95,6 +95,7 @@ class PaperSim:
             # times) has no such ambiguity and drives SweepStateMachine directly,
             # so there is nothing to plumb there.
             same_bar_tp=cfg["strategy"].get("same_bar_tp", "allow"),
+            same_bar_tp_frac=cfg["strategy"].get("same_bar_tp_frac", 0.5),
             # L1 liquidity-level skip (research, default OFF)
             liq_filter=cfg["strategy"].get("liq_filter", False),
             liq_tf_min=cfg["strategy"].get("liq_tf_min", 5),

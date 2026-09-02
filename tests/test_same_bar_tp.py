@@ -145,3 +145,28 @@ def test_guard_only_touches_the_fill_bar_not_later_ones():
 def test_default_is_allow_so_existing_results_are_unchanged():
     eng = PaperSimEngine(in_session=lambda dt: True)
     assert eng.same_bar_tp == "allow"
+
+
+# ------------------------------------------------- "frac": a deterministic share of the ambiguous TPs
+def test_frac_credits_exactly_the_configured_share_of_ambiguous_tps():
+    for frac, expect in ((0.0, 0), (0.2, 2), (0.5, 5), (1.0, 10)):
+        eng = _engine("frac", same_bar_tp_frac=frac)
+        wins = 0
+        for i in range(10):
+            bar = Bar(T0 + timedelta(minutes=i), o=29604.75, h=29609.50, l=29592.75, c=29596.25)
+            _fill(eng, "long", 29599.75, 29591.50, 29608.00, bar)
+            if eng.trades and eng.trades[-1]["outcome"] == "win" and eng.trades[-1]["exit_dt"] == bar.dt:
+                wins += 1
+            eng.positions.clear()
+        assert wins == expect, (frac, wins)
+        assert eng._ambiguous_tp_cases == 10 and eng._ambiguous_tp_credited == expect
+
+
+def test_frac_still_credits_a_bar_that_opened_through_the_entry_and_never_skips_the_sl():
+    eng = _engine("frac", same_bar_tp_frac=0.0)
+    bar = Bar(T0, o=29599.00, h=29609.50, l=29598.00, c=29605.00)      # opened below a long entry
+    _fill(eng, "long", 29599.75, 29591.50, 29608.00, bar)
+    assert eng.trades[-1]["outcome"] == "win"                          # unambiguous -> credited
+    eng2 = _engine("frac", same_bar_tp_frac=1.0)
+    _fill(eng2, "long", 29599.75, 29591.50, 29608.00, Bar(T0, o=29604.75, h=29609.50, l=29590.00, c=29596.25))
+    assert eng2.trades[-1]["outcome"] == "loss"                        # SL in range -> SL first, every mode
