@@ -1023,3 +1023,38 @@ gated cell is worse than random there). By the both-halves rule this is regime n
 is a loss-reducer, not a sign-flipper. Longer windows filter almost nothing (most setups already
 have >= 1 swing within 30-45 min) and do nothing useful. NOT promoted; decade guard check with
 per-year signs is the next honest step if the trader wants to pursue it.
+
+## T3 — fair-value-gap setup gate (trader's indicator, v0.18.0): REAL LOSS-REDUCER, NOT AN EDGE
+Setup candle must CLOSE inside the last unbroken FVG (zone between the wicks of candles 1 and 3,
+either direction — trader's clarification); sub-gates on fraction eaten, gap size, wick break.
+Trader basics, tick-resolved (`scripts/sweep_fvg.py`, `reports/fvg_sweep/`):
+
+| gate | trades | pooled net | vs random-skip | months net>0 |
+|---|---|---|---|---|
+| none | 3,289 | -211.4 | — | 1/3 |
+| in FVG | 1,385 | -28.4 | +59.4 | 0/3 |
+| in FVG, eaten <= 25% | 688 | **+11.9** | +55.4 | 2/3 (Sep +15.4, Jun +12.4, Mar -15.8) |
+| in FVG, wick did not break | 1,063 | **+15.0** | +82.5 | 2/3 (Sep +13.9, Jun +5.5, Mar -4.4) |
+| in FVG, size >= 2pt | 1,215 | +7.9 | +86.6 | 2/3 |
+
+Post-hoc on ungated trades (11% sat in a gap): eaten-fraction is monotonic in June (54% WR
+<25% eaten -> 32% >75%) but flat in March; wick-break is negative in both months; size has no
+clean pattern; 252 of 255 in-gap trades sat in a gap FACING the setup, so the directional split
+is untestable yet.
+
+**Decade check (bar engine, `same_bar_tp=guard`, NQ economics $20/pt $2.86/RT 1-tick slip):**
+
+| config | trades | WR | gross | net | years net>0 | years beating random-skip |
+|---|---|---|---|---|---|---|
+| basics | 85,020 | 48.2% | -1,673R | -5,073R | 0/11 | — |
+| in FVG | 44,874 | 48.2% | -554R | -2,327R | 0/11 | 9/11 |
+| in FVG, eaten <= 25% | 23,943 | 48.2% | -261R | -1,215R | 0/11 | 8/11 |
+| in FVG, wick did not break | 36,403 | 48.0% | -493R | -1,949R | 0/11 | 9/11 |
+
+The gate beats a random skip in 8-9 of 11 years — a genuinely better-than-random setup
+selector, the most consistent one found in this program. But net/trade only moves -0.060 ->
+-0.051R, GROSS is negative in every variant (WR 48% at a 1R target), and not one year ends
+positive. The three-month tick result (+12/+15R) was the June rescue plus a good September, the
+same shape as L1. NOT promoted as an edge; it is the natural candidate to combine with the
+friction levers (R floor / vol gate), which is the only remaining route to a positive sign.
+Charts for the trader: `scripts/export_setup_charts.py` -> `reports/setup_charts/mar2026_losses/`.
