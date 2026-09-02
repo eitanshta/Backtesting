@@ -1160,3 +1160,26 @@ the WORST bucket outside Sep 2022, and the >= 2 buckets fade — the signal, if 
 Net/trade -0.056 (exactly 1) vs -0.052 (FVG alone): the three-month +25.2R does not survive.
 WR 48.0% — the seventh variant today pinned within 48.0-48.3%. NOT promoted. The attempts
 count is a fine descriptive feature (kept on every trade + candle flag) but not a gate.
+
+## Z2 — the fill-candle target as a RANGE, not a bound (`same_bar_tp: frac`, v0.22.0)
+Trader's question: does "guard" deny both SL and TP on the entry candle? No — SL always, TP
+denied unless the candle opened through the entry. Tick truth on the 3 months (trader basics):
+184 of 3,289 fill candles were ambiguous (TP in range, no open-through); **51% printed the TP
+after the fill, 12% hit the SL on that candle, 38% ran on**. So guard is too harsh by about half
+of ~6% of trades. Decade at 0/20/50/100% credit of the ambiguous TPs (NQ economics):
+
+| config | credit | WR | gross | net | years net>0 |
+|---|---|---|---|---|---|
+| basics | 0% (guard) | 48.2% | -1,673R | -5,073R | 0/11 |
+| basics | 20% | 48.3% | -1,426R | -4,822R | 0/11 |
+| basics | **50% (measured)** | 48.6% | -1,022R | **-4,412R** | 0/11 |
+| basics | 100% (allow) | 48.9% | -470R | -3,852R | 0/11 |
+| FVG gate | 0% | 48.2% | -554R | -2,327R | 0/11 |
+| FVG gate | 20% | 48.3% | -418R | -2,188R | 0/11 |
+| FVG gate | **50% (measured)** | 48.6% | -175R | **-1,942R** | 1/11 (2026: +9R) |
+| FVG gate | 100% | 49.0% | +208R | -1,552R | 1/11 (2026: +47R) |
+
+The whole range is negative. Even the optimistic bound (every ambiguous TP credited) leaves the
+FVG gate at -1,552R net with WR 49.0%; only 2026 is positive there. The fill-candle question
+moves ~0.8-1.7 WR points and ~500-1,200R over a decade — real, and now shown honestly as a
+range — but it does not change the sign of anything tested today.
