@@ -55,6 +55,7 @@ class HybridTickEngine:
         max_hold_bars: int = MAX_HOLD_BARS,
         stop_mode: str = "extreme",
         wick_stop_ticks: int = 1,
+        swing_stop_ticks: int = 1,
         same_side_replace: bool = False,
         overext_filter: bool = False,
         liq_filter: bool = False,
@@ -89,6 +90,7 @@ class HybridTickEngine:
             extra_arm_filter=extra_arm_filter,
             stop_mode=stop_mode,
             wick_stop_ticks=wick_stop_ticks,
+            swing_stop_ticks=swing_stop_ticks,
             same_side_replace=same_side_replace,
             overext_filter=overext_filter,
             entry_embargo_bars=entry_embargo_bars,
@@ -212,9 +214,24 @@ class HybridTickEngine:
             liq_level = None
             if self._liq_on:
                 liq_level = self._liq.blocks(pending["side"], pending["setup_dt"])
+            # swing_entry: the stop is decided at the ENTRY. self.sm.recent holds
+            # the completed bars BEFORE this (still-forming) entry minute — the same
+            # window PaperSimEngine hands in via list(recent)[:-1] (RULE 2).
+            no_swing = False
+            if self.sm.stop_mode == "swing_entry":
+                res = self.sm.entry_stop(pending, list(self.sm.recent))
+                if res is None:
+                    no_swing = True
+                else:
+                    candidate.update(res)
             if carried_position:
                 reason = "just_exited" if closed_this_bar else "at_capacity"
                 self._emit("skipped", side=pending["side"], line=pending["line"], reason=reason)
+            elif no_swing:
+                self._emit(
+                    "rejected", side=pending["side"], line=pending["line"],
+                    reason="no_swing", r=0.0, dt=touch_dt,
+                )
             elif self.vol_gate_pts > 0 and self.vol24() < self.vol_gate_pts:
                 self._emit(
                     "gated", side=pending["side"], line=pending["line"],

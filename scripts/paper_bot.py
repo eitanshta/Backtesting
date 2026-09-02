@@ -94,6 +94,7 @@ class PaperBot:
             max_r_vol_mult=cfg["strategy"].get("max_r_vol_mult", 0.0),
             stop_mode=cfg["strategy"].get("stop_mode", "extreme"),
             wick_stop_ticks=cfg["strategy"].get("wick_stop_ticks", 1),
+            swing_stop_ticks=cfg["strategy"].get("swing_stop_ticks", 1),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24,
         )
@@ -293,6 +294,7 @@ class PaperBot:
             max_r_vol_mult=self.cfg["strategy"].get("max_r_vol_mult", 0.0),
             stop_mode=self.cfg["strategy"].get("stop_mode", "extreme"),
             wick_stop_ticks=self.cfg["strategy"].get("wick_stop_ticks", 1),
+            swing_stop_ticks=self.cfg["strategy"].get("swing_stop_ticks", 1),
             same_side_replace=self.cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24)
         self.tr_window.clear()
@@ -788,6 +790,8 @@ class PaperBot:
         self.session_trades += 1
         self._save_session_state()
         self.active["qty"] = qty or self.active.get("qty") or 1
+        if not self._resolve_entry_stop_live():
+            return
         self.active["init_margin"] = self._init_margin_usd()
         self._z1_arm(self.position_side, avg_px, self.active.get("stop"),
                      self.active.get("tp"), self.active.get("qty"), reconciled=True)
@@ -937,6 +941,31 @@ class PaperBot:
         # on 2026-08-03) — so pushing them buries the two alerts that represent real
         # money: the entry FILL (position created) and the exit fill (position
         # closed). The submission is still logged + persisted to events.jsonl.
+
+    def _resolve_entry_stop_live(self) -> bool:
+        """stop_mode="swing_entry": the stop is decided at the ENTRY fill, from the
+        first confirmed swing to the left of the (still-forming) entry candle —
+        the same SweepStateMachine.entry_stop() the backtest engines call (RULE 2).
+        self.sm.recent holds exactly the completed bars before this candle.
+        Overwrites the PROVISIONAL stop/r/tp that `armed` carried. Returns False
+        (after flattening) when no qualifying swing exists — no protection can be
+        built, and the trader has no fallback rule for that case."""
+        sm = getattr(self, "sm", None)     # a bare bot under test may have no machine
+        if sm is None or sm.stop_mode != "swing_entry" or self.position_side is None:
+            return True
+        res = sm.entry_stop(self.active, list(sm.recent))
+        if res is None:
+            self.log("warn", "swing_entry: no confirmed swing beyond the entry — "
+                             "no stop can be anchored; flattening")
+            self._flatten("no_swing")
+            return False
+        prov = {k: self.active.get(k) for k in ("stop", "tp", "r")}
+        self.active.update(res)
+        self.log("stop_resolved",
+                 f"swing_entry stop {res['stop']} / tp {res['tp']} / R {res['r']:.2f}pt "
+                 f"from swing at {res['stop_dt']:%H:%M} (provisional was {prov})",
+                 **{k: res[k] for k in ("stop", "tp", "r")}, stop_dt=str(res["stop_dt"]))
+        return True
 
     def _place_protection(self):
         """After an entry fill, attach the TP (limit) + SL (stop) as an OCA pair of
@@ -1131,6 +1160,8 @@ class PaperBot:
             _notional = self._notional(st.avgFillPrice, _qtyf or 1)
             # Capture the broker's initial-margin requirement NOW, while this is the
             # only open position — at close time it has already been released.
+            if not self._resolve_entry_stop_live():
+                return
             self.active["init_margin"] = self._init_margin_usd()
             self._z1_arm(self.position_side, st.avgFillPrice,
                          self.active.get("stop"), self.active.get("tp"), _qtyf)

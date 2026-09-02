@@ -25,6 +25,21 @@ Stop placement (stop_mode):
              candle's low) - k*tick; short: setup_wick (its high) + k*tick. A
              structural stop anchored at the originating sweep candle, NOT the
              running extreme over [setup..breakout]. Default OFF.
+  "swing_entry" (trader's rule as re-confirmed in person 2026-09-02): the stop
+             is decided at the ENTRY, not at the break. It sits swing_stop_ticks
+             (trader: 3 points = 12 ticks on NQ) beyond the FIRST swing high
+             (short) / swing low (long) to the LEFT of the entry candle, where a
+             swing = a candle whose high/low exceeds its single neighbour on EACH
+             side and which lies beyond the entry price. "First" = most recent
+             in time. There is NO lookback limit (bounded only by the rolling
+             bar buffer). The entry candle itself is never part of a pivot: at
+             fill time it is still forming, so only pivots confirmed by the LAST
+             COMPLETED bar before the entry count (centre <= entry-2). Until the
+             touch, `armed` carries a PROVISIONAL stop/R/TP (same scan run at the
+             break) so the R gates and the live order log have something to show;
+             the touch event carries the FINAL numbers. If no qualifying swing
+             exists the entry is declined (rejected, reason "no_swing") — there
+             is no fallback, because the trader has no such rule.
 TP at 1R; optional min-R floor and min-successive-sweeps requirements.
 
 Per-bar evaluation order (matches engine spec §2): touch-fill -> breakout ->
@@ -69,6 +84,7 @@ REJECT_REASONS = {
     "above_vol_cap": "above max_r_vol_mult x vol24 — too WIDE for current vol",
     "filter":        "blocked by an entry filter",
     "overext":       "overextended (overext_filter)",
+    "no_swing":      "no confirmed swing beyond the entry to anchor the stop (swing_entry)",
 }
 
 
@@ -87,7 +103,7 @@ class SweepStateMachine:
                  min_r_pts: float = 0.0, max_r_pts: float = 0.0,
                  max_r_vol_mult: float = 0.0, vol_fn=None,
                  extra_arm_filter=None, stop_mode: str = "extreme",
-                 wick_stop_ticks: int = 1,
+                 wick_stop_ticks: int = 1, swing_stop_ticks: int = 1,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
@@ -102,9 +118,15 @@ class SweepStateMachine:
         self.vol_fn = vol_fn
         # optional callable(st, bar) -> bool; False rejects the arm (e.g. ATR floors)
         self.extra_arm_filter = extra_arm_filter
-        self.stop_mode = stop_mode   # "extreme" (validated) | "swing" (trader's rule) | "wick" (B2)
+        # "extreme" (validated) | "swing" (2026-06 reading of the trader's rule, benched)
+        # | "wick" (B2, deployed) | "swing_entry" (trader's rule re-confirmed 2026-09-02)
+        self.stop_mode = stop_mode
         # wick stop buffer: ticks beyond the SETUP candle's own far wick (stop_mode="wick").
         self.wick_stop_ticks = wick_stop_ticks
+        # swing stop buffer: ticks beyond the pivot for "swing" AND "swing_entry".
+        # Default 1 keeps the old "swing" mode byte-identical; the trader's number
+        # is 3 points = 12 ticks on NQ (config/trader_basics.yaml).
+        self.swing_stop_ticks = swing_stop_ticks
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -130,7 +152,10 @@ class SweepStateMachine:
         self._bar_i = 0              # monotonic completed-bar clock (for embargo delay)
         self.state = None            # None | ("SETUP", st) | ("PENDING", st)
         self.prev = None
-        self.recent: deque = deque(maxlen=128)  # rolling bars, for swing-pivot + overext
+        # Rolling completed bars for the swing-pivot scans + overext. 4096 1m bars
+        # (~2.8 days of 23h trading) so the unlimited-lookback "swing_entry" scan
+        # is bounded only by memory, never by a rule the trader does not have.
+        self.recent: deque = deque(maxlen=4096)
         self.run_side = None
         self.run_len = 0
 
@@ -173,6 +198,18 @@ class SweepStateMachine:
                     if self.embargo_mode == "cancel":
                         self.state = None      # instant slice-through -> void setup
                     # "wait": leave PENDING resting for a later post-embargo touch
+                elif self.stop_mode == "swing_entry":
+                    # The entry candle is `bar` (just appended to self.recent) and is
+                    # still forming at fill time -> scan only the bars BEFORE it.
+                    res = self.entry_stop(st, list(self.recent)[:-1])
+                    if res is None:
+                        events.append({"type": "rejected", "dt": bar.dt,
+                                       "reason": "no_swing", "r": 0.0,
+                                       "side": st["side"], "line": st["line"]})
+                    else:
+                        st.update(res)
+                        events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
+                    self.state = None
                 else:
                     events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
                     self.state = None
@@ -190,7 +227,15 @@ class SweepStateMachine:
             broke = (bar.c > st["line"]) if st["side"] == "long" \
                 else (bar.c < st["line"])
             if broke:
-                sw = self._swing_stop(st) if self.stop_mode == "swing" else None
+                if self.stop_mode == "swing":
+                    sw = self._swing_stop(st)
+                elif self.stop_mode == "swing_entry":
+                    # PROVISIONAL: the real stop is resolved at the touch (entry_stop).
+                    # Same scan, anchored at the break bar, so `armed` has numbers.
+                    pv = self.entry_stop(st, list(self.recent))
+                    sw = (pv["stop"], pv["stop_dt"]) if pv is not None else None
+                else:
+                    sw = None
                 swstop, swdt = sw if sw is not None else (None, None)
                 # B2 "wick": stop beyond the SETUP candle's own far wick + k ticks.
                 wkstop = None
@@ -334,8 +379,44 @@ class SweepStateMachine:
             c, lft, rgt = bars[k], bars[k - 1], bars[k + 1]
             if st["side"] == "short":
                 if c.h > lft.h and c.h > rgt.h and c.h > line:
-                    return c.h + self.tick, c.dt
+                    return c.h + self.swing_stop_ticks * self.tick, c.dt
             else:
                 if c.l < lft.l and c.l < rgt.l and c.l < line:
-                    return c.l - self.tick, c.dt
+                    return c.l - self.swing_stop_ticks * self.tick, c.dt
+        return None
+
+    # ------------------------------------------------------------------
+    def entry_stop(self, st, bars):
+        """stop_mode="swing_entry": the trader's stop, decided at the ENTRY.
+
+        `bars` = completed bars, oldest..newest, the newest being the LAST
+        COMPLETED bar before the entry candle (the entry candle itself is still
+        forming when the resting order fills, so it can never confirm a pivot).
+        Scan back from the newest possible pivot centre (bars[-2], confirmed by
+        bars[-1]) with NO lookback limit and take the FIRST swing high (short) /
+        swing low (long) that lies beyond the entry price: a candle whose
+        high/low strictly exceeds its single neighbour on each side. Stop =
+        pivot -/+ swing_stop_ticks ticks; TP = 1R. Returns a dict
+        {stop, r, tp, stop_dt} to merge into the setup, or None when no such
+        pivot exists in `bars` (caller declines the entry).
+
+        Shared by PaperSimEngine (bar touch) and HybridTickEngine (tick touch),
+        which both hand in the bars before the entry bar — RULE 2.
+        """
+        n = len(bars)
+        if n < 3:
+            return None
+        line, buf = st["line"], self.swing_stop_ticks * self.tick
+        for k in range(n - 2, 0, -1):            # newest pivot first, down to index 1
+            c, lft, rgt = bars[k], bars[k - 1], bars[k + 1]
+            if st["side"] == "short":
+                if c.h > lft.h and c.h > rgt.h and c.h > line:
+                    stop = c.h + buf
+                    r = stop - line
+                    return {"stop": stop, "r": r, "tp": line - r, "stop_dt": c.dt}
+            else:
+                if c.l < lft.l and c.l < rgt.l and c.l < line:
+                    stop = c.l - buf
+                    r = line - stop
+                    return {"stop": stop, "r": r, "tp": line + r, "stop_dt": c.dt}
         return None

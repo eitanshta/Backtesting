@@ -1,0 +1,44 @@
+# CONTROL for config/trader_basics.yaml: identical, but with the DEPLOYED wick stop.
+# on 2026-09-02, with EVERY one of our own filters switched off. Purpose: a
+# like-for-like check of the trader's rules against tick-resolved execution
+# (scripts/backtest_hybrid.py), not a deployable config.
+#
+#   setup   : candle closes beyond the previous candle's high (short) / low (long)
+#   target  : setup candle's low (short) / high (long)
+#   trigger : a candle CLOSES beyond the target
+#   entry   : resting order at the target, filled on the next touch
+#   stop    : 3 points (12 ticks) beyond the FIRST swing high/low to the LEFT of
+#             the entry candle, no lookback limit  (stop_mode swing_entry)
+#   tp      : 1R
+#   replace : a newer sweep before entry replaces the setup (any side)
+#   session : outside NY cash hours only (16:00-09:30 ET), one position at a time
+
+connection:
+  host: "127.0.0.1"
+  port: 7497
+  client_id: 12
+
+instrument:
+  symbol: "NQ"
+  exchange: "CME"
+
+session:
+  mode: "window"
+  start_et: "16:00"
+  end_et: "09:30"
+
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  stop_mode: "wick"
+  wick_stop_ticks: 1
+  # ---- all OUR filters OFF (trader: "ignore filters for now, match the basics")
+  min_r_pts: 0.0
+  vol_gate_pts: 0.0
+  max_r_vol_mult: 0.0
+  same_side_replace: false   # trader: any newer sweep replaces the setup
+  liq_filter: false
+
+logging:
+  dir: "runs/trader_basics_wick"
+  heartbeat_min: 15

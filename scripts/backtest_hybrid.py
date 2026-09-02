@@ -82,6 +82,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         vol_gate_pts=st["vol_gate_pts"],
         stop_mode=st.get("stop_mode", "extreme"),
         wick_stop_ticks=st.get("wick_stop_ticks", 1),
+        swing_stop_ticks=st.get("swing_stop_ticks", 1),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         liq_filter=st.get("liq_filter", False) if liq is None else liq,

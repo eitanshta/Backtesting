@@ -7,6 +7,13 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.16.0 stop_mode="swing_entry" — the trader's stop as re-confirmed in person on
+         2026-09-02: decided at the ENTRY (not the break), swing_stop_ticks (12 =
+         3pt) beyond the FIRST swing high/low to the left of the entry candle, no
+         lookback limit, no fallback (no swing -> entry declined). Resolved by the
+         shared SweepStateMachine.entry_stop() from the bar engine, the tick engine
+         AND the live bot at fill time (RULE 2). config/trader_basics.yaml = the
+         trader's rules with every one of OUR filters off. Anchor untouched.
   0.1.0  first versioned build: winning config (extreme stop, same_side_replace,
          vol-cap 2.0, vol-gate 7.75, R-floor 8); per-run persistence; perf module.
   0.1.1  OOS/cross-config analysis tool (scripts/analyze.py), backtest_sim OOS
@@ -506,7 +513,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.15.0"
+STRATEGY_VERSION = "0.16.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
