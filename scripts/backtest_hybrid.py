@@ -89,6 +89,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         fvg_max_eaten=st.get("fvg_max_eaten", 0.0),
         fvg_min_size_pts=st.get("fvg_min_size_pts", 0.0),
         fvg_reject_wick_break=st.get("fvg_reject_wick_break", False),
+        trend_ema_len=st.get("trend_ema_len", 0),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         liq_filter=st.get("liq_filter", False) if liq is None else liq,
@@ -139,7 +140,7 @@ def write_trades(path: Path, trades):
         "fill_dt", "side", "entry", "stop", "tp", "r", "exit_dt", "exit_px",
         "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
         "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
-        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min",
+        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "ema_dist",
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.19.0 Trend gate (trader's request 2026-09-02): trend_ema_len>0 -> no SHORT setup
+         with the sweep close above the EMA of closes, no LONG below it; ema_dist
+         recorded on every trade. Default OFF (anchor untouched). scripts/sweep_grid.py
+         sweeps several keys at once on tick-resolved execution.
   0.18.2 scripts/sweep_param.py — generic one-key tick-resolved sweep. Stop-buffer
          sweep (swing_stop_ticks 0/1/4/12) on the 3 tick months: 12 ticks best net
          in every month; tighter buffers raise gross in Sep but lose more to friction.
@@ -534,7 +538,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.18.2"
+STRATEGY_VERSION = "0.19.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

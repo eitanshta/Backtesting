@@ -101,6 +101,7 @@ class PaperBot:
             fvg_max_eaten=cfg["strategy"].get("fvg_max_eaten", 0.0),
             fvg_min_size_pts=cfg["strategy"].get("fvg_min_size_pts", 0.0),
             fvg_reject_wick_break=cfg["strategy"].get("fvg_reject_wick_break", False),
+            trend_ema_len=cfg["strategy"].get("trend_ema_len", 0),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24,
         )
@@ -307,6 +308,7 @@ class PaperBot:
             fvg_max_eaten=self.cfg["strategy"].get("fvg_max_eaten", 0.0),
             fvg_min_size_pts=self.cfg["strategy"].get("fvg_min_size_pts", 0.0),
             fvg_reject_wick_break=self.cfg["strategy"].get("fvg_reject_wick_break", False),
+            trend_ema_len=self.cfg["strategy"].get("trend_ema_len", 0),
             same_side_replace=self.cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24)
         self.tr_window.clear()

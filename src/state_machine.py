@@ -81,6 +81,11 @@ Fair-value-gap setup gate (trader's indicator, 2026-09-02; default OFF):
   setup wick poked past the far edge in its direction), fvg_age_min.
   Gates: fvg_filter (require fvg_in), fvg_max_eaten (0=off), fvg_min_size_pts
   (0=off), fvg_reject_wick_break. A failing sweep is not a setup (setup_filtered).
+
+Trend gate (trader's request, 2026-09-02; default OFF): trend_ema_len>0 keeps an
+  EMA of closes over that many 1m bars. A SHORT sweep whose close is ABOVE the
+  EMA (trend up) is not a setup; a LONG sweep closing BELOW it (trend down) is
+  not a setup. The signed distance close-EMA (pts) is recorded as `ema_dist`.
 """
 from __future__ import annotations
 
@@ -134,6 +139,7 @@ class SweepStateMachine:
                  swing_count_window_min: int = 0, swing_count_min: int = 0,
                  fvg_filter: bool = False, fvg_max_eaten: float = 0.0,
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
+                 trend_ema_len: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
@@ -168,6 +174,9 @@ class SweepStateMachine:
         self.fvg_min_size_pts = fvg_min_size_pts
         self.fvg_reject_wick_break = fvg_reject_wick_break
         self.last_fvg = None         # {"lo","hi","dt","kind","broken"} — the LAST gap, any direction
+        # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
+        self.trend_ema_len = trend_ema_len
+        self.ema = None
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -216,6 +225,9 @@ class SweepStateMachine:
         fvg_short = self._fvg_features(bar, "short")
         fvg_long = self._fvg_features(bar, "long")
         self._fvg_update(bar)
+        if self.trend_ema_len > 0:
+            k = 2.0 / (self.trend_ema_len + 1)
+            self.ema = bar.c if self.ema is None else self.ema + k * (bar.c - self.ema)
         if prev is None:
             return events
 
@@ -358,6 +370,17 @@ class SweepStateMachine:
                                "window_min": self.swing_count_window_min,
                                "need": self.swing_count_min})
                 blocked = True
+        ema_dist = None
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.trend_ema_len > 0 and self.ema is not None:
+            ema_dist = bar.c - self.ema
+            against = (side == "short" and ema_dist > 0) or (side == "long" and ema_dist < 0)
+            if against:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "trend", "why": "trend_up" if side == "short" else "trend_down",
+                               "ema_dist": ema_dist, "ema_len": self.trend_ema_len})
+                blocked = True
         fvg = None
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked:
@@ -383,6 +406,7 @@ class SweepStateMachine:
                   "ext_dt": bar.dt,
                   "swing_count": swing_count,
                   **(fvg or {}),
+                  "ema_dist": ema_dist,
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)
             events.append({"type": "setup", "dt": bar.dt, "side": side,
