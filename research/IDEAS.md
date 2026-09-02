@@ -1209,3 +1209,18 @@ Sep 2022 likes the 3-candle lookback (+37/+44), the same month that liked every 
 Stacked on FVG the sample collapses (a sweep candle closes BELOW the level, an FVG setup closes
 INSIDE a gap — rarely the same candle); the +10.4R cell is 445 trades / 3 months. Decade check
 (50% fill-candle credit) of 5m/lb3 alone and 5m/lb10+FVG running.
+
+**Decade check (bar engine, 50% fill-candle credit = the measured share, NQ economics):**
+
+| config | trades | WR | gross | net | years net>0 | net/trade |
+|---|---|---|---|---|---|---|
+| basics | 85,088 | 48.6% | -1,022R | -4,412R | 0/11 | -0.052 |
+| FVG gate | 44,886 | 48.6% | -175R | -1,942R | 1/11 | -0.043 |
+| **liquidity sweep 5m, within 3 candles** | 43,401 | **49.5%** | **+413R** | -1,244R | 2/11 (2016 +13, 2022 +48) | -0.029 |
+| liq sweep 5m within 10 + FVG | 16,229 | 49.1% | +148R | -507R | 1/11 (2026 +11) | -0.031 |
+
+First gate with a clearly POSITIVE decade gross (+413R before costs) and the highest WR seen
+today (49.5%). Still ~1,650R of friction on 43k trades -> -1,244R net, 2/11 years. Trade count
+is the killer again: the gate leaves ~4,000 trades/yr at ~+0.01R gross each vs ~0.04R/trade
+friction. NOT promoted; it is the strongest candidate for pairing with the friction levers
+(min_r_pts / fewer trades) because it is the only selector whose gross sign is positive.
