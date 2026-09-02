@@ -985,3 +985,41 @@ trades/yr the annual WR standard error is 3.3pt, so resolving a 1pt effect at 2 
 **MTLS sweep-reversion on overnight index futures: CLOSED, not profitable.** Do not reopen on
 the strength of any legacy-labelled number in this file. Reopening requires a mechanism that
 reaches 53%+ WR under hybrid or `guard` labels on a year it was not discovered on.
+
+
+# POST-CLOSURE — matching the trader's rules in person (2026-09-02)
+
+## T1 — trader's stop, decided at the entry (`stop_mode: swing_entry`, v0.16.0)
+3pt (12 ticks) beyond the FIRST swing high/low to the left of the ENTRY candle, no lookback
+limit, no fallback. Tick-resolved, three purchased months, trader basics (all OUR filters off):
+
+| config | Sep 2022 | Mar 2026 | Jun 2026 | pooled |
+|---|---|---|---|---|
+| deployed (wick + filters) | -17.0 (182) | +3.8 (829) | -125.5 (915) | **-138.7** (1,926) |
+| trader basics (swing_entry, no filters) | -45.8 (944) | +2.3 (1,167) | -167.9 (1,178) | **-211.4** (3,289) |
+| basics with our wick stop (control) | -100.3 (1,275) | -20.5 (1,438) | -183.1 (1,393) | **-303.9** (4,106) |
+
+The stop rule itself HELPS (+92R vs the wick stop, median R 9-14pt vs 5-11pt), removing our
+filters hurts more (+1,360 trades of negative gross). Anchor bar: ~50% the setup candle itself,
+~32% a swing between setup and trigger, ~16% older than the setup, 2% the trigger candle.
+Artifacts: `reports/hybrid_{sep2022,mar2026,jun2026}__{trader_basics,trader_basics_wickstop,paper_sim_nq}/`.
+
+## T2 — swing-count setup gate (trader's indicator, v0.17.0): SIGNAL ONLY AT W=10, NOT STABLE
+Setup candle must close beyond >= X swing highs/lows inside the last W minutes. In-engine sweep on
+trader basics, tick-resolved (`scripts/sweep_swing_count.py`, `reports/swing_count_sweep/`).
+Null = random skip of the same trade fraction (net x keep-ratio).
+
+| W | X | trades | pooled net | vs random-skip | months beating random |
+|---|---|---|---|---|---|
+| — | 0 | 3,289 | -211.4 | — | — |
+| **10** | **2** | 2,200 | **-111.1** | **+33.9** | 2/3 (Sep +31.8, Jun +52.2, **Mar -50.1**) |
+| 10 | 1 / 3 / 4 | 3,104 / 886 / 140 | -202 / -63 / -4 | -1 / -3 / +5 | noise |
+| 30 | 1..4 | ~3,000 | -215..-252 | -14..-42 | worse than baseline |
+| 45 | 1..4 | ~3,150 | -193..-235 | -25..+7 | flat |
+
+W=10, X>=2 is the only cell with a real effect: per-trade expectancy -0.064 -> -0.050R,
+drawdown halved in Jun/Sep. But March — the one positive month — flips from +2.3 to -48.6 (every
+gated cell is worse than random there). By the both-halves rule this is regime noise; pooled it
+is a loss-reducer, not a sign-flipper. Longer windows filter almost nothing (most setups already
+have >= 1 swing within 30-45 min) and do nothing useful. NOT promoted; decade guard check with
+per-year signs is the next honest step if the trader wants to pursue it.
