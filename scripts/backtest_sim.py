@@ -72,6 +72,10 @@ def run(bars, cfg, **override):
         swing_stop_ticks=st.get("swing_stop_ticks", 1),
         swing_count_window_min=st.get("swing_count_window_min", 0),
         swing_count_min=st.get("swing_count_min", 0),
+        fvg_filter=st.get("fvg_filter", False),
+        fvg_max_eaten=st.get("fvg_max_eaten", 0.0),
+        fvg_min_size_pts=st.get("fvg_min_size_pts", 0.0),
+        fvg_reject_wick_break=st.get("fvg_reject_wick_break", False),
         same_side_replace=st.get("same_side_replace", False),
         overext_filter=st.get("overext_filter", False),
         be_r=st.get("be_r", 0.0),   # parity: paper_sim reads this from config too

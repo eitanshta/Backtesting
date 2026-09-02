@@ -97,6 +97,10 @@ class PaperBot:
             swing_stop_ticks=cfg["strategy"].get("swing_stop_ticks", 1),
             swing_count_window_min=cfg["strategy"].get("swing_count_window_min", 0),
             swing_count_min=cfg["strategy"].get("swing_count_min", 0),
+            fvg_filter=cfg["strategy"].get("fvg_filter", False),
+            fvg_max_eaten=cfg["strategy"].get("fvg_max_eaten", 0.0),
+            fvg_min_size_pts=cfg["strategy"].get("fvg_min_size_pts", 0.0),
+            fvg_reject_wick_break=cfg["strategy"].get("fvg_reject_wick_break", False),
             same_side_replace=cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24,
         )
@@ -299,6 +303,10 @@ class PaperBot:
             swing_stop_ticks=self.cfg["strategy"].get("swing_stop_ticks", 1),
             swing_count_window_min=self.cfg["strategy"].get("swing_count_window_min", 0),
             swing_count_min=self.cfg["strategy"].get("swing_count_min", 0),
+            fvg_filter=self.cfg["strategy"].get("fvg_filter", False),
+            fvg_max_eaten=self.cfg["strategy"].get("fvg_max_eaten", 0.0),
+            fvg_min_size_pts=self.cfg["strategy"].get("fvg_min_size_pts", 0.0),
+            fvg_reject_wick_break=self.cfg["strategy"].get("fvg_reject_wick_break", False),
             same_side_replace=self.cfg["strategy"].get("same_side_replace", False),
             vol_fn=self.vol24)
         self.tr_window.clear()

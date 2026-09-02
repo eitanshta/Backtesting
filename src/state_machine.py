@@ -63,7 +63,24 @@ Event types:
   rejected          - breakout happened but min-R floor rejected the trade
   setup             - new setup installed (replaces SETUP or PENDING alike)
   pending_replaced  - a pending entry was cancelled by a newer sweep
-  setup_filtered    - a sweep failed the swing-count gate (not installed)
+  setup_filtered    - a sweep failed the swing-count or FVG gate (not installed)
+
+Fair-value-gap setup gate (trader's indicator, 2026-09-02; default OFF):
+  FVG (trader's definition) = three consecutive candles whose 1st and 3rd wick
+  ranges share no price; the zone between them is the gap, REGARDLESS of the
+  direction it formed in (trader, 2026-09-02). Down move: c3.high < c1.low, zone
+  [c3.high, c1.low], price below it; up move: c3.low > c1.high, zone
+  [c1.high, c3.low], price above it. The machine tracks THE LAST gap (either
+  kind) and marks it broken once a later candle CLOSES through to the far side
+  (down-gap: close > top; up-gap: close < bottom). A setup of EITHER side
+  qualifies when it CLOSES inside the last unbroken gap. Recorded on every
+  setup/trade: fvg_in, fvg_kind ("down"/"up" = how the gap formed, so the
+  directional split can be tested later without a rerun), fvg_size (pts),
+  fvg_eaten (fraction of the zone the setup close has consumed in the setup's
+  own direction: 0 = just entered, 1 = at the far edge), fvg_wick_broke (the
+  setup wick poked past the far edge in its direction), fvg_age_min.
+  Gates: fvg_filter (require fvg_in), fvg_max_eaten (0=off), fvg_min_size_pts
+  (0=off), fvg_reject_wick_break. A failing sweep is not a setup (setup_filtered).
 """
 from __future__ import annotations
 
@@ -115,6 +132,8 @@ class SweepStateMachine:
                  extra_arm_filter=None, stop_mode: str = "extreme",
                  wick_stop_ticks: int = 1, swing_stop_ticks: int = 1,
                  swing_count_window_min: int = 0, swing_count_min: int = 0,
+                 fvg_filter: bool = False, fvg_max_eaten: float = 0.0,
+                 fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
         self.tick = tick
@@ -142,6 +161,13 @@ class SweepStateMachine:
         # (nothing counted, anchor untouched); window>0 with min 0 = count only.
         self.swing_count_window_min = swing_count_window_min
         self.swing_count_min = swing_count_min
+        # FVG setup gate (trader's indicator 2026-09-02). Features are ALWAYS
+        # tracked (cheap) and recorded on the setup; gates default OFF.
+        self.fvg_filter = fvg_filter
+        self.fvg_max_eaten = fvg_max_eaten
+        self.fvg_min_size_pts = fvg_min_size_pts
+        self.fvg_reject_wick_break = fvg_reject_wick_break
+        self.last_fvg = None         # {"lo","hi","dt","kind","broken"} — the LAST gap, any direction
         # same_side_replace: when True, an OPPOSITE-side sweep does NOT replace the
         # current setup/pending — only a same-side sweep (or a clear slate) does
         # (trader rule 2026-06-24). When False (default) any sweep replaces, which
@@ -185,6 +211,11 @@ class SweepStateMachine:
         self._bar_i += 1
         prev, self.prev = self.prev, bar
         self.recent.append(bar)
+        # FVG: judge this candle against the gaps that PREDATE it, then let it
+        # form / break gaps for the candles that follow.
+        fvg_short = self._fvg_features(bar, "short")
+        fvg_long = self._fvg_features(bar, "long")
+        self._fvg_update(bar)
         if prev is None:
             return events
 
@@ -327,6 +358,16 @@ class SweepStateMachine:
                                "window_min": self.swing_count_window_min,
                                "need": self.swing_count_min})
                 blocked = True
+        fvg = None
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked:
+            fvg = fvg_short if side == "short" else fvg_long
+            why = self._fvg_reject(fvg)
+            if why is not None:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "fvg", "why": why, **fvg})
+                blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked:
             if self.state and self.state[0] == "PENDING":
@@ -341,6 +382,7 @@ class SweepStateMachine:
                   "setup_wick": bar.l if side == "long" else bar.h,
                   "ext_dt": bar.dt,
                   "swing_count": swing_count,
+                  **(fvg or {}),
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)
             events.append({"type": "setup", "dt": bar.dt, "side": side,
@@ -413,19 +455,81 @@ class SweepStateMachine:
         return None
 
     # ------------------------------------------------------------------
+    def _fvg_update(self, bar) -> None:
+        """Mark the last gap broken if this candle CLOSED through to its far side,
+        then detect a new gap with this candle as candle 3 (bars[-3..-1])."""
+        g = self.last_fvg
+        if g is not None and not g["broken"]:
+            if (g["kind"] == "down" and bar.c > g["hi"]) or \
+               (g["kind"] == "up" and bar.c < g["lo"]):
+                g["broken"] = True
+        if len(self.recent) < 3:
+            return
+        c1, c3 = self.recent[-3], self.recent[-1]
+        if c3.h < c1.l:                      # down move: zone above price
+            self.last_fvg = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False}
+        elif c3.l > c1.h:                    # up move: zone below price
+            self.last_fvg = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False}
+
+    def _fvg_features(self, bar, side) -> dict:
+        """How this candle sits relative to THE LAST unbroken gap (any direction).
+        `side` only fixes which way the setup candle travelled, i.e. from which
+        edge "eaten" is measured and which edge its wick could have broken.
+        Always returns the full feature dict (None values = no usable gap)."""
+        g = self.last_fvg
+        out = {"fvg_in": False, "fvg_kind": None, "fvg_lo": None, "fvg_hi": None,
+               "fvg_size": None, "fvg_eaten": None, "fvg_wick_broke": None, "fvg_age_min": None}
+        if g is None or g["broken"]:
+            return out
+        out["fvg_kind"], out["fvg_lo"], out["fvg_hi"] = g["kind"], g["lo"], g["hi"]
+        size = g["hi"] - g["lo"]
+        if size <= 0:
+            return out
+        out["fvg_size"] = size
+        out["fvg_age_min"] = (bar.dt - g["dt"]).total_seconds() / 60.0
+        if side == "short":
+            out["fvg_in"] = g["lo"] <= bar.c <= g["hi"]
+            out["fvg_eaten"] = (bar.c - g["lo"]) / size
+            out["fvg_wick_broke"] = bar.h > g["hi"]
+        else:
+            out["fvg_in"] = g["lo"] <= bar.c <= g["hi"]
+            out["fvg_eaten"] = (g["hi"] - bar.c) / size
+            out["fvg_wick_broke"] = bar.l < g["lo"]
+        return out
+
+    def _fvg_reject(self, f) -> str | None:
+        """None = passes the FVG gates (or gates off); else the reason."""
+        if not (self.fvg_filter or self.fvg_max_eaten > 0 or self.fvg_min_size_pts > 0
+                or self.fvg_reject_wick_break):
+            return None
+        if not f["fvg_in"]:
+            return "not_in_fvg"
+        if self.fvg_max_eaten > 0 and f["fvg_eaten"] > self.fvg_max_eaten:
+            return "eaten_too_much"
+        if self.fvg_min_size_pts > 0 and f["fvg_size"] < self.fvg_min_size_pts:
+            return "gap_too_small"
+        if self.fvg_reject_wick_break and f["fvg_wick_broke"]:
+            return "wick_broke"
+        return None
+
+    # ------------------------------------------------------------------
     def _swing_count(self, bar, side) -> int:
-        """Number of swing-high candles (short) / swing-low candles (long) inside
-        the last `swing_count_window_min` minutes BEFORE the setup candle `bar`
-        that the setup candle closed beyond. `bar` is the newest entry in
-        self.recent. A pivot needs a right neighbour that is itself before the
-        setup candle (the setup candle can never confirm one: it closed beyond
-        the previous candle's extreme, so it is higher/lower than it)."""
+        return len(self.swing_pivots(bar, side, self.swing_count_window_min))
+
+    def swing_pivots(self, bar, side, window_min: int) -> list:
+        """The swing-high candles (short) / swing-low candles (long) inside the
+        last `window_min` minutes BEFORE the setup candle `bar` that the setup
+        candle closed beyond — the candles the swing-count gate counts. `bar` is
+        the newest entry in self.recent. A pivot needs a right neighbour that is
+        itself before the setup candle (the setup candle can never confirm one:
+        it closed beyond the previous candle's extreme, so it is higher/lower).
+        Returns the pivot bars, newest first (charts use the same list)."""
         bars = list(self.recent)
         n = len(bars)
         if n < 4:
-            return 0
-        cutoff = bar.dt - timedelta(minutes=self.swing_count_window_min)
-        count = 0
+            return []
+        cutoff = bar.dt - timedelta(minutes=window_min)
+        out = []
         for k in range(n - 3, 0, -1):            # centre <= setup-2, down to index 1
             c = bars[k]
             if c.dt < cutoff:
@@ -433,11 +537,11 @@ class SweepStateMachine:
             lft, rgt = bars[k - 1], bars[k + 1]
             if side == "short":
                 if c.h > lft.h and c.h > rgt.h and c.h < bar.c:
-                    count += 1
+                    out.append(c)
             else:
                 if c.l < lft.l and c.l < rgt.l and c.l > bar.c:
-                    count += 1
-        return count
+                    out.append(c)
+        return out
 
     # ------------------------------------------------------------------
     def entry_stop(self, st, bars):

@@ -7,6 +7,13 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.18.0 Fair-value-gap setup gate (trader's indicator, 2026-09-02): the machine
+         tracks THE LAST gap between the wicks of candles 1 and 3 (any direction)
+         and marks it broken on a close through its far side; a setup of either
+         side qualifies when it closes inside the unbroken gap. Features recorded
+         on every trade (fvg_in/kind/size/eaten/wick_broke/age); gates fvg_filter,
+         fvg_max_eaten, fvg_min_size_pts, fvg_reject_wick_break, all default OFF.
+         scripts/sweep_fvg.py sweeps them on tick-resolved execution. Anchor untouched.
   0.17.0 Swing-count setup gate (trader's indicator, 2026-09-02): a setup candle
          qualifies only if it closes beyond >= swing_count_min swing highs/lows
          inside swing_count_window_min minutes before it; a failing sweep is not a
@@ -519,7 +526,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.17.0"
+STRATEGY_VERSION = "0.18.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
