@@ -39,7 +39,7 @@ def replay_cell(bars, ticks, cfg, start, end):
     def on_event(kind, data):
         counts[kind] += 1
         if kind == "setup_filtered":
-            setup_counts[data["swing_count"]] += 1
+            setup_counts[data.get("swing_count")] += 1
 
     engine.on_event = on_event
     last_px = last_dt = None

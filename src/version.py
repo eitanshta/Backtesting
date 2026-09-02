@@ -7,6 +7,11 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.18.1 scripts/export_setup_charts.py — annotated 1m charts of individual setups
+         (setup, counted swings, last FVG, trigger, entry, stop swing, SL/TP, exit)
+         for review with the trader; SweepStateMachine.swing_pivots() exposes the
+         counted pivots (same list the gate counts). sweep_swing_count event
+         counter tolerates non-swing setup_filtered events. No execution change.
   0.18.0 Fair-value-gap setup gate (trader's indicator, 2026-09-02): the machine
          tracks THE LAST gap between the wicks of candles 1 and 3 (any direction)
          and marks it broken on a close through its far side; a setup of either
@@ -526,7 +531,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.18.0"
+STRATEGY_VERSION = "0.18.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
