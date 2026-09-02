@@ -1097,3 +1097,15 @@ stacking them collapses the sample: X>=2 leaves ~45 trades/month, X>=3 ~10; (c) 
 that is positive in 2 of 3 months with the third near flat is **FVG + at least 1 swing high,
 no trend** (515 trades, +0.041R/trade). It is one cell out of ~60 examined today, so it must
 pass the decade per-year check before it means anything (running).
+
+**Decade check of the +21R cell (bar engine, guard, NQ economics):**
+
+| config | trades | WR | gross | net | years net>0 | years beating random-skip |
+|---|---|---|---|---|---|---|
+| FVG + swing>=1 (W=10) | 16,721 | 48.3% | -134R | -809R | 0/11 | 7/11 (margins <= 64R) |
+| FVG + swing>=1 + EMA50 | 9,799 | 48.3% | -77R | -462R | 1/11 (2020: +1R) | 8/11 |
+
+Net/trade -0.048R in both — no better than FVG alone (-0.052). The three-month +21.3R was
+selection over ~60 cells. WR is pinned at 48.2-48.3% in EVERY variant tested today (basics,
+FVG, FVG+eaten, FVG+nowick, FVG+swing, +EMA): the gates change WHICH 1R coin-flips are taken,
+not the coin. Trend gate: REJECTED (alone and stacked). FVG + swing>=1: NOT promoted.
