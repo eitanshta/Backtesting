@@ -1,3 +1,11 @@
+> # ⛔ SUPERSEDED — 2026-09-02
+>
+> The "proven baseline" below was proven against the LEGACY 1m fill-bar resolution, which
+> tick data has since shown to be optimistic. Honest decade result for this exact config:
+> **50.40% WR / -199.8R net** (max DD 257R), and the program is CLOSED — see the CLOSURE
+> section at the end of `research/IDEAS.md`. The parameter evidence below remains an accurate
+> record of how each knob was chosen; it is no longer evidence that the config makes money.
+
 # Strategy config — proven baseline & how to extend it
 
 The rule: keep the config to a **few proven parameters**. A parameter is "proven"

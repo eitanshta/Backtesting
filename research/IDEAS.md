@@ -1,5 +1,17 @@
 # Optimization research — idea ledger
 
+> # ⛔ PROGRAM CLOSED — 2026-09-02
+>
+> The MTLS sweep-reversion hypothesis is **not profitable after realistic costs**.
+> Settled by tick-validated execution (Z2) plus a pre-registered 3-condition
+> continue/stop rule that scored **0 of 3**. See **"CLOSURE"** at the bottom of this
+> file before reading anything above it.
+>
+> Every reference number in the sections below that is quoted under the LEGACY
+> (`same_bar_tp="allow"`) resolution — including the +206.4R baseline immediately
+> below — is an artifact of an unobservable intrabar assumption and must not be
+> used to justify a decision. Honest decade result: **50.40% WR / -199.8R net**.
+
 The lab notebook for improving the strategy. **NQ only.** Every idea is tested
 ONE at a time, in-engine, against the clean proven baseline, across train AND
 test. Run via the `optimize-research` skill (see `.claude/skills/optimize-research/`).
@@ -865,3 +877,111 @@ data left; ~$10-100s, estimate before buying); (b) the ES+NQ static 50/50 blend
 (banked memory: turns the worst month positive; needs realistic-ES-config work, not
 signal research); (c) D4 idea: vol24-TILTED sizing (WR by vol24 quintile is monotone
 0.517→0.553 at trade level; interacts with F1 — account-sim judged, NOT cross-ticker).
+
+---
+
+# CLOSURE — the program ends here (2026-09-02)
+
+## The rule, written down before the runs
+
+Continue only if **all three** held:
+1. the R-floor config is net-positive under **hybrid (tick) labels** on all three purchased months;
+2. it shows **positive per-year signs in >=7 of 10 years** on the decade (method law: a faint
+   effect is only decidable on the decade pool with per-year signs);
+3. **ES is independently non-negative under `guard`** (the diversification path).
+
+**Result: 0 of 3.**
+
+## Condition 3 — ES: the diversification path is dead, and the "transfer" was the same artifact
+
+12mo, deployed config (NQ $20/pt, ES $50/pt, $2.86/RT, 1 tick slip on stops):
+
+| book | legacy (allow) | **honest (guard)** |
+|---|---|---|
+| NQ deployed | 3,967 / 54.28% / +251.0R | 3,960 / 50.67% / **-35.9R** |
+| ES deployed | 1,914 / 53.65% / +29.4R | 1,905 / 50.21% / **-107.0R** |
+| 50/50 blend | +140.5R | **-71.1R** |
+
+ES is WORSE than NQ honestly measured. Monthly correlation +0.26 under guard, and both books
+are negative in the SAME months (2025-10, 2025-11, 2026-02): the blend's worst month (-23.8R)
+is worse than NQ's own (-20.7R). Blending two negative-expectancy books only shrinks variance
+around a negative mean. The banked ES+NQ finding (memory: "ES +122R in June 2026 when NQ was
+-52R, corr +0.18, blend turns the worst month positive") rested on legacy labels and does not
+survive.
+
+**The bigger correction: "the edge transfers to ES" was never validation.** Core strategy
+(scale-dependent filters off) on ES: **56.10% WR under `allow`, 50.63% under `guard`** — ES's
+apparent edge was MORE same-bar-dependent than NQ's. Cross-instrument agreement confirmed that
+one measurement bug applies to two instruments, not that an edge exists on either.
+
+## Condition 2 — the R-floor is a single-year artifact
+
+Friction is ~2.75x the gross edge, so trade-count/R-size is the leveraged axis and raising the
+floor does move the pooled sign. Per-year, it does not survive. Decade, `guard`, L1 on:
+
+| min_r | trades | WR% | net | per-year positive | what carries it |
+|---|---|---|---|---|---|
+| 8 | 12,053 | 50.73 | -107.5R | **2/8** | — |
+| 12 | 5,482 | 51.40 | +59.5R | **4/8** | 2025 alone = +57.0 of +59.5 |
+| 16 | 2,288 | 51.10 | +17.9R | **3/7** | 2022 alone = +65.8; without it **-48R** |
+| 20 | 917 | 52.04 | +28.4R | **4/7** | 2022 +21.7 and 2025 +12.3 |
+| 24 | 393 | 52.32 | +15.3R | **3/5** | — |
+
+Never near 7/10; every positive total collapses on removing one year; the peak wanders with no
+stable region; and **2026 — the regime actually being traded — is negative at every floor**
+(-12.5 / -36.2 / -10.3 / -1.5). The decade is also thinner than it looks: the ABSOLUTE vol gate
+is a price-level filter, so 2018 has n=20 and 2023 has n=16 at floor 16. About four usable years,
+and they disagree.
+
+## Condition 1 — under tick truth it is still negative
+
+Three purchased months, L1 on, HybridTickEngine:
+
+| | min_r 8 | min_r 16 |
+|---|---|---|
+| Sept 2022 | -17.0R | +3.9R (n=8, noise) |
+| March 2026 | +3.8R | -30.7R |
+| June 2026 | -125.5R | -39.2R |
+| **pooled** | **-138.6R** | **-66.0R** |
+
+Halving the bleeding is real friction relief, exactly as the arithmetic predicted. It lands at
+less-negative, not positive.
+
+## The screening rule to carry forward
+
+**The system collects ~108R gross over ~13,000 trades and pays ~300R in friction.** No
+downstream filter fixes that ratio — that is why forty ideas failed. Before backtesting ANY
+future hypothesis, check the arithmetic first: expected gross edge per trade against round-trip
+cost as a fraction of R. If friction is a large multiple of gross edge, the idea is dead before
+a single bar is replayed. Corollaries measured here: break-even needs ~51.2% WR on NQ at
+R~12.6pt and **~52.4% on MNQ** (commission is ~1/3 of NQ's while point value is 1/10), against a
+measured honest WR of ~50.4-51.1%. And the effect is too small to ever settle forward: at ~229
+trades/yr the annual WR standard error is 3.3pt, so resolving a 1pt effect at 2 sigma needs
+~10,000 trades — about 44 years.
+
+## What survives, and transfers to any future strategy
+
+- `src/hybrid_engine.py` — tick-ordered execution replay, validated trade-for-trade against the
+  bar engine's `guard` bound on all 200 Sept-2022 trades. Most retail backtests still carry the
+  bug this removes.
+- The gate: both halves, fresh untouched year, per-year signs on the decade pool, random-skip
+  nulls, and pessimistic bounds on anything the data cannot observe.
+- Live plumbing: broker reconciliation, the naked-position fix (v0.8.1), the single-lot rule and
+  fill-quality audit (v0.14.0), the supervisor and its pre-flight gate.
+- This ledger: 40+ dead ends WITH mechanisms. That is the prior for whatever comes next.
+- Data: a decade of NQ 1m, twelve tickers at 1m, three months of GLBX tick data (~$43, manifests
+  under `data/orderflow/`), and ~$26 of unspent Databento credit.
+
+## Open, deliberately not pursued
+
+- **Order flow at the sweep.** The last 100%-coverage per-trade axis. The affordable version was
+  tried (June TBBO: model AUC 0.598 train -> 0.495 holdout, inverted). Deciding it properly needs
+  decade-scale tick data — hundreds of dollars against $26. Budget-blocked, not disproven.
+- **A structurally different hypothesis.** The infrastructure can evaluate one honestly in days.
+  Screen it on the friction arithmetic above before writing any code.
+
+## Status
+
+**MTLS sweep-reversion on overnight index futures: CLOSED, not profitable.** Do not reopen on
+the strength of any legacy-labelled number in this file. Reopening requires a mechanism that
+reaches 53%+ WR under hybrid or `guard` labels on a year it was not discovered on.
