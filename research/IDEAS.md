@@ -1301,3 +1301,29 @@ count (-279R / 3 yrs, ~3,400 trades/yr) — it removes a third of the FVG trades
 the loss, but net/trade is unchanged (-0.027 vs -0.025). FVG + liquidity sweep leaves ~400
 trades/yr and is flat-to-negative; all three together is ~220 trades/yr, statistically empty.
 Gates do not compound: each removes trades, none raises the per-trade odds past ~49.5%.
+
+## T10 — "SMA20" as the 20-DAY line (trend_ma_tf_min=1440, v0.25.0) vs 20 one-minute closes
+Trader asked whether SMA20 meant 20 candles or 20 days; the earlier runs were 20 one-minute
+closes. Daily = closes of completed trading days (18:00→17:00 ET), fixed within the day.
+
+**3-year window (Jun 2023 → May 2026), 50% credit:**
+
+| config | trades | WR | gross | net | 23-24 | 24-25 | 25-26 |
+|---|---|---|---|---|---|---|---|
+| basics | 32,715 | 48.9% | -391 | -1,525 | -411 | -573 | -542 |
+| 20-DAY SMA both above | 21,841 | 48.6% | -356 | -1,173 | -272 | -388 | -512 |
+| 20-DAY SMA long above only | 31,460 | 48.9% | -360 | -1,448 | -420 | -519 | -508 |
+| 20 × 1m SMA both above | 23,707 | 49.3% | -130 | -974 | -161 | -396 | -417 |
+| FVG | 15,751 | 49.7% | +119 | -393 | -40 | -242 | -111 |
+| **FVG + 20-DAY SMA both above** | 10,842 | **50.0%** | **+155** | **-224** | -35 | -143 | -45 |
+| FVG + 20 × 1m SMA both above | 10,292 | 49.5% | +57 | -279 | -4 | -209 | -66 |
+
+The 20-day line alone is a weaker filter than the 1-minute one (it just says "bull market"
+and NQ was one). Stacked on the FVG gate it gives the best 3-year config of the program:
+**-224R, WR 50.0%, gross +155R over 10,842 trades** — still negative in all three years,
+still -0.021R/trade net. 2025-26 at -45R is the closest any year has come to zero.
+
+**Tick months, gate combinations with the 1-minute SMA20 (`reports/grid_sweep/combo_sma_*.json`):**
+FVG + SMA20 above +6.9R (874 trades; Jun +8.7 / Mar -11.2 / Sep +9.4), liq + SMA20 +5.4 (788),
+FVG + liq +7.4 (88 trades), all three +3.2 (45 trades). Positive but tiny (+0.007..0.08R/trade
+on ≤ 300 trades/month), and none of it survives the 3-year window above.
