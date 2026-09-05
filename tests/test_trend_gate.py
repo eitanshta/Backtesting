@@ -41,12 +41,12 @@ def test_short_in_uptrend_is_filtered_and_long_in_downtrend():
     sm = SweepStateMachine(tick=0.25, trend_ema_len=5)
     evs = run(sm, bars_from(UP))
     f = [e for e in evs if e["type"] == "setup_filtered"]
-    assert f and f[-1]["why"] == "short_needs_close_below_ema" and f[-1]["ema_dist"] > 0
+    assert f and f[-1]["why"] == "short_needs_close_below_trend" and f[-1]["ema_dist"] > 0
     assert sm.state is None
     down = [(100 - i, 100.4 - i, 99.4 - i, 99.5 - i) for i in range(12)] + [(87.5, 87.7, 86.0, 86.2)]
     sm2 = SweepStateMachine(tick=0.25, trend_ema_len=5)
     evs2 = run(sm2, bars_from(down))
-    assert [e for e in evs2 if e["type"] == "setup_filtered"][-1]["why"] == "long_needs_close_above_ema"
+    assert [e for e in evs2 if e["type"] == "setup_filtered"][-1]["why"] == "long_needs_close_above_trend"
 
 
 def test_with_trend_setup_passes_and_records_distance():
@@ -113,3 +113,25 @@ def test_fifteen_minute_sma_feeds_only_completed_candles():
         sm.on_bar(b, in_session=True); vals.append(sm.ema)
     # 15m candles: [20:00-20:14] closes 114, [20:15-20:29] closes 129; SMA(2) known at 20:30
     assert vals[29] is None and vals[30] == (114 + 129) / 2
+
+
+def test_two_averages_stack_independently():
+    # 1m SMA(3) as the second gate on top of a 1m EMA(5) first gate; uptrend + short sweep above both
+    sm = SweepStateMachine(tick=0.25, trend_ema_len=5, trend_short_rule="any", trend_long_rule="any",
+                           trend2_len=3, trend2_ma_type="sma", trend2_short_rule="below", trend2_long_rule="any")
+    evs = run(sm, bars_from(UP))
+    f = [e for e in evs if e["type"] == "setup_filtered"]
+    # the very first sweep (bar 1) is installed before SMA(3) exists; every later one is filtered by trend2
+    assert len(f) == 11 and all(e["gate"] == "trend2" and e["why"] == "short_needs_close_below_trend2" for e in f)
+    assert sm.state[1]["setup_dt"] == T0 + timedelta(minutes=1)
+    assert sm.ema is not None and sm.ema2 is not None
+    # first gate blocks first when both would fail
+    sm2 = SweepStateMachine(tick=0.25, trend_ema_len=5, trend_short_rule="below", trend_long_rule="any",
+                            trend2_len=3, trend2_ma_type="sma", trend2_short_rule="below", trend2_long_rule="any")
+    evs2 = run(sm2, bars_from(UP))
+    assert [e for e in evs2 if e["type"] == "setup_filtered"][-1]["gate"] == "trend"
+    # a passing setup records both distances
+    sm3 = SweepStateMachine(tick=0.25, trend_ema_len=5, trend_short_rule="above", trend_long_rule="any",
+                            trend2_len=3, trend2_ma_type="sma", trend2_short_rule="above", trend2_long_rule="any")
+    run(sm3, bars_from(UP))
+    assert sm3.state is not None and sm3.state[1]["ema_dist"] > 0 and sm3.state[1]["ema2_dist"] > 0

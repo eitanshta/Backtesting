@@ -110,6 +110,10 @@ Trend gate (trader's request, 2026-09-02/05; default OFF): trend_ema_len>0 keeps
     "below"  close must be below the EMA
     "with"   with the trend  (short -> "below", long -> "above")   [default]
     "against" against it     (short -> "above", long -> "below")
+  A SECOND, independent average (trend2_len / trend2_ma_type / trend2_tf_min /
+  trend2_short_rule / trend2_long_rule, same semantics, default OFF) lets two
+  filters stack — e.g. the 20-DAY SMA as the main filter and the 20 x 1m SMA as a
+  second gate (trader, 2026-09-05). Its distance is recorded as `ema2_dist`.
   Defaults reproduce the original with-trend gate. trend_ma_type "ema" (default) or
   "sma" (simple mean of the last trend_ema_len closes) selects the average.
   trend_ma_tf_min (default 1) is the candle size the average is built on: 1 = the
@@ -164,6 +168,47 @@ def reject_msg(side, r, reason) -> str:
     return f"{side} R={rs} {why}"
 
 
+class TrendAvg:
+    """One moving average of closes for the trend gate: EMA or SMA over `length`
+    candles of `tf_min` minutes (1 = the 1m closes themselves; N = completed
+    N-minute candles; >= 1440 = completed trading DAYS, 18:00 -> 17:00 ET).
+    `value` is None until `length` candles exist. length 0 = OFF."""
+
+    def __init__(self, length: int, ma_type: str = "ema", tf_min: int = 1):
+        assert ma_type in ("ema", "sma"), ma_type
+        self.length, self.ma_type, self.tf_min = int(length), ma_type, int(tf_min)
+        self.on = self.length > 0
+        self.value = None
+        self._win: deque = deque(maxlen=max(self.length, 1))
+        self._tf_key = None
+        self._tf_close = None
+
+    def _completed_closes(self, bar):
+        if self.tf_min <= 1:
+            return [bar.c]
+        if self.tf_min >= 1440:
+            key = (bar.dt - timedelta(hours=18)).date()
+        else:
+            m = bar.dt.hour * 60 + bar.dt.minute
+            key = (bar.dt.date(), m - m % self.tf_min)
+        out = []
+        if self._tf_key is not None and key != self._tf_key:
+            out.append(self._tf_close)
+        self._tf_key, self._tf_close = key, bar.c
+        return out
+
+    def update(self, bar) -> None:
+        if not self.on:
+            return
+        for close in self._completed_closes(bar):
+            if self.ma_type == "sma":
+                self._win.append(close)
+                self.value = sum(self._win) / len(self._win) if len(self._win) == self.length else None
+            else:
+                k = 2.0 / (self.length + 1)
+                self.value = close if self.value is None else self.value + k * (close - self.value)
+
+
 class SweepStateMachine:
     def __init__(self, *, tick: float = 0.25, min_successive: int = 1,
                  min_r_pts: float = 0.0, max_r_pts: float = 0.0,
@@ -177,6 +222,8 @@ class SweepStateMachine:
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
                  trend_short_rule: str = "with", trend_long_rule: str = "with",
                  trend_ma_type: str = "ema", trend_ma_tf_min: int = 1,
+                 trend2_len: int = 0, trend2_ma_type: str = "sma", trend2_tf_min: int = 1,
+                 trend2_short_rule: str = "any", trend2_long_rule: str = "any",
                  liq_sweep_tf_min: int = 0, liq_sweep_filter: bool = False,
                  liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
@@ -217,18 +264,18 @@ class SweepStateMachine:
         self.last_fvg = None         # {"lo","hi","dt","kind","broken"} — the LAST gap, any direction
         # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
         self.trend_ema_len = trend_ema_len
-        self.ema = None                      # the average in use (EMA or SMA), named ema historically
-        assert trend_ma_type in ("ema", "sma"), trend_ma_type
         self.trend_ma_type = trend_ma_type
-        self._sma_win: deque = deque(maxlen=max(trend_ema_len, 1))
         self.trend_ma_tf_min = int(trend_ma_tf_min)
-        self._tf_key = None            # current higher-timeframe candle key
-        self._tf_close = None          # its running close
+        self._trend = TrendAvg(trend_ema_len, trend_ma_type, trend_ma_tf_min)
+        self._trend2 = TrendAvg(trend2_len, trend2_ma_type, trend2_tf_min)
         _map = {"short": {"with": "below", "against": "above"},
                 "long": {"with": "above", "against": "below"}}
         self.trend_short_rule = _map["short"].get(trend_short_rule, trend_short_rule)
         self.trend_long_rule = _map["long"].get(trend_long_rule, trend_long_rule)
-        for r in (self.trend_short_rule, self.trend_long_rule):
+        self.trend2_short_rule = _map["short"].get(trend2_short_rule, trend2_short_rule)
+        self.trend2_long_rule = _map["long"].get(trend2_long_rule, trend2_long_rule)
+        for r in (self.trend_short_rule, self.trend_long_rule,
+                  self.trend2_short_rule, self.trend2_long_rule):
             assert r in ("any", "above", "below"), r
         assert setup_gate_mode in ("and", "or"), setup_gate_mode
         self.setup_gate_mode = setup_gate_mode
@@ -270,6 +317,15 @@ class SweepStateMachine:
         self.run_side = None
         self.run_len = 0
 
+    @property
+    def ema(self):
+        """The primary trend average's current value (None until warmed up)."""
+        return self._trend.value
+
+    @property
+    def ema2(self):
+        return self._trend2.value
+
     # ------------------------------------------------------------------
     def _clear(self):
         self.state = None
@@ -288,15 +344,8 @@ class SweepStateMachine:
         self._fvg_update(bar)
         if self.liq is not None:
             self.liq.note(bar)          # judged against the levels standing before this bar
-        if self.trend_ema_len > 0:
-            for close in self._tf_closes(bar):      # 1m: this close; HTF: only when a candle completes
-                if self.trend_ma_type == "sma":
-                    self._sma_win.append(close)
-                    self.ema = (sum(self._sma_win) / len(self._sma_win)
-                                if len(self._sma_win) == self.trend_ema_len else None)
-                else:
-                    k = 2.0 / (self.trend_ema_len + 1)
-                    self.ema = close if self.ema is None else self.ema + k * (close - self.ema)
+        self._trend.update(bar)
+        self._trend2.update(bar)
         if prev is None:
             return events
 
@@ -458,18 +507,24 @@ class SweepStateMachine:
                                "line": bar.h if side == "long" else bar.l,
                                "gate": "liq_sweep", "why": "no_liquidity_sweep", **liq_feat})
                 blocked = True
-        ema_dist = None
-        if not consumed and side is not None and self.run_len >= self.min_successive \
-                and not blocked and self.trend_ema_len > 0 and self.ema is not None:
-            ema_dist = bar.c - self.ema
-            rule = self.trend_short_rule if side == "short" else self.trend_long_rule
-            fails = (rule == "above" and ema_dist <= 0) or (rule == "below" and ema_dist >= 0)
-            if fails:
-                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
-                               "line": bar.h if side == "long" else bar.l,
-                               "gate": "trend", "why": f"{side}_needs_close_{rule}_ema",
-                               "ema_dist": ema_dist, "ema_len": self.trend_ema_len})
-                blocked = True
+        ema_dist = ema2_dist = None
+        for tag, avg, s_rule, l_rule in (("trend", self._trend, self.trend_short_rule, self.trend_long_rule),
+                                         ("trend2", self._trend2, self.trend2_short_rule, self.trend2_long_rule)):
+            if not consumed and side is not None and self.run_len >= self.min_successive \
+                    and not blocked and avg.on and avg.value is not None:
+                dist = bar.c - avg.value
+                if tag == "trend":
+                    ema_dist = dist
+                else:
+                    ema2_dist = dist
+                rule = s_rule if side == "short" else l_rule
+                fails = (rule == "above" and dist <= 0) or (rule == "below" and dist >= 0)
+                if fails:
+                    events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                                   "line": bar.h if side == "long" else bar.l,
+                                   "gate": tag, "why": f"{side}_needs_close_{rule}_{tag}",
+                                   "ema_dist": dist, "ema_len": avg.length})
+                    blocked = True
         fvg = None
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked:
@@ -500,7 +555,7 @@ class SweepStateMachine:
                   "ext_dt": bar.dt,
                   "swing_count": swing_count,
                   **(fvg or {}),
-                  "ema_dist": ema_dist, **liq_feat,
+                  "ema_dist": ema_dist, "ema2_dist": ema2_dist, **liq_feat,
                   "setup_dt": bar.dt, "breakout_dt": None}
             self.state = ("SETUP", st)
             events.append({"type": "setup", "dt": bar.dt, "side": side,
@@ -571,25 +626,6 @@ class SweepStateMachine:
                 if c.l < lft.l and c.l < rgt.l and c.l < line:
                     return c.l - self.swing_stop_ticks * self.tick, c.dt
         return None
-
-    # ------------------------------------------------------------------
-    def _tf_closes(self, bar):
-        """Closes to feed the trend average for this 1m bar: the bar's own close
-        on the 1m timeframe; on an N-minute / daily timeframe, the close of the
-        higher candle that this bar completed (if any)."""
-        tf = self.trend_ma_tf_min
-        if tf <= 1:
-            return [bar.c]
-        if tf >= 1440:                       # trading day starts 18:00 ET
-            key = (bar.dt - timedelta(hours=18)).date()
-        else:
-            m = bar.dt.hour * 60 + bar.dt.minute
-            key = (bar.dt.date(), m - m % tf)
-        out = []
-        if self._tf_key is not None and key != self._tf_key:
-            out.append(self._tf_close)       # the previous candle just completed
-        self._tf_key, self._tf_close = key, bar.c
-        return out
 
     # ------------------------------------------------------------------
     def _fvg_update(self, bar) -> None:

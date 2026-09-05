@@ -100,6 +100,11 @@ def build_engine(cfg, *, liq: bool | None = None):
         trend_long_rule=st.get("trend_long_rule", "with"),
         trend_ma_type=st.get("trend_ma_type", "ema"),
         trend_ma_tf_min=st.get("trend_ma_tf_min", 1),
+        trend2_len=st.get("trend2_len", 0),
+        trend2_ma_type=st.get("trend2_ma_type", "sma"),
+        trend2_tf_min=st.get("trend2_tf_min", 1),
+        trend2_short_rule=st.get("trend2_short_rule", "any"),
+        trend2_long_rule=st.get("trend2_long_rule", "any"),
         liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0),
         liq_sweep_filter=st.get("liq_sweep_filter", False),
         liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
@@ -153,7 +158,7 @@ def write_trades(path: Path, trades):
         "fill_dt", "side", "entry", "stop", "tp", "r", "exit_dt", "exit_px",
         "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
         "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
-        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "liq_swept", "liq_level", "liq_sweep_age",
+        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "ema2_dist", "liq_swept", "liq_level", "liq_sweep_age",
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

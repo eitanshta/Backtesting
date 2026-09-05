@@ -67,6 +67,11 @@ def build_machine(cfg):
         trend_short_rule=st.get("trend_short_rule", "with"), trend_long_rule=st.get("trend_long_rule", "with"),
         trend_ma_type=st.get("trend_ma_type", "ema"),
         trend_ma_tf_min=st.get("trend_ma_tf_min", 1),
+        trend2_len=st.get("trend2_len", 0),
+        trend2_ma_type=st.get("trend2_ma_type", "sma"),
+        trend2_tf_min=st.get("trend2_tf_min", 1),
+        trend2_short_rule=st.get("trend2_short_rule", "any"),
+        trend2_long_rule=st.get("trend2_long_rule", "any"),
         liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0), liq_sweep_filter=st.get("liq_sweep_filter", False),
         liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
     )
