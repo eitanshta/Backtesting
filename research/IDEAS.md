@@ -1348,3 +1348,9 @@ The stack helps only on top of the FVG gate: FVG + both averages is the best ful
 program: 4,639 trades, WR 50.4%, gross +114, net -43R (-0.009/trade), with 2025-26 POSITIVE at
 +39R and 2023-24 at +9R. The short side of the same config is the drag (-125R, WR 48.7%).
 Without the FVG gate the two averages do nothing (-862R). Per-side reporting added to sweep_grid.
+
+**T11 on the tick months** (`reports/grid_sweep/stack_sma20d_sma20m_*.json`): two of the three
+purchased months (Sep 2022, Jun 2026) were mostly BELOW the 20-day line, so the stack leaves
+247 trades in 3 months with the FVG gate (-3.0R; long +1.1 on 165, short -4.2 on 82) and 611
+without it (-15.4R). Direction agrees with the 3-year window, sample too small to add anything.
+The 3-year window is the reference for any 20-day rule.
