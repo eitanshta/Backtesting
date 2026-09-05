@@ -1400,3 +1400,25 @@ Findings: (1) the 1m SMA10 is harmful everywhere (too noisy — it flags every 1
 50.2-50.5%, 2 of 3 years positive — the 20/20 cell (T11) stays the best long cell (-42R) and
 10/50 the best full config (-118R). No cell is net-positive over 3 years on either side; the
 short side is negative in all 16 cells. Length is not the lever.
+
+## T14 — SMA20 on intermediate timeframes (30m / 1h / 4h / 12h), on FVG, ± 1m SMA20 — 3-year window
+Candles session-aligned (18:00 ET). 50% credit. By side.
+
+| tf | 1m SMA20 | all: n / WR / gross / net | LONG: n / WR / gross / net / yrs>0 | SHORT: n / net |
+|---|---|---|---|---|---|
+| **1h** | **on** | 6,191 / 50.1 / +110 / -98 | **3,993 / 51.1 / +150 / +22 / 2** (23-24 +13, 24-25 -35, 25-26 +43) | 2,198 / -120 |
+| 1h | off | 9,053 / 49.8 / +113 / -195 | 4,747 / 50.9 / +168 / **+8** / 2 | 4,306 / -203 |
+| 4h | on | 6,210 / 49.7 / +66 / -146 | 3,978 / 50.8 / +133 / **+3** / 2 | 2,232 / -149 |
+| 4h | off | 9,317 / 49.4 / +27 / -294 | 4,799 / 50.4 / +123 / -40 / 2 | 4,518 / -254 |
+| 12h | off | 9,801 / 50.2 / +187 / -154 | 5,082 / 50.5 / +134 / -43 / 2 | 4,719 / -111 |
+| 12h | on | 6,517 / 49.8 / +72 / -154 | 4,209 / 50.2 / +91 / -51 / 2 | 2,308 / -103 |
+| 30m | on | 6,397 / 50.0 / +90 / -122 | 4,158 / 50.3 / +86 / -48 / 2 | 2,239 / -74 |
+| 30m | off | 9,162 / 49.3 / +8 / -303 | 4,917 / 49.9 / +72 / -92 / 0 | 4,245 / -211 |
+| (1d, on — T11) | | 7,206 / 49.8 / +84 / -167 | 4,640 / 50.5 / +115 / -42 / 2 | 2,566 / -125 |
+
+**First net-positive cells over the 3-year window**, all LONG-only: FVG + 1h SMA20 above + 1m
+SMA20 above = **+22R on 3,993 trades (WR 51.1%, +0.005R/trade, 2 of 3 years positive)**; 1h alone
++8R; 4h + 1m +3R. The short side is negative in every cell (-74..-254). The 1h line is the sweet
+spot between the noisy 30m and the slow daily. Caveats before anyone believes it: +0.005R/trade
+is ~1 tick of NQ per trade; it is one long cell out of ~50 examined; the 3-year window is where
+every parameter was chosen. Out-of-sample (Jun 2020 → May 2023) and tick-month checks running.
