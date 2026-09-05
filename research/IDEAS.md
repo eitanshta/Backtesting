@@ -1278,3 +1278,7 @@ three quarters vs the basics) but every config is negative in every one of the t
 EMA20 and SMA20 are interchangeable (within 11R over 24k trades). The moving-average rule's
 "all three months improved" on the tick months does not carry to the 3-year window: 2024-25 and
 2025-26 are its worst years relative to the FVG gate.
+
+**T9b — SMA20 instead of EMA20, same nine cells, tick months:** identical shape. Both-above
+-32.3R pooled (EMA -35.6), long-only-above -106.6 (EMA -99.0), both-below -200.1, short-only-
+below -265.7. The average type is irrelevant (`reports/grid_sweep/sma20_rules_*.json`).
