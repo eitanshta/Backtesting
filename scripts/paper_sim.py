@@ -87,6 +87,7 @@ class PaperSim:
             trend_short_rule=cfg["strategy"].get("trend_short_rule", "with"),
             trend_long_rule=cfg["strategy"].get("trend_long_rule", "with"),
             trend_ma_type=cfg["strategy"].get("trend_ma_type", "ema"),
+            trend_ma_tf_min=cfg["strategy"].get("trend_ma_tf_min", 1),
             liq_sweep_tf_min=cfg["strategy"].get("liq_sweep_tf_min", 0),
             liq_sweep_filter=cfg["strategy"].get("liq_sweep_filter", False),
             liq_sweep_lookback=cfg["strategy"].get("liq_sweep_lookback", 0),

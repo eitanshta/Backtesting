@@ -85,3 +85,31 @@ def test_sma_is_the_plain_mean_and_needs_a_full_window():
     sm.on_bar(bars[0], in_session=True); assert sm.ema is None
     sm.on_bar(bars[1], in_session=True); assert sm.ema is None
     sm.on_bar(bars[2], in_session=True); assert sm.ema == (10 + 11 + 12) / 3
+
+
+def test_daily_sma_uses_completed_trading_days_with_an_1800_et_boundary():
+    # 3 trading days of 1m bars (18:00 -> 17:00 next day, sparse: 3 bars per day), daily SMA over 2 days
+    sm = SweepStateMachine(tick=0.25, trend_ema_len=2, trend_ma_type="sma", trend_ma_tf_min=1440)
+    day0 = datetime(2026, 9, 1, 18, 0)
+    seq = []
+    for d, closes in enumerate([(100, 101, 102), (110, 111, 112), (120, 121, 122)]):
+        for j, c in enumerate(closes):
+            t = day0 + timedelta(days=d, hours=[0, 6, 22][j])      # 18:00, 00:00, 16:00 next day
+            seq.append(Bar(t, c, c + 0.5, c - 0.5, c))
+    seen = []
+    for b in seq:
+        sm.on_bar(b, in_session=True); seen.append(sm.ema)
+    # no value until two DAYS have completed (i.e. on the first bar of day 3)
+    assert seen[:6] == [None] * 6
+    assert seen[6] == (102 + 112) / 2                # days 1 and 2 closed at 102 and 112
+    assert seen[8] == (102 + 112) / 2                # unchanged within day 3
+
+
+def test_fifteen_minute_sma_feeds_only_completed_candles():
+    sm = SweepStateMachine(tick=0.25, trend_ema_len=2, trend_ma_type="sma", trend_ma_tf_min=15)
+    rows = [(100 + i, 100.5 + i, 99.5 + i, 100 + i) for i in range(31)]      # closes 100..130, one per minute
+    vals = []
+    for b in bars_from(rows):
+        sm.on_bar(b, in_session=True); vals.append(sm.ema)
+    # 15m candles: [20:00-20:14] closes 114, [20:15-20:29] closes 129; SMA(2) known at 20:30
+    assert vals[29] is None and vals[30] == (114 + 129) / 2

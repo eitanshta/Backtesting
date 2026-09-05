@@ -99,6 +99,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         trend_short_rule=st.get("trend_short_rule", "with"),
         trend_long_rule=st.get("trend_long_rule", "with"),
         trend_ma_type=st.get("trend_ma_type", "ema"),
+        trend_ma_tf_min=st.get("trend_ma_tf_min", 1),
         liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0),
         liq_sweep_filter=st.get("liq_sweep_filter", False),
         liq_sweep_lookback=st.get("liq_sweep_lookback", 0),

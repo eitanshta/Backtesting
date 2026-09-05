@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.25.0 trend_ma_tf_min: the trend average can be built on N-minute or DAILY (1440,
+         18:00 ET session boundary) candle closes, so "SMA20" can mean the 20-DAY
+         line a trader sees, not 20 one-minute closes. Completed candles only.
   0.24.1 trend_ma_type "ema" | "sma" for the trend gate (trader: check SMA20 too).
   0.23.0 Liquidity-sweep indicator (trader, 2026-09-02): LiquiditySweeps tracker
          (src/liquidity.py) — HTF swing high/low = liquidity price; 1m close through
