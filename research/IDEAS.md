@@ -1354,3 +1354,23 @@ purchased months (Sep 2022, Jun 2026) were mostly BELOW the 20-day line, so the 
 247 trades in 3 months with the FVG gate (-3.0R; long +1.1 on 165, short -4.2 on 82) and 611
 without it (-15.4R). Direction agrees with the 3-year window, sample too small to add anything.
 The 3-year window is the reference for any 20-day rule.
+
+## T12 — best stack + swing-count gate (>= X swing highs/lows in the 30 min before the setup), 3-year window, by side
+On top of FVG + 20-day SMA above + 20×1m SMA above (T11). 50% credit.
+
+| min swings (30 min) | side | trades | WR | gross | net | /trade | 23-24 | 24-25 | 25-26 |
+|---|---|---|---|---|---|---|---|---|---|
+| none (T11) | all | 7,205 | 49.8 | +83 | -168 | -0.023 | +4 | -144 | -28 |
+| none (T11) | long | 4,639 | 50.4 | +114 | -43 | -0.009 | +9 | -92 | +39 |
+| >= 1 | all | 4,451 | 48.9 | -27 | -185 | -0.042 | +5 | -50 | -140 |
+| >= 1 | long | 1,506 | 49.5 | +2 | -50 | -0.033 | +1 | -2 | -48 |
+| >= 2 | all | 3,147 | 49.1 | +2 | -108 | -0.034 | -14 | -7 | -87 |
+| >= 2 | long | 603 | 49.6 | +5 | -15 | -0.025 | -8 | +20 | -27 |
+| >= 3 | all | 2,204 | 49.0 | -2 | -80 | -0.036 | 0 | -26 | -53 |
+| >= 3 | long | 255 | 50.6 | +5 | -3 | -0.012 | -2 | +5 | -7 |
+| >= 3 | short | 1,949 | 48.7 | -7 | -77 | -0.039 | +1 | -32 | -46 |
+
+The swing gate removes the LONG side almost entirely (4,639 -> 255 at X>=3: a long setup inside
+a gap and above both averages rarely also closed below 3 swing lows) and leaves the losing
+shorts; per-trade gets worse on both sides. Total net "improves" only because fewer trades are
+taken. NOT helpful; T11 without the swing gate remains the best config, its long side the best cell.
