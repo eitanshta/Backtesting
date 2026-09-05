@@ -1378,3 +1378,25 @@ taken. NOT helpful; T11 without the swing gate remains the best config, its long
 **T12 on the tick months** (`reports/grid_sweep/stack_sw30_*.json`, 247 stack trades to start
 with): X>=1 leaves 159 trades (-20.9R), X>=2 124 (-20.2), X>=3 86 (-15.4); longs 165 -> 57 -> 25 -> 9.
 Same picture, no sample.
+
+## T13 — SMA length sweep on the best stack (FVG + daily SMA above + 1m SMA above), 3-year window
+Daily SMA {10, 20, 50, 100} × 1m SMA {off, 10, 20, 50}, both sides above, 50% credit, by side.
+
+| daily | 1m | trades | WR | gross | net | /trade | long: n / WR / net / yrs>0 | short: n / net |
+|---|---|---|---|---|---|---|---|---|
+| **10** | **50** | 6,148 | 50.0 | +98 | **-118** | -0.019 | 3,819 / 50.2 / -46 / 2 | 2,329 / -72 |
+| 10 | 20 | 6,512 | 49.8 | +74 | -153 | -0.023 | 4,193 / 50.2 / -55 / 2 | 2,319 / -98 |
+| 20 | 50 | 6,726 | 49.8 | +75 | -161 | -0.024 | 4,183 / 50.3 / -46 / 1 | 2,543 / -115 |
+| 20 | 20 | 7,206 | 49.8 | +84 | -167 | -0.023 | **4,640 / 50.5 / -42 / 2** | 2,566 / -125 |
+| 10 | off | 9,798 | 50.0 | +154 | -189 | -0.019 | 5,072 / 50.2 / -70 / 1 | 4,726 / -119 |
+| 20 | off | 10,842 | 50.0 | +155 | -224 | -0.021 | 5,599 / 50.3 / -74 / 1 | 5,243 / -150 |
+| 50 | 50 | 7,100 | 49.5 | +32 | -216 | -0.030 | 4,422 / 50.0 / -79 / 1 | 2,678 / -136 |
+| 50 / 100 | any | 7,100-12,709 | 48.5-49.8 | -130..+109 | -216..-410 | -0.025..-0.051 | -79..-175 | -136..-236 |
+| any | 10 | 6,874-8,871 | 48.5-49.0 | -130..-46 | -288..-410 | -0.041..-0.051 | -135..-175 | -148..-236 |
+
+Findings: (1) the 1m SMA10 is harmful everywhere (too noisy — it flags every 1m wobble);
+(2) daily 50/100 are worse than 10/20 on every 1m setting (the shorter daily line adapts to the
+2024-25 drawdown); (3) the long side is flat across daily 10-20 × 1m 20-50: -42..-55R, WR
+50.2-50.5%, 2 of 3 years positive — the 20/20 cell (T11) stays the best long cell (-42R) and
+10/50 the best full config (-118R). No cell is net-positive over 3 years on either side; the
+short side is negative in all 16 cells. Length is not the lever.
