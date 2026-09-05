@@ -1422,3 +1422,19 @@ SMA20 above = **+22R on 3,993 trades (WR 51.1%, +0.005R/trade, 2 of 3 years posi
 spot between the noisy 30m and the slow daily. Caveats before anyone believes it: +0.005R/trade
 is ~1 tick of NQ per trade; it is one long cell out of ~50 examined; the 3-year window is where
 every parameter was chosen. Out-of-sample (Jun 2020 → May 2023) and tick-month checks running.
+
+**T14 out-of-sample (Jun 2020 → May 2023, same configs, 50% credit):**
+
+| config | side | trades | WR | gross | net | 20-21 | 21-22 | 22-23 |
+|---|---|---|---|---|---|---|---|---|
+| FVG + 1h SMA20 + 1m SMA20 | long | 3,751 | 49.1% | +6 | **-126** | -71 | -21 | -33 |
+| FVG + 1h SMA20 + 1m SMA20 | short | 2,115 | 49.0% | +2 | -80 | -48 | -13 | -19 |
+| FVG + 1h SMA20 | long | 4,528 | 49.1% | -5 | -171 | -65 | -54 | -52 |
+| FVG + 4h SMA20 + 1m SMA20 | long | 3,619 | 49.2% | +19 | -113 | -53 | -22 | -38 |
+
+The +22R long cell is **-126R out of sample, negative in all three earlier years, WR 49.1%**.
+It was in-sample selection on the 3-year window (2023-26 was a strong bull tape for NQ). Every
+"first positive cell" of the last two days has now failed its holdout the same way. CLOSED.
+
+Housekeeping: reports persisted between commits 02316a7 and e9f7e68 (2026-09-05/06) are stamped
+v0.23.0 — the version constant was not bumped (RULE 1 failure, fixed in 0.26.2); hashes are right.

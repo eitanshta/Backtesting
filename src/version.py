@@ -7,6 +7,11 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.26.2 FIX: STRATEGY_VERSION had been stuck at 0.23.0 since the 0.24.0 commit (the
+         bump edited the changelog, not the constant — the exact failure RULE 1 warns
+         about). Reports persisted between commits 02316a7 (0.24.0) and e9f7e68 (0.26.1)
+         are stamped "v0.23.0+<hash>"; the git hash still identifies the code exactly.
+         The constant is now asserted on every bump.
   0.26.1 Trend-average candles (N-minute) align to the 18:00 ET session start so 4h /
          12h candles never straddle the daily break.
   0.25.0 trend_ma_tf_min: the trend average can be built on N-minute or DAILY (1440,
@@ -563,7 +568,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.23.0"
+STRATEGY_VERSION = "0.26.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
