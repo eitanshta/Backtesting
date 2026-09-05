@@ -1260,3 +1260,21 @@ Net/trade -0.047 vs -0.052 for the basics: a mild, consistent improvement (bette
 8 of 11 years) but nowhere near a sign change; WR pinned at 48.6-48.8%. The 3-month "all three
 months improved" was mostly June + March 2026 (2026 is the gate's best relative year on the
 decade too, +38R vs random). NOT promoted. SMA20 variant requested — testing next.
+
+## Y3 — the validation window is now the LAST 3 YEARS (Jun 2023 → May 2026), trader's request
+Bar engine, 50% fill-candle credit (the measured share), NQ economics, trading years Jun→May:
+
+| config | trades | WR | gross | net | 2023-24 | 2024-25 | 2025-26 | years net>0 |
+|---|---|---|---|---|---|---|---|---|
+| trader basics | 32,715 | 48.9% | -391R | -1,525R | -411 | -573 | -542 | 0/3 |
+| FVG gate | 15,751 | **49.7%** | **+119R** | **-393R** | -40 | -242 | -111 | 0/3 |
+| liquidity sweep 5m / 3 | 15,850 | 49.3% | -37R | -549R | -187 | -177 | -186 | 0/3 |
+| EMA20 both above | 24,132 | 49.3% | -108R | -963R | -171 | -408 | -384 | 0/3 |
+| SMA20 both above | 23,707 | 49.3% | -130R | -974R | -161 | -396 | -417 | 0/3 |
+| EMA20 long above only | 29,157 | 49.2% | -171R | -1,177R | -183 | -501 | -493 | 0/3 |
+
+On the recent regime the FVG gate is the best selector (gross positive, WR 49.7%, loss cut by
+three quarters vs the basics) but every config is negative in every one of the three years.
+EMA20 and SMA20 are interchangeable (within 11R over 24k trades). The moving-average rule's
+"all three months improved" on the tick months does not carry to the 3-year window: 2024-25 and
+2025-26 are its worst years relative to the FVG gate.
