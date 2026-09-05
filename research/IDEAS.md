@@ -1327,3 +1327,24 @@ still -0.021R/trade net. 2025-26 at -45R is the closest any year has come to zer
 FVG + SMA20 above +6.9R (874 trades; Jun +8.7 / Mar -11.2 / Sep +9.4), liq + SMA20 +5.4 (788),
 FVG + liq +7.4 (88 trades), all three +3.2 (45 trades). Positive but tiny (+0.007..0.08R/trade
 on ≤ 300 trades/month), and none of it survives the 3-year window above.
+
+## T11 — 20-DAY SMA (main) + 20 × 1m SMA (second), both "above", v0.26.0 — 3-year window, by side
+Trader's request. 50% fill-candle credit, NQ economics, Jun 2023 → May 2026.
+
+| config | side | trades | WR | gross | net | /trade | 23-24 | 24-25 | 25-26 |
+|---|---|---|---|---|---|---|---|---|---|
+| FVG | all | 15,751 | 49.7 | +119 | -393 | -0.025 | -40 | -242 | -111 |
+| FVG + 20d SMA | all | 10,842 | 50.0 | +155 | -224 | -0.021 | -35 | -143 | -45 |
+| FVG + 20d SMA | long | 5,599 | 50.3 | +122 | -74 | -0.013 | -17 | -79 | **+21** |
+| FVG + 20d SMA | short | 5,243 | 49.6 | +34 | -150 | -0.029 | -19 | -64 | -67 |
+| **FVG + 20d SMA + 20×1m SMA** | all | 7,205 | 49.8 | +83 | **-168** | -0.023 | **+4** | -144 | -28 |
+| FVG + 20d SMA + 20×1m SMA | **long** | 4,639 | **50.4** | **+114** | **-43** | **-0.009** | +9 | -92 | **+39** |
+| FVG + 20d SMA + 20×1m SMA | short | 2,566 | 48.7 | -30 | -125 | -0.049 | -5 | -52 | -67 |
+| 20d SMA alone | all | 21,841 | 48.6 | -356 | -1,173 | -0.054 | -272 | -388 | -512 |
+| 20d + 20×1m SMA, no FVG | all | 16,112 | 48.7 | -246 | -862 | -0.054 | -144 | -291 | -428 |
+
+The stack helps only on top of the FVG gate: FVG + both averages is the best full config so far
+(-168R / 3 yrs, first year within noise of zero at +4R). Its LONG side is the best cell of the
+program: 4,639 trades, WR 50.4%, gross +114, net -43R (-0.009/trade), with 2025-26 POSITIVE at
++39R and 2023-24 at +9R. The short side of the same config is the drag (-125R, WR 48.7%).
+Without the FVG gate the two averages do nothing (-862R). Per-side reporting added to sweep_grid.
