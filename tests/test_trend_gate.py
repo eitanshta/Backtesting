@@ -135,3 +135,16 @@ def test_two_averages_stack_independently():
                             trend2_len=3, trend2_ma_type="sma", trend2_short_rule="above", trend2_long_rule="any")
     run(sm3, bars_from(UP))
     assert sm3.state is not None and sm3.state[1]["ema_dist"] > 0 and sm3.state[1]["ema2_dist"] > 0
+
+
+def test_four_hour_candles_align_to_the_1800_session_start():
+    sm = SweepStateMachine(tick=0.25, trend_ema_len=1, trend_ma_type="sma", trend_ma_tf_min=240)
+    t0 = datetime(2026, 9, 1, 18, 0)
+    closes = {}
+    for i in range(0, 8 * 60 + 1, 60):            # 18:00, 19:00, ... 02:00 next day
+        c = 100 + i / 60
+        sm.on_bar(Bar(t0 + timedelta(minutes=i), c, c, c, c), in_session=True)
+        closes[i] = sm.ema
+    # first 4h candle = 18:00-21:59 (closes 103 at 21:00 bar); SMA(1) = its close, known at 22:00
+    assert closes[180] is None and closes[240] == 103.0
+    assert closes[420] == 103.0 and closes[480] == 107.0           # next candle 22:00-01:59 closes 107 at 01:00

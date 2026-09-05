@@ -171,7 +171,8 @@ def reject_msg(side, r, reason) -> str:
 class TrendAvg:
     """One moving average of closes for the trend gate: EMA or SMA over `length`
     candles of `tf_min` minutes (1 = the 1m closes themselves; N = completed
-    N-minute candles; >= 1440 = completed trading DAYS, 18:00 -> 17:00 ET).
+    N-minute candles aligned to the 18:00 ET session start; >= 1440 = completed
+    trading DAYS, 18:00 -> 17:00 ET).
     `value` is None until `length` candles exist. length 0 = OFF."""
 
     def __init__(self, length: int, ma_type: str = "ema", tf_min: int = 1):
@@ -186,11 +187,14 @@ class TrendAvg:
     def _completed_closes(self, bar):
         if self.tf_min <= 1:
             return [bar.c]
+        # candles are aligned to the 18:00 ET session start, so a 4h / 12h candle
+        # never straddles the daily break (30m / 60m are unaffected by this).
+        t = bar.dt - timedelta(hours=18)
         if self.tf_min >= 1440:
-            key = (bar.dt - timedelta(hours=18)).date()
+            key = t.date()
         else:
-            m = bar.dt.hour * 60 + bar.dt.minute
-            key = (bar.dt.date(), m - m % self.tf_min)
+            m = t.hour * 60 + t.minute
+            key = (t.date(), m - m % self.tf_min)
         out = []
         if self._tf_key is not None and key != self._tf_key:
             out.append(self._tf_close)
