@@ -1442,3 +1442,24 @@ v0.23.0 — the version constant was not bumped (RULE 1 failure, fixed in 0.26.2
 **T14 tick months (exact execution, `reports/grid_sweep/tf_stack_*.json`):** FVG + 1h SMA20 + 1m
 SMA20 pooled -4.6R on 474 trades (long +4.3 on 315: Jun +3.3 / Mar -15.5 / Sep +16.5; short -8.9);
 4h variant +0.1 on 362. Roughly 100-190 trades a month — flat, no information either way.
+
+## T15 — second-gate sweep on FVG + 1h SMA20: SMA {5,10,20} on {1m,5m,10m} candles, in-sample AND holdout
+in = Jun 2023 → May 2026, oos = Jun 2020 → May 2023, 50% credit. LONG side (the only side that ever
+got near zero):
+
+| 2nd gate | in: n / WR / net | oos: n / WR / net |
+|---|---|---|
+| 1m SMA20 | 3,993 / 51.1 / **+22** | 3,751 / 49.1 / -126 |
+| 5m SMA5 | 3,944 / 51.0 / +17 | 3,722 / 49.3 / -110 |
+| 5m SMA10 | 3,707 / 50.8 / +2 | 3,493 / 49.3 / -104 |
+| 10m SMA5 | 3,708 / 50.8 / -2 | 3,473 / 49.5 / -91 |
+| 10m SMA20 | 3,567 / 50.7 / -4 | 3,292 / 49.9 / **-67** (best oos) |
+| 1m SMA10 | 3,648 / 50.4 / -32 | 3,421 / 49.5 / -89 |
+| 5m SMA20 | 3,580 / 50.3 / -45 | 3,275 / 49.0 / -118 |
+| 10m SMA10 | 3,577 / 50.1 / -52 | 3,280 / 49.0 / -121 |
+| 1m SMA5 | 1,783 / 49.1 / -69 | 1,547 / 49.7 / -45 |
+
+ALL sides: in -80..-283, oos -106..-233, every cell negative in both. SHORT: in -97..-214, oos
+-9..-158, every cell negative in both. The in-sample ranking of the second gate does not survive
+the holdout (rank correlation ~0); the holdout WR is 49.0-49.9% for every long cell — the same
+coin as everything else. The second gate is not the lever either. CLOSED.
