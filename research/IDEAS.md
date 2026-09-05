@@ -1374,3 +1374,7 @@ The swing gate removes the LONG side almost entirely (4,639 -> 255 at X>=3: a lo
 a gap and above both averages rarely also closed below 3 swing lows) and leaves the losing
 shorts; per-trade gets worse on both sides. Total net "improves" only because fewer trades are
 taken. NOT helpful; T11 without the swing gate remains the best config, its long side the best cell.
+
+**T12 on the tick months** (`reports/grid_sweep/stack_sw30_*.json`, 247 stack trades to start
+with): X>=1 leaves 159 trades (-20.9R), X>=2 124 (-20.2), X>=3 86 (-15.4); longs 165 -> 57 -> 25 -> 9.
+Same picture, no sample.
