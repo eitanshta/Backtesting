@@ -1224,3 +1224,26 @@ today (49.5%). Still ~1,650R of friction on 43k trades -> -1,244R net, 2/11 year
 is the killer again: the gate leaves ~4,000 trades/yr at ~+0.01R gross each vs ~0.04R/trade
 friction. NOT promoted; it is the strongest candidate for pairing with the friction levers
 (min_r_pts / fewer trades) because it is the only selector whose gross sign is positive.
+
+## T9 — EMA20, every side combination (v0.24.0), trader basics, tick-resolved
+Trader (2026-09-05): "only enter when above EMA20 — not sure how it splits between long and short,
+check all". Rule applies to the SETUP candle's close vs EMA20 of 1m closes.
+
+| rule | Sep 2022 | Mar 2026 | Jun 2026 | pooled (trades) | net/trade | months better than no gate |
+|---|---|---|---|---|---|---|
+| no gate | -45.8 | +2.3 | -167.9 | -211.4 (3,289) | -0.064 | — |
+| **both sides only ABOVE ema20** | **-34.2** | **+37.0** (WR 53.3) | **-38.4** | **-35.6 (2,291)** | **-0.016** | **3/3** |
+| long only above, short any | -25.8 | +6.1 | -79.3 | -99.0 (2,832) | -0.035 | 3/3 |
+| WITH trend (short below, long above) | -32.2 | -48.0 | -67.7 | -147.9 (2,030) | -0.073 | 2/3 |
+| long only below, short any | -46.6 | -7.3 | -146.9 | -200.8 (3,346) | -0.060 | 1/3 |
+| AGAINST trend (short above, long below) | -23.5 | -52.2 | -134.6 | -210.3 (3,302) | -0.064 | 2/3 |
+| short only above, long any | -18.5 | -51.4 | -156.6 | -226.5 (3,242) | -0.070 | 2/3 |
+| both sides only BELOW ema20 | -52.0 | -51.2 | -133.4 | -236.6 (2,350) | -0.101 | 0/3 |
+| short only below, long any | -70.6 | -38.8 | -158.7 | -268.1 (2,870) | -0.093 | 0/3 |
+
+"Both sides only above EMA20" is the FIRST filter in the program to improve ALL THREE months
+(-46->-34, +2->+37, -168->-38) and the best pooled cell so far (-35.6R, -0.016/trade). It is not
+a trend rule in the usual sense: longs become dip-buys in short-term up conditions (the setup
+candle closes below the previous low yet above EMA20), and shorts remain pops above EMA20.
+"Below EMA20" is bad for both sides (-237). Decade (50% credit) running for both-above,
+long-only-above, and both-above + liquidity sweep 5m/3.
