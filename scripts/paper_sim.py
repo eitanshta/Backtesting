@@ -84,6 +84,8 @@ class PaperSim:
             fvg_max_attempts=cfg["strategy"].get("fvg_max_attempts", 0),
             trend_ema_len=cfg["strategy"].get("trend_ema_len", 0),
             setup_gate_mode=cfg["strategy"].get("setup_gate_mode", "and"),
+            trend_short_rule=cfg["strategy"].get("trend_short_rule", "with"),
+            trend_long_rule=cfg["strategy"].get("trend_long_rule", "with"),
             liq_sweep_tf_min=cfg["strategy"].get("liq_sweep_tf_min", 0),
             liq_sweep_filter=cfg["strategy"].get("liq_sweep_filter", False),
             liq_sweep_lookback=cfg["strategy"].get("liq_sweep_lookback", 0),

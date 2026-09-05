@@ -41,12 +41,12 @@ def test_short_in_uptrend_is_filtered_and_long_in_downtrend():
     sm = SweepStateMachine(tick=0.25, trend_ema_len=5)
     evs = run(sm, bars_from(UP))
     f = [e for e in evs if e["type"] == "setup_filtered"]
-    assert f and f[-1]["why"] == "trend_up" and f[-1]["ema_dist"] > 0
+    assert f and f[-1]["why"] == "short_needs_close_below_ema" and f[-1]["ema_dist"] > 0
     assert sm.state is None
     down = [(100 - i, 100.4 - i, 99.4 - i, 99.5 - i) for i in range(12)] + [(87.5, 87.7, 86.0, 86.2)]
     sm2 = SweepStateMachine(tick=0.25, trend_ema_len=5)
     evs2 = run(sm2, bars_from(down))
-    assert [e for e in evs2 if e["type"] == "setup_filtered"][-1]["why"] == "trend_down"
+    assert [e for e in evs2 if e["type"] == "setup_filtered"][-1]["why"] == "long_needs_close_above_ema"
 
 
 def test_with_trend_setup_passes_and_records_distance():
@@ -62,3 +62,17 @@ def test_off_by_default():
     sm = SweepStateMachine(tick=0.25)
     run(sm, bars_from(UP))
     assert sm.state is not None and sm.state[1]["ema_dist"] is None and sm.ema is None
+
+
+def test_side_rules_cover_every_combination():
+    # uptrend + short sweep above the EMA: blocked by "below"/"with", allowed by "above"/"against"/"any"
+    for rule, allowed in (("below", False), ("with", False), ("above", True), ("against", True), ("any", True)):
+        sm = SweepStateMachine(tick=0.25, trend_ema_len=5, trend_short_rule=rule, trend_long_rule="any")
+        run(sm, bars_from(UP))
+        assert (sm.state is not None) == allowed, rule
+    # downtrend + long sweep below the EMA: blocked by "above"/"with", allowed by "below"/"against"/"any"
+    down = [(100 - i, 100.4 - i, 99.4 - i, 99.5 - i) for i in range(12)] + [(87.5, 87.7, 86.0, 86.2)]
+    for rule, allowed in (("above", False), ("with", False), ("below", True), ("against", True), ("any", True)):
+        sm = SweepStateMachine(tick=0.25, trend_ema_len=5, trend_long_rule=rule, trend_short_rule="any")
+        run(sm, bars_from(down))
+        assert (sm.state is not None) == allowed, rule

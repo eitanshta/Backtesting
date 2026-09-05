@@ -101,10 +101,16 @@ Liquidity-sweep gate (trader's indicator, 2026-09-02; default OFF): liq_sweep_tf
   Recorded on every setup: liq_swept, liq_level, liq_sweep_age (bars).
   Gate: liq_sweep_filter.
 
-Trend gate (trader's request, 2026-09-02; default OFF): trend_ema_len>0 keeps an
-  EMA of closes over that many 1m bars. A SHORT sweep whose close is ABOVE the
-  EMA (trend up) is not a setup; a LONG sweep closing BELOW it (trend down) is
-  not a setup. The signed distance close-EMA (pts) is recorded as `ema_dist`.
+Trend gate (trader's request, 2026-09-02/05; default OFF): trend_ema_len>0 keeps an
+  EMA of closes over that many 1m bars and records the signed distance close-EMA
+  (pts) as `ema_dist`. Per side, trend_short_rule / trend_long_rule say where the
+  setup candle's close must sit relative to the EMA for the sweep to be a setup:
+    "any"    no condition
+    "above"  close must be above the EMA
+    "below"  close must be below the EMA
+    "with"   with the trend  (short -> "below", long -> "above")   [default]
+    "against" against it     (short -> "above", long -> "below")
+  Defaults reproduce the original with-trend gate.
 """
 from __future__ import annotations
 
@@ -162,6 +168,7 @@ class SweepStateMachine:
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
                  fvg_min_attempts: int = 0, fvg_max_attempts: int = 0,
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
+                 trend_short_rule: str = "with", trend_long_rule: str = "with",
                  liq_sweep_tf_min: int = 0, liq_sweep_filter: bool = False,
                  liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
@@ -203,6 +210,12 @@ class SweepStateMachine:
         # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
         self.trend_ema_len = trend_ema_len
         self.ema = None
+        _map = {"short": {"with": "below", "against": "above"},
+                "long": {"with": "above", "against": "below"}}
+        self.trend_short_rule = _map["short"].get(trend_short_rule, trend_short_rule)
+        self.trend_long_rule = _map["long"].get(trend_long_rule, trend_long_rule)
+        for r in (self.trend_short_rule, self.trend_long_rule):
+            assert r in ("any", "above", "below"), r
         assert setup_gate_mode in ("and", "or"), setup_gate_mode
         self.setup_gate_mode = setup_gate_mode
         # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
@@ -429,11 +442,12 @@ class SweepStateMachine:
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.trend_ema_len > 0 and self.ema is not None:
             ema_dist = bar.c - self.ema
-            against = (side == "short" and ema_dist > 0) or (side == "long" and ema_dist < 0)
-            if against:
+            rule = self.trend_short_rule if side == "short" else self.trend_long_rule
+            fails = (rule == "above" and ema_dist <= 0) or (rule == "below" and ema_dist >= 0)
+            if fails:
                 events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
                                "line": bar.h if side == "long" else bar.l,
-                               "gate": "trend", "why": "trend_up" if side == "short" else "trend_down",
+                               "gate": "trend", "why": f"{side}_needs_close_{rule}_ema",
                                "ema_dist": ema_dist, "ema_len": self.trend_ema_len})
                 blocked = True
         fvg = None
