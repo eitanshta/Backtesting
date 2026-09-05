@@ -82,6 +82,7 @@ def run(bars, cfg, **override):
         setup_gate_mode=st.get("setup_gate_mode", "and"),
         trend_short_rule=st.get("trend_short_rule", "with"),
         trend_long_rule=st.get("trend_long_rule", "with"),
+        trend_ma_type=st.get("trend_ma_type", "ema"),
         liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0),
         liq_sweep_filter=st.get("liq_sweep_filter", False),
         liq_sweep_lookback=st.get("liq_sweep_lookback", 0),

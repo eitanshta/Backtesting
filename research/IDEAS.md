@@ -1247,3 +1247,16 @@ a trend rule in the usual sense: longs become dip-buys in short-term up conditio
 candle closes below the previous low yet above EMA20), and shorts remain pops above EMA20.
 "Below EMA20" is bad for both sides (-237). Decade (50% credit) running for both-above,
 long-only-above, and both-above + liquidity sweep 5m/3.
+
+**Decade check of T9 (50% fill-candle credit):**
+
+| config | trades | WR | gross | net | years net>0 | years beating random-skip |
+|---|---|---|---|---|---|---|
+| both sides only above EMA20 | 64,220 | 48.8% | -378R | -3,013R | 0/11 | 8/11 |
+| long only above EMA20 | 76,466 | 48.6% | -722R | -3,757R | 0/11 | 8/11 |
+| both above EMA20 + liquidity sweep 5m/3 | 25,577 | 48.7% | -132R | -1,167R | 0/11 | 6/11 |
+
+Net/trade -0.047 vs -0.052 for the basics: a mild, consistent improvement (better than random in
+8 of 11 years) but nowhere near a sign change; WR pinned at 48.6-48.8%. The 3-month "all three
+months improved" was mostly June + March 2026 (2026 is the gate's best relative year on the
+decade too, +38R vs random). NOT promoted. SMA20 variant requested — testing next.

@@ -110,7 +110,8 @@ Trend gate (trader's request, 2026-09-02/05; default OFF): trend_ema_len>0 keeps
     "below"  close must be below the EMA
     "with"   with the trend  (short -> "below", long -> "above")   [default]
     "against" against it     (short -> "above", long -> "below")
-  Defaults reproduce the original with-trend gate.
+  Defaults reproduce the original with-trend gate. trend_ma_type "ema" (default) or
+  "sma" (simple mean of the last trend_ema_len closes) selects the average.
 """
 from __future__ import annotations
 
@@ -169,6 +170,7 @@ class SweepStateMachine:
                  fvg_min_attempts: int = 0, fvg_max_attempts: int = 0,
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
                  trend_short_rule: str = "with", trend_long_rule: str = "with",
+                 trend_ma_type: str = "ema",
                  liq_sweep_tf_min: int = 0, liq_sweep_filter: bool = False,
                  liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
@@ -209,7 +211,10 @@ class SweepStateMachine:
         self.last_fvg = None         # {"lo","hi","dt","kind","broken"} — the LAST gap, any direction
         # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
         self.trend_ema_len = trend_ema_len
-        self.ema = None
+        self.ema = None                      # the average in use (EMA or SMA), named ema historically
+        assert trend_ma_type in ("ema", "sma"), trend_ma_type
+        self.trend_ma_type = trend_ma_type
+        self._sma_win: deque = deque(maxlen=max(trend_ema_len, 1))
         _map = {"short": {"with": "below", "against": "above"},
                 "long": {"with": "above", "against": "below"}}
         self.trend_short_rule = _map["short"].get(trend_short_rule, trend_short_rule)
@@ -275,8 +280,13 @@ class SweepStateMachine:
         if self.liq is not None:
             self.liq.note(bar)          # judged against the levels standing before this bar
         if self.trend_ema_len > 0:
-            k = 2.0 / (self.trend_ema_len + 1)
-            self.ema = bar.c if self.ema is None else self.ema + k * (bar.c - self.ema)
+            if self.trend_ma_type == "sma":
+                self._sma_win.append(bar.c)
+                self.ema = (sum(self._sma_win) / len(self._sma_win)
+                            if len(self._sma_win) == self.trend_ema_len else None)
+            else:
+                k = 2.0 / (self.trend_ema_len + 1)
+                self.ema = bar.c if self.ema is None else self.ema + k * (bar.c - self.ema)
         if prev is None:
             return events
 

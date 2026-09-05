@@ -76,3 +76,12 @@ def test_side_rules_cover_every_combination():
         sm = SweepStateMachine(tick=0.25, trend_ema_len=5, trend_long_rule=rule, trend_short_rule="any")
         run(sm, bars_from(down))
         assert (sm.state is not None) == allowed, rule
+
+
+def test_sma_is_the_plain_mean_and_needs_a_full_window():
+    sm = SweepStateMachine(tick=0.25, trend_ema_len=3, trend_ma_type="sma")
+    rows = [(10, 10.5, 9.5, 10), (10, 11, 9.9, 11), (11, 12.5, 10.9, 12)]
+    bars = bars_from(rows)
+    sm.on_bar(bars[0], in_session=True); assert sm.ema is None
+    sm.on_bar(bars[1], in_session=True); assert sm.ema is None
+    sm.on_bar(bars[2], in_session=True); assert sm.ema == (10 + 11 + 12) / 3

@@ -7,6 +7,7 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.24.1 trend_ma_type "ema" | "sma" for the trend gate (trader: check SMA20 too).
   0.23.0 Liquidity-sweep indicator (trader, 2026-09-02): LiquiditySweeps tracker
          (src/liquidity.py) — HTF swing high/low = liquidity price; 1m close through
          it = break -> replaced by the closest swing beyond price; 1m wick to it with
