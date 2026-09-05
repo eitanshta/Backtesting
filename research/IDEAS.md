@@ -1282,3 +1282,22 @@ EMA20 and SMA20 are interchangeable (within 11R over 24k trades). The moving-ave
 **T9b — SMA20 instead of EMA20, same nine cells, tick months:** identical shape. Both-above
 -32.3R pooled (EMA -35.6), long-only-above -106.6 (EMA -99.0), both-below -200.1, short-only-
 below -265.7. The average type is irrelevant (`reports/grid_sweep/sma20_rules_*.json`).
+
+## Y3b — do the working gates work TOGETHER? (trader's question) — 3-year window, 50% credit
+FVG gate × liquidity sweep 5m/3 × MA20 both-above (SMA per the trader; EMA shown for reference):
+
+| config | trades | WR | gross | net | 2023-24 | 2024-25 | 2025-26 |
+|---|---|---|---|---|---|---|---|
+| FVG | 15,751 | 49.7% | +119 | -393 | -40 | -242 | -111 |
+| FVG + SMA20 above | 10,292 | 49.5% | +57 | -279 | -4 | -209 | -66 |
+| FVG + EMA20 above | 10,195 | 49.3% | +17 | -317 | -25 | -184 | -107 |
+| liq + SMA20 above | 9,212 | 49.2% | -59 | -371 | -161 | -49 | -160 |
+| FVG + liq | 1,239 | 48.9% | -8 | -47 | -28 | -3 | -15 |
+| FVG + liq + SMA20 | 662 | 49.4% | +2 | -19 | -11 | +4 | -12 |
+| FVG + liq + EMA20 | 663 | 48.4% | -11 | -33 | -12 | -9 | -11 |
+
+Stacking never produces a positive year. FVG + SMA20 is the best config with a usable trade
+count (-279R / 3 yrs, ~3,400 trades/yr) — it removes a third of the FVG trades and a quarter of
+the loss, but net/trade is unchanged (-0.027 vs -0.025). FVG + liquidity sweep leaves ~400
+trades/yr and is flat-to-negative; all three together is ~220 trades/yr, statistically empty.
+Gates do not compound: each removes trades, none raises the per-trade odds past ~49.5%.
