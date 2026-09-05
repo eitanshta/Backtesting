@@ -1438,3 +1438,7 @@ It was in-sample selection on the 3-year window (2023-26 was a strong bull tape 
 
 Housekeeping: reports persisted between commits 02316a7 and e9f7e68 (2026-09-05/06) are stamped
 v0.23.0 — the version constant was not bumped (RULE 1 failure, fixed in 0.26.2); hashes are right.
+
+**T14 tick months (exact execution, `reports/grid_sweep/tf_stack_*.json`):** FVG + 1h SMA20 + 1m
+SMA20 pooled -4.6R on 474 trades (long +4.3 on 315: Jun +3.3 / Mar -15.5 / Sep +16.5; short -8.9);
+4h variant +0.1 on 362. Roughly 100-190 trades a month — flat, no information either way.
