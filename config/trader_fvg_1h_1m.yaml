@@ -1,0 +1,28 @@
+# RESEARCH config — the best IN-SAMPLE configuration of the trader sessions (T14):
+# trader basics + FVG gate + close above the 1h SMA20 + close above the 1m SMA20, both
+# sides. NOT deployable: -126R on the 2020-23 holdout (research/IDEAS.md T14/T15).
+connection: {host: "127.0.0.1", port: 7497, client_id: 12}
+instrument: {symbol: "NQ", exchange: "CME"}
+session: {mode: "window", start_et: "16:00", end_et: "09:30"}
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  stop_mode: "swing_entry"
+  swing_stop_ticks: 12
+  min_r_pts: 0.0
+  vol_gate_pts: 0.0
+  max_r_vol_mult: 0.0
+  same_side_replace: false
+  liq_filter: false
+  fvg_filter: true
+  trend_ema_len: 20
+  trend_ma_type: "sma"
+  trend_ma_tf_min: 60
+  trend_short_rule: "above"
+  trend_long_rule: "above"
+  trend2_len: 20
+  trend2_ma_type: "sma"
+  trend2_tf_min: 1
+  trend2_short_rule: "above"
+  trend2_long_rule: "above"
+logging: {dir: "runs/trader_fvg_1h_1m", heartbeat_min: 15}

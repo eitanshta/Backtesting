@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.26.3 export_setup_charts: machine rebuilt from --config, both moving averages drawn
+         (orange main / navy second, off-screen note), per-candle role row, FVG zone,
+         stop swing; config/trader_fvg_1h_1m.yaml (research, best in-sample, fails OOS).
   0.26.2 FIX: STRATEGY_VERSION had been stuck at 0.23.0 since the 0.24.0 commit (the
          bump edited the changelog, not the constant — the exact failure RULE 1 warns
          about). Reports persisted between commits 02316a7 (0.24.0) and e9f7e68 (0.26.1)
@@ -568,7 +571,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.26.2"
+STRATEGY_VERSION = "0.26.3"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
