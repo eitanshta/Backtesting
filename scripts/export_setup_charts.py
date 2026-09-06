@@ -85,196 +85,185 @@ def idx_of(bars, dt, hint):
     return next((k for k in range(hint, -1, -1) if bars[k].dt == dt), hint)
 
 
+def _spread(levels, min_gap):
+    """Push right-margin label y-positions apart so they never overlap (levels: list of [y, ...])."""
+    levels.sort(key=lambda L: L[0])
+    for i in range(1, len(levels)):
+        if levels[i][0] - levels[i - 1][0] < min_gap:
+            levels[i][0] = levels[i - 1][0] + min_gap
+    return levels
+
+
+TAG_COLORS = {"SETUP": "#0d47a1", "FVG1": "#6a1b9a", "FVG2": "#6a1b9a", "FVG3": "#6a1b9a",
+              "TRIG": "#00695c", "ENTRY": "#0d47a1", "EXIT": "#b71c1c", "SL-SWING": "#d50000",
+              "H-SWING": "#8d6e00", "L-SWING": "#8d6e00"}
+
+
 def draw(bars, i0, i1, tr, setup_idx, break_idx, fill_idx, exit_idx, stop_idx, fvg, gap, pivots, win,
          mas, ma_labels, out_png):
+    """RULES: (1) one short tag ABOVE each key candle, nothing else in the plot area; (2) every price
+    is a horizontal line labelled in the RIGHT margin, labels spaced apart; (3) no arrows; (4) the
+    trade's phases are background shading; (5) key candles are outlined; pre-context is dimmed."""
     seg = bars[i0:i1]
     xs = list(range(i0, i1))
-    fig, ax = plt.subplots(figsize=(22, 11), dpi=110)
-    # --- moving averages first (behind the candles), each in its own colour, value at the setup
+    side = tr["side"]
+    entry, stop, tp = float(tr["entry"]), float(tr["stop"]), float(tr["tp"])
+    ex_px = float(tr["exit_px"]); r = float(tr["r"])
+    t = lambda i: bars[i].dt.strftime("%H:%M")
+    g3 = next((k for k in range(setup_idx, -1, -1) if bars[k].dt == gap["dt"]), None) if gap else None
+    first_key = min([k for k in (g3 - 2 if g3 is not None else setup_idx, setup_idx, stop_idx or setup_idx)])
+
+    fig, ax = plt.subplots(figsize=(0.32 * (i1 - i0) + 7, 11), dpi=110)   # fixed width per candle
+
+    # --- phases (background)
+    ax.axvspan(setup_idx + 0.5, break_idx + 0.5, color="#bbdefb", alpha=0.25, zorder=0)   # setup live
+    ax.axvspan(break_idx + 0.5, fill_idx - 0.5, color="#b2dfdb", alpha=0.30, zorder=0)    # order resting
+    band_ok, band_bad = ("#66bb6a", "#ef5350")
+    ax.add_patch(Rectangle((fill_idx - 0.5, min(entry, stop)), exit_idx - fill_idx + 1, abs(stop - entry),
+                           facecolor=band_bad, alpha=0.10, zorder=0))
+    ax.add_patch(Rectangle((fill_idx - 0.5, min(entry, tp)), exit_idx - fill_idx + 1, abs(tp - entry),
+                           facecolor=band_ok, alpha=0.10, zorder=0))
+    # --- FVG zone from its first candle to the exit
+    if g3 is not None:
+        ax.add_patch(Rectangle((g3 - 2 - 0.5, gap["lo"]), exit_idx - (g3 - 2) + 1, gap["hi"] - gap["lo"],
+                               facecolor="#7e57c2", alpha=0.22, edgecolor="#5e35b1", linewidth=1.0, zorder=1))
+    # --- moving averages
     for key, col in MA_COLORS.items():
         pts = [(x, mas[key].get(x)) for x in xs if mas[key].get(x) is not None]
         if pts and ma_labels.get(key):
-            ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, linewidth=1.8, alpha=0.9, zorder=1,
+            ax.plot([q[0] for q in pts], [q[1] for q in pts], color=col, linewidth=1.6, alpha=0.9, zorder=2,
                     label=ma_labels[key])
-    offscreen = []          # averages far from the candles: say so instead of squashing the chart
-    for key, col in MA_COLORS.items():
-        v = mas[key].get(setup_idx)
-        if v is not None and ma_labels.get(key):
-            lo_c, hi_c = min(b.l for b in seg), max(b.h for b in seg)
-            span = hi_c - lo_c
-            if v < lo_c - span * 0.6 or v > hi_c + span * 0.6:
-                offscreen.append((key, col, v, "below" if v < lo_c else "above"))
+    # --- candles (dimmed before the first key candle)
     up_c, dn_c = "#2e7d32", "#c62828"
     for x, b in zip(xs, seg):
         col = up_c if b.c >= b.o else dn_c
-        ax.plot([x, x], [b.l, b.h], color=col, linewidth=1)
-        body_lo, body_hi = min(b.o, b.c), max(b.o, b.c)
-        ax.add_patch(Rectangle((x - 0.35, body_lo), 0.7, max(body_hi - body_lo, 0.01),
-                               facecolor=col, edgecolor=col))
-    side = tr["side"]
-    entry, stop, tp = float(tr["entry"]), float(tr["stop"]), float(tr["tp"])
-    t = lambda i: bars[i].dt.strftime("%H:%M")
-
-    # --- the role of EVERY candle in the trade's life, written under it
-    role = {}
-    if gap is not None:
-        g3 = next((k for k in range(setup_idx, -1, -1) if bars[k].dt == gap["dt"]), None)
-        if g3 is not None:
-            role[g3 - 2], role[g3 - 1], role[g3] = "FVG c1", "FVG c2", "FVG c3"
-    for k in range(setup_idx + 1, break_idx):
-        role[k] = "wait"                      # setup live, waiting for a close through the target
-    for k in range(break_idx + 1, fill_idx):
-        role[k] = "rest"                      # entry order resting, waiting for the touch
-    for k in range(fill_idx + 1, exit_idx):
-        role[k] = "open"                      # in the trade
-    role[setup_idx] = "SETUP"; role[break_idx] = "TRIGGER"; role[fill_idx] = "ENTRY"; role[exit_idx] = "EXIT"
-    if fill_idx == exit_idx:
-        role[fill_idx] = "ENTRY+EXIT"
-    if break_idx == fill_idx:
-        role[fill_idx] = "TRIGGER+ENTRY" if fill_idx != exit_idx else "TRIG+ENT+EXIT"
-    if stop_idx is not None:
-        role[stop_idx] = (role.get(stop_idx, "") + " / stop swing").strip(" /")
-
-    # --- FVG zone + its three candles
-    if gap is not None:
-        g3 = next((k for k in range(setup_idx, -1, -1) if bars[k].dt == gap["dt"]), None)
-        if g3 is not None:
-            g1 = g3 - 2
-            ax.add_patch(Rectangle((g1 - 0.5, gap["lo"]), (setup_idx + 6) - g1 + 0.5, gap["hi"] - gap["lo"],
-                                   facecolor="#7e57c2", alpha=0.18, edgecolor="#7e57c2", linewidth=1.2, linestyle="--"))
-            if fvg["fvg_in"]:
-                verdict = f"setup close INSIDE, {fvg['fvg_eaten']:.0%} of the gap eaten"
-            else:
-                where = "above" if bars[setup_idx].c > gap["hi"] else "below"
-                verdict = f"setup close NOT inside ({where} the zone)"
-            ax.text(g1 - 0.4, gap["lo"], f"last FVG {gap['lo']:.2f}–{gap['hi']:.2f} ({gap['hi']-gap['lo']:.2f}pt, formed {t(g3)})",
-                    fontsize=8.5, color="#4527a0", va="top")
-
-    # --- counted swing highs / lows (only when the swing-count gate is part of the config)
-    for n, p in enumerate(reversed(pivots), 1):        # oldest first
-        k = next(j for j in range(setup_idx - 1, -1, -1) if bars[j].dt == p.dt)
-        y = p.h if side == "short" else p.l
-        ax.plot(k, y, marker="v" if side == "short" else "^", color="#f9a825", markersize=11,
-                markeredgecolor="black", zorder=5)
-        ax.annotate(f"swing {'high' if side=='short' else 'low'} #{n}\n{t(k)}  {y:.2f}", (k, y),
-                    xytext=(0, 18 if side == "short" else -30), textcoords="offset points",
-                    ha="center", fontsize=8, color="#8d6e00")
-    if win > 0:
-        win_lo = setup_idx - win
-        ax.axvspan(win_lo - 0.5, setup_idx - 0.5, color="#fff59d", alpha=0.25, zorder=0)
-        ax.text(win_lo - 0.4, max(b.h for b in seg),
-                f"{win}-min swing-count window: {len(pivots)} swing "
-                f"{'highs' if side=='short' else 'lows'} closed {'above' if side=='short' else 'below'}",
-                fontsize=8.5, color="#8d6e00", va="bottom")
-
-    # --- setup candle + target line
-    sb = bars[setup_idx]
-    ax.add_patch(Rectangle((setup_idx - 0.5, sb.l), 1.0, sb.h - sb.l, fill=False, edgecolor="#1565c0", linewidth=2))
-    prev = bars[setup_idx - 1]
-    ref = f"prev high {prev.h:.2f}" if side == "short" else f"prev low {prev.l:.2f}"
-    ax.annotate(f"SETUP {t(setup_idx)}\nclose {sb.c:.2f} {'>' if side=='short' else '<'} {ref}",
-                (setup_idx, sb.h if side == "short" else sb.l),
-                xytext=(-95, 55 if side == "short" else -65), textcoords="offset points", fontsize=9,
-                color="#0d47a1", fontweight="bold", arrowprops=dict(arrowstyle="->", color="#0d47a1"))
-    ax.hlines(entry, setup_idx - 0.5, exit_idx + 0.5, colors="#1565c0", linestyles="--", linewidth=1.3)
-
-    # --- trigger candle
-    bb = bars[break_idx]
-    ax.annotate(f"TRIGGER {t(break_idx)}\nclose {bb.c:.2f} {'below' if side=='short' else 'above'} target",
-                (break_idx, bb.c), xytext=(0, -75 if side == "short" else 75), textcoords="offset points",
-                ha="center", fontsize=9, color="#00695c", fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color="#00695c"))
-
-    # --- entry fill
-    ax.plot(fill_idx, entry, marker="o", color="white", markeredgecolor="#0d47a1", markersize=10, zorder=6)
-    ax.annotate(f"ENTRY {side.upper()} {t(fill_idx)} @ {entry:.2f}", (fill_idx, entry),
-                xytext=(-120, -45 if side == "short" else 40), textcoords="offset points", fontsize=9,
-                color="#0d47a1", fontweight="bold", arrowprops=dict(arrowstyle="->", color="#0d47a1"))
-
-    # --- stop swing, stop / tp levels, risk band
-    if stop_idx is not None:
-        sw = bars[stop_idx]
-        y = sw.h if side == "short" else sw.l
-        ax.plot(stop_idx, y, marker="*", color="#d50000", markersize=15, markeredgecolor="black", zorder=6)
-        ax.annotate(f"STOP SWING {'high' if side=='short' else 'low'} {t(stop_idx)} = {y:.2f}\n"
-                    f"first swing left of the entry candle; {'+' if side=='short' else '-'}3pt → SL {stop:.2f}",
-                    (stop_idx, y), xytext=(-160, 70 if side == "short" else -80), textcoords="offset points",
-                    fontsize=8.5,
-                    color="#b71c1c", arrowprops=dict(arrowstyle="->", color="#b71c1c"))
-    ax.hlines(stop, fill_idx - 0.5, exit_idx + 0.5, colors="#d50000", linewidth=1.6)
-    ax.hlines(tp, fill_idx - 0.5, exit_idx + 0.5, colors="#2e7d32", linewidth=1.6)
-    ax.add_patch(Rectangle((fill_idx - 0.5, min(entry, stop)), exit_idx - fill_idx + 1, abs(stop - entry),
-                           facecolor="#ef5350", alpha=0.12, zorder=0))
-    ax.add_patch(Rectangle((fill_idx - 0.5, min(entry, tp)), exit_idx - fill_idx + 1, abs(tp - entry),
-                           facecolor="#66bb6a", alpha=0.12, zorder=0))
-    r = float(tr["r"])
-    ax.text(exit_idx + 0.8, stop, f"SL {stop:.2f}  (risk {r:.2f}pt)", color="#b71c1c", fontsize=8.5,
-            va="bottom" if side == "short" else "top")
-    ax.text(exit_idx + 0.8, tp, f"TP {tp:.2f}  (1R)", color="#1b5e20", fontsize=8.5,
-            va="top" if side == "short" else "bottom")
-    ax.text(exit_idx + 0.8, entry, f"target / entry {entry:.2f} (setup {'low' if side=='short' else 'high'})",
-            color="#0d47a1", fontsize=8.5, va="center")
-
-    # --- exit
-    ex_px = float(tr["exit_px"])
+        a = 0.35 if x < first_key else 1.0
+        ax.plot([x, x], [b.l, b.h], color=col, linewidth=1, alpha=a, zorder=3)
+        lo_b, hi_b = min(b.o, b.c), max(b.o, b.c)
+        ax.add_patch(Rectangle((x - 0.35, lo_b), 0.7, max(hi_b - lo_b, 0.01), facecolor=col, edgecolor=col,
+                               alpha=a, zorder=3))
+    # --- outlines for the key candles
+    def outline(k, color, lw=2.0):
+        if k is not None and i0 <= k < i1:
+            b = bars[k]
+            ax.add_patch(Rectangle((k - 0.5, b.l), 1.0, b.h - b.l, fill=False, edgecolor=color, linewidth=lw, zorder=4))
+    outline(setup_idx, "#0d47a1")
+    outline(stop_idx, "#d50000")
+    if g3 is not None:
+        for k in (g3 - 2, g3 - 1, g3):
+            outline(k, "#6a1b9a", 1.2)
+    # --- level lines
+    ax.hlines(entry, setup_idx - 0.5, exit_idx + 0.5, colors="#0d47a1", linestyles="--", linewidth=1.3, zorder=2)
+    ax.hlines(stop, fill_idx - 0.5, exit_idx + 0.5, colors="#d50000", linewidth=1.6, zorder=2)
+    ax.hlines(tp, fill_idx - 0.5, exit_idx + 0.5, colors="#2e7d32", linewidth=1.6, zorder=2)
+    # --- markers at fill and exit (no text)
+    ax.plot(fill_idx, entry, marker="o", color="white", markeredgecolor="#0d47a1", markersize=9, zorder=6)
     ax.plot(exit_idx, ex_px, marker="X", color="#d50000" if tr["outcome"] == "loss" else "#2e7d32",
-            markersize=12, markeredgecolor="black", zorder=6)
-    up = (tr["outcome"] == "win") == (side == "long")      # exit price sits above entry?
-    ax.annotate(f"EXIT {tr['exit_kind']} {t(exit_idx)} @ {ex_px:.2f}  ({float(tr['rr']):+.2f}R)", (exit_idx, ex_px),
-                xytext=(50, 60 if up else -70), textcoords="offset points", fontsize=9,
-                fontweight="bold", color="#b71c1c" if tr["outcome"] == "loss" else "#1b5e20",
-                arrowprops=dict(arrowstyle="->", color="black"))
+            markersize=11, markeredgecolor="black", zorder=6)
+    if stop_idx is not None and i0 <= stop_idx < i1:
+        y = bars[stop_idx].h if side == "short" else bars[stop_idx].l
+        ax.plot(stop_idx, y, marker="*", color="#d50000", markersize=13, markeredgecolor="black", zorder=6)
+    for pv in pivots:
+        k = next((j for j in range(setup_idx - 1, -1, -1) if bars[j].dt == pv.dt), None)
+        if k is not None and i0 <= k < i1:
+            y = pv.h if side == "short" else pv.l
+            ax.plot(k, y, marker="v" if side == "short" else "^", color="#f9a825", markersize=9,
+                    markeredgecolor="black", zorder=5)
 
-    # --- facts panel
-    facts = [f"{side.upper()}  ·  NQ 1m  ·  {sb.dt:%a %Y-%m-%d} (ET)",
-             f"setup {t(setup_idx)}  close {sb.c:.2f}  {'>' if side=='short' else '<'}  {ref}",
-             f"target / entry {entry:.2f}   trigger {t(break_idx)}   fill {t(fill_idx)}",
-             f"stop {stop:.2f}  (swing {t(stop_idx) if stop_idx is not None else '?'} {'+' if side=='short' else '-'}3pt)   "
-             f"TP {tp:.2f}   risk {r:.2f}pt",
-             f"exit {t(exit_idx)} {tr['exit_kind']} @ {ex_px:.2f}   result {float(tr['rr']):+.2f}R",
-             *([f"swing {'highs' if side=='short' else 'lows'} closed {'above' if side=='short' else 'below'} "
-                f"in last {win} min: {len(pivots)}"] if win > 0 else []),
-             *[f"{ma_labels[k]} at setup: {mas[k].get(setup_idx):.2f}  (close {sb.c:.2f} is "
-               f"{'above' if sb.c > mas[k].get(setup_idx) else 'below'})"
-               for k in ("trend", "trend2") if ma_labels.get(k) and mas[k].get(setup_idx) is not None],
-             ("last FVG: none / broken" if gap is None else
-              f"last FVG [{gap['lo']:.2f}–{gap['hi']:.2f}] {gap['hi']-gap['lo']:.2f}pt ({gap['kind']} move, {t(idx_of(bars, gap['dt'], setup_idx))}) — " +
-              (f"setup close INSIDE, {fvg['fvg_eaten']:.0%} eaten" if fvg["fvg_in"] else
-               f"setup close NOT inside ({'above' if sb.c > gap['hi'] else 'below'} the zone)"))]
-    ax.text(0.01, 0.99, "\n".join(facts), transform=ax.transAxes, va="top", ha="left", fontsize=9,
-            family="monospace", bbox=dict(boxstyle="round", facecolor="white", edgecolor="#9e9e9e", alpha=0.95), zorder=10)
+    # --- y-range (candles + levels + on-screen averages), then tags and margin labels
+    lo = min(min(b.l for b in seg), stop, tp); hi = max(max(b.h for b in seg), stop, tp)
+    offscreen = []
+    for key, col in MA_COLORS.items():
+        v = mas[key].get(setup_idx)
+        if v is not None and ma_labels.get(key):
+            span = hi - lo
+            if v < lo - span * 0.6 or v > hi + span * 0.6:
+                offscreen.append((key, col, v, "below" if v < lo else "above"))
+    vis = [mas[k].get(x) for k in MA_COLORS for x in xs
+           if mas[k].get(x) is not None and not any(o[0] == k for o in offscreen)]
+    if vis:
+        lo, hi = min(lo, min(vis)), max(hi, max(vis))
+    pad = (hi - lo) * 0.10
+    ax.set_ylim(lo - pad, hi + pad * 2.2)          # head-room for the tags
+    ax.set_xlim(i0 - 1, i1 + 14)                   # right margin for the level labels
 
-    # --- axes / title
-    ax.set_xlim(i0 - 1, i1 + 16)
-    ax.legend(loc="upper right", fontsize=9)
-    lo = min(min(b.l for b in seg), stop, tp) ; hi = max(max(b.h for b in seg), stop, tp)
-    vis_ma = [mas[k].get(x) for k in MA_COLORS for x in xs
-              if mas[k].get(x) is not None and not any(o[0] == k for o in offscreen)]
-    if vis_ma:
-        lo, hi = min(lo, min(vis_ma)), max(hi, max(vis_ma))
-    pad = (hi - lo) * 0.12
-    ax.set_ylim(lo - pad * 2.4, hi + pad)
-    # the role of every candle, pinned to the bottom edge
-    y_role = lo - pad * 0.25
-    for k, rl in role.items():
+    # --- RULE 1: one tag above each key candle
+    tags = {}
+    if g3 is not None:
+        tags[g3 - 2], tags[g3 - 1], tags[g3] = ["FVG1"], ["FVG2"], ["FVG3"]
+    for k, name in ((setup_idx, "SETUP"), (break_idx, "TRIG"), (fill_idx, "ENTRY"), (exit_idx, "EXIT")):
+        tags.setdefault(k, []).append(name)
+    if stop_idx is not None:
+        tags.setdefault(stop_idx, []).append("SL-SWING")
+    for pv in pivots:
+        k = next((j for j in range(setup_idx - 1, -1, -1) if bars[j].dt == pv.dt), None)
+        if k is not None:
+            tags.setdefault(k, []).append("H-SWING" if side == "short" else "L-SWING")
+    ymax = hi + pad * 2.1
+    for k, names in tags.items():
         if i0 <= k < i1:
-            ax.text(k, y_role, rl, rotation=90, fontsize=7, ha="center", va="top", color="#424242")
+            label = " / ".join(dict.fromkeys(names))
+            ax.text(k, bars[k].h + pad * 0.12, label, rotation=90, fontsize=7.5, ha="center", va="bottom",
+                    color=TAG_COLORS.get(names[0], "#212121"), fontweight="bold", zorder=7, clip_on=False)
+
+    # --- RULE 2: every price labelled once, in the right margin, spaced apart
+    levels = [[entry, f"target / entry {entry:.2f}", "#0d47a1"],
+              [stop, f"SL {stop:.2f}  (risk {r:.2f}pt)", "#b71c1c"],
+              [tp, f"TP {tp:.2f}  (1R)", "#1b5e20"]]
+    if g3 is not None:
+        levels.append([(gap["lo"] + gap["hi"]) / 2, f"FVG {gap['lo']:.2f}–{gap['hi']:.2f}  ({gap['hi']-gap['lo']:.2f}pt, {t(g3)})", "#5e35b1"])
+    for key, col in MA_COLORS.items():
+        v = mas[key].get(exit_idx) or mas[key].get(setup_idx)
+        if v is not None and ma_labels.get(key) and not any(o[0] == key for o in offscreen):
+            levels.append([v, f"{ma_labels[key]} {v:.2f}", col])
+    ylo_, yhi_ = ax.get_ylim()
+    for L in _spread(levels, (yhi_ - ylo_) * 0.028):
+        ax.text(i1 + 0.3, L[0], L[1], color=L[2], fontsize=8.5, va="center", ha="left", zorder=7)   # clear of the last candles
     for n, (key, col, v, where) in enumerate(offscreen):
         ax.text(0.99, 0.02 + 0.03 * n, f"{ma_labels[key]} = {v:.2f}  ({where} this chart; setup close is "
-                f"{'above' if sb.c > v else 'below'} it)", transform=ax.transAxes, ha="right", va="bottom",
-                fontsize=8.5, color=col, fontweight="bold")
+                f"{'above' if bars[setup_idx].c > v else 'below'} it)", transform=ax.transAxes, ha="right",
+                va="bottom", fontsize=8.5, color=col, fontweight="bold")
+
+    # --- facts panel (top-left) and legend (top-right)
+    sb, bb = bars[setup_idx], bars[break_idx]
+    prev = bars[setup_idx - 1]
+    ref = f"prev high {prev.h:.2f}" if side == "short" else f"prev low {prev.l:.2f}"
+    facts = [f"{side.upper()}  ·  NQ 1m  ·  {sb.dt:%a %Y-%m-%d} ET",
+             f"SETUP    {t(setup_idx)}  close {sb.c:.2f} {'>' if side=='short' else '<'} {ref}",
+             f"TRIG     {t(break_idx)}  close {bb.c:.2f} {'below' if side=='short' else 'above'} target {entry:.2f}",
+             f"ENTRY    {t(fill_idx)}  @ {entry:.2f}",
+             f"SL-SWING {t(stop_idx) if stop_idx is not None else '?'}  "
+             f"{'high' if side=='short' else 'low'} {((bars[stop_idx].h if side=='short' else bars[stop_idx].l) if stop_idx is not None else float('nan')):.2f}"
+             f" {'+' if side=='short' else '-'}3pt -> SL {stop:.2f}   TP {tp:.2f}   risk {r:.2f}pt",
+             f"EXIT     {t(exit_idx)}  {tr['exit_kind']} @ {ex_px:.2f}   {float(tr['rr']):+.2f}R",
+             ("FVG      none / broken" if gap is None else
+              f"FVG      {gap['lo']:.2f}–{gap['hi']:.2f} ({gap['hi']-gap['lo']:.2f}pt, {gap['kind']} move, formed {t(g3)})  "
+              + (f"setup close INSIDE, {fvg['fvg_eaten']:.0%} eaten" if fvg["fvg_in"] else "setup close NOT inside"))]
+    for k in ("trend", "trend2"):
+        v = mas[k].get(setup_idx)
+        if ma_labels.get(k) and v is not None:
+            facts.append(f"{ma_labels[k]:<14} {v:.2f} at setup  (close is {'above' if sb.c > v else 'below'})")
+    if win > 0:
+        facts.append(f"swing {'highs' if side=='short' else 'lows'} closed {'above' if side=='short' else 'below'} in last {win} min: {len(pivots)}")
+    ax.text(0.01, 0.99, "\n".join(facts), transform=ax.transAxes, va="top", ha="left", fontsize=9,
+            family="monospace", bbox=dict(boxstyle="round", facecolor="white", edgecolor="#9e9e9e", alpha=0.95), zorder=10)
+    handles = [plt.Line2D([], [], color=MA_COLORS[k], lw=1.6, label=ma_labels[k]) for k in MA_COLORS if ma_labels.get(k)]
+    handles += [plt.Rectangle((0, 0), 1, 1, fc="#bbdefb", alpha=0.6, label="setup live"),
+                plt.Rectangle((0, 0), 1, 1, fc="#b2dfdb", alpha=0.7, label="entry order resting"),
+                plt.Rectangle((0, 0), 1, 1, fc="#7e57c2", alpha=0.4, label="fair value gap"),
+                plt.Line2D([], [], marker="*", color="#d50000", markeredgecolor="black", lw=0, markersize=11, label="swing that sets the SL"),
+                plt.Line2D([], [], marker="o", color="white", markeredgecolor="#0d47a1", lw=0, markersize=8, label="entry fill"),
+                plt.Line2D([], [], marker="X", color="black", lw=0, markersize=9, label="exit")]
+    ax.legend(handles=handles, loc="upper right", fontsize=8.5, framealpha=0.95)
+
     ticks = [x for x in xs if bars[x].dt.minute % 5 == 0]
-    ax.set_xticks(ticks)
-    ax.set_xticklabels([bars[x].dt.strftime("%H:%M") for x in ticks], rotation=0, fontsize=8)
+    ax.set_xticks(ticks); ax.set_xticklabels([bars[x].dt.strftime("%H:%M") for x in ticks], fontsize=8)
     ax.set_xlabel("time (ET, exchange-local)  — 1-minute candles, NQ front month")
-    ax.set_ylabel("price")
-    ax.grid(alpha=0.25)
-    ax.set_title(f"NQ 1m  ·  {side.upper()} setup {sb.dt:%Y-%m-%d %H:%M} ET  →  entry {bars[fill_idx].dt:%H:%M}  "
-                 f"→  {tr['exit_kind']} {bars[exit_idx].dt:%H:%M}  ·  {tr['outcome'].upper()} {float(tr['rr']):+.2f}R  ·  "
-                 f"risk {r:.2f}pt", fontsize=12, fontweight="bold", loc="left")
-    fig.tight_layout()
-    fig.savefig(out_png)
-    plt.close(fig)
+    ax.set_ylabel("price"); ax.grid(alpha=0.2)
+    ax.set_title(f"NQ 1m  ·  {side.upper()} setup {sb.dt:%Y-%m-%d %H:%M} ET  →  entry {t(fill_idx)}  →  "
+                 f"{tr['exit_kind']} {t(exit_idx)}  ·  {tr['outcome'].upper()} {float(tr['rr']):+.2f}R  ·  risk {r:.2f}pt",
+                 fontsize=12, fontweight="bold", loc="left")
+    fig.tight_layout(); fig.savefig(out_png); plt.close(fig)
 
 
 def main():
@@ -323,16 +312,20 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(index[0].keys())); w.writeheader(); w.writerows(index)
     (a.out / "README.md").write_text(
         "# Setup charts for review\n\n"
-        "1-minute NQ candles, timestamps in ET (exchange-local). Each chart marks:\n\n"
-        "- **SETUP candle** (blue box): closed beyond the previous candle's high (short) / low (long). Dashed blue line = target / entry price (setup low for a short, high for a long).\n"
-        "- **Yellow band** = the 10-minute swing-count window before the setup; **yellow triangles** = the swing highs (lows) inside it that the setup candle closed above (below), numbered oldest→newest.\n"
-        "- **Purple zone** = the last fair value gap before the setup (gap between the wicks of candles 1 and 3, either direction); its three candles are labelled. The caption says whether the setup close landed inside it and how much of it was eaten.\n"
-        "- **TRIGGER candle** (teal): first close through the target.\n"
-        "- **ENTRY** (white circle): the touch of the target that filled the resting order.\n"
-        "- **Red star** = the first swing high (low) to the left of the entry candle that anchors the stop; **red line** = SL (swing ± 3 points); **green line** = TP (1R). Shaded red / green = risk / reward bands.\n"
-        "- **X** = exit.\n"
-        "- **Orange line** = the main moving average, **navy line** = the second one (names, timeframes and their values at the setup candle are in the facts panel). The rule requires the setup close on the correct side of both.\n"
-        "- **Small vertical labels under the candles** say what each candle was to the strategy: FVG c1/c2/c3, SETUP, wait (setup live), TRIGGER, rest (entry order resting), ENTRY, open (in the trade), EXIT, stop swing.\n\n"
+        "1-minute NQ candles, timestamps in ET (exchange-local). Layout rules: one short tag ABOVE each key candle; "
+        "every price is a horizontal line labelled once in the right margin; no arrows; the trade's phases are "
+        "background shading; key candles are outlined; candles before the first key candle are dimmed.\n\n"
+        "**Tags above candles**\n"
+        "- `FVG1 FVG2 FVG3` — the three candles that formed the fair value gap (purple zone, purple outlines)\n"
+        "- `SETUP` — closed beyond the previous candle's extreme (blue outline); dashed blue line = target / entry\n"
+        "- `TRIG` — first close through the target; `ENTRY` — the touch that filled the resting order (white circle)\n"
+        "- `SL-SWING` — the candle whose swing high/low sets the stop (red outline, red star); SL = that swing ± 3 points\n"
+        "- `EXIT` — the exit candle (X)\n"
+        "- `H-SWING` / `L-SWING` — swings counted by the swing-count gate, only when that gate is in the config\n\n"
+        "**Background**: light blue = setup live (waiting for the trigger); light teal = entry order resting; "
+        "red / green bands = risk / reward from entry to exit.\n\n"
+        "**Lines**: orange = main moving average, navy = second one (names and values at the setup candle in the facts "
+        "panel; when a line is far from the candles a note at the bottom right gives its value instead).\n\n"
         "`index.csv` lists the same facts per chart.\n")
 
 

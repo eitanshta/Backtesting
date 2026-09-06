@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.26.4 Chart layout rules: tags above key candles only, prices labelled once in the
+         right margin (collision-spaced), no arrows, phase shading, outlined key
+         candles, dimmed pre-context, fixed width per candle, legend of symbols.
   0.26.3 export_setup_charts: machine rebuilt from --config, both moving averages drawn
          (orange main / navy second, off-screen note), per-candle role row, FVG zone,
          stop swing; config/trader_fvg_1h_1m.yaml (research, best in-sample, fails OOS).
@@ -571,7 +574,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.26.3"
+STRATEGY_VERSION = "0.26.4"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
