@@ -1463,3 +1463,79 @@ ALL sides: in -80..-283, oos -106..-233, every cell negative in both. SHORT: in 
 -9..-158, every cell negative in both. The in-sample ranking of the second gate does not survive
 the holdout (rank correlation ~0); the holdout WR is 49.0-49.9% for every long cell — the same
 coin as everything else. The second gate is not the lever either. CLOSED.
+
+## T16 — the SETUP-CANDLE definition: expansion close vs ICT liquidity sweep (`sweep_mode`, v0.27.0)
+Trader's observation (2026-09-11): "close above the previous high is a TRENDING sign, not
+reversion — the reversion candle is one whose HIGH takes the previous high while its CLOSE comes
+back below." Implemented as a config lever, four readings of "closes below the previous candle"
+(all mirror for longs; a SHORT always needs `high > prev.high` first):
+
+| mode | short rule | fires on N of all 1m candles |
+|---|---|---|
+| `close` (incumbent) | `close > prev.high` (no wick condition) | 48.0% |
+| `reject_high` | `close < prev.high` — back inside the prior range | 37.3% |
+| `reject_close` | `close < prev.close` | 23.9% |
+| `reject_low` | `close < prev.low` — full bearish engulf | 5.2% |
+| `reject_body` | `close < own open` — the sweep candle is bearish | 25.1% |
+
+Everything downstream is untouched: line = the setup candle's far extreme, trigger = a close
+through it, entry = retest of the line, stop = swing_entry 12 ticks, TP 1R. So `reject_*` is the
+canonical ICT sequence — raid the prior high, close rejected back, break the sweep candle's low
+(MSS), sell the retrace — while `close` is the same entry mechanism fed by expansion candles.
+The populations are near-disjoint (a short close CANNOT be both > and < prev.high).
+
+**Three independent 3-year windows, 9 years of NQ, 50% fill-bar credit, net R per trade:**
+
+| config | mode | 2017-20 | 2020-23 | 2023-26 | WR range |
+|---|---|---|---|---|---|
+| basics | close | -0.056 | -0.055 | **-0.047** | 49.1-49.7 |
+| basics | reject_high | -0.059 | -0.050 | -0.053 | 49.1-49.5 |
+| basics | reject_close | -0.060 | **-0.042** | -0.048 | 49.2-49.7 |
+| basics | reject_low | **-0.040** | **-0.025** | -0.045 | 49.3-50.4 |
+| basics | reject_body | -0.055 | -0.047 | -0.049 | 49.3-49.7 |
+| FVG | close | -0.045 | -0.051 | **-0.025** | 49.2-50.4 |
+| FVG | reject_low | -0.047 | **-0.015** | -0.062 | 48.5-51.0 |
+| FVG+1h+1m | close | **-0.032** | -0.034 | **-0.019** | 50.1-50.9 |
+| FVG+1h+1m | reject_high | -0.062 | **-0.013** | -0.037 | 49.7-51.4 |
+| FVG+1h+1m | reject_close | -0.049 | -0.043 | -0.023 | 49.8-50.7 |
+| FVG+1h+1m | reject_low | -0.100 | -0.014 | -0.054 | 47.8-51.2 |
+| FVG+1h+1m | reject_body | -0.050 | -0.040 | -0.035 | 50.1-50.4 |
+
+**All 45 cells (3 configs x 5 modes x 3 windows) are net-negative.** Two cross zero — the SHORT
+side of FVG+1h+1m at `reject_high` (+12.3R) and `reject_low` (+3.1R) — both only in 2020-23, and
+both are the WORST short cells of the 2017-20 window (-189R, -121R). Win rate stays 47.8-51.4%
+in every cell: the setup definition does not move the per-trade odds.
+
+**GROSS R per trade (the raw edge; friction is ~0.034 R/trade):**
+
+| config | mode | 17-20 | 20-23 | 23-26 |
+|---|---|---|---|---|
+| **FVG+1h+1m** | **close** | **+0.018** | **+0.002** | **+0.015** |
+| FVG+1h+1m | reject_high | -0.007 | +0.027 | -0.000 |
+| FVG+1h+1m | reject_close | +0.006 | -0.004 | +0.013 |
+| FVG+1h+1m | reject_low | -0.044 | +0.022 | -0.020 |
+| FVG+1h+1m | reject_body | +0.006 | +0.001 | +0.002 |
+| FVG | reject_low | +0.004 | +0.020 | -0.030 |
+| basics | reject_low | +0.007 | +0.008 | -0.014 |
+
+Every `reject_*` mode CHANGES SIGN between windows; whichever one looks best in a window is
+negative in another. The incumbent `close` on the best stack is the only cell with a positive
+gross edge in all three windows — and at +0.012 R/trade on average it is still ~1/3 of the
+friction it has to cover. The trader's definition does not raise the gross edge; it reshuffles
+which coin-flips get taken.
+
+**Fill-credit bound (FVG+1h+1m, 0% / 50% / 100% same-bar TP credit, both windows):** the ranking
+is identical at every credit level, so the 50% convention is not doing the work; and at the
+optimistic 100% bound — which the purchased tick data says overstates reality — every mode is
+still negative in both windows (best: reject_high -9.3R over 2020-23, -0.002/trade).
+
+One real observation the trader is right about: because the old rule looks only at the close, a
+candle that takes the prior high and closes below the prior LOW is labelled a LONG setup (it is
+a down-close, so the old rule expects an up-reversion off its high). Under `reject_low` the same
+candle is a SHORT. It is internally consistent either way — the old rule names the direction the
+candle MOVED and trades the break of its far extreme — and the data says neither labelling has
+an edge. Artifacts: `reports/grid_sweep/T16_sweep_mode{,_old}.json`. **CLOSED.**
+
+NOT tested (a different strategy, not this one): entering AT the rejection candle — at its close
+or at 50% of its range — instead of waiting for the break of its far extreme and a retest. Every
+T-result above shares the same trigger+retest entry; only the qualifying candle changed.
