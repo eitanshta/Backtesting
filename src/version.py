@@ -7,6 +7,16 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.27.0 sweep_mode: the SETUP-CANDLE definition is now a lever. "close" (default,
+         the original +211R-anchored rule) = the candle CLOSES beyond the previous
+         candle's extreme (an EXPANSION close). The new "reject_*" modes are the ICT
+         liquidity sweep the trader described (2026-09-11): the candle's WICK takes
+         the previous extreme and the close is REJECTED back — reject_high (close
+         back inside the prior range), reject_close (below/above the prior close),
+         reject_low (a full engulf of the previous candle), reject_body (the sweep
+         candle itself closes against its own open). Outside bars resolve to the
+         side with the larger excursion beyond the prior extreme. Read from config
+         in BOTH backtest_sim and paper_sim (RULE 2); default OFF.
   0.26.4 Chart layout rules: tags above key candles only, prices labelled once in the
          right margin (collision-spaced), no arrows, phase shading, outlined key
          candles, dimmed pre-context, fixed width per candle, legend of symbols.
@@ -574,7 +584,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.26.4"
+STRATEGY_VERSION = "0.27.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

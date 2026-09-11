@@ -119,6 +119,7 @@ class PaperSim:
             cooldown_window_h=cfg["strategy"].get("cooldown_window_h", 6.0),
             cooldown_min_trades=cfg["strategy"].get("cooldown_min_trades", 8),
             cooldown_pause_h=cfg["strategy"].get("cooldown_pause_h", 6.0),
+            sweep_mode=cfg["strategy"].get("sweep_mode", "close"),   # RULE 2 parity (v0.27.0)
             entry_embargo_bars=cfg["strategy"].get("entry_embargo_bars", 0),
             embargo_mode=cfg["strategy"].get("embargo_mode", "wait"),
             max_concurrent=cfg["strategy"].get("max_concurrent", 1),

@@ -107,6 +107,7 @@ def run(bars, cfg, **override):
         cooldown_window_h=st.get("cooldown_window_h", 6.0),
         cooldown_min_trades=st.get("cooldown_min_trades", 8),
         cooldown_pause_h=st.get("cooldown_pause_h", 6.0),
+        sweep_mode=st.get("sweep_mode", "close"),   # setup-candle definition (v0.27.0)
         entry_embargo_bars=st.get("entry_embargo_bars", 0),
         embargo_mode=st.get("embargo_mode", "wait"),
         max_concurrent=st.get("max_concurrent", 1),

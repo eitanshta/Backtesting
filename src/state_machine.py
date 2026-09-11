@@ -5,6 +5,9 @@ Single-track: state is None | ("SETUP", st) | ("PENDING", st).
 Rules (trader-confirmed 2026-06-03):
   1. Sweep: candle CLOSES below previous candle's low -> LONG setup;
      closes above previous high -> SHORT setup (reversion, never the opposite).
+     `sweep_mode` (v0.27.0) can swap this expansion-close definition for the ICT
+     liquidity-sweep one - wick beyond the prior extreme, close rejected back -
+     see sweep_of(). Default "close" = the original rule.
   2. Setup line = sweep candle's HIGH (long) / LOW (short).
   3. Breakout: only a candle CLOSE through the line.
   4. Entry: limit at the line, filled on a TOUCH (live: resting limit order).
@@ -133,12 +136,59 @@ from src.liquidity import LiquiditySweeps
 SESSION_GAP_MIN = 90
 
 
-def sweep_of(prev, cur):
-    """close below prev low -> LONG; close above prev high -> SHORT."""
-    if cur.c < prev.l:
-        return "long"
-    if cur.c > prev.h:
+SWEEP_MODES = ("close", "reject_high", "reject_close", "reject_low", "reject_body")
+
+
+def sweep_of(prev, cur, mode: str = "close"):
+    """Which side (if any) the candle `cur` sets up, given the previous candle.
+
+    mode "close" (DEFAULT, the original rule the +211R anchor is pinned to):
+        the candle CLOSES beyond the previous candle's extreme -
+        close < prev.low -> LONG setup, close > prev.high -> SHORT setup.
+        Note this is an EXPANSION close; the reversion only comes later, when a
+        candle closes back through the setup candle's opposite extreme (the line).
+
+    The "reject_*" modes (trader, 2026-09-11) are the classic ICT liquidity
+    SWEEP instead: the candle must take the previous candle's extreme with its
+    WICK and close back on the near side of a reference level - i.e. a failed
+    breakout, reversion inside the setup candle itself. For a SHORT the wick
+    must exceed prev.high (raid on the buy-side liquidity above it) and the
+    close must come back below:
+        "reject_high"  close < prev.high  (back inside the prior range)
+        "reject_close" close < prev.close (back below the prior body close)
+        "reject_low"   close < prev.low   (a full bearish engulf of prev)
+        "reject_body"  close < own open   (the sweep candle itself is bearish)
+    LONG mirrors each rule. An outside bar can satisfy both sides at once; the
+    LARGER excursion beyond the prior extreme wins (an exact tie = no setup).
+    """
+    if mode == "close":
+        if cur.c < prev.l:
+            return "long"
+        if cur.c > prev.h:
+            return "short"
+        return None
+    took_high = cur.h > prev.h
+    took_low = cur.l < prev.l
+    if mode == "reject_high":
+        short_ok, long_ok = cur.c < prev.h, cur.c > prev.l
+    elif mode == "reject_close":
+        short_ok, long_ok = cur.c < prev.c, cur.c > prev.c
+    elif mode == "reject_low":
+        short_ok, long_ok = cur.c < prev.l, cur.c > prev.h
+    elif mode == "reject_body":
+        short_ok, long_ok = cur.c < cur.o, cur.c > cur.o
+    else:
+        raise ValueError(f"unknown sweep_mode {mode!r}")
+    short_ok, long_ok = short_ok and took_high, long_ok and took_low
+    if short_ok and long_ok:                    # outside bar: the bigger raid wins
+        up, dn = cur.h - prev.h, prev.l - cur.l
+        if up == dn:
+            return None
+        return "short" if up > dn else "long"
+    if short_ok:
         return "short"
+    if long_ok:
+        return "long"
     return None
 
 
@@ -231,7 +281,10 @@ class SweepStateMachine:
                  liq_sweep_tf_min: int = 0, liq_sweep_filter: bool = False,
                  liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
-                 entry_embargo_bars: int = 0, embargo_mode: str = "wait"):
+                 entry_embargo_bars: int = 0, embargo_mode: str = "wait",
+                 sweep_mode: str = "close"):
+        assert sweep_mode in SWEEP_MODES, sweep_mode
+        self.sweep_mode = sweep_mode
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
@@ -471,7 +524,7 @@ class SweepStateMachine:
                 consumed = True
 
         # 3) sweep-run tracking + install/replace
-        side = sweep_of(prev, bar)
+        side = sweep_of(prev, bar, self.sweep_mode)
         if side is not None:
             self.run_len = self.run_len + 1 if side == self.run_side else 1
             self.run_side = side
