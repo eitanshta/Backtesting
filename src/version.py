@@ -7,6 +7,21 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.28.0 entry_mode: WHEN a setup candle is traded. "break_retest" (default, what
+         every result to date was measured with) = wait for a close through the
+         setup candle's far extreme, then fill a resting limit at that extreme on a
+         later touch. "sweep_close" = the rejection candle IS the trigger, market
+         entry at the OPEN of the next bar (a close-of-bar decision cannot fill
+         inside its own bar; entry at the open also makes the whole fill bar
+         post-entry, so there is no same-bar TP ambiguity). "sweep_mid" = resting
+         limit at 50% of the rejection candle's range (ICT equilibrium of the raid
+         leg), filled on a later touch, replaced by a newer sweep like any pending.
+         With no breakout bar the stop comes from _entry_plan(): the swing scan for
+         stop_mode swing/swing_entry, else beyond the setup candle's own far wick.
+         R gates are applied where R becomes known. Read from config in BOTH
+         backtest_sim and paper_sim (RULE 2); default OFF. NOTE: scripts/paper_bot.py
+         places live orders off the `armed` event and is NOT wired for a market
+         entry — do not switch a live bot to sweep_close without doing that first.
   0.27.0 sweep_mode: the SETUP-CANDLE definition is now a lever. "close" (default,
          the original +211R-anchored rule) = the candle CLOSES beyond the previous
          candle's extreme (an EXPANSION close). The new "reject_*" modes are the ICT
@@ -584,7 +599,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.27.0"
+STRATEGY_VERSION = "0.28.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

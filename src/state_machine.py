@@ -137,6 +137,7 @@ SESSION_GAP_MIN = 90
 
 
 SWEEP_MODES = ("close", "reject_high", "reject_close", "reject_low", "reject_body")
+ENTRY_MODES = ("break_retest", "sweep_close", "sweep_mid")
 
 
 def sweep_of(prev, cur, mode: str = "close"):
@@ -282,9 +283,24 @@ class SweepStateMachine:
                  liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait",
-                 sweep_mode: str = "close"):
+                 sweep_mode: str = "close", entry_mode: str = "break_retest"):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        assert entry_mode in ENTRY_MODES, entry_mode
         self.sweep_mode = sweep_mode
+        # entry_mode (v0.28.0) — WHEN the setup candle is traded:
+        #   "break_retest" (default, every result to date): wait for a candle to
+        #       CLOSE through the setup candle's far extreme, then fill a resting
+        #       limit at that extreme on a later touch.
+        #   "sweep_close": the rejection candle IS the trigger — a market entry at
+        #       the OPEN of the next bar (a close-of-bar decision cannot fill
+        #       inside the bar that produced it).
+        #   "sweep_mid": a resting limit at 50% of the rejection candle's range
+        #       (ICT equilibrium of the raid leg), filled on a touch while the
+        #       setup lives; a newer sweep replaces it like any other pending.
+        # In both new modes there is no breakout bar, so the stop comes from
+        # _entry_plan(): the swing scan for stop_mode swing/swing_entry, else the
+        # setup candle's own far wick. The R gates are applied when R is known.
+        self.entry_mode = entry_mode
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
@@ -419,8 +435,27 @@ class SweepStateMachine:
         # 1) PENDING: touch?
         if self.state and self.state[0] == "PENDING":
             st = self.state[1]
-            touched = (bar.l <= st["line"]) if st["side"] == "long" \
-                else (bar.h >= st["line"])
+            if st.get("fill_at_open"):
+                # entry_mode "sweep_close": market order decided on the rejection
+                # candle's close fills at THIS bar's open, so the whole of this
+                # bar's range is post-entry (no same-bar ambiguity at all).
+                plan = self._entry_plan(st, bar.o, list(self.recent)[:-1])
+                if plan is None:
+                    events.append({"type": "rejected", "dt": bar.dt, "reason": "no_swing",
+                                   "r": 0.0, "side": st["side"], "line": bar.o})
+                else:
+                    ok, why = self._r_gates(plan["r"])
+                    if not ok:
+                        events.append({"type": "rejected", "dt": bar.dt, "reason": why,
+                                       "r": plan["r"], "side": st["side"], "line": bar.o})
+                    else:
+                        st.update(line=bar.o, fill_at_open=False, **plan)
+                        events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
+                self.state = None
+                touched = False
+            else:
+                touched = (bar.l <= st["line"]) if st["side"] == "long" \
+                    else (bar.h >= st["line"])
             if touched:
                 # Retest-delay embargo: bars elapsed since the breakout armed it.
                 delay = self._bar_i - st.get("armed_idx", self._bar_i)
@@ -614,11 +649,70 @@ class SweepStateMachine:
                   **(fvg or {}),
                   "ema_dist": ema_dist, "ema2_dist": ema2_dist, **liq_feat,
                   "setup_dt": bar.dt, "breakout_dt": None}
-            self.state = ("SETUP", st)
-            events.append({"type": "setup", "dt": bar.dt, "side": side,
-                           "line": st["line"]})
+            if self.entry_mode == "break_retest":
+                self.state = ("SETUP", st)
+                events.append({"type": "setup", "dt": bar.dt, "side": side,
+                               "line": st["line"]})
+            else:
+                # The rejection candle is the trigger: no break of its far extreme,
+                # no retest of that break. `line` becomes the ENTRY price.
+                st["breakout_dt"] = bar.dt
+                events.append({"type": "setup", "dt": bar.dt, "side": side,
+                               "line": st["line"], "entry_mode": self.entry_mode})
+                if self.entry_mode == "sweep_close":
+                    st.update(line=None, fill_at_open=True, armed_idx=self._bar_i)
+                    self.state = ("PENDING", st)
+                    events.append({"type": "armed", "dt": bar.dt, **st})
+                else:                        # sweep_mid
+                    mid = round((bar.h + bar.l) / 2 / self.tick) * self.tick
+                    plan = self._entry_plan(st, mid, list(self.recent))
+                    ok, why = (False, "no_swing") if plan is None else self._r_gates(plan["r"])
+                    if ok:
+                        st.update(line=mid, armed_idx=self._bar_i, **plan)
+                        self.state = ("PENDING", st)
+                        events.append({"type": "armed", "dt": bar.dt, **st})
+                    else:
+                        events.append({"type": "rejected", "dt": bar.dt, "reason": why,
+                                       "r": 0.0 if plan is None else plan["r"],
+                                       "side": side, "line": mid})
+                        self.state = None
 
         return events
+
+    # ------------------------------------------------------------------
+    def _r_gates(self, r):
+        """The R floor/cap checks, shared by every arm path. (ok, reason)."""
+        if not (r > 0) or r < self.min_r_pts:
+            return False, "below_floor"
+        if self.max_r_pts > 0 and r > self.max_r_pts:
+            return False, "above_cap"
+        if self.max_r_vol_mult > 0 and self.vol_fn is not None:
+            v = self.vol_fn()
+            if v > 0 and r > self.max_r_vol_mult * v:
+                return False, "above_vol_cap"
+        return True, None
+
+    def _entry_plan(self, st, line, bars):
+        """stop/R/TP for an entry taken AT the rejection candle (entry_mode
+        sweep_close / sweep_mid), where no breakout bar exists to anchor a stop.
+
+        swing / swing_entry -> the same swing scan the break path uses, against
+        this entry price. Otherwise the stop sits beyond the rejection candle's
+        OWN far wick (the level it raided): wick_stop_ticks for stop_mode "wick",
+        one tick for "extreme" (with no breakout the running extreme IS that
+        wick). Returns {stop, r, tp, stop_dt}, or None when no swing qualifies."""
+        if self.stop_mode in ("swing", "swing_entry"):
+            return self.entry_stop(dict(st, line=line), bars)
+        buf = (self.wick_stop_ticks if self.stop_mode == "wick" else 1) * self.tick
+        if st["side"] == "long":
+            stop = st["setup_wick"] - buf
+            r = line - stop
+            tp = line + r
+        else:
+            stop = st["setup_wick"] + buf
+            r = stop - line
+            tp = line - r
+        return {"stop": stop, "r": r, "tp": tp, "stop_dt": st["setup_dt"]}
 
     # ------------------------------------------------------------------
     def _overext_ok(self, st) -> bool:
