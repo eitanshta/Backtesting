@@ -665,17 +665,31 @@ class SweepStateMachine:
                     events.append({"type": "armed", "dt": bar.dt, **st})
                 else:                        # sweep_mid
                     mid = round((bar.h + bar.l) / 2 / self.tick) * self.tick
-                    plan = self._entry_plan(st, mid, list(self.recent))
-                    ok, why = (False, "no_swing") if plan is None else self._r_gates(plan["r"])
-                    if ok:
-                        st.update(line=mid, armed_idx=self._bar_i, **plan)
+                    # A limit can only REST on the correct side of the market. If the
+                    # rejection candle already closed at/through its own 50% level
+                    # (short: close >= mid) the order is MARKETABLE — a broker fills
+                    # it immediately, it is not a retrace entry — so it becomes the
+                    # same next-bar-open market entry as sweep_close. Measured on
+                    # 12 months of NQ: 1.1% of reject_low setups, 24% of reject_high,
+                    # and 91.7% of "close" setups are marketable this way (an
+                    # expansion candle closes nowhere near its own midpoint).
+                    marketable = (bar.c >= mid) if side == "short" else (bar.c <= mid)
+                    if marketable:
+                        st.update(line=None, fill_at_open=True, armed_idx=self._bar_i)
                         self.state = ("PENDING", st)
-                        events.append({"type": "armed", "dt": bar.dt, **st})
+                        events.append({"type": "armed", "dt": bar.dt, "marketable": True, **st})
                     else:
-                        events.append({"type": "rejected", "dt": bar.dt, "reason": why,
-                                       "r": 0.0 if plan is None else plan["r"],
-                                       "side": side, "line": mid})
-                        self.state = None
+                        plan = self._entry_plan(st, mid, list(self.recent))
+                        ok, why = (False, "no_swing") if plan is None else self._r_gates(plan["r"])
+                        if ok:
+                            st.update(line=mid, armed_idx=self._bar_i, **plan)
+                            self.state = ("PENDING", st)
+                            events.append({"type": "armed", "dt": bar.dt, **st})
+                        else:
+                            events.append({"type": "rejected", "dt": bar.dt, "reason": why,
+                                           "r": 0.0 if plan is None else plan["r"],
+                                           "side": side, "line": mid})
+                            self.state = None
 
         return events
 

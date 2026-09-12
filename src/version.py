@@ -7,6 +7,15 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.28.1 FIX (entry_mode "sweep_mid", caught before any result was believed): a limit
+         can only REST on the correct side of the market. When the rejection candle
+         already closed at/through its own 50% level the order is MARKETABLE — a
+         broker fills it at once — but the machine was queuing it and filling at the
+         midpoint on a later bar, i.e. at a WORSE price than the market offered, one
+         bar late. Such setups now take the same next-bar-open market entry as
+         sweep_close. It matters most where the idea makes least sense: 91.7% of
+         "close" (expansion) setups are marketable this way (that cell had printed a
+         37.7% win rate), 24% of reject_high, 1.1% of reject_low.
   0.28.0 entry_mode: WHEN a setup candle is traded. "break_retest" (default, what
          every result to date was measured with) = wait for a close through the
          setup candle's far extreme, then fill a resting limit at that extreme on a
@@ -599,7 +608,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.28.0"
+STRATEGY_VERSION = "0.28.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
