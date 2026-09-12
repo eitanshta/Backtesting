@@ -87,6 +87,8 @@ class HybridTickEngine:
         extra_touch_filter: Callable | None = None,
         entry_embargo_bars: int = 0,
         embargo_mode: str = "wait",
+        sweep_mode: str = "close",
+        entry_mode: str = "break_retest",
         on_trade: Callable | None = None,
         on_event: Callable | None = None,
     ):
@@ -139,6 +141,8 @@ class HybridTickEngine:
             overext_filter=overext_filter,
             entry_embargo_bars=entry_embargo_bars,
             embargo_mode=embargo_mode,
+            sweep_mode=sweep_mode,
+            entry_mode=entry_mode,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
@@ -239,8 +243,24 @@ class HybridTickEngine:
                 closed_this_bar = True
 
         touch_index = None
+        market_entry = False
         if pending is not None and len(prices):
-            if pending["side"] == "long":
+            if pending.get("fill_at_open"):
+                # entry_mode sweep_close (and a marketable sweep_mid limit): a market
+                # order resting from the previous close fills on this minute's FIRST
+                # print — the tick-exact analogue of PaperSimEngine's bar.o entry.
+                touch_index, market_entry = 0, True
+                pending["line"] = float(prices[0])
+                plan = self.sm._entry_plan(pending, pending["line"], list(self.sm.recent))
+                ok, why = (False, "no_swing") if plan is None else self.sm._r_gates(plan["r"])
+                if not ok:
+                    self._emit("rejected", side=pending["side"], line=pending["line"],
+                               reason=why, r=0.0 if plan is None else plan["r"], dt=bar.dt)
+                    self.sm.state = None
+                    touch_index = None
+                else:
+                    pending.update(plan)
+            elif pending["side"] == "long":
                 touch_index = self._first_true(prices <= pending["line"])
             else:
                 touch_index = self._first_true(prices >= pending["line"])
@@ -262,7 +282,7 @@ class HybridTickEngine:
             # the completed bars BEFORE this (still-forming) entry minute — the same
             # window PaperSimEngine hands in via list(recent)[:-1] (RULE 2).
             no_swing = False
-            if self.sm.stop_mode == "swing_entry":
+            if self.sm.stop_mode == "swing_entry" and not market_entry:
                 res = self.sm.entry_stop(pending, list(self.sm.recent))
                 if res is None:
                     no_swing = True

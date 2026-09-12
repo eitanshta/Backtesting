@@ -7,6 +7,14 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.28.2 sweep_mode + entry_mode reach the TICK engine (src/hybrid_engine.py,
+         scripts/backtest_hybrid.py) — without this the two new levers could not be
+         checked against tick-exact execution, which is the only way to settle a
+         config whose R is small enough that the fill-bar TP assumption dominates
+         (entry_mode sweep_mid at a 1pt stop swings from -$5.23 to +$14.00 gross per
+         trade between the 0% and 100% credit bounds). A "fill_at_open" pending
+         fills on the minute's FIRST print, the tick analogue of the bar engine's
+         bar.o entry, with the same stop plan and R gates.
   0.28.1 FIX (entry_mode "sweep_mid", caught before any result was believed): a limit
          can only REST on the correct side of the market. When the rejection candle
          already closed at/through its own 50% level the order is MARKETABLE — a
@@ -608,7 +616,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.28.1"
+STRATEGY_VERSION = "0.28.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

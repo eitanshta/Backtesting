@@ -115,6 +115,8 @@ def build_engine(cfg, *, liq: bool | None = None):
         liq_pivot_k=st.get("liq_pivot_k", 2),
         entry_embargo_bars=st.get("entry_embargo_bars", 0),
         embargo_mode=st.get("embargo_mode", "wait"),
+        sweep_mode=st.get("sweep_mode", "close"),
+        entry_mode=st.get("entry_mode", "break_retest"),
     )
 
 
