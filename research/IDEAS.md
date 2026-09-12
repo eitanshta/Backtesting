@@ -1566,3 +1566,73 @@ single biggest gross number in the matrix, `FVG + liq5m + close` at +0.0477 in 2
 Gates do not rescue the reversion definition, and the reversion definition does not rescue the
 gates: every pairing lands in the same -0.02..-0.07 R/trade band with a 48.6-51.6% win rate.
 Artifact: `reports/grid_sweep/T16b_sweep_mode_x_gates.json`. **CLOSED.**
+
+## T17 — enter AT the rejection candle instead of break-of-extreme + retest (`entry_mode`, v0.28.0)
+Every T-result before this shared ONE mechanism: the setup candle's far extreme must be broken by
+a close, and the entry is a retest of that extreme. Only the qualifying candle ever changed. T17
+removes the shared step (the untested idea flagged at the end of T16):
+
+  `break_retest` (incumbent) | `sweep_close` = market entry at the OPEN of the bar after the
+  rejection candle | `sweep_mid` = resting limit at 50% of the rejection candle's range (ICT
+  equilibrium of the raid leg)
+
+3 configs x 3 entry modes x 5 setup definitions x 3 windows x 2 stop rules (the trader's swing
+stop; 1pt beyond the rejection candle's own raid wick) = 270 cells, 50% credit.
+
+**`sweep_close` is dead on arrival** — 0 of 30 cells positive-gross in all three windows, and the
+expansion-candle version is a catastrophe (`close` + sweep_close = -0.23..-0.36 net R/trade: it
+is a market buy at the top of the move that just ran).
+
+**`sweep_mid` on the ENGULF definition was the first sign-stable gross edge of the program:**
+
+| stop | config | window | trades | WR | avgR | gross $/t | cost $/t | net $/t |
+|---|---|---|---|---|---|---|---|---|
+| wick 1pt | basics | 17-20 | 20,963 | 51.7 | 2.73 | +1.85 | 6.69 | -4.84 |
+| wick 1pt | basics | 20-23 | 27,409 | **52.3** | 4.19 | +3.82 | 6.59 | -2.77 |
+| wick 1pt | basics | 23-26 | 29,139 | **52.2** | 4.91 | +4.41 | 7.02 | -2.61 |
+| swing 12t | basics | 17-20 | 13,207 | 51.0 | 6.34 | +2.36 | 6.67 | -4.31 |
+| swing 12t | basics | 20-23 | 20,254 | 50.9 | 8.46 | +2.94 | 6.87 | -3.92 |
+| swing 12t | basics | 23-26 | 22,162 | 50.9 | 9.52 | +3.18 | 7.28 | -4.10 |
+
+Positive gross in 3/3 windows in BOTH stop regimes, win rate 50.9-52.3% (the ledger's ceiling had
+been ~51%), on 20-29k trades a window. The FVG-gated version is the same shape.
+
+## T17b — is there a stop width where that edge covers the friction? (no) — and the credit trap
+Stop width swept 0.5pt -> 16pt beyond the raid wick, plus two swing widths, all three windows
+(`reports/grid_sweep/T17b_stop_width.json`). Gross $/trade DECREASES monotonically as the stop
+widens (23-26: +5.51 at 0.5pt -> +0.53 at 4pt -> -0.31 at 8pt) while cost only falls from $7.55
+to $5.76. The edge is a fixed, small number of POINTS that does not scale with R, so no width
+closes the gap — the tightest stop has the best edge and the worst cost ratio.
+
+Then the bound that mattered. This config's R is 2-5 points, so its 1R target sits INSIDE the
+fill minute constantly, and the fill-bar TP convention is doing the work:
+
+| 23-26, 1pt stop | WR | gross R |
+|---|---|---|
+| 0% fill-bar credit | 47.3 | -3,693 |
+| 50% (the convention) | 52.2 | +1,311 |
+| 100% credit | 57.1 | +2,186 |
+
+A $19-per-trade swing between the bounds. Unjudgeable on 1m bars — exactly the C1-trailing rule.
+
+## T18 — TICK-EXACT verdict on the engulf + 50%-retrace entry (v0.28.2): the edge was the convention
+`sweep_mode` and `entry_mode` now reach `HybridTickEngine` (they did not before, so no tick check
+was possible). All three purchased months, basics, 1pt stop, ~900 trades each:
+
+| month | bar 0% | bar 50% (convention) | bar 100% | TICK-EXACT | implied credit |
+|---|---|---|---|---|---|
+| Sep 2022 | 48.4% / -24.2 | 53.1% / +47.8 | 58.7% / +134.8 | **49.8% / -3.2** | 13% |
+| Mar 2026 | 47.6% / -45.5 | 53.1% / +57.5 | 59.2% / +172.5 | **49.9% / -2.5** | 20% |
+| Jun 2026 | 47.4% / -49.7 | 54.8% / +96.3 | 59.9% / +197.4 | **49.4% / -12.6** | 15% |
+
+Pooled tick truth: **2,676 trades, gross -18.3R (-0.007 R/trade), WR 49.7%** — the same coin as
+every other cell in the program, and net -145R after costs. Stop widths 0.5/1/2/4pt all land in
+the same place (gross -30..+5R per month). The 52.2% win rate was manufactured by crediting half
+the ambiguous fill-bar TPs. **CLOSED.**
+
+**METHOD LAW (new, important):** the `same_bar_tp_frac = 0.5` convention was calibrated on tick
+data for a config whose R was ~10-15 points (v0.22.0: 51% of ambiguous cases). It is NOT a
+constant — the true share falls with R, because a nearer target is likelier to have printed
+BEFORE the fill. Measured here at 13-20% for R = 2-5 points. **Any config whose R is materially
+smaller than the config the constant was calibrated on must be judged on ticks, not bars.** A
+small-R config scored at 50% credit will always look like it found the edge everything else missed.
