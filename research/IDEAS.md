@@ -1539,3 +1539,30 @@ an edge. Artifacts: `reports/grid_sweep/T16_sweep_mode{,_old}.json`. **CLOSED.**
 NOT tested (a different strategy, not this one): entering AT the rejection candle — at its close
 or at 50% of its range — instead of waiting for the break of its far extreme and a retest. Every
 T-result above shares the same trigger+retest entry; only the qualifying candle changed.
+
+## T16b — does the reversion setup candle pay when paired with a gate it was never tested against?
+T16 ran the five setup definitions on basics / FVG / FVG+1h SMA20+1m SMA20. T16b adds every other
+gate that ever showed anything: FVG + 20-day SMA (T10), FVG + 20-day + 1m SMA (T11), FVG +
+liquidity sweep 5m/3 (Y3b), FVG + swing-count >=2 in 30 min (T12), liquidity sweep + 1m SMA20.
+6 configs x 5 definitions x the same 3 windows = 90 cells, 50% credit, NQ economics.
+
+**Net R/trade — 2 of 30 config x definition cells are positive in ANY window, 0 in more than one:**
+
+| config | definition | 17-20 | 20-23 | 23-26 | windows > 0 |
+|---|---|---|---|---|---|
+| FVG + liq5m | close | -0.035 | **+0.015** | -0.038 | 1/3 |
+| FVG + swing>=2 | reject_low | -0.049 | **+0.003** | -0.071 | 1/3 |
+| FVG + liq5m | reject_low | -0.021 | -0.016 | -0.035 | 0/3 |
+| FVG + 20d + 1m | reject_close | -0.039 | -0.042 | -0.044 | 0/3 |
+| FVG + 20d + 1m | close | -0.043 | -0.051 | -0.023 | 0/3 |
+| (the other 25 cells) | | -0.084..-0.037 | -0.058..-0.001 | -0.071..-0.022 | 0/3 |
+
+**Gross R/trade — no cell is positive in all three windows.** The best are `FVG + reject_close`
+(+0.0050 / -0.0014 / +0.0006) and `FVG + liq5m + reject_low` (+0.029 / +0.017 / -0.004), i.e. two
+windows positive and one negative, at a size that never covers the ~0.034 R/trade friction. The
+single biggest gross number in the matrix, `FVG + liq5m + close` at +0.0477 in 2020-23, is
+-0.0172 and -0.0067 in the other two — the same window-shopping the whole T-series keeps finding.
+
+Gates do not rescue the reversion definition, and the reversion definition does not rescue the
+gates: every pairing lands in the same -0.02..-0.07 R/trade band with a 48.6-51.6% win rate.
+Artifact: `reports/grid_sweep/T16b_sweep_mode_x_gates.json`. **CLOSED.**
