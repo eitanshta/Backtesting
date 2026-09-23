@@ -99,8 +99,16 @@ TAG_COLORS = {"SETUP": "#0d47a1", "FVG1": "#6a1b9a", "FVG2": "#6a1b9a", "FVG3": 
               "H-SWING": "#8d6e00", "L-SWING": "#8d6e00"}
 
 
+def _buf_txt(stcfg, side):
+    """How far beyond the swing the stop sits, read from the config (0 = on the wick)."""
+    pts = stcfg.get("swing_stop_ticks", 1) * stcfg.get("tick", 0.25)
+    if pts == 0:
+        return " (on the swing wick)"
+    return f" {'+' if side == 'short' else '-'}{pts:g}pt"
+
+
 def draw(bars, i0, i1, tr, setup_idx, break_idx, fill_idx, exit_idx, stop_idx, fvg, gap, pivots, win,
-         mas, ma_labels, out_png):
+         mas, ma_labels, out_png, cfg=None):
     """RULES: (1) one short tag ABOVE each key candle, nothing else in the plot area; (2) every price
     is a horizontal line labelled in the RIGHT margin, labels spaced apart; (3) no arrows; (4) the
     trade's phases are background shading; (5) key candles are outlined; pre-context is dimmed."""
@@ -227,14 +235,30 @@ def draw(bars, i0, i1, tr, setup_idx, break_idx, fill_idx, exit_idx, stop_idx, f
     # --- facts panel (top-left) and legend (top-right)
     sb, bb = bars[setup_idx], bars[break_idx]
     prev = bars[setup_idx - 1]
-    ref = f"prev high {prev.h:.2f}" if side == "short" else f"prev low {prev.l:.2f}"
-    facts = [f"{side.upper()}  ·  NQ 1m  ·  {sb.dt:%a %Y-%m-%d} ET",
-             f"SETUP    {t(setup_idx)}  close {sb.c:.2f} {'>' if side=='short' else '<'} {ref}",
+    stcfg = (cfg or {}).get("strategy", {})
+    sweep_mode = stcfg.get("sweep_mode", "close")
+    if sweep_mode == "close":
+        ref = f"prev high {prev.h:.2f}" if side == "short" else f"prev low {prev.l:.2f}"
+        setup_txt = f"close {sb.c:.2f} {'>' if side=='short' else '<'} {ref}"
+    else:
+        # reject_* : the WICK takes the previous extreme, the CLOSE comes back
+        lvl = {"reject_high": (prev.h, prev.l, "prev high", "prev low"),
+               "reject_close": (prev.c, prev.c, "prev close", "prev close"),
+               "reject_low": (prev.l, prev.h, "prev low", "prev high"),
+               "reject_body": (sb.o, sb.o, "own open", "own open")}[sweep_mode]
+        if side == "short":
+            setup_txt = (f"high {sb.h:.2f} > prev high {prev.h:.2f}, "
+                         f"close {sb.c:.2f} back below {lvl[2]} {lvl[0]:.2f}")
+        else:
+            setup_txt = (f"low {sb.l:.2f} < prev low {prev.l:.2f}, "
+                         f"close {sb.c:.2f} back above {lvl[3]} {lvl[1]:.2f}")
+    facts = [f"{side.upper()}  ·  NQ 1m  ·  {sb.dt:%a %Y-%m-%d} ET  ·  setup rule: {sweep_mode}",
+             f"SETUP    {t(setup_idx)}  {setup_txt}",
              f"TRIG     {t(break_idx)}  close {bb.c:.2f} {'below' if side=='short' else 'above'} target {entry:.2f}",
              f"ENTRY    {t(fill_idx)}  @ {entry:.2f}",
              f"SL-SWING {t(stop_idx) if stop_idx is not None else '?'}  "
              f"{'high' if side=='short' else 'low'} {((bars[stop_idx].h if side=='short' else bars[stop_idx].l) if stop_idx is not None else float('nan')):.2f}"
-             f" {'+' if side=='short' else '-'}3pt -> SL {stop:.2f}   TP {tp:.2f}   risk {r:.2f}pt",
+             f"{_buf_txt(stcfg, side)} -> SL {stop:.2f}   TP {tp:.2f}   risk {r:.2f}pt",
              f"EXIT     {t(exit_idx)}  {tr['exit_kind']} @ {ex_px:.2f}   {float(tr['rr']):+.2f}R",
              ("FVG      none / broken" if gap is None else
               f"FVG      {gap['lo']:.2f}–{gap['hi']:.2f} ({gap['hi']-gap['lo']:.2f}pt, {gap['kind']} move, formed {t(g3)})  "
@@ -300,7 +324,8 @@ def main():
         i0 = max(0, i0)
         i1 = min(len(bars), ei + 3)
         name = f"{setup_dt:%Y-%m-%d_%H%M}_ET_{tr['side']}_{tr['outcome']}.png"
-        draw(bars, i0, i1, tr, si, bi, fi, ei, sti, fvg, gap, pivots, win, mas, ma_labels, a.out / name)
+        draw(bars, i0, i1, tr, si, bi, fi, ei, sti, fvg, gap, pivots, win, mas, ma_labels,
+             a.out / name, cfg)
         index.append({"chart": name, "side": tr["side"], "setup_ET": setup_dt, "trigger_ET": break_dt,
                       "entry_ET": tr["fill_dt"], "exit_ET": tr["exit_dt"], "entry": tr["entry"], "stop": tr["stop"],
                       "tp": tr["tp"], "risk_pts": tr["r"], "outcome": tr["outcome"], "rr": tr["rr"],
@@ -317,7 +342,7 @@ def main():
         "background shading; key candles are outlined; candles before the first key candle are dimmed.\n\n"
         "**Tags above candles**\n"
         "- `FVG1 FVG2 FVG3` — the three candles that formed the fair value gap (purple zone, purple outlines)\n"
-        "- `SETUP` — closed beyond the previous candle's extreme (blue outline); dashed blue line = target / entry\n"
+        "- `SETUP` — the setup candle under the configured rule (blue outline); dashed blue line = target / entry\n"
         "- `TRIG` — first close through the target; `ENTRY` — the touch that filled the resting order (white circle)\n"
         "- `SL-SWING` — the candle whose swing high/low sets the stop (red outline, red star); SL = that swing ± 3 points\n"
         "- `EXIT` — the exit candle (X)\n"

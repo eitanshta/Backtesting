@@ -1,0 +1,41 @@
+# COMPARISON config — identical to trader_ict_reject.yaml EXCEPT the FVG gate is the
+# trader's literal wording: the setup candle's WICK tests the gap and its CLOSE does
+# not pass through the far edge. Kept so the two gates can be shown side by side.
+# Tick-exact on the 3 purchased months this is -152.7R vs +17.8R for close_in (T19).
+#
+#   setup   : the candle's HIGH exceeds the previous candle's HIGH, and its CLOSE
+#             comes back BELOW that same previous high  (sweep_mode: reject_high).
+#             The candle's own body direction is irrelevant.
+#   gate    : that candle's CLOSE must sit INSIDE a fair-value gap (fvg_filter +
+#             fvg_mode: close_in). The trader described this as "tests the gap but
+#             does not break it"; measured tick-exact, the literal wider reading
+#             (wick in, close not through) loses badly — see IDEAS.md T19.
+#   line    : the setup candle's LOW (short) / HIGH (long).
+#   trigger : a later candle CLOSES through that line.
+#   entry   : resting limit at the same line, filled when price returns to it.
+#   stop    : the nearest confirmed swing high (short) / low (long) to the LEFT of
+#             the ENTRY candle that lies beyond the entry, + 3 points
+#             (stop_mode: swing_entry, swing_stop_ticks: 12). No fallback — if no
+#             such swing exists the entry is declined.
+#   tp      : 1R.
+#   session : overnight only, 16:00-09:30 ET, one position at a time.
+connection: {host: "127.0.0.1", port: 7497, client_id: 12}
+instrument: {symbol: "NQ", exchange: "CME"}
+session: {mode: "window", start_et: "16:00", end_et: "09:30"}
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  sweep_mode: "reject_high"     # v0.27.0 — the ICT sweep candle
+  entry_mode: "break_retest"    # break the line, enter on the return
+  fvg_filter: true
+  fvg_mode: "test"              # wick reaches in, close does not pass the far edge
+  stop_mode: "swing_entry"
+  swing_stop_ticks: 12          # trader: 3 points beyond the swing
+  # every one of OUR own filters stays off — this is the trader's rule set alone
+  min_r_pts: 0.0
+  max_r_pts: 0.0
+  vol_gate_pts: 0.0
+  max_r_vol_mult: 0.0
+  same_side_replace: false
+  liq_filter: false
+logging: {dir: "runs/trader_ict_wicktest", heartbeat_min: 15}

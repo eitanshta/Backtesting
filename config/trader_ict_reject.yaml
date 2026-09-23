@@ -4,9 +4,10 @@
 #   setup   : the candle's HIGH exceeds the previous candle's HIGH, and its CLOSE
 #             comes back BELOW that same previous high  (sweep_mode: reject_high).
 #             The candle's own body direction is irrelevant.
-#   gate    : that candle must TEST a fair-value gap without BREAKING it — its wick
-#             reaches into the gap, its close does not pass through the far edge
-#             (fvg_filter + fvg_mode: test).
+#   gate    : that candle's CLOSE must sit INSIDE a fair-value gap (fvg_filter +
+#             fvg_mode: close_in). The trader described this as "tests the gap but
+#             does not break it"; measured tick-exact, the literal wider reading
+#             (wick in, close not through) loses badly — see IDEAS.md T19.
 #   line    : the setup candle's LOW (short) / HIGH (long).
 #   trigger : a later candle CLOSES through that line.
 #   entry   : resting limit at the same line, filled when price returns to it.
@@ -25,7 +26,9 @@ strategy:
   sweep_mode: "reject_high"     # v0.27.0 — the ICT sweep candle
   entry_mode: "break_retest"    # break the line, enter on the return
   fvg_filter: true
-  fvg_mode: "test"              # v0.29.0 — tests the gap, does not break it
+  fvg_mode: "close_in"          # the setup candle's CLOSE must sit INSIDE the gap.
+                                # T19 (2026-09-23, tick-exact): the looser "wick tests
+                                # the gap" reading is -152.7R vs +17.8R for this one.
   stop_mode: "swing_entry"
   swing_stop_ticks: 12          # trader: 3 points beyond the swing
   # every one of OUR own filters stays off — this is the trader's rule set alone
