@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.33.2 export_session_trades --mode bars: export a session's trades over ANY bar
+         window (stitching the 1m CSVs, --same-bar-tp defer by default) instead of
+         only the 3 purchased tick months. Each trade is charted from the earliest
+         source file that contains it, so the chart's 3000-bar warm-up has history.
   0.33.1 export_setup_charts: --outcome "all", a `chart_name` column in the trades CSV
          to fix the output filename (so a set can be numbered across several bar
          files), and --subdir-by-outcome to split win/ loss/ flatten/. Adds
@@ -697,7 +701,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.33.1"
+STRATEGY_VERSION = "0.33.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
