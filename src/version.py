@@ -7,6 +7,20 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.29.0 fvg_mode — WHAT the FVG gate asks of the setup candle. "close_in" (default,
+         what every result before today was measured with) = its CLOSE sits inside
+         the gap. "test" (trader, re-confirmed in person 2026-09-23) = its WICK
+         reaches into the gap and its CLOSE does not pass through the far edge —
+         "tests it but does not break it" — which is strictly WIDER: a candle that
+         pokes into the gap and closes back out on the NEAR side is the cleanest
+         rejection of all and close_in threw it away. This matters most in exactly
+         the configuration we now want: a reject_high setup candle must close BELOW
+         the previous candle's high, so it can only ALSO close inside a gap above
+         when price had already rallied into that gap on an earlier candle —
+         close_in was structurally excluding most clean sweeps. New feature
+         fvg_tested recorded on every setup/trade. Read from config in backtest_sim,
+         paper_sim AND backtest_hybrid (tick). config/trader_ict_reject.yaml holds
+         the trader's rule set as confirmed 2026-09-23.
   0.28.2 sweep_mode + entry_mode reach the TICK engine (src/hybrid_engine.py,
          scripts/backtest_hybrid.py) — without this the two new levers could not be
          checked against tick-exact execution, which is the only way to settle a
@@ -616,7 +630,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.28.2"
+STRATEGY_VERSION = "0.29.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

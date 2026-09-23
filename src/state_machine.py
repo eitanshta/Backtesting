@@ -274,6 +274,7 @@ class SweepStateMachine:
                  fvg_filter: bool = False, fvg_max_eaten: float = 0.0,
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
                  fvg_min_attempts: int = 0, fvg_max_attempts: int = 0,
+                 fvg_mode: str = "close_in",
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
                  trend_short_rule: str = "with", trend_long_rule: str = "with",
                  trend_ma_type: str = "ema", trend_ma_tf_min: int = 1,
@@ -350,6 +351,17 @@ class SweepStateMachine:
         for r in (self.trend_short_rule, self.trend_long_rule,
                   self.trend2_short_rule, self.trend2_long_rule):
             assert r in ("any", "above", "below"), r
+        # fvg_mode — WHAT the FVG gate asks of the setup candle:
+        #   "close_in" (default, every result before 2026-09-23): its CLOSE must sit
+        #       inside the gap.
+        #   "test"     (trader, 2026-09-23): its WICK must reach into the gap and its
+        #       CLOSE must not pass through the far edge — "tests it but does not
+        #       break it". A superset of close_in.
+        # NOTE fvg_max_eaten measures the close's depth INTO the zone, so under
+        # "test" it can fall outside [0,1] (the close may be back outside the gap);
+        # the two are not meant to be combined. Default 0 = off.
+        assert fvg_mode in ("close_in", "test"), fvg_mode
+        self.fvg_mode = fvg_mode
         assert setup_gate_mode in ("and", "or"), setup_gate_mode
         self.setup_gate_mode = setup_gate_mode
         # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
@@ -821,7 +833,7 @@ class SweepStateMachine:
         edge "eaten" is measured and which edge its wick could have broken.
         Always returns the full feature dict (None values = no usable gap)."""
         g = self.last_fvg
-        out = {"fvg_in": False, "fvg_kind": None, "fvg_lo": None, "fvg_hi": None,
+        out = {"fvg_in": False, "fvg_tested": False, "fvg_kind": None, "fvg_lo": None, "fvg_hi": None,
                "fvg_size": None, "fvg_eaten": None, "fvg_wick_broke": None, "fvg_age_min": None,
                "fvg_attempts": None}
         if g is None or g["broken"]:
@@ -835,10 +847,17 @@ class SweepStateMachine:
         out["fvg_age_min"] = (bar.dt - g["dt"]).total_seconds() / 60.0
         if side == "short":
             out["fvg_in"] = g["lo"] <= bar.c <= g["hi"]
+            # fvg_tested (trader, 2026-09-23): "the setup candle TESTS the gap but
+            # does not BREAK it" — the WICK reached into the zone and the CLOSE did
+            # not pass through the far edge. Strictly WIDER than fvg_in: a candle
+            # that pokes into the gap and closes back out on the NEAR side (the
+            # cleanest rejection there is) counts here and does not count as fvg_in.
+            out["fvg_tested"] = bar.h >= g["lo"] and bar.c <= g["hi"]
             out["fvg_eaten"] = (bar.c - g["lo"]) / size
             out["fvg_wick_broke"] = bar.h > g["hi"]
         else:
             out["fvg_in"] = g["lo"] <= bar.c <= g["hi"]
+            out["fvg_tested"] = bar.l <= g["hi"] and bar.c >= g["lo"]
             out["fvg_eaten"] = (g["hi"] - bar.c) / size
             out["fvg_wick_broke"] = bar.l < g["lo"]
         return out
@@ -849,7 +868,10 @@ class SweepStateMachine:
                 or self.fvg_reject_wick_break or self.fvg_min_attempts > 0
                 or self.fvg_max_attempts != 0):
             return None
-        if not f["fvg_in"]:
+        if self.fvg_mode == "test":
+            if not f["fvg_tested"]:
+                return "fvg_not_tested"
+        elif not f["fvg_in"]:
             return "not_in_fvg"
         if self.fvg_max_eaten > 0 and f["fvg_eaten"] > self.fvg_max_eaten:
             return "eaten_too_much"

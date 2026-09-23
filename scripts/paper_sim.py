@@ -82,6 +82,7 @@ class PaperSim:
             fvg_reject_wick_break=cfg["strategy"].get("fvg_reject_wick_break", False),
             fvg_min_attempts=cfg["strategy"].get("fvg_min_attempts", 0),
             fvg_max_attempts=cfg["strategy"].get("fvg_max_attempts", 0),
+            fvg_mode=cfg["strategy"].get("fvg_mode", "close_in"),   # RULE 2 parity (v0.29.0)
             trend_ema_len=cfg["strategy"].get("trend_ema_len", 0),
             setup_gate_mode=cfg["strategy"].get("setup_gate_mode", "and"),
             trend_short_rule=cfg["strategy"].get("trend_short_rule", "with"),

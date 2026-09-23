@@ -94,6 +94,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         fvg_reject_wick_break=st.get("fvg_reject_wick_break", False),
         fvg_min_attempts=st.get("fvg_min_attempts", 0),
         fvg_max_attempts=st.get("fvg_max_attempts", 0),
+        fvg_mode=st.get("fvg_mode", "close_in"),
         trend_ema_len=st.get("trend_ema_len", 0),
         setup_gate_mode=st.get("setup_gate_mode", "and"),
         trend_short_rule=st.get("trend_short_rule", "with"),
