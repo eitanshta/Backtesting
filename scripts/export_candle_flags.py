@@ -74,6 +74,9 @@ def build_machine(cfg):
         trend2_long_rule=st.get("trend2_long_rule", "any"),
         liq_sweep_tf_min=st.get("liq_sweep_tf_min", 0), liq_sweep_filter=st.get("liq_sweep_filter", False),
         liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
+        sweep_mode=st.get("sweep_mode", "close"),          # v0.27.0
+        entry_mode=st.get("entry_mode", "break_retest"),   # v0.28.0
+        fvg_mode=st.get("fvg_mode", "close_in"),           # v0.29.0
     )
 
 

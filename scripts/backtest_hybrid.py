@@ -161,7 +161,7 @@ def write_trades(path: Path, trades):
         "fill_dt", "side", "entry", "stop", "tp", "r", "exit_dt", "exit_px",
         "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
         "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
-        "fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "ema2_dist", "liq_swept", "liq_level", "liq_sweep_age",
+        "fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "ema2_dist", "liq_swept", "liq_level", "liq_sweep_age",
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

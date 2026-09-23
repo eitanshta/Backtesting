@@ -365,7 +365,7 @@ class HybridTickEngine:
             "swing_count": candidate.get("swing_count"),
             "ema_dist": candidate.get("ema_dist"),
             "ema2_dist": candidate.get("ema2_dist"),
-            **{k: candidate.get(k) for k in ("fvg_in", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age")},
+            **{k: candidate.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age")},
             "fill_dt": candidate["fill_dt"],
             "touch_offset_ns": candidate["touch_offset_ns"],
             "vol24": round(self.vol24(), 2),

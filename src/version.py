@@ -7,6 +7,11 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.29.1 Reporting/charting parity for the three new levers: the tick engine now carries
+         fvg_tested onto the trade record (and trades.csv writes it), and
+         export_candle_flags.build_machine — which export_setup_charts uses to redraw a
+         setup — now reads sweep_mode / entry_mode / fvg_mode from the config. Without
+         this a chart of a reject_high setup was annotated by a default "close" machine.
   0.29.0 fvg_mode — WHAT the FVG gate asks of the setup candle. "close_in" (default,
          what every result before today was measured with) = its CLOSE sits inside
          the gap. "test" (trader, re-confirmed in person 2026-09-23) = its WICK
@@ -630,7 +635,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.29.0"
+STRATEGY_VERSION = "0.29.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
