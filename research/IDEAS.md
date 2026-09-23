@@ -1697,3 +1697,36 @@ Artifacts: `reports/grid_sweep/S1{,b,c,d}_*_tick.json`.
 **Still unconfirmed with the trader (both change the trade population a lot):**
 1. "Break the line" = a candle CLOSING through it (what we implement), not a wick through it.
 2. The stop buffer: is 3 points fixed, or does he adapt it?
+
+## T20 — the best tick-month config over ALL of 2026 (to Jul 21), same-bar TPs NOT counted
+Config: `config/trader_ict_reject.yaml` + `swing_stop_ticks: 20` (5pt beyond the swing) +
+`same_bar_tp: "defer"`. Bars stitched from NQ_1m_10yr (to 2026-05-31) + NQ_1m_oos (to 2026-07-21),
+10,560 overlapping timestamps agreeing bar-for-bar, 194,612 bars, no duplicate stamps.
+
+| fill-bar TP rule | trades | WR | gross R | net R | maxDD | net R/trade |
+|---|---|---|---|---|---|---|
+| **defer (never credit a TP on the entry candle)** | **2,173** | **50.30** | **+13.4** | **-29.0** | 57.3 | **-0.013** |
+| allow (credit them all) | 2,178 | 52.02 | +87.2 | +45.6 | 38.6 | +0.021 |
+
+**Which bound is right is not a matter of opinion here — we own tick data for two of these months:**
+
+| month | TICK-EXACT | bar "defer" | bar "allow" |
+|---|---|---|---|
+| Mar 2026 | +11.3 | **+12.2** | +22.3 |
+| Jun 2026 | +40.6 | **+42.6** | +56.7 |
+
+Tick truth sits ON the defer bound (within 1.5R twice) and nowhere near allow. At this config's
+avg_r_pts = 17.0 the honest year is **-29.0R**, not +45.6R. (Contrast T18, where at R = 2-5pt the
+true credit share was 13-20% — the share is a function of R and here it is ~0.)
+
+**By month (defer):** Jan -6.5, Feb -4.3, Mar +12.2, Apr -17.9, May -8.5, **Jun +42.6**,
+**Jul -46.5** (partial, to Jul 21). Positive in 2 of 7. June and July cancel almost exactly.
+**By side (defer):** long 1,042 trades / 51.3% / **+6.7R**; short 1,131 / 49.4% / **-35.6R**.
+
+**Why the 3 tick months looked good: two of them ARE the good months.** Mar (+12) and Jun (+43)
+are the best of 2026; Apr (-18) and Jul (-46) were never in the tick sample. T19's +58.4R pooled
+was month selection, not an edge — the same failure as T14/T15, caught one window earlier this time
+because the year was cheap to run. The 5pt buffer was also chosen on those same three months.
+
+Caveats: the run starts cold at 2026-01-01 (no warm-up; January is the exposed month) and July is
+3 weeks. Neither changes the sign. Artifacts: `reports/grid_sweep/S2_year2026_5pt_defer.{json,txt}`.
