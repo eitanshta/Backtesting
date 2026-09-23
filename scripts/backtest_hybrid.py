@@ -119,6 +119,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         embargo_mode=st.get("embargo_mode", "wait"),
         sweep_mode=st.get("sweep_mode", "close"),
         entry_mode=st.get("entry_mode", "break_retest"),
+        setup_wick_rule=st.get("setup_wick_rule", "off"),
     )
 
 

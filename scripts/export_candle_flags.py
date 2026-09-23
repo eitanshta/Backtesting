@@ -76,6 +76,7 @@ def build_machine(cfg):
         liq_sweep_lookback=st.get("liq_sweep_lookback", 0),
         sweep_mode=st.get("sweep_mode", "close"),          # v0.27.0
         entry_mode=st.get("entry_mode", "break_retest"),   # v0.28.0
+        setup_wick_rule=st.get("setup_wick_rule", "off"),  # v0.31.0
         fvg_mode=st.get("fvg_mode", "close_in"),           # v0.29.0
         fvg_side_mode=st.get("fvg_side_mode", "any"),      # v0.30.0
     )

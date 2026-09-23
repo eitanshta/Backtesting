@@ -284,7 +284,8 @@ class SweepStateMachine:
                  liq_sweep_lookback: int = 0,
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait",
-                 sweep_mode: str = "close", entry_mode: str = "break_retest"):
+                 sweep_mode: str = "close", entry_mode: str = "break_retest",
+                 setup_wick_rule: str = "off"):
         assert sweep_mode in SWEEP_MODES, sweep_mode
         assert entry_mode in ENTRY_MODES, entry_mode
         self.sweep_mode = sweep_mode
@@ -302,6 +303,21 @@ class SweepStateMachine:
         # _entry_plan(): the swing scan for stop_mode swing/swing_entry, else the
         # setup candle's own far wick. The R gates are applied when R is known.
         self.entry_mode = entry_mode
+        # setup_wick_rule (trader, 2026-09-23; default "off" = every prior result
+        # untouched): a SETUP gate on top of every existing rule. The setup candle's
+        # wick on its own side must beat the NEAREST PREVIOUS CONFIRMED swing high
+        # (short) / swing low (long).
+        #   "longer" — wick LENGTH: short needs high - max(open, close) STRICTLY
+        #       greater than that swing candle's own upper wick; long mirrors with
+        #       min(open, close) - low. This is the trader's own wording.
+        #   "beyond" — price LEVEL: the setup high must sit strictly above the swing
+        #       high (it raided that swing's liquidity); long mirrors with lows.
+        # No qualifying swing at all => the sweep is NOT a setup (setup_filtered,
+        # why="no_swing"), never a silent pass. On 1m NQ that branch is effectively
+        # unreachable: a confirmed prior swing exists for every candle (max observed
+        # gap 33 bars over 60k bars), so it has never fired on real data.
+        assert setup_wick_rule in ("off", "longer", "beyond"), setup_wick_rule
+        self.setup_wick_rule = setup_wick_rule
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
@@ -660,6 +676,16 @@ class SweepStateMachine:
                                "gate": "fvg", "why": why, **fvg})
                 blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.setup_wick_rule != "off":
+            why, sw = self._setup_wick_reject(bar, side)
+            if why is not None:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "setup_wick", "why": why,
+                               "rule": self.setup_wick_rule,
+                               "swing_dt": None if sw is None else sw.dt})
+                blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked:
             if self.state and self.state[0] == "PENDING":
                 events.append({"type": "pending_replaced", "dt": bar.dt,
@@ -916,6 +942,46 @@ class SweepStateMachine:
         if self.fvg_max_attempts != 0 and f["fvg_attempts"] > max(self.fvg_max_attempts, 0):
             return "too_many_attempts"
         return None
+
+    # ------------------------------------------------------------------
+    def nearest_prior_swing(self, side):
+        """The most recent CONFIRMED swing pivot BEFORE the setup candle.
+
+        The setup candle is self.recent[-1] (already appended by on_bar). A pivot is
+        a candle whose high (short) / low (long) is strictly beyond the single candle
+        on EACH side — the same definition _swing_stop / entry_stop / swing_pivots
+        use. CAUSALITY: a pivot only exists once its RIGHT neighbour has closed, so
+        the pivot centre can be no later than setup-2 (index n-3), whose right
+        neighbour is the last completed bar before the setup candle. No lookback
+        limit beyond the rolling self.recent buffer. Returns the pivot bar, or None.
+        """
+        bars = list(self.recent)
+        n = len(bars)
+        if n < 4:
+            return None
+        for k in range(n - 3, 0, -1):            # centre <= setup-2, down to index 1
+            c, lft, rgt = bars[k], bars[k - 1], bars[k + 1]
+            if side == "short":
+                if c.h > lft.h and c.h > rgt.h:
+                    return c
+            else:
+                if c.l < lft.l and c.l < rgt.l:
+                    return c
+        return None
+
+    def _setup_wick_reject(self, bar, side):
+        """The setup_wick_rule gate. Returns (reason_or_None, swing_bar_or_None)."""
+        sw = self.nearest_prior_swing(side)
+        if sw is None:
+            return "no_swing", None
+        if self.setup_wick_rule == "longer":
+            if side == "short":
+                mine, theirs = bar.h - max(bar.o, bar.c), sw.h - max(sw.o, sw.c)
+            else:
+                mine, theirs = min(bar.o, bar.c) - bar.l, min(sw.o, sw.c) - sw.l
+            return (None if mine > theirs else "wick_not_longer"), sw
+        ok = (bar.h > sw.h) if side == "short" else (bar.l < sw.l)
+        return (None if ok else "not_beyond_swing"), sw
 
     # ------------------------------------------------------------------
     def _swing_count(self, bar, side) -> int:

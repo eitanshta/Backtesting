@@ -7,6 +7,16 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.31.0 setup_wick_rule — a SETUP gate comparing the setup candle's wick to the
+         NEAREST PREVIOUS CONFIRMED swing high (short) / low (long). "longer" = wick
+         LENGTH (the trader's own wording, 2026-09-23): short needs
+         high - max(open, close) strictly greater than that swing candle's upper
+         wick. "beyond" = price LEVEL: the setup high must sit above the swing high.
+         "off" is the default. Causality: the pivot centre is at most setup-2, so its
+         confirming right neighbour is the last completed bar before the setup candle.
+         Screened in a worktree (IDEAS.md T22): "longer" only helps ON TOP of
+         v0.30.0 directional gaps — on the old single-slot gaps the two readings
+         ranked the other way round, which is logged as a stability caution.
   0.30.0 fvg_side_mode — the engine now tracks TWO fair-value gaps independently
          instead of one slot holding "the last gap, any direction". A DOWN-move gap
          (zone ABOVE price) is the short's gap; an UP-move gap (zone BELOW price) is
@@ -651,7 +661,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.30.0"
+STRATEGY_VERSION = "0.31.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -78,6 +78,7 @@ class PaperSimEngine:
                  entry_embargo_bars: int = 0,
                  embargo_mode: str = "wait",
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
+                 setup_wick_rule: str = "off",
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
                  liq_filter: bool = False,
@@ -212,7 +213,8 @@ class PaperSimEngine:
                                     overext_filter=overext_filter,
                                     entry_embargo_bars=entry_embargo_bars,
                                     embargo_mode=embargo_mode,
-                                    sweep_mode=sweep_mode, entry_mode=entry_mode)
+                                    sweep_mode=sweep_mode, entry_mode=entry_mode,
+                                    setup_wick_rule=setup_wick_rule)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
         self.last_bar = None

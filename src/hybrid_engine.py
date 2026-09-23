@@ -91,6 +91,7 @@ class HybridTickEngine:
         embargo_mode: str = "wait",
         sweep_mode: str = "close",
         entry_mode: str = "break_retest",
+        setup_wick_rule: str = "off",
         on_trade: Callable | None = None,
         on_event: Callable | None = None,
     ):
@@ -147,6 +148,7 @@ class HybridTickEngine:
             embargo_mode=embargo_mode,
             sweep_mode=sweep_mode,
             entry_mode=entry_mode,
+            setup_wick_rule=setup_wick_rule,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None

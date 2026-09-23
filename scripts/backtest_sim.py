@@ -111,6 +111,7 @@ def run(bars, cfg, **override):
         cooldown_pause_h=st.get("cooldown_pause_h", 6.0),
         sweep_mode=st.get("sweep_mode", "close"),   # setup-candle definition (v0.27.0)
         entry_mode=st.get("entry_mode", "break_retest"),   # when it is traded (v0.28.0)
+        setup_wick_rule=st.get("setup_wick_rule", "off"),  # off|longer|beyond (v0.31.0)
         entry_embargo_bars=st.get("entry_embargo_bars", 0),
         embargo_mode=st.get("embargo_mode", "wait"),
         max_concurrent=st.get("max_concurrent", 1),
