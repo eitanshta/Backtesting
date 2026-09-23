@@ -1636,3 +1636,64 @@ constant — the true share falls with R, because a nearer target is likelier to
 BEFORE the fill. Measured here at 13-20% for R = 2-5 points. **Any config whose R is materially
 smaller than the config the constant was calibrated on must be judged on ticks, not bars.** A
 small-R config scored at 50% credit will always look like it found the edge everything else missed.
+
+## T19 — the trader's rules re-confirmed in person 2026-09-23, TICK-EXACT on the 3 purchased months
+Session rule: tick months only (Sep 2022, Mar 2026, Jun 2026), no 9-year runs until the logic is
+settled. `config/trader_ict_reject.yaml` + `scripts/tick_months.py`. Setup decisions are still made
+on COMPLETED 1m candles — the tick stream only resolves WHEN in the minute the resting limit filled
+and whether the stop or the target printed first.
+
+**Rule 1 confirmed: `high > previous high` AND `close < previous high`** (one reference level, used
+twice) = `sweep_mode: reject_high`, already coded exactly. Body direction irrelevant, as he said.
+
+**Rule 2 was the open question — and the literal wording LOSES.** Four readings of "tests the FVG
+but does not break it", everything else identical (swing_entry +3pt, break/retest, 1R):
+
+| reading of rule 2 | trades | WR | gross R | net R |
+|---|---|---|---|---|
+| **close INSIDE the gap** (`fvg_mode: close_in`, the old gate) | 1,015 | **52.1** | **+42.7** | **+17.8** |
+| close inside AND wick did not pass the far edge | 325 | 53.3 | +21.3 | +13.5 |
+| wick in, WICK did not pass the far edge | 1,647 | 47.7 | -75.3 | -116.1 |
+| wick in, CLOSE did not pass the far edge (`fvg_mode: test`, the literal wording) | 2,549 | 48.2 | -90.3 | -152.7 |
+| no FVG gate at all | 4,014 | 47.3 | -214.3 | -318.2 |
+
+Widening the gate from "close inside" to "wicked into" triples the population and the extra 1,534
+trades are worth -133R gross. The CLOSE sitting inside the gap is what does the selecting. Note the
+structural reason this was never obvious: a `reject_high` candle must close BELOW the previous
+candle's high, so it can only ALSO close inside a gap above when price had already rallied into
+that gap on an earlier candle — the qualifying picture is price already mitigating the gap and
+sweeping a local high from inside it.
+
+**Rule 1 does help, holding the gate fixed (`close_in`, +3pt, tick-exact, pooled):**
+
+| setup definition | trades | WR | gross R | net R |
+|---|---|---|---|---|
+| `reject_high` (trader, 2026-09-23) | 1,015 | 52.1 | +42.7 | +17.8 |
+| `close` (the old expansion rule) | 1,385 | 50.1 | +3.4 | -28.4 |
+
+**Rule 6 — the stop buffer beyond the swing has an interior optimum** (`reject_high` + `close_in`):
+
+| buffer | 0pt | 1pt | 2pt | **3pt (trader)** | **5pt** | 8pt | 12pt | 20pt |
+|---|---|---|---|---|---|---|---|---|
+| pooled net R | -54.5 | -19.6 | +0.4 | **+17.8** | **+58.4** | +34.8 | +3.8 | +19.2 |
+| pooled WR | 49.7 | 50.8 | 51.4 | 52.1 | 54.0 | 52.7 | 50.8 | 51.9 |
+
+Not a timeout artifact: flats stay at 4-8 of ~1,000 trades across the whole sweep, and wins hold at
+526-538 while losses fall 540 -> 448. Too tight = noise stop-outs; too wide = the 1R target is out
+of reach. The 2-8pt band is positive; 3pt sits on the rising side, 5pt is the sample peak.
+**+5pt is positive in ALL THREE months** (Sep +6.5, Mar +11.3, Jun +40.6; WR 52.4 / 52.6 / 56.9),
+where +3pt is carried by June alone (-4.0 / -8.7 / +30.5).
+
+**What this is and is not.** ~1,000 trades, 3 months, tick-exact — so unlike T17 it is NOT a
+fill-convention artifact. At +5pt it is ~2 sigma from zero (net +0.060 R/trade, SE ~0.031). But the
+buffer is a free parameter chosen on this sample, and **this exact config at +3pt was already run
+over 9 years on bars in T16 (`fvg | reject_high`) and was NEGATIVE in all three windows**
+(-0.054 / -0.031 / -0.046 R/trade). Either the 3 months are a friendly slice, or the T16 gate was
+mis-specified in some other way. The 9-year re-run at `close_in` x the 2-8pt buffer band is the
+test that settles it — deliberately deferred until the rule set is frozen with the trader.
+
+Artifacts: `reports/grid_sweep/S1{,b,c,d}_*_tick.json`.
+
+**Still unconfirmed with the trader (both change the trade population a lot):**
+1. "Break the line" = a candle CLOSING through it (what we implement), not a wick through it.
+2. The stop buffer: is 3 points fixed, or does he adapt it?
