@@ -1826,3 +1826,44 @@ Jun 2026 — two of 2026's best — so these LEVELS are optimistic; the OFF-vs-l
 identical data is the trustworthy part. `setup_wick_rule` defaults OFF; not promoted into any
 config pending that run. Artifacts: `reports/grid_sweep/S5_wick_gate_verify.json` (main),
 `S3_swing_wick_gate.json` / `S3b_swing_wick_gate_directional.json` (worktree).
+
+## T23 — the year check on BOTH 2026-09-23 changes: real improvements, still net-negative
+The test T19->T20 taught us to run: full 2026 (Jan 1 -> Jul 21, 194,612 bars), same-candle TPs
+NEVER credited (`same_bar_tp: "defer"` — the bound tick data put truth on for a ~15-17pt-R config).
+4 combinations x 2 stop settings. Cell 5 reproduces T20 exactly (2,173 trades, -29.0R), so the
+harness is verified against the earlier independent run.
+
+| # | FVG | wick gate | stop | trades | WR | gross R | net R | maxDD | **gross R/trade** |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | any | off | +3pt | 2,253 | 49.2 | -35.3 | -89.6 | 91.5 | -0.016 |
+| 2 | directional | off | +3pt | 1,667 | 49.1 | -28.1 | -70.4 | 98.9 | -0.017 |
+| 3 | any | longer | +3pt | 1,370 | 48.8 | -33.0 | -64.8 | 65.8 | -0.024 |
+| **4** | **directional** | **longer** | **+3pt** | **960** | **50.2** | **+3.6** | **-18.9** | **45.9** | **+0.004** |
+| 5 | any | off | +5pt | 2,173 | 50.3 | +13.3 | -29.0 | 57.3 | +0.006 |
+| 6 | directional | off | +5pt | 1,632 | 49.9 | -2.1 | -35.5 | 51.9 | -0.001 |
+| 7 | any | longer | +5pt | 1,340 | 48.5 | -41.1 | -66.8 | 73.5 | -0.031 |
+| 8 | directional | longer | +5pt | 944 | 49.8 | -2.5 | -20.8 | 38.3 | -0.003 |
+
+**All eight cells are net-negative over 2026.** The 3-month tick figures (+39.5R and +48.9R) do not
+survive the year — the same collapse as T19 -> T20, and for the same reason: Mar and Jun are two of
+2026's best months and April/July are not in the tick sample.
+
+**Neither change works alone on the year; only the pair does.** Directional gaps alone: -89.6 ->
+-70.4 at +3pt (net better only because it takes 26% fewer trades — per-trade is unchanged at
+-0.017) and -29.0 -> -35.5 at +5pt (worse). The wick gate alone on the old gaps: -29.0 -> -66.8 at
++5pt (much worse). Together (#4) they give the best cell the program has produced on a full year:
+**-18.9R, the only cell with POSITIVE gross R (+3.6), drawdown 45.9 vs T20's 57.3.**
+
+That "only in combination" shape is itself a caution — a two-part interaction selected on three
+months is exactly the structure that has failed here before. Against it: the pairing has a
+mechanism (the gate compares the setup wick to a swing; the directional fix stops shorts being
+judged against a gap on the wrong side — both sharpen WHICH sweep counts), and #8 shows the same
+pairing effect at the other stop setting (-35.5 -> -20.8).
+
+**Why it still loses:** gross edge in #4 is +0.004 R/trade against ~0.023 R/trade of friction — it
+needs roughly six times more edge to clear costs. Per month #4 is positive in 2 of 7
+(Jan -34.3, Feb -1.9, Mar +12.7, Apr -2.0, May -14.0, Jun +23.7, Jul -3.0, partial).
+
+Status: `fvg_side_mode: directional` stays in the trader configs (it is a correctness fix, adopted
+on those grounds). `setup_wick_rule` stays DEFAULT OFF — it improves the year only in combination
+and the combination is still negative. Artifact: `reports/grid_sweep/S6_year2026_fvg_x_wickgate.json`.
