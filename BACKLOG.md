@@ -2,6 +2,26 @@
 
 Deferred ideas and decisions. Newest first.
 
+## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
+_Added 2026-09-23. Requested by the user; not built yet._
+
+**Ask.** Every run should break its results out by which market is actually trading —
+Asia, London, and the US/NY hours — and report them as separate lines, not one
+aggregate. The point is to see whether the markets behave differently and whether the
+strategy works in one and not the others.
+
+**Why it matters.** The deployed session is the overnight window 16:00 -> 09:30 ET,
+which spans ALL THREE: Asia (roughly 18:00-03:00 ET), London (03:00-08:00 ET) and the
+NY pre-open (08:00-09:30 ET). Every number in `research/IDEAS.md` pools them, so a
+session that works could be hidden inside two that do not (or vice versa). The ICT
+killzone lines in the trader's own chart use the same split.
+
+**Scope when built.** A session label on every trade (from its fill time in ET),
+per-session rows in `src/perf.py` / `scripts/analyze.py` output and in the grid-sweep
+harnesses, and the split carried into the per-year and per-side views that already
+exist. Same both-halves gate applies per session — a session that only works in one
+window is the usual artifact, not a finding.
+
 ## Tiebreak long vs short when BOTH setups are executable (trend filter)
 _Added 2026-06-24._
 
