@@ -7,6 +7,13 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.31.1 src/sessions.py + `bar_window.py --by-session`: every run can now be split by
+         WHICH MARKET was trading instead of pooling them. The 16:00->09:30 window
+         spans Asia, London and the NY pre-open, and every result before this pooled
+         all three. Buckets are contiguous and cover the whole window so the rows add
+         up; the `asia` (20:00-00:00) and `london` (02:00-05:00) rows are exactly the
+         ICT killzones the trader's own chart marks. Reporting only — no execution
+         change. (BACKLOG item, requested 2026-09-23.)
   0.31.0 setup_wick_rule — a SETUP gate comparing the setup candle's wick to the
          NEAREST PREVIOUS CONFIRMED swing high (short) / low (long). "longer" = wick
          LENGTH (the trader's own wording, 2026-09-23): short needs
@@ -661,7 +668,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.31.0"
+STRATEGY_VERSION = "0.31.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
