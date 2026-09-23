@@ -7,6 +7,18 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.30.0 fvg_side_mode — the engine now tracks TWO fair-value gaps independently
+         instead of one slot holding "the last gap, any direction". A DOWN-move gap
+         (zone ABOVE price) is the short's gap; an UP-move gap (zone BELOW price) is
+         the long's. Each is broken and counts its own attempts separately, and a new
+         gap of one direction no longer erases a live gap of the other.
+         fvg_side_mode "directional" (trader, 2026-09-23) judges a SHORT only against
+         the down gap and a LONG only against the up gap; "any" (DEFAULT) keeps the
+         pre-0.30.0 single-slot behaviour that every earlier result was measured with.
+         NOTE this REVERSES the trader's 2026-09-02 answer that the gap counts
+         regardless of the direction it formed in (see IDEAS.md T3/T19).
+         `last_fvg` survives as a read-only property returning the most recently
+         formed gap, so the chart/flag exporters and "any" mode are byte-identical.
   0.29.2 Chart README no longer hardcodes "SL = that swing +/- 3 points" — it reads the
          configured buffer, so a swing_stop_ticks: 0 run reads "SL = that swing exactly".
          Adds config/trader_ict_reject_sl0.yaml: the trader's rule set with the ORIGINAL
@@ -639,7 +651,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.29.2"
+STRATEGY_VERSION = "0.30.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

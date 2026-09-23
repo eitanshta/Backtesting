@@ -77,6 +77,7 @@ def build_machine(cfg):
         sweep_mode=st.get("sweep_mode", "close"),          # v0.27.0
         entry_mode=st.get("entry_mode", "break_retest"),   # v0.28.0
         fvg_mode=st.get("fvg_mode", "close_in"),           # v0.29.0
+        fvg_side_mode=st.get("fvg_side_mode", "any"),      # v0.30.0
     )
 
 

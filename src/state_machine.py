@@ -274,7 +274,7 @@ class SweepStateMachine:
                  fvg_filter: bool = False, fvg_max_eaten: float = 0.0,
                  fvg_min_size_pts: float = 0.0, fvg_reject_wick_break: bool = False,
                  fvg_min_attempts: int = 0, fvg_max_attempts: int = 0,
-                 fvg_mode: str = "close_in",
+                 fvg_mode: str = "close_in", fvg_side_mode: str = "any",
                  trend_ema_len: int = 0, setup_gate_mode: str = "and",
                  trend_short_rule: str = "with", trend_long_rule: str = "with",
                  trend_ma_type: str = "ema", trend_ma_tf_min: int = 1,
@@ -335,7 +335,14 @@ class SweepStateMachine:
         self.fvg_reject_wick_break = fvg_reject_wick_break
         self.fvg_min_attempts = fvg_min_attempts     # 0 = off
         self.fvg_max_attempts = fvg_max_attempts     # 0 = off, -1 = require zero attempts
-        self.last_fvg = None         # {"lo","hi","dt","kind","broken"} — the LAST gap, any direction
+        # TWO INDEPENDENT gaps (trader, 2026-09-23). A SHORT is judged against the
+        # DOWN-move gap sitting ABOVE price (price rallies back into it); a LONG
+        # against the UP-move gap BELOW it. Tracking them separately means a new
+        # bullish gap no longer erases a live bearish one, and each is broken and
+        # counts its own attempts independently. fvg_side_mode selects which view
+        # the gate uses: "any" (pre-0.30.0) or "directional".
+        self.fvg_down = None         # {"lo","hi","dt","kind","broken","attempts","broken_dt"}
+        self.fvg_up = None
         # Trend gate: EMA of closes; 0 = OFF (nothing tracked, anchor untouched).
         self.trend_ema_len = trend_ema_len
         self.trend_ma_type = trend_ma_type
@@ -362,6 +369,14 @@ class SweepStateMachine:
         # the two are not meant to be combined. Default 0 = off.
         assert fvg_mode in ("close_in", "test"), fvg_mode
         self.fvg_mode = fvg_mode
+        # fvg_side_mode — WHICH gap a setup is judged against:
+        #   "any"         (default, what every result before 2026-09-23 used): the most
+        #       recently formed gap, whichever direction it formed in. The trader
+        #       confirmed this on 2026-09-02 and REVERSED it on 2026-09-23.
+        #   "directional" (trader, 2026-09-23): a SHORT is judged only against the
+        #       down-move gap above price, a LONG only against the up-move gap below.
+        assert fvg_side_mode in ("any", "directional"), fvg_side_mode
+        self.fvg_side_mode = fvg_side_mode
         assert setup_gate_mode in ("and", "or"), setup_gate_mode
         self.setup_gate_mode = setup_gate_mode
         # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
@@ -805,11 +820,22 @@ class SweepStateMachine:
         return None
 
     # ------------------------------------------------------------------
+    @property
+    def last_fvg(self):
+        """The most recently FORMED gap of either kind — the single-slot view the
+        engine had before 0.30.0, kept so the chart/flag exporters and the gate's
+        "any" mode read exactly what they always did."""
+        gaps = [g for g in (self.fvg_down, self.fvg_up) if g is not None]
+        return max(gaps, key=lambda g: g["dt"]) if gaps else None
+
     def _fvg_update(self, bar) -> None:
-        """Mark the last gap broken if this candle CLOSED through to its far side,
-        then detect a new gap with this candle as candle 3 (bars[-3..-1])."""
-        g = self.last_fvg
-        if g is not None and not g["broken"]:
+        """Advance BOTH gaps — mark one broken if this candle CLOSED through to its
+        far side, else count a wick that reached in as an attempt — then detect a new
+        gap with this candle as candle 3 (bars[-3..-1]). A new gap replaces only the
+        gap of its OWN direction."""
+        for g in (self.fvg_down, self.fvg_up):
+            if g is None or g["broken"]:
+                continue
             if (g["kind"] == "down" and bar.c > g["hi"]) or \
                (g["kind"] == "up" and bar.c < g["lo"]):
                 g["broken"] = True
@@ -820,19 +846,25 @@ class SweepStateMachine:
         if len(self.recent) < 3:
             return
         c1, c3 = self.recent[-3], self.recent[-1]
-        if c3.h < c1.l:                      # down move: zone above price
-            self.last_fvg = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False,
+        if c3.h < c1.l:                      # down move: zone ABOVE price -> shorts
+            self.fvg_down = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False,
                              "attempts": 0, "broken_dt": None}
-        elif c3.l > c1.h:                    # up move: zone below price
-            self.last_fvg = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False,
-                             "attempts": 0, "broken_dt": None}
+        elif c3.l > c1.h:                    # up move: zone BELOW price -> longs
+            self.fvg_up = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False,
+                           "attempts": 0, "broken_dt": None}
 
     def _fvg_features(self, bar, side) -> dict:
-        """How this candle sits relative to THE LAST unbroken gap (any direction).
-        `side` only fixes which way the setup candle travelled, i.e. from which
-        edge "eaten" is measured and which edge its wick could have broken.
+        """How this candle sits relative to the gap it is judged against.
+
+        fvg_side_mode "directional" (trader, 2026-09-23): a SHORT is judged against
+        the DOWN-move gap above price, a LONG against the UP-move gap below it.
+        "any" (default, pre-0.30.0): the most recently formed gap of either kind,
+        where `side` only fixed which edge "eaten" was measured from.
         Always returns the full feature dict (None values = no usable gap)."""
-        g = self.last_fvg
+        if self.fvg_side_mode == "directional":
+            g = self.fvg_down if side == "short" else self.fvg_up
+        else:
+            g = self.last_fvg
         out = {"fvg_in": False, "fvg_tested": False, "fvg_kind": None, "fvg_lo": None, "fvg_hi": None,
                "fvg_size": None, "fvg_eaten": None, "fvg_wick_broke": None, "fvg_age_min": None,
                "fvg_attempts": None}
