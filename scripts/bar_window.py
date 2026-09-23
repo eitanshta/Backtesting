@@ -81,8 +81,8 @@ def main():
     ap.add_argument("--variant", action="append", required=True, metavar="LABEL:k=v,k=v")
     ap.add_argument("--same-bar-tp", default="defer", choices=["defer", "allow", "guard", "frac"])
     ap.add_argument("--output", type=Path, default=None)
-    ap.add_argument("--by-session", action="store_true",
-                    help="also break every variant down by trading session (src/sessions.py)")
+    ap.add_argument("--pooled-only", action="store_true",
+                    help="suppress the per-session breakdown (RULE 3: on by default)")
     a = ap.parse_args()
 
     lo, hi = datetime.fromisoformat(a.start), datetime.fromisoformat(a.end)
@@ -140,7 +140,7 @@ def main():
     for r in rows:
         print(f"{r['variant']:<28}" + "".join(f"{r['by_month'].get(m, 0.0):>+9.1f}" for m in all_m))
 
-    if a.by_session:
+    if not a.pooled_only:
         for key, order, title in (("by_block", COARSE_ORDER, "ASIA (16:00-02:00 ET) vs LONDON (02:00-09:30 ET)"),
                                   ("by_session", FINE_ORDER, "fine-grained (asia / london rows are the ICT killzones)")):
             print(f"\n=== by trading session — {title} ===")

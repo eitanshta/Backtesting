@@ -27,6 +27,17 @@ below are non-negotiable; they exist because both were violated and caused real 
   historical CSV) and fill *timing* — never the setup/entry/stop/exit *logic*.
 - Keep `trades.csv` columns identical across both writers so runs are directly comparable.
 
+## RULE 3 — Report PER MARKET, never pooled
+- The traded window spans Asia, London and the NY pre-open. **Every backtest / sim run
+  reports per trading session (`src/sessions.py`) as well as the total.** Combine the
+  sessions only deliberately, after looking at the split.
+- `scripts/bar_window.py` and `scripts/tick_months.py` do this by DEFAULT; `--pooled-only`
+  suppresses it. A new harness must do the same.
+- Why: pooling hides a session that works inside two that do not. Measured 2026-09-23 on
+  four independent configs — Asia +18.9R vs London -37.8R on the same config, and the
+  05:00-09:30 ET NY pre-open block was the worst bucket in every one (IDEAS.md T24).
+  Every result before that date pooled all three and is stated at the wrong resolution.
+
 ## Config & reporting
 - The deployable config follows **CONFIG.md**: a few OOS-proven params only. Add
   candidates **one at a time**, validate on `data/NQ_1m_train.csv` AND

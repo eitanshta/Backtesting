@@ -35,6 +35,7 @@ from scripts.signal_scanner import load_bars                   # noqa: E402
 from scripts.sweep_param import parse_val                      # noqa: E402
 from scripts.sweep_swing_count import replay_cell              # noqa: E402
 from src.version import code_version                           # noqa: E402
+from src.sessions import session_of, coarse_of, FINE_ORDER, COARSE_ORDER  # noqa: E402
 
 MONTHS = {
     "sep2022": ("data/NQ_1m_10yr.csv", "data/orderflow/NQ_trades_2022-09.dbn.zst",
@@ -70,6 +71,8 @@ def main():
                     metavar="LABEL:k=v,k=v", help='repeatable; "label:" alone = base config')
     ap.add_argument("--only", nargs="*", choices=list(MONTHS), default=list(MONTHS))
     ap.add_argument("--output", type=Path, default=None)
+    ap.add_argument("--pooled-only", action="store_true",
+                    help="suppress the per-session breakdown (RULE 3: on by default)")
     a = ap.parse_args()
 
     base = yaml.safe_load(Path(a.config).read_text())
@@ -107,8 +110,27 @@ def main():
         s = summarize(tr)
         L = summarize([t for t in tr if t["side"] == "long"])
         S = summarize([t for t in tr if t["side"] == "short"])
-        rows.append({"month": "pooled", "variant": lbl, "all": s, "long": L, "short": S})
+        fine = {k: summarize([t for t in tr if session_of(t["fill_dt"]) == k]) for k in FINE_ORDER}
+        coarse = {k: summarize([t for t in tr if coarse_of(t["fill_dt"]) == k]) for k in COARSE_ORDER}
+        rows.append({"month": "pooled", "variant": lbl, "all": s, "long": L, "short": S,
+                     "by_session": fine, "by_block": coarse})
         print(line(lbl, s, L, S))
+
+    if not a.pooled_only:      # RULE 3 — never report the sessions pooled only
+        pooled_rows = [r for r in rows if r["month"] == "pooled"]
+        for key, order, title in (("by_block", COARSE_ORDER, "ASIA (16:00-02:00 ET) vs LONDON (02:00-09:30 ET)"),
+                                  ("by_session", FINE_ORDER, "fine-grained (asia / london = the ICT killzones)")):
+            print(f"\n=== by trading session — {title} ===")
+            print(f"{'variant':<26}" + "".join(f"{k:>22}" for k in order if k != "outside"))
+            print(f"{'':<26}" + "".join(f"{'n / WR / net R':>22}" for k in order if k != "outside"))
+            for r in pooled_rows:
+                out = f"{r['variant']:<26}"
+                for k in order:
+                    if k == "outside":
+                        continue
+                    d = r[key][k]
+                    out += f"{d['trades']:>7}{d['win_rate']:>7.1f}{d['net_full_R']:>8.1f}"
+                print(out)
 
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)

@@ -7,6 +7,8 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.32.1 RULE 3 (CLAUDE.md): every run reports PER MARKET, never pooled. bar_window and
+         tick_months now print the session split by DEFAULT; --pooled-only suppresses it.
   0.32.0 session mode "windows": SEVERAL DISJOINT trading blocks, so the dead hours
          between sessions are not traded (trader, 2026-09-23: "when UK trading hours
          are over there is a gap until Asia begins, we do not trade those hours").
@@ -680,7 +682,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.32.0"
+STRATEGY_VERSION = "0.32.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
