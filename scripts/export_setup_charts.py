@@ -103,7 +103,7 @@ def _buf_txt(stcfg, side):
     """How far beyond the swing the stop sits, read from the config (0 = on the wick)."""
     pts = stcfg.get("swing_stop_ticks", 1) * stcfg.get("tick", 0.25)
     if pts == 0:
-        return " (on the swing wick)"
+        return ""                      # the stop sits ON the swing wick
     return f" {'+' if side == 'short' else '-'}{pts:g}pt"
 
 
@@ -344,7 +344,8 @@ def main():
         "- `FVG1 FVG2 FVG3` — the three candles that formed the fair value gap (purple zone, purple outlines)\n"
         "- `SETUP` — the setup candle under the configured rule (blue outline); dashed blue line = target / entry\n"
         "- `TRIG` — first close through the target; `ENTRY` — the touch that filled the resting order (white circle)\n"
-        "- `SL-SWING` — the candle whose swing high/low sets the stop (red outline, red star); SL = that swing ± 3 points\n"
+        f"- `SL-SWING` — the candle whose swing high/low sets the stop (red outline, red star); "
+        f"SL = that swing{_buf_txt(cfg.get('strategy', {}), 'short') or ' exactly, no buffer'}\n"
         "- `EXIT` — the exit candle (X)\n"
         "- `H-SWING` / `L-SWING` — swings counted by the swing-count gate, only when that gate is in the config\n\n"
         "**Background**: light blue = setup live (waiting for the trigger); light teal = entry order resting; "

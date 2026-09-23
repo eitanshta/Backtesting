@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.29.2 Chart README no longer hardcodes "SL = that swing +/- 3 points" — it reads the
+         configured buffer, so a swing_stop_ticks: 0 run reads "SL = that swing exactly".
+         Adds config/trader_ict_reject_sl0.yaml: the trader's rule set with the ORIGINAL
+         stop (on the swing wick, no buffer).
   0.29.1 Reporting/charting parity for the three new levers: the tick engine now carries
          fvg_tested onto the trade record (and trades.csv writes it), and
          export_candle_flags.build_machine — which export_setup_charts uses to redraw a
@@ -635,7 +639,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.29.1"
+STRATEGY_VERSION = "0.29.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
