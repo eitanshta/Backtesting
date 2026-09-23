@@ -1772,3 +1772,57 @@ three months are positive (+12.6 / +8.2 / +27.4), as they are under `any`.
 2026, so the LEVELS are optimistic; the any-vs-directional DELTA is like-for-like on identical data
 and is the trustworthy part. Promoted into `config/trader_ict_reject{,_sl0}.yaml`.
 Artifact: `reports/grid_sweep/S4_fvg_directional.json`.
+
+## T22 — setup-candle wick vs the nearest prior swing's wick (`setup_wick_rule`, v0.31.0)
+Trader, 2026-09-23: *"the wick of the setup candle needs to always be longer than the wick of the
+nearest previous swing high/low (depends on side of the setup)."* Screened in a worktree, then
+ported to main and re-verified there (numbers below reproduce exactly in both).
+
+"Longer" is ambiguous, so both readings were built: **`longer`** = wick LENGTH (short:
+`high - max(open, close)` strictly greater than that swing candle's own upper wick) — the trader's
+own wording; **`beyond`** = price LEVEL (the setup high sits above the swing high, i.e. it raided
+that swing). Pivot = the same definition `_swing_stop` / `entry_stop` use; causality enforced by
+capping the pivot centre at setup-2, whose confirming right neighbour is the last completed bar
+before the setup candle.
+
+**Tick-exact, 3 purchased months, ON TOP of v0.30.0 directional gaps, pooled:**
+
+| stop | gate | trades | WR | gross R | net R | **gross R/trade** | maxDD |
+|---|---|---|---|---|---|---|---|
+| on swing | off | 814 | 50.7 | +12.0 | -28.9 | +0.015 | 67.1 |
+| on swing | **longer** | 450 | 53.0 | +27.0 | **+7.3** | **+0.060** | 17.4 |
+| on swing | beyond | 345 | 52.2 | +15.0 | -2.3 | +0.044 | 25.9 |
+| +3pt | off | 761 | 53.9 | +59.0 | +39.5 | +0.078 | 25.1 |
+| +3pt | **longer** | 430 | 56.9 | +59.0 | **+48.9** | **+0.137** | **9.7** |
+| +3pt | beyond | 338 | 55.6 | +38.0 | +29.3 | +0.112 | 15.1 |
+| +5pt | off | 741 | 54.3 | +63.3 | +48.2 | +0.085 | 18.2 |
+| +5pt | **longer** | 425 | 57.3 | +62.0 | **+54.0** | **+0.146** | **8.8** |
+| +5pt | beyond | 333 | 55.3 | +35.0 | +28.2 | +0.105 | 9.0 |
+
+`longer` beats OFF on net R at all three stops and on gross-R-per-trade by **1.7-1.8x**, on ~44%
+fewer trades. At +3pt it earns OFF's ENTIRE gross R (+59.0 both) from 430 trades instead of 761.
+**Drawdown roughly halves at every stop** (25.1 -> 9.7, 18.2 -> 8.8). Both sides improve. It is
+positive in all three months at +3pt (+11.4 / +14.9 / +22.7) and +5pt (+14.5 / +16.4 / +23.0), and
+its largest contribution is Mar 2026 — the month OFF cannot make work at +3pt (-1.2 -> +14.9).
+Coverage: removes 53.5% of candidate sweeps; `no_swing` fired 0 times (a confirmed prior swing
+exists for every candle on 1m NQ, max observed gap 33 bars over 60k bars).
+
+**⚠️ STABILITY CAUTION — the two readings SWAPPED RANK when the base changed.** On the pre-v0.30.0
+single-slot "any-direction" gaps the ranking was the other way round:
+
+| | old "any" base | directional base |
+|---|---|---|
+| `longer` at +3pt vs OFF | +0.2 vs +17.8 (**worse**) | +48.9 vs +39.5 (**better**) |
+| `beyond` at +3pt vs OFF | +21.7 vs +17.8 (**better**) | +29.3 vs +39.5 (**worse**) |
+
+Part of this is explicable: `beyond`'s old edge was standing in for the directional fix and
+evaporates once that fix is in properly. But a gate whose ranking inverts under one base-config
+change is not demonstrably stable, and this program has been burned by exactly that shape before
+(T13/T14/T15, A1).
+
+**NOT YET TESTED and decisive:** the full 2026 year on bars with `same_bar_tp: "defer"`, OFF vs
+`longer`, the same run that caught T19's month-selection (T20). The 3 tick months contain Mar and
+Jun 2026 — two of 2026's best — so these LEVELS are optimistic; the OFF-vs-longer DELTA on
+identical data is the trustworthy part. `setup_wick_rule` defaults OFF; not promoted into any
+config pending that run. Artifacts: `reports/grid_sweep/S5_wick_gate_verify.json` (main),
+`S3_swing_wick_gate.json` / `S3b_swing_wick_gate_directional.json` (worktree).
