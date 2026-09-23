@@ -7,6 +7,14 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.32.0 session mode "windows": SEVERAL DISJOINT trading blocks, so the dead hours
+         between sessions are not traded (trader, 2026-09-23: "when UK trading hours
+         are over there is a gap until Asia begins, we do not trade those hours").
+         window_pred now lives ONCE in src/sessions.py and is imported by
+         backtest_sim, backtest_hybrid and replay_session — they had three separate
+         copies, which is exactly the drift RULE 2 exists to prevent. bar_window takes
+         "session.windows=20:00-00:00|02:00-05:00" and reports `cut`, the number of
+         trades flattened at a window close instead of reaching stop or target.
   0.31.2 bar_window variants can override the TRADING WINDOW ("session.end_et=05:00"),
          so a session split can be re-run as a real shortened window instead of being
          inferred by adding up buckets — leaving the session flattens an open position
@@ -672,7 +680,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.31.2"
+STRATEGY_VERSION = "0.32.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

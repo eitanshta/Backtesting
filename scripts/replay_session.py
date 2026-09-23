@@ -48,17 +48,6 @@ def fetch_bars(cfg, out_csv):
     return cont.localSymbol, rows
 
 
-def window_pred(cfg):
-    s = cfg["session"]
-    start = dtime(*map(int, s["start_et"].split(":")))
-    end = dtime(*map(int, s["end_et"].split(":")))
-
-    def f(dt):
-        if s["mode"] == "always":
-            return True
-        t = dt.time()
-        return (start <= t < end) if start <= end else (t >= start or t < end)
-    return f
 
 
 def main():

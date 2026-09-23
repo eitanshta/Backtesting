@@ -30,6 +30,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.backtest_sim import run as run_bar_engine
 from scripts.signal_scanner import load_bars
+from src.sessions import window_pred  # ONE implementation (RULE 2)
 from src import perf
 from src.hybrid_engine import HybridTickEngine
 
@@ -48,15 +49,6 @@ class TradeTickStore:
         self.price = frame["price"].to_numpy(dtype="float64")
 
 
-def window_pred(cfg):
-    session = cfg["session"]
-    start = dtime(*map(int, session["start_et"].split(":")))
-    end = dtime(*map(int, session["end_et"].split(":")))
-    return lambda dt: True if session["mode"] == "always" else (
-        (start <= dt.time() < end)
-        if start <= end
-        else (dt.time() >= start or dt.time() < end)
-    )
 
 
 def summarize(trades):

@@ -32,16 +32,11 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
 from src import perf
+from src.sessions import window_pred  # ONE implementation (RULE 2)
 from src.version import code_version
 from scripts.signal_scanner import load_bars
 
 
-def window_pred(cfg):
-    s = cfg["session"]
-    start = dtime(*map(int, s["start_et"].split(":")))
-    end = dtime(*map(int, s["end_et"].split(":")))
-    return lambda dt: True if s["mode"] == "always" else (
-        (start <= dt.time() < end) if start <= end else (dt.time() >= start or dt.time() < end))
 
 
 def run(bars, cfg, **override):

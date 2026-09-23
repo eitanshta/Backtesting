@@ -63,12 +63,13 @@ def load_window(lo: datetime, hi: datetime, sources):
 def stats(trades):
     s = perf.summarize(trades, **FR)
     if s is None:
-        return dict(n=0, wr=0.0, gross=0.0, net=0.0, dd=0.0, per=0.0, gper=0.0, r=0.0)
+        return dict(n=0, wr=0.0, gross=0.0, net=0.0, dd=0.0, per=0.0, gper=0.0, r=0.0, cut=0)
     n = s["trades"]
     return dict(n=n, wr=round(s["win_rate"], 1), gross=round(s["gross_R"], 1),
                 net=round(s["net_full_R"], 1), dd=round(s["net_dd_R"], 1),
                 per=round(s["net_full_R"] / n, 4), gper=round(s["gross_R"] / n, 4),
-                r=round(s["avg_r_pts"], 2))
+                r=round(s["avg_r_pts"], 2),
+                cut=sum(1 for x in trades if x.get("exit_kind") == "session_end"))
 
 
 def main():
@@ -97,7 +98,12 @@ def main():
             # Shortening the window is not the same as dropping a session's rows from
             # the report: leaving the session FLATTENS an open position at the next
             # bar's open, so the buckets cannot simply be added or subtracted.
-            (sess if k.startswith("session.") else over)[k.split(".", 1)[-1]] = parse_val(v.strip())
+            key, val = k.split(".", 1)[-1], v.strip()
+            if k.startswith("session.") and key == "windows":
+                sess["mode"] = "windows"
+                sess["windows"] = [w.split("-") for w in val.split("|")]
+            else:
+                (sess if k.startswith("session.") else over)[key] = parse_val(val)
         variants.append((label.strip(), over, sess))
 
     bars, per_file = load_window(lo, hi, SOURCES)
@@ -106,8 +112,8 @@ def main():
     print(f"{len(bars)} bars  {bars[0].dt} -> {bars[-1].dt}   rows kept per file: {per_file}\n")
 
     rows = []
-    hdr = f"{'variant':<28}{'trades':>7}{'WR':>6}{'gross':>8}{'net':>8}{'dd':>7}{'g/trade':>9}{'avgR':>7}"
-    print(hdr + "   long net | short net"); print("-" * (len(hdr) + 22))
+    hdr = f"{'variant':<28}{'trades':>7}{'WR':>6}{'gross':>8}{'net':>8}{'dd':>7}{'g/trade':>9}{'avgR':>7}{'cut':>6}"
+    print(hdr + "   long net | short net    (cut = flattened at the window close)"); print("-" * (len(hdr) + 22))
     for label, over, sess in variants:
         cfg = copy.deepcopy(base)
         cfg["strategy"].update(over)
@@ -125,7 +131,7 @@ def main():
         rows.append({"variant": label, "override": over, "session": sess, "all": s, "long": L, "short": S,
                      "by_month": by_month, "by_session": fine, "by_block": coarse})
         print(f"{label:<28}{s['n']:>7}{s['wr']:>6.1f}{s['gross']:>+8.1f}{s['net']:>+8.1f}"
-              f"{s['dd']:>7.1f}{s['gper']:>+9.4f}{s['r']:>7.2f}   {L['net']:>+8.1f} | {S['net']:>+8.1f}",
+              f"{s['dd']:>7.1f}{s['gper']:>+9.4f}{s['r']:>7.2f}{s['cut']:>6}   {L['net']:>+8.1f} | {S['net']:>+8.1f}",
               flush=True)
 
     print("\nby month (net R)")
