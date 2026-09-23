@@ -1911,3 +1911,32 @@ it starts at 02:00) — a hypothesis, not a finding, at that slice size.
 Still one partial year (7 months), and the 3 tick months sit inside it. Next: the tick months under
 these windows, then earlier years. Artifacts: `reports/grid_sweep/S7_year2026_by_session.json`,
 `S9_killzones.json`.
+
+## T25 — hold a position through the gap between markets instead of flattening at the window close? NO
+T24 flagged that under disjoint windows 5-7% of trades are marked to market at a window boundary
+instead of reaching stop or target, and that this looked like a cost worth removing. `session.flatten`
+"day" (v0.33.0) defers the forced exit to the end of the trading DAY: entries stay confined to the
+windows, but a live position runs through the dead hours between markets — and both engines keep
+WALKING it there, so its stop and target still fire. 2026 to Jul 21, same-candle TPs excluded.
+
+| window | flatten at window close | **HOLD to day end** | delta | cut: window -> day |
+|---|---|---|---|---|
+| killzones 20:00-00:00 + 02:00-05:00 | +0.2 | **+1.1** | +0.9 | 20 -> 0 |
+| wide 19:00-02:00 + 03:00-09:00 | **+11.7** | +6.8 | **-4.9** | 23 -> 3 |
+| Asia killzone only | **+8.4** | +6.8 | **-1.6** | 15 -> 0 |
+
+**Rejected.** Better in 1 of 3, worse in 2, and the one gain (+0.9R over 380 trades = +0.002 R/trade)
+is noise. Trade counts are IDENTICAL in every pair (380/380, 726/726, 220/220), so this is a clean
+re-scoring of the same trades rather than a different population — the comparison is as direct as it
+gets. Win rate barely moves (51.1->51.3, 52.2->51.7, 53.2->52.7).
+
+The reading: a trade that has not resolved by the time its window closes is a trade that is not
+working, and marking it to market there is no worse than letting it run. Consistent with a
+short-horizon reversion play. The wide-session cell makes the point sharpest — holding positions
+into the 05:00-09:30 NY pre-open block takes that bucket from -18.3R to -22.4R, i.e. the block that
+is worst to ENTER in is also worst to sit through. `session.flatten` stays "window" by default.
+
+Housekeeping caught on the way: `scripts/paper_sim.py` held a FOURTH private copy of the window
+predicate that understood only a single start->end block, so a live bot on a disjoint-window config
+would have traded the dead hours the backtest skips. All four call sites now share
+`src.sessions.window_pred` (RULE 2). Artifact: `reports/grid_sweep/S10_hold_across_markets.json`.
