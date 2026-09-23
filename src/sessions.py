@@ -94,3 +94,27 @@ def window_pred(cfg):
         return lambda dt: any(_inside(dt.hour * 60 + dt.minute, lo, hi) for lo, hi in wins)
     lo, hi = _mins(s["start_et"]), _mins(s["end_et"])
     return lambda dt: _inside(dt.hour * 60 + dt.minute, lo, hi)
+
+
+def day_pred(cfg):
+    """The outer TRADING-DAY envelope (start_et -> end_et), ignoring any `windows`."""
+    s = cfg["session"]
+    if s.get("mode") == "always":
+        return lambda dt: True
+    lo, hi = _mins(s["start_et"]), _mins(s["end_et"])
+    return lambda dt: _inside(dt.hour * 60 + dt.minute, lo, hi)
+
+
+def flatten_pred(cfg):
+    """When an OPEN POSITION is force-flattened — distinct from when it may be OPENED.
+
+    session.flatten "window" (DEFAULT, the engine's historical behaviour): flattened at
+        the close of the trading window, so a disjoint window marks a live trade to
+        market at its boundary instead of letting it reach stop or target.
+    "day" (trader, 2026-09-23): not flattened until the trading DAY ends, so a position
+        opened inside a window runs through the dead hours between markets to its stop
+        or target. Entries are still confined to the windows either way.
+    """
+    if str(cfg["session"].get("flatten", "window")) == "day":
+        return day_pred(cfg)
+    return window_pred(cfg)

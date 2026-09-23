@@ -32,7 +32,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
 from src import perf
-from src.sessions import window_pred  # ONE implementation (RULE 2)
+from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.version import code_version
 from scripts.signal_scanner import load_bars
 
@@ -59,7 +59,7 @@ def run(bars, cfg, **override):
                           "setup_dt", "breakout_dt", "stop_dt", "bars_held")}})
 
     eng = PaperSimEngine(
-        in_session=window_pred(cfg), tick=st["tick"],
+        in_session=window_pred(cfg), in_day=flatten_pred(cfg), tick=st["tick"],
         min_successive=st["min_successive_sweeps"], min_r_pts=st["min_r_pts"],
         max_r_pts=st.get("max_r_pts", 0.0), max_r_vol_mult=st.get("max_r_vol_mult", 0.0),
         vol_gate_pts=st["vol_gate_pts"], stop_mode=st.get("stop_mode", "extreme"),

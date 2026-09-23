@@ -7,6 +7,16 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.33.0 session.flatten "day": a position opened inside a trading window is no longer
+         force-flattened when that window closes — it runs through the dead hours
+         between markets to its stop or target, and is flattened only when the trading
+         DAY ends (trader, 2026-09-23). Entries stay confined to the windows. Both
+         engines keep WALKING a live position through the dead hours, so its stop and
+         target still fire there; only the forced exit moves. Default "window" keeps
+         the old behaviour. FIX: scripts/paper_sim.py carried a FOURTH private copy of
+         the window predicate that understood only one start->end block, so a live bot
+         on a disjoint-window config would have traded the dead hours the backtest
+         skipped — it now delegates to src.sessions like everything else (RULE 2).
   0.32.1 RULE 3 (CLAUDE.md): every run reports PER MARKET, never pooled. bar_window and
          tick_months now print the session split by DEFAULT; --pooled-only suppresses it.
   0.32.0 session mode "windows": SEVERAL DISJOINT trading blocks, so the dead hours
@@ -682,7 +692,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.32.1"
+STRATEGY_VERSION = "0.33.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

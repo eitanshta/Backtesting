@@ -53,7 +53,8 @@ class PaperSimEngine:
     on_event(kind, data_dict): called for setup/armed/open/gated/skipped/reset.
     """
 
-    def __init__(self, *, in_session: Callable, tick: float = 0.25,
+    def __init__(self, *, in_session: Callable, in_day: Callable | None = None,
+                 tick: float = 0.25,
                  min_successive: int = 1, min_r_pts: float = 0.0,
                  max_r_pts: float = 0.0, max_r_vol_mult: float = 0.0,
                  vol_gate_pts: float = 0.0,
@@ -93,7 +94,11 @@ class PaperSimEngine:
                  cooldown_pause_h: float = 6.0,
                  on_trade: Callable | None = None,
                  on_event: Callable | None = None):
-        self.in_session = in_session
+        self.in_session = in_session          # when a trade may be OPENED
+        # when an OPEN position is force-flattened. Defaults to in_session, which is
+        # the historical behaviour; session.flatten="day" widens it so a position
+        # opened inside one market runs through the dead hours to its stop or target.
+        self.in_day = in_day if in_day is not None else in_session
         self.vol_gate_pts = vol_gate_pts
         self.max_hold_bars = max_hold_bars
         # breakeven stop: once price runs +be_r*R in favour, move the stop to
@@ -297,7 +302,7 @@ class PaperSimEngine:
             self._close(p, self.last_bar.c, "flatten", "session_gap", self.last_bar.dt)
             return True
         # left the trading session -> flatten at THIS bar's open
-        if not self.in_session(bar.dt):
+        if not self.in_day(bar.dt):
             self._close(p, bar.o, "flatten", "session_end", bar.dt)
             return True
         # ADVERSE mode: arm/ratchet the trail on THIS bar's high BEFORE testing the

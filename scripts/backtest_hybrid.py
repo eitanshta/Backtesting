@@ -30,7 +30,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.backtest_sim import run as run_bar_engine
 from scripts.signal_scanner import load_bars
-from src.sessions import window_pred  # ONE implementation (RULE 2)
+from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src import perf
 from src.hybrid_engine import HybridTickEngine
 
@@ -69,6 +69,7 @@ def build_engine(cfg, *, liq: bool | None = None):
     st = cfg["strategy"]
     return HybridTickEngine(
         in_session=window_pred(cfg),
+        in_day=flatten_pred(cfg),
         tick=st["tick"],
         min_successive=st["min_successive_sweeps"],
         min_r_pts=st["min_r_pts"],

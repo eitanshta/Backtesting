@@ -46,6 +46,7 @@ class HybridTickEngine:
         self,
         *,
         in_session: Callable,
+        in_day: Callable | None = None,
         tick: float = 0.25,
         min_successive: int = 1,
         min_r_pts: float = 0.0,
@@ -95,7 +96,8 @@ class HybridTickEngine:
         on_trade: Callable | None = None,
         on_event: Callable | None = None,
     ):
-        self.in_session = in_session
+        self.in_session = in_session          # when a trade may be OPENED
+        self.in_day = in_day if in_day is not None else in_session   # when it is force-flattened
         self.tick = tick
         self.vol_gate_pts = vol_gate_pts
         self.max_hold_bars = max_hold_bars
@@ -216,7 +218,8 @@ class HybridTickEngine:
         gap = self.last_bar is not None and (
             bar.dt - self.last_bar.dt
         ) > timedelta(minutes=SESSION_GAP_MIN)
-        active = self.in_session(bar.dt)
+        active = self.in_session(bar.dt)      # may a NEW trade be opened this minute?
+        live = self.in_day(bar.dt)            # is an OPEN position still allowed to run?
 
         # Boundary actions happen before this minute's first trade.
         if gap:
@@ -226,10 +229,10 @@ class HybridTickEngine:
                     self.last_bar.dt, self.position["span"],
                 )
             self.sm._clear()
+        if not live and self.position is not None:
+            self._close(bar.o, "flatten", "session_end", bar.dt, self.position["span"])
         if not active:
-            if self.position is not None:
-                self._close(bar.o, "flatten", "session_end", bar.dt, self.position["span"])
-            self.sm._clear()
+            self.sm._clear()          # no setups outside a trading window...
 
         carried_position = self.position is not None
         if carried_position:
@@ -240,7 +243,9 @@ class HybridTickEngine:
             pending = dict(self.sm.state[1])
 
         closed_this_bar = False
-        if active and self.position is not None and len(prices):
+        # ...but a carried position is still walked tick-by-tick while it is live, so its
+        # stop and target fire during the dead hours between markets.
+        if live and self.position is not None and len(prices):
             exit_index, outcome, kind = self._first_exit(self.position, prices, 0)
             if exit_index is not None:
                 exit_dt = self._event_dt(bar.dt, int(offsets_ns[exit_index]))
@@ -324,7 +329,7 @@ class HybridTickEngine:
                     self._close(exit_px, outcome, kind, exit_dt, self.position["span"])
 
         # Brackets take priority over the bar-count cap, matching PaperSimEngine.
-        if active and self.position is not None and self.position["span"] >= self.max_hold_bars:
+        if live and self.position is not None and self.position["span"] >= self.max_hold_bars:
             self._close(bar.c, "flatten", "max_hold", bar.dt, self.position["span"])
 
         # Only now is this bar complete and eligible for volatility/setup logic.

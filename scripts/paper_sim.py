@@ -33,6 +33,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.sim_engine import PaperSimEngine
 from src.state_machine import reject_msg
 from src.version import code_version
@@ -63,8 +64,11 @@ class PaperSim:
         self.contract = None
         self.last_bar_dt = None
         self.killed = False
+        self._in_window = window_pred(cfg)
+        self._in_day = flatten_pred(cfg)
         self.engine = PaperSimEngine(
             in_session=self.in_window,
+            in_day=self.in_day,
             tick=cfg["strategy"]["tick"],
             min_successive=cfg["strategy"]["min_successive_sweeps"],
             min_r_pts=cfg["strategy"]["min_r_pts"],
@@ -209,15 +213,14 @@ class PaperSim:
 
     # ---------------------------------------------------------- session window
     def in_window(self, dt_et: datetime) -> bool:
-        s = self.cfg["session"]
-        if s["mode"] == "always":
-            return True
-        t = dt_et.time()
-        start = dtime(*map(int, s["start_et"].split(":")))
-        end = dtime(*map(int, s["end_et"].split(":")))
-        if start <= end:
-            return start <= t < end
-        return t >= start or t < end   # overnight wrap-around
+        """Delegates to src.sessions.window_pred — ONE implementation (RULE 2). The
+        local copy this replaced understood only a single start_et->end_et block, so a
+        config using disjoint `windows` would have traded the dead hours live while the
+        backtest skipped them."""
+        return self._in_window(dt_et)
+
+    def in_day(self, dt_et: datetime) -> bool:
+        return self._in_day(dt_et)
 
     # ------------------------------------------------------------- connection
     def _connect(self) -> None:
