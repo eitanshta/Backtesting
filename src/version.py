@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.31.2 bar_window variants can override the TRADING WINDOW ("session.end_et=05:00"),
+         so a session split can be re-run as a real shortened window instead of being
+         inferred by adding up buckets — leaving the session flattens an open position
+         at the next bar's open, so the rows are not additive.
   0.31.1 src/sessions.py + `bar_window.py --by-session`: every run can now be split by
          WHICH MARKET was trading instead of pooling them. The 16:00->09:30 window
          spans Asia, London and the NY pre-open, and every result before this pooled
@@ -668,7 +672,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.31.1"
+STRATEGY_VERSION = "0.31.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

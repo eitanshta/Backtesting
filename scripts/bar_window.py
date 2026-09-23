@@ -89,11 +89,16 @@ def main():
     variants = []
     for spec in a.variant:
         label, _, kvs = spec.partition(":")
-        over = {}
+        over, sess = {}, {}
         for kv in (x for x in kvs.split(",") if x.strip()):
             k, v = kv.split("=", 1)
-            over[k.strip()] = parse_val(v.strip())
-        variants.append((label.strip(), over))
+            k = k.strip()
+            # "session.end_et=05:00" overrides the TRADING WINDOW, not a strategy knob.
+            # Shortening the window is not the same as dropping a session's rows from
+            # the report: leaving the session FLATTENS an open position at the next
+            # bar's open, so the buckets cannot simply be added or subtracted.
+            (sess if k.startswith("session.") else over)[k.split(".", 1)[-1]] = parse_val(v.strip())
+        variants.append((label.strip(), over, sess))
 
     bars, per_file = load_window(lo, hi, SOURCES)
     version = code_version()
@@ -103,9 +108,10 @@ def main():
     rows = []
     hdr = f"{'variant':<28}{'trades':>7}{'WR':>6}{'gross':>8}{'net':>8}{'dd':>7}{'g/trade':>9}{'avgR':>7}"
     print(hdr + "   long net | short net"); print("-" * (len(hdr) + 22))
-    for label, over in variants:
+    for label, over, sess in variants:
         cfg = copy.deepcopy(base)
         cfg["strategy"].update(over)
+        cfg["session"].update(sess)
         trades, _, _ = run(bars, cfg, same_bar_tp=a.same_bar_tp)
         s = stats(trades)
         L = stats([t for t in trades if t["side"] == "long"])
@@ -116,7 +122,7 @@ def main():
         by_month = {m: stats(v)["net"] for m, v in sorted(months.items())}
         fine = {k: stats([t for t in trades if session_of(t["fill_dt"]) == k]) for k in FINE_ORDER}
         coarse = {k: stats([t for t in trades if coarse_of(t["fill_dt"]) == k]) for k in COARSE_ORDER}
-        rows.append({"variant": label, "override": over, "all": s, "long": L, "short": S,
+        rows.append({"variant": label, "override": over, "session": sess, "all": s, "long": L, "short": S,
                      "by_month": by_month, "by_session": fine, "by_block": coarse})
         print(f"{label:<28}{s['n']:>7}{s['wr']:>6.1f}{s['gross']:>+8.1f}{s['net']:>+8.1f}"
               f"{s['dd']:>7.1f}{s['gper']:>+9.4f}{s['r']:>7.2f}   {L['net']:>+8.1f} | {S['net']:>+8.1f}",
