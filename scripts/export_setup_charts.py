@@ -43,8 +43,10 @@ def parse_dt(v):
 
 
 def pick_trades(rows, outcome, n, sides):
-    """Losers (or winners) spread across the month, alternating sides when possible."""
-    cand = [r for r in rows if r["outcome"] == outcome and (not sides or r["side"] in sides)]
+    """Losers (or winners) spread across the month, alternating sides when possible.
+    outcome "all" keeps every row in file order — used when exporting a whole set."""
+    cand = [r for r in rows
+            if (outcome == "all" or r["outcome"] == outcome) and (not sides or r["side"] in sides)]
     if len(cand) <= n:
         return cand
     step = len(cand) / n
@@ -294,7 +296,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bars", required=True)
     ap.add_argument("--trades", required=True)
-    ap.add_argument("--outcome", default="loss", choices=["loss", "win"])
+    ap.add_argument("--outcome", default="loss", choices=["loss", "win", "all"])
+    ap.add_argument("--subdir-by-outcome", action="store_true",
+                    help="write each chart into win/ loss/ flatten/ under --out")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--sides", default="", help="comma list, e.g. short,long (default both)")
     ap.add_argument("--config", default="config/trader_basics.yaml",
@@ -323,10 +327,15 @@ def main():
         i0 = min(si - 25, (sti or si) - 5, idx.get(gap["dt"], si) - 6 if gap else si)
         i0 = max(0, i0)
         i1 = min(len(bars), ei + 3)
-        name = f"{setup_dt:%Y-%m-%d_%H%M}_ET_{tr['side']}_{tr['outcome']}.png"
+        # a `chart_name` column in the trades CSV fixes the filename, so a caller can
+        # number a set across several bar files instead of naming by timestamp
+        stem = tr.get("chart_name") or f"{setup_dt:%Y-%m-%d_%H%M}_ET_{tr['side']}_{tr['outcome']}"
+        sub = a.out / tr["outcome"] if a.subdir_by_outcome else a.out
+        sub.mkdir(parents=True, exist_ok=True)
+        name = f"{stem}.png"
         draw(bars, i0, i1, tr, si, bi, fi, ei, sti, fvg, gap, pivots, win, mas, ma_labels,
-             a.out / name, cfg)
-        index.append({"chart": name, "side": tr["side"], "setup_ET": setup_dt, "trigger_ET": break_dt,
+             sub / name, cfg)
+        index.append({"chart": (f"{tr['outcome']}/{name}" if a.subdir_by_outcome else name), "side": tr["side"], "setup_ET": setup_dt, "trigger_ET": break_dt,
                       "entry_ET": tr["fill_dt"], "exit_ET": tr["exit_dt"], "entry": tr["entry"], "stop": tr["stop"],
                       "tp": tr["tp"], "risk_pts": tr["r"], "outcome": tr["outcome"], "rr": tr["rr"],
                       "swing_count": len(pivots) if win > 0 else "", "fvg_in": fvg["fvg_in"], "fvg_lo": fvg["fvg_lo"],

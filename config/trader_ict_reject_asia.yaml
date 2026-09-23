@@ -1,0 +1,56 @@
+# ASIA SESSION ONLY — the trader's rule set restricted to the ICT Asia killzone,
+# plus the setup-wick gate. The best per-trade cell of the 2026 year run (T24/T22):
+# 220 trades, WR 53.2%, +8.4R net, max drawdown 13.1R, +0.063 gross R/trade.
+# Research, not deployed.
+#
+#   setup   : the candle's HIGH exceeds the previous candle's HIGH, and its CLOSE
+#             comes back BELOW that same previous high  (sweep_mode: reject_high).
+#             The candle's own body direction is irrelevant.
+#   gate    : that candle's CLOSE must sit INSIDE a fair-value gap of the RIGHT SIDE
+#             (fvg_filter + fvg_mode: close_in + fvg_side_mode: directional) — a short
+#             needs a gap above price, a long a gap below. The trader described this as "tests the gap but
+#             does not break it"; measured tick-exact, the literal wider reading
+#             (wick in, close not through) loses badly — see IDEAS.md T19.
+#   line    : the setup candle's LOW (short) / HIGH (long).
+#   trigger : a later candle CLOSES through that line.
+#   entry   : resting limit at the same line, filled when price returns to it.
+#   stop    : the nearest confirmed swing high (short) / low (long) to the LEFT of
+#             the ENTRY candle that lies beyond the entry, + 3 points
+#             (stop_mode: swing_entry, swing_stop_ticks: 12). No fallback — if no
+#             such swing exists the entry is declined.
+#   tp      : 1R.
+#   session : overnight only, 16:00-09:30 ET, one position at a time.
+connection: {host: "127.0.0.1", port: 7497, client_id: 12}
+instrument: {symbol: "NQ", exchange: "CME"}
+session:
+  mode: "windows"            # disjoint blocks — the dead hours between markets are NOT traded
+  windows: [["20:00", "00:00"]]   # ICT Asia killzone, ET (end exclusive)
+  start_et: "16:00"          # the trading-DAY envelope, used only by session.flatten
+  end_et: "09:30"
+  flatten: "window"          # T25: holding through the gap does not help
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  sweep_mode: "reject_high"     # v0.27.0 — the ICT sweep candle
+  entry_mode: "break_retest"    # break the line, enter on the return
+  fvg_filter: true
+  fvg_side_mode: "directional"  # a SHORT is judged only against a gap ABOVE price
+                                # (formed by a down move), a LONG only against a gap
+                                # BELOW it. T21 (tick-exact, 3 months): at this stop
+                                # +17.8 -> +39.5R net, drawdown 43.3 -> 25.1R, and the
+                                # SHORT side flips -8.4 -> +15.0R.
+  fvg_mode: "close_in"          # the setup candle's CLOSE must sit INSIDE the gap.
+                                # T19 (2026-09-23, tick-exact): the looser "wick tests
+                                # the gap" reading is -152.7R vs +17.8R for this one.
+  stop_mode: "swing_entry"
+  swing_stop_ticks: 12          # trader: 3 points beyond the swing
+  setup_wick_rule: "longer"     # v0.31.0 — the setup candle's wick must beat the
+                                # nearest prior swing's wick (IDEAS.md T22)
+  # every one of OUR own filters stays off — this is the trader's rule set alone
+  min_r_pts: 0.0
+  max_r_pts: 0.0
+  vol_gate_pts: 0.0
+  max_r_vol_mult: 0.0
+  same_side_replace: false
+  liq_filter: false
+logging: {dir: "runs/trader_ict_asia", heartbeat_min: 15}

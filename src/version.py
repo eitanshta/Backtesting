@@ -7,6 +7,11 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.33.1 export_setup_charts: --outcome "all", a `chart_name` column in the trades CSV
+         to fix the output filename (so a set can be numbered across several bar
+         files), and --subdir-by-outcome to split win/ loss/ flatten/. Adds
+         scripts/export_session_trades.py, which exports every trade of one trading
+         session from the tick months as numbered charts plus a review CSV.
   0.33.0 session.flatten "day": a position opened inside a trading window is no longer
          force-flattened when that window closes — it runs through the dead hours
          between markets to its stop or target, and is flattened only when the trading
@@ -692,7 +697,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.33.0"
+STRATEGY_VERSION = "0.33.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
