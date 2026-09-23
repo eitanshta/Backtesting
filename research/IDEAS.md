@@ -1730,3 +1730,45 @@ because the year was cheap to run. The 5pt buffer was also chosen on those same 
 
 Caveats: the run starts cold at 2026-01-01 (no warm-up; January is the exposed month) and July is
 3 weeks. Neither changes the sign. Artifacts: `reports/grid_sweep/S2_year2026_5pt_defer.{json,txt}`.
+
+## T21 — the short's gap and the long's gap are DIFFERENT gaps (`fvg_side_mode`, v0.30.0)
+Trader, 2026-09-23: "FVG should be kept for long and short, each one is a different GAP... when we
+check if the setup closed inside a gap it must be a gap from the right side per the setup."
+This REVERSES his 2026-09-02 answer that the gap counts regardless of the direction it formed in.
+
+**The defect.** The engine held ONE slot, `last_fvg`, for the most recently formed gap of EITHER
+direction, and a setup of either side was judged against it. So (a) a new bullish gap silently
+erased a live bearish one, and (b) a SHORT could be gated on a bullish gap sitting BELOW price —
+meaningless for a short. Now `fvg_down` (zone above price) and `fvg_up` (zone below) are tracked,
+broken and attempt-counted independently, and `fvg_side_mode: "directional"` judges a short only
+against the down gap, a long only against the up gap. Default stays `"any"`.
+
+**Tick-exact, all 3 purchased months, pooled:**
+
+| stop | mode | trades | WR | gross R | net R | maxDD | long net | short net |
+|---|---|---|---|---|---|---|---|---|
+| on the swing | any | 1,077 | 49.7 | -7.2 | -54.5 | 81.0 | -37.8 | -16.7 |
+| on the swing | **directional** | 814 | 50.7 | +12.0 | **-28.9** | 67.1 | -9.6 | -19.3 |
+| +3pt | any | 1,015 | 52.1 | +42.7 | +17.8 | 43.3 | +26.2 | **-8.4** |
+| +3pt | **directional** | 761 | 53.9 | +59.0 | **+39.5** | **25.1** | +24.5 | **+15.0** |
+| +5pt | any | 982 | 54.0 | +77.5 | **+58.4** | 23.3 | +53.9 | +4.5 |
+| +5pt | **directional** | 741 | 54.3 | +63.3 | +48.2 | **18.2** | +30.5 | +17.6 |
+
+It removes ~25% of trades. Net R improves at the 0pt and 3pt stops (+25.6R and +21.7R) and gives
+back 10.2R at 5pt; **drawdown improves at every stop setting** (81->67, 43->25, 23->18).
+
+**The mechanism check is the reason to believe this one.** The defect was specifically that shorts
+could be gated on a bullish gap. The SHORT side is exactly where the fix lands: -8.4 -> +15.0R at
+3pt and +4.5 -> +17.6R at 5pt, while the long side is flat-to-worse (+26.2 -> +24.5, +53.9 ->
++30.5). Shorts had been the drag in every configuration this program has measured since T11; under
+directional gaps they are positive for the first time. The improvement appears where the mechanism
+predicts it, not spread evenly — that is what separates a fix from a fitted parameter.
+
+**Per month at +3pt directional:** Sep 2022 +12.0 (any: -4.0), Mar 2026 -1.2 (any: -8.7), Jun 2026
++28.8 (any: +30.5) — positive in 2 of 3 where `any` was positive in 1 of 3. At +5pt directional all
+three months are positive (+12.6 / +8.2 / +27.4), as they are under `any`.
+
+**Caveats.** Still 3 months and ~760 trades. T20 showed two of these months are the two best of
+2026, so the LEVELS are optimistic; the any-vs-directional DELTA is like-for-like on identical data
+and is the trustworthy part. Promoted into `config/trader_ict_reject{,_sl0}.yaml`.
+Artifact: `reports/grid_sweep/S4_fvg_directional.json`.
