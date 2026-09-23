@@ -1867,3 +1867,47 @@ needs roughly six times more edge to clear costs. Per month #4 is positive in 2 
 Status: `fvg_side_mode: directional` stays in the trader configs (it is a correctness fix, adopted
 on those grounds). `setup_wick_rule` stays DEFAULT OFF — it improves the year only in combination
 and the combination is still negative. Artifact: `reports/grid_sweep/S6_year2026_fvg_x_wickgate.json`.
+
+## T24 — SPLIT BY MARKET: Asia carries the edge, the NY pre-open destroys it
+The BACKLOG ask, built (`src/sessions.py`, v0.31.1) and run. Buckets cover the whole 16:00->09:30
+window so the rows add up; `asia` (20:00-00:00) and `london` (02:00-05:00) are exactly the ICT
+killzones the trader's chart marks. 2026 to Jul 21, same-candle TPs excluded.
+
+**The split, on four independent configs — this was measured BEFORE any window was chosen:**
+
+| config | ASIA 16:00-02:00 | LONDON 02:00-09:30 |
+|---|---|---|
+| directional FVG + wick gate, +3pt | 521 / 53.0% / **+18.9** | 439 / 46.9% / **-37.8** |
+| directional FVG + wick gate, +5pt | 511 / 53.0% / **+21.4** | 433 / 46.0% / **-42.2** |
+| directional FVG, no gate, +3pt | 918 / 50.1% / -22.0 | 749 / 47.9% / **-48.4** |
+| T20 baseline (any FVG, no gate, +5pt) | 1,162 / 51.8% / **+18.8** | 1,011 / 48.5% / **-47.7** |
+
+Asia beats London in all four, by 50-65R each time, and London is heavily negative in all four.
+Fine-grained, the damage concentrates in **london_pm (05:00-09:30 ET, the run-up to the NY open):
+267 trades, WR 45.2%, -31.8R, -0.097 gross R/trade** — the worst bucket in every config.
+
+**Then the trader's rule (2026-09-23): "when UK trading hours are over there is a gap until Asia
+begins, we do not trade those hours."** Implemented as session mode `windows` (v0.32.0):
+
+| window traded | trades | WR | gross R | net R | maxDD | gross R/trade | cut |
+|---|---|---|---|---|---|---|---|
+| full 16:00-09:30 (what we had) | 960 | 50.2 | +3.6 | -18.9 | 45.9 | +0.004 | 5 |
+| killzones 20:00-00:00 + 02:00-05:00 | 380 | 51.1 | +9.3 | **+0.2** | 20.0 | +0.025 | 20 |
+| **Asia killzone 20:00-00:00 only** | 220 | **53.2** | +13.8 | **+8.4** | **13.1** | **+0.063** | 15 |
+| London killzone 02:00-05:00 only | 160 | 48.4 | -4.5 | -8.2 | 13.3 | -0.028 | 5 |
+| **wide sessions 19:00-02:00 + 03:00-09:00** | 726 | 52.2 | +28.7 | **+11.7** | 25.9 | +0.040 | 23 |
+
+**The first net-positive full-year results the program has produced.** `cut` = trades flattened at
+a window close instead of reaching stop or target (5-7% of trades) — the real cost of a disjoint
+window, and an argument for letting a position run past the boundary once opened inside it.
+
+**What is robust and what is fitted.** The Asia-beats-London DIRECTION is robust: it holds across
+four configs measured before any window was selected, and the losing bucket is the same one every
+time. The exact best window is NOT: five windows were tried on one year and the best kept, which is
+a free parameter chosen on the test data. The wide-session cell also hints the 02:00-03:00 hour is
+the bad part of the London block (+9.2R on 89 trades when it starts at 03:00 vs -8.2R on 160 when
+it starts at 02:00) — a hypothesis, not a finding, at that slice size.
+
+Still one partial year (7 months), and the 3 tick months sit inside it. Next: the tick months under
+these windows, then earlier years. Artifacts: `reports/grid_sweep/S7_year2026_by_session.json`,
+`S9_killzones.json`.

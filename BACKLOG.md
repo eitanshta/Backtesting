@@ -3,7 +3,8 @@
 Deferred ideas and decisions. Newest first.
 
 ## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
-_Added 2026-09-23. Requested by the user; not built yet._
+_Added 2026-09-23. **BUILT the same day** — `src/sessions.py` + `bar_window.py --by-session`
+(v0.31.1), disjoint windows in v0.32.0. Findings in `research/IDEAS.md` T24._
 
 **Ask.** Every run should break its results out by which market is actually trading —
 Asia, London, and the US/NY hours — and report them as separate lines, not one
