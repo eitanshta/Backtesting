@@ -1,6 +1,6 @@
 ---
 name: optimize-research
-description: Test strategy-improvement ideas one at a time against the proven NQ baseline. Use when the user wants to research, screen, or run experiments on the trading strategy — e.g. "test this idea", "try a trailing stop", "run the next batch of ideas", "can we improve performance". Each idea must beat the baseline in-engine on BOTH train and test or it is scrapped.
+description: Test strategy-improvement ideas one at a time against the proven NQ baseline. Use when the user wants to research, screen, or run experiments on the trading strategy — e.g. "test this idea", "try a trailing stop", "run the next batch of ideas", "can we improve performance". Each idea must beat the baseline in-engine on BOTH halves of the 2020+ window (2020-23 / 2023-26) and in both markets, or it is scrapped.
 ---
 
 # optimize-research
@@ -9,15 +9,24 @@ A disciplined loop for improving the strategy WITHOUT breaking what's proven.
 Ideas live in `research/IDEAS.md`; each is screened in-engine by a sub-agent;
 only ones that clear the gate get promoted into the deployed config. **NQ only.**
 
+**Data window (CLAUDE.md RULE 4, 2026-10-02): bars from 2020-01-01 on ONLY.**
+Train = 2020-01-01 -> 2023-06-01, test = 2023-06-01 -> latest (10yr CSV stitched with
+the oos CSV). Pre-2020 NQ had a different price level and volume, so fixed-point stops
+and friction meant something else. Any result quoted over 2016+ ("decade", "11 years")
+is stale until re-run on 2020+. Every half is reported PER MARKET (RULE 3).
+
 ## The non-negotiables (why this skill exists)
 
-1. **In-engine, never post-hoc.** The strategy is single-position, so a filter
+1. **Judged in-engine, never post-hoc.** The strategy is single-position, so a filter
    that "removes bad trades" on paper usually does nothing live — the freed slot
-   takes the next setup (substitution). Every idea is judged by re-running the
+   takes the next setup (substitution). Every idea is JUDGED by re-running the
    real engine via `scripts/test_idea.py` (which calls `scripts.backtest_sim.run`).
+   A post-hoc label screen (`scripts/location_features.py`, T26) is allowed only as a
+   cheap Stage 0 to KILL ideas before building them — never to promote one.
 2. **One idea = one hypothesis.** Test exactly one change at a time so the result
    is attributable. (Bundling exception below.)
-3. **Beat the baseline in BOTH halves, or it's scrapped.** No exceptions, no
+3. **Beat the baseline in BOTH halves AND both markets (Asia / London), or it's
+   scrapped.** No exceptions, no
    "looks promising so let's keep it." The ledger records scrapped ideas so we
    never retry them.
 
@@ -42,9 +51,12 @@ agent per idea.
 checked out at a STALE commit, and `.venv/` + `data/*.csv` are gitignored so they
 aren't present. Each agent must, first thing: `git checkout main -- src scripts
 tests config research .claude` to sync tracked files to the latest, then symlink
-the data it needs from the main repo (`ln -s /Users/eitanshtainkort/Documents/Backtesting/data/NQ_1m_12mo.csv data/`),
-and use the ABSOLUTE interpreter `/Users/eitanshtainkort/Documents/Backtesting/.venv/bin/python`
-and absolute `--data` path. It must reproduce the baseline (full +206.4R) before
+the data it needs from the main repo
+(`ln -s /Users/eitanshtainkort/Documents/Backtesting/data/NQ_1m_10yr.csv /Users/eitanshtainkort/Documents/Backtesting/data/NQ_1m_oos.csv data/`),
+and use the ABSOLUTE interpreter `/Users/eitanshtainkort/Documents/Backtesting/.venv/bin/python`.
+Before spawning, YOU run the baseline once in the main repo
+(`test_idea.py --set <any no-op key>=<its current value>`) and give every agent its
+train/test baseline net-R and trade counts; each agent must reproduce them before
 trusting any variant number — that's the proof the environment is correct.
 
 Give each agent this contract:
@@ -64,9 +76,12 @@ Give each agent this contract:
 >    2–3 inseparable indicators, STOP and report the bundle request instead of
 >    guessing — the main agent must approve it first.
 > 3. Run: `python scripts/test_idea.py --label <ID>_<slug> --set <key>=<val> [--set ...]`
->    (defaults are already NQ: data/NQ_1m_12mo.csv, config/paper_sim_nq.yaml,
->    $20/pt, $2.86/RT, split 2026-02-01). Do NOT bump STRATEGY_VERSION, do NOT
->    commit to main, do NOT merge.
+>    (defaults are already RULE 4: bars 2020-01-01 -> latest stitched from
+>    data/NQ_1m_10yr.csv + data/NQ_1m_oos.csv, config/trader_ict_reject.yaml,
+>    same_bar_tp=defer, $20/pt, $2.86/RT, split 2023-06-01, per-market rows).
+>    Never pass a --start earlier than 2020-01-01. If the idea's stops are small
+>    (avg R < ~10pt), ALSO run it on the 3 tick months with scripts/tick_months.py.
+>    Do NOT bump STRATEGY_VERSION, do NOT commit to main, do NOT merge.
 > 4. Return ONLY: the `VERDICT_JSON` line from test_idea.py, a 2-line description
 >    of the mechanism you implemented, the exact `--set` overrides used, and which
 >    files you edited. Nothing else.
@@ -77,7 +92,8 @@ override, files_edited, mechanism, bundle_request?).
 ## Step 3 — apply the gate (both-halves, R-or-drawdown)
 
 For each returned verdict:
-- **PROMOTE** = net-R >= baseline in BOTH train AND test (within tol) AND
+- **PROMOTE** = net-R >= baseline in BOTH train AND test (within tol), no market
+  (Asia / London) regressing beyond tol in either half, AND
   (strictly better net-R in >=1 half) OR (neutral net-R both + strictly lower
   drawdown in BOTH). `test_idea.py` computes this; trust its verdict but eyeball
   the raw deltas.
@@ -109,14 +125,19 @@ ALWAYS update `research/IDEAS.md`:
   1. Re-implement the option properly, config-gated default OFF, read from config
      and passed into `PaperSimEngine(...)` in **BOTH** `scripts/backtest_sim.py`
      **AND** `scripts/paper_sim.py` (RULE 2 — backtest must predict live).
-  2. Turn it ON in `config/paper_sim_nq.yaml` (+ `paper_sim.yaml` if it applies)
-     with a comment citing the train/test evidence.
+  2. Turn it ON in the working config (`config/trader_ict_reject.yaml` and the
+     session variant it was validated on, e.g. `trader_ict_reject_asia.yaml`)
+     with a comment citing the 2020-23 / 2023-26 evidence per market.
   3. `pytest -q` stays green (anchor test +211.0R / 3930 trades). Bump
      `STRATEGY_VERSION` (PATCH=param, MINOR=new lever) per RULE 1 + changelog.
   4. Update `CONFIG.md`'s candidate ledger (PROMOTED + evidence) and `research/IDEAS.md`
      (status → promoted). Commit with the Co-Authored-By trailer.
 
-## Don't waste an idea re-discovering (see IDEAS.md tail)
-WR has a ~53–55% structural ceiling; pure entry filters wash out via substitution;
-static exit levers tend to reduce R (the promise is *adaptive* exits). Steer ideas
-toward: which-of-two direction selection, adaptive stops/targets, regime/sizing.
+## Don't waste an idea re-discovering (see IDEAS.md T1-T26b)
+WR sits at ~49-51% under nearly every filter: gates change WHICH coin-flips are taken,
+not the coin. Already dead: MA/EMA trend gates on every timeframe, BOS-direction,
+premium/discount vs 15m/60m/day range (T26), swing counts, P&L-reactive gates,
+entering at the rejection candle, holding across the market gap. Real but small
+selectors: FVG close_in (the base), Asia over London (T24), 1h C2 at stops >= 12pt
+(T26b). Screen the friction arithmetic FIRST (gross edge per trade vs cost in R —
+cost falls as the stop widens). The open ICT battery is `research/T27_ict_test_cases.md`.

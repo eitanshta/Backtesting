@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.33.5 scripts/test_idea.py follows RULE 4: defaults to bars 2020-01-01 -> latest
+         (10yr + oos CSVs stitched), split 2023-06-01, config trader_ict_reject.yaml,
+         same_bar_tp defer; reports each half PER MARKET and scraps an idea that
+         regresses Asia or London beyond tol. optimize-research skill updated to match.
   0.33.4 location_features --trades-csv: one row per trade with stop size r, gross rr,
          net R after friction (bar_window FR) and every feature label, for the T26b
          stop-size split. Research only; no engine change.
@@ -709,7 +713,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.33.4"
+STRATEGY_VERSION = "0.33.5"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
