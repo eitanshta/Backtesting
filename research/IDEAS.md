@@ -2217,3 +2217,18 @@ with the London rule set, information only). Rule L applied within each market, 
 >= +2 pts in IS AND HO; gap > 0 in >= 5 of the years with >= 20 trades on each side; year-stratified null
 p <= .05 in IS and HO; holds ex-2022 (IS-ex-2022 p <= .05); yes-share 3-85%. A label passing in one market
 is a candidate for THAT market only, and still needs an in-engine test vs random skip before adoption.
+
+### T30 — RESULTS (v0.38.1+83fce4c): 0 passes in any market; three near-misses
+16 labels x {ASIA 1,044t, LONDON 1,053t, NEW YORK 1,772t}. No label meets Rule L in any market (at 32
+market-label tests ~1.6 false passes were expected; none occurred). Closest (gap >= +2 WR in BOTH halves,
+failing on the null or the years):
+- **ASIA `trig_expansion`** (breakout candle body >= 60% of its range): WR 59.4/51.1 IS, 55.0/52.5 HO;
+  5/6 years ahead; null p IS .061, HO .298, ex-2022 .030; yes +61.3R vs no +10.9R on a 59% share.
+- **LONDON `wick_small`** (setup upper wick <= 50% of range): WR 54.9/52.6 IS, 56.4/47.3 HO; 5/7 years;
+  null p IS .304, HO .014; yes +63.2R vs no -11.8R.
+- **LONDON `smt_es`** (ES did NOT make the new 1m high/low): WR 56.3/53.1 IS, 56.5/51.7 HO; 5/7 years;
+  null p .434 / .161.
+- Tiny-coverage cells (key_sweep, fvg5_in, smt60_es in Asia, < 8%) show large gaps on < 90 trades — noise.
+Everything else flat or inverted. NEW YORK: nothing helps (base -38.4R). Artifacts `research/results/T27/T30_*.json`.
+Reading: the ICT confluences still do not select on the new base; the edge is the floor + gap + (London) C2
+structure itself. The three near-misses are leads only, each failing a pre-registered condition.
