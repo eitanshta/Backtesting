@@ -28,6 +28,9 @@ Kill the location claim if pass-rate(wins) - pass-rate(losses) < 15pt.
 7. Chart 5: what made it a "clear reversal long" — the higher lows, or the gap 64% eaten?
 8. "Big FVG -> wait for 50%": the size threshold, in points or relative to range/ATR?
 9. "Sometimes the bot looks at the wrong candle" — which chart(s), which candle should it be?
+10. HTF candles (1h / 4h for C2): where does your chart start them — at the 18:00 ET futures
+    open (what our code does), at midnight, or on the clock hour? A different anchor gives a
+    different candle.
 
 ## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
 _Added 2026-09-23. **BUILT the same day** — `src/sessions.py` + `bar_window.py --by-session`
