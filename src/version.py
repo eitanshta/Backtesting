@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.34.1 scripts/t27_rescore.py (T27 work order #2 part 1): re-scores the B0 trade stream
+         under a 2R target, a structural target, a close-beyond-protected-swing exit and a
+         3-bar time stop. Its identity replay reproduces all 20,345 recorded outcomes
+         (gap / session-end / 480-bar hold rules mirror sim_engine._walk_one). No engine change.
   0.34.0 scripts/t27_labels.py — T27 Stage-L labelling pass (work order #1): key-level
          sweep, equal highs, CISD at the trigger (lowest-low reading), trigger body,
          trade inside the hour after a 1h C2, early trigger, FVG+BOS, displacement,
@@ -719,7 +723,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.34.0"
+STRATEGY_VERSION = "0.34.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
