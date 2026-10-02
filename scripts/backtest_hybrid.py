@@ -113,6 +113,10 @@ def build_engine(cfg, *, liq: bool | None = None):
         sweep_mode=st.get("sweep_mode", "close"),
         entry_mode=st.get("entry_mode", "break_retest"),
         setup_wick_rule=st.get("setup_wick_rule", "off"),
+        htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
+        htf_c2_filter=st.get("htf_c2_filter", False),
+        skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
+        skip_seed=st.get("skip_seed", 0),
     )
 
 

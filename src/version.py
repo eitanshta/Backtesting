@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.35.0 Two engine options, default OFF (anchor green), wired into backtest_sim,
+         backtest_hybrid AND paper_sim (RULE 2): htf_c2_tf_min / htf_c2_filter — the
+         Candle-Range-Theory C2 gate (forming htf candle swept the previous one's extreme,
+         setup closed back inside; identical to T26's c2_60 on all 788 trades of a check
+         window), recorded as c2_htf on setups and trades; skip_prob / skip_seed — a
+         seeded random drop of setups that passed every gate, the in-engine null for T27.
   0.34.1 scripts/t27_rescore.py (T27 work order #2 part 1): re-scores the B0 trade stream
          under a 2R target, a structural target, a close-beyond-protected-swing exit and a
          3-bar time stop. Its identity replay reproduces all 20,345 recorded outcomes
@@ -723,7 +729,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.34.1"
+STRATEGY_VERSION = "0.35.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

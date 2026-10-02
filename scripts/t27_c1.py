@@ -1,0 +1,73 @@
+"""T27 work order #2, part 2 — C1 in-engine cells (v0.35.0).
+
+One full-window run per cell (2020-01-01 -> latest, B0 config, defer), trades split by fill
+date into IS (< 2023-06-01) / HO, per market and per year, plus setup_filtered counts by
+gate and the setups that reached the install step.
+
+  python scripts/t27_c1.py --cell B --set min_r_pts=12 --output reports/grid_sweep/T27_C1_B.json
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import sys
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from scripts.bar_window import load_window, stats, SOURCES   # noqa: E402
+from scripts.backtest_sim import run                         # noqa: E402
+from scripts.sweep_param import parse_val                    # noqa: E402
+from src.sessions import coarse_of                           # noqa: E402
+from src.version import code_version                         # noqa: E402
+
+SPLIT = datetime(2023, 6, 1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cell", required=True)
+    ap.add_argument("--config", default="config/trader_ict_reject.yaml")
+    ap.add_argument("--start", default="2020-01-01")
+    ap.add_argument("--end", default="2026-10-02")
+    ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--output", type=Path, required=True)
+    a = ap.parse_args()
+    cfg = yaml.safe_load(open(a.config))
+    cfg["session"] = {"mode": "window", "start_et": "16:00", "end_et": "09:30"}
+    over = {}
+    for kv in a.set:
+        k, v = kv.split("=", 1)
+        over[k.strip()] = parse_val(v.strip())
+    cfg["strategy"].update(over)
+    bars, _ = load_window(datetime.fromisoformat(a.start), datetime.fromisoformat(a.end), SOURCES)
+    trades, events, _ = run(bars, copy.deepcopy(cfg), same_bar_tp="defer")
+    gates = Counter(e.get("gate", e.get("why", "?")) for e in events if e["kind"] == "setup_filtered")
+    installed = sum(1 for e in events if e["kind"] == "setup")
+    out = {"cell": a.cell, "code_version": code_version(), "override": over, "bars": len(bars),
+           "setups_installed": installed, "setup_filtered_by_gate": dict(gates)}
+    if "htf_c2" in gates:
+        out["htf_c2_reject_rate"] = round(gates["htf_c2"] / (gates["htf_c2"] + installed), 4)
+    out["ALL"] = stats(trades)
+    for k in ("IS", "HO"):
+        out[k] = stats([t for t in trades if (t["fill_dt"] < SPLIT) == (k == "IS")])
+    for m in ("ASIA", "LONDON"):
+        out[m] = stats([t for t in trades if coarse_of(t["fill_dt"]) == m])
+        for k in ("IS", "HO"):
+            out[f"{m}_{k}"] = stats([t for t in trades if coarse_of(t["fill_dt"]) == m
+                                     and (t["fill_dt"] < SPLIT) == (k == "IS")])
+    for y in sorted({t["fill_dt"].year for t in trades}):
+        out[str(y)] = stats([t for t in trades if t["fill_dt"].year == y])
+    a.output.write_text(json.dumps(out, indent=2, default=str) + "\n")
+    s = out["ALL"]
+    print(f"[{out['code_version']}] cell {a.cell} {over}: {s['n']}t WR {s['wr']} net {s['net']:+.1f} "
+          f"IS {out['IS']['net']:+.1f} HO {out['HO']['net']:+.1f} gates {dict(gates)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -128,6 +128,7 @@ Trend gate (trader's request, 2026-09-02/05; default OFF): trend_ema_len>0 keeps
 """
 from __future__ import annotations
 
+import random
 from collections import deque
 from datetime import timedelta
 
@@ -285,8 +286,24 @@ class SweepStateMachine:
                  same_side_replace: bool = False, overext_filter: bool = False,
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait",
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
-                 setup_wick_rule: str = "off"):
+                 setup_wick_rule: str = "off",
+                 htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
+                 skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
+        # candles (<= 60 clock-aligned, larger ones anchored at 18:00 ET). A short
+        # setup qualifies when the FORMING htf candle (including the setup bar) has
+        # traded above the PREVIOUS completed htf candle's high AND the setup closes
+        # back below that high; long mirrors with lows. 0 = off (anchor untouched).
+        # With htf_c2_filter False the flag is only recorded on setups/trades.
+        self.htf_c2_tf_min = int(htf_c2_tf_min)
+        self.htf_c2_filter = bool(htf_c2_filter)
+        self._htf = {"start": None, "h": None, "l": None, "prev": None}
+        # skip_prob (T27 in-engine null, v0.35.0): a setup that passed every gate is
+        # dropped with this probability (seeded) — a random filter of the same rate
+        # as a real gate, so a gate must beat "trade less at random". 0 = off.
+        self.skip_prob = float(skip_prob)
+        self._skip_rng = random.Random(skip_seed)
         assert entry_mode in ENTRY_MODES, entry_mode
         self.sweep_mode = sweep_mode
         # entry_mode (v0.28.0) — WHEN the setup candle is traded:
@@ -453,6 +470,8 @@ class SweepStateMachine:
         self._bar_i += 1
         prev, self.prev = self.prev, bar
         self.recent.append(bar)
+        if self.htf_c2_tf_min > 0:
+            self._htf_update(bar)
         # FVG: judge this candle against the gaps that PREDATE it, then let it
         # form / break gaps for the candles that follow.
         fvg_short = self._fvg_features(bar, "short")
@@ -685,6 +704,22 @@ class SweepStateMachine:
                                "rule": self.setup_wick_rule,
                                "swing_dt": None if sw is None else sw.dt})
                 blocked = True
+        c2_htf = None
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.htf_c2_tf_min > 0:
+            c2_htf = self._htf_c2(bar, side)
+            if self.htf_c2_filter and not c2_htf:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "htf_c2", "why": "no_htf_c2", "c2_htf": c2_htf})
+                blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.skip_prob > 0:
+            if self._skip_rng.random() < self.skip_prob:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "random", "why": "random_skip"})
+                blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked:
             if self.state and self.state[0] == "PENDING":
@@ -701,6 +736,7 @@ class SweepStateMachine:
                   "swing_count": swing_count,
                   **(fvg or {}),
                   "ema_dist": ema_dist, "ema2_dist": ema2_dist, **liq_feat,
+                  "c2_htf": c2_htf,
                   "setup_dt": bar.dt, "breakout_dt": None}
             if self.entry_mode == "break_retest":
                 self.state = ("SETUP", st)
@@ -944,6 +980,38 @@ class SweepStateMachine:
         return None
 
     # ------------------------------------------------------------------
+    def _htf_start(self, dt):
+        tf = self.htf_c2_tf_min
+        if tf <= 60:
+            m = dt.replace(second=0, microsecond=0)
+            return m - timedelta(minutes=m.minute % tf)
+        anchor = dt.replace(hour=18, minute=0, second=0, microsecond=0)
+        if anchor > dt:
+            anchor -= timedelta(days=1)
+        k = int((dt - anchor).total_seconds() // 60) // tf
+        return anchor + timedelta(minutes=k * tf)
+
+    def _htf_update(self, bar) -> None:
+        """Fold this completed 1m bar into the forming htf candle; on a new htf start
+        the previous one becomes the completed reference (same as T26's c2_60)."""
+        h, s = self._htf, self._htf_start(bar.dt)
+        if h["start"] != s:
+            if h["start"] is not None:
+                h["prev"] = (h["h"], h["l"])
+            h.update(start=s, h=bar.h, l=bar.l)
+        else:
+            h["h"], h["l"] = max(h["h"], bar.h), min(h["l"], bar.l)
+
+    def _htf_c2(self, bar, side):
+        """True/False = this setup sits in an htf C2 of its own direction; None = no
+        previous completed htf candle yet."""
+        prev = self._htf["prev"]
+        if prev is None:
+            return None
+        if side == "short":
+            return self._htf["h"] > prev[0] and bar.c < prev[0]
+        return self._htf["l"] < prev[1] and bar.c > prev[1]
+
     def nearest_prior_swing(self, side):
         """The most recent CONFIRMED swing pivot BEFORE the setup candle.
 

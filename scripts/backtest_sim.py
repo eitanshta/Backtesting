@@ -107,6 +107,10 @@ def run(bars, cfg, **override):
         sweep_mode=st.get("sweep_mode", "close"),   # setup-candle definition (v0.27.0)
         entry_mode=st.get("entry_mode", "break_retest"),   # when it is traded (v0.28.0)
         setup_wick_rule=st.get("setup_wick_rule", "off"),  # off|longer|beyond (v0.31.0)
+        htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
+        htf_c2_filter=st.get("htf_c2_filter", False),
+        skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
+        skip_seed=st.get("skip_seed", 0),
         entry_embargo_bars=st.get("entry_embargo_bars", 0),
         embargo_mode=st.get("embargo_mode", "wait"),
         max_concurrent=st.get("max_concurrent", 1),
