@@ -2136,3 +2136,36 @@ retest entry is part of C1's mechanism. Fill-bar stop+TP ambiguity: 6 trades (im
 The post-hoc side split of C1 (long +66.9R / short -11.7R) is **descriptive, not actionable**.
 Deployment of C1 is the user's and trader's call (BACKLOG Q15); zero-cost next evidence =
 forward paper-sim on `config/trader_ict_c2_floor12.yaml`.
+
+## T28 — C1 follow-ups (2026-10-02, v0.36.0): candle length, loosening the base rules, and a confirmation of "C1 + gap either side"
+**Exploratory** (chosen after seeing C1's result; not pre-registered). Window 2020-01 → 2026-10, bars,
+defer, 16:00-09:30 unless stated. Artifacts `research/results/T27/T27_x_*.json`, `T27_y_*.json`.
+
+**Candle length of the C2 gate (floor 12):** 15m -48.9R (WR 48.1) · 30m +8.4R (IS -3.6 / HO +12.0) ·
+**1h +55.2R** · 4h -16.6R. A single-value peak, unlike the floor (10/14 both hold) — a caution on C1.
+
+**Loosening one base rule with the 1h gate ON (floor 12 unless stated):** gap rule off -219R; wick-touch
+gap -34R; old `close` setup candle -8R; floor 8 +21R (HO -33); floor 10 +68R; 5pt buffer +55R;
+**`fvg_side_mode: any` (a gap on either side) +84.0R, 1,745t, WR 53.4, IS +43.6 / HO +40.4, ASIA +34.4 /
+LONDON +49.6, 6/7 years positive.** (`directional` was adopted in T21 on 3 tick months only.)
+
+**Confirmation of X = floor 12 + `fvg_side_mode any` + 1h C2, vs B' = the same without C2 (rules written
+before the run):**
+
+| rule | result | pass? |
+|---|---|---|
+| 1. better in both halves, both markets, >= 5/7 years | IS +43.6 vs -50.4, HO +40.4 vs -49.3, LONDON +49.6 vs -198.0, 5/7 years — but **ASIA +34.4 vs +98.2** | **no (Asia)** |
+| 2. beats 25 random-skip runs (q .8232) | 0/25 reach X in ALL / IS / HO (null max +30.2 / +32.7 / +6.1); p .038 each | yes |
+| 3. wick-gate config agrees | -187.2 → +28.2 (IS +15.7 / HO +12.5) | yes |
+| 4. Asia killzone, both wick settings | wick on: +17.7 → +11.4 (HO worse); wick off: **+72.3 → +16.3** | **no** |
+| 5. neighbours | floor 10 +90.7 (43.3 / 47.3), floor 14 +49.6 (16.8 / 32.8); 30m +12.3 (IS +23.0 / HO -10.7), 4h -31.4 | floors yes, **timeframe no** |
+
+**Verdict: X FAILS as a single config** — but the failure has a clear shape. **The 1h C2 gate is a
+LONDON filter: it turns London from -198R into +50R, and it CUTS Asia from +98R to +34R.** Without the
+gate, floor 12 + gap-either-side is already positive in Asia in both halves:
+- B' Asia block (16:00-02:00 fills, full-window run): +98.2R (IS +45.9 / HO +52.4).
+- **Asia killzone 20:00-00:00, floor 12, gap either side, no wick rule, no C2 (`G_off_floor`): 1,044t,
+  WR 54.6%, +72.3R, IS +32.8 / HO +39.4, maxDD 22.7R; years +11.3 +7.9 +18.7 -10.9 +4.9 +5.2 +35.1.**
+
+That is a NEW hypothesis (session-specific gating: Asia without C2, London with C2), found by slicing —
+it must be pre-registered and re-tested before anyone trusts it. Not adopted.
