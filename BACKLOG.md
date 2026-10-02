@@ -31,6 +31,12 @@ Kill the location claim if pass-rate(wins) - pass-rate(losses) < 15pt.
 10. HTF candles (1h / 4h for C2): where does your chart start them — at the 18:00 ET futures
     open (what our code does), at midnight, or on the clock hour? A different anchor gives a
     different candle.
+11. The ICT source trades NQ at 09:30-10:30 and 12:00-13:00 ET (New York hours); you excluded
+    09:30-16:00. Rule or preference — would you trade this model there? (T27.W1 measures it.)
+12. CISD: is the level the LOWEST LOW of the green-candle run (cheat sheet) or the OPEN of its
+    first candle? Does the run include the sweep candle itself?
+13. Stop: 1-2 ticks beyond the protected swing (source) or your 3 points?
+14. Full T27 question list: research/T27_ict_test_cases.md sections 6 and 7.
 
 ## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
 _Added 2026-09-23. **BUILT the same day** — `src/sessions.py` + `bar_window.py --by-session`
