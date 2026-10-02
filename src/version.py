@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.33.4 location_features --trades-csv: one row per trade with stop size r, gross rr,
+         net R after friction (bar_window FR) and every feature label, for the T26b
+         stop-size split. Research only; no engine change.
   0.33.3 scripts/location_features.py (T26 screen): labels every trade of one config
          with the trader's 2026-10-02 confluences (premium/discount vs a 15m/60m/day
          range, gap 50% reached, gap intact before the fill, HTF C2, BOS side) and
@@ -706,7 +709,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.33.3"
+STRATEGY_VERSION = "0.33.4"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

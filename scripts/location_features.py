@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import copy
+import csv
 import json
 import sys
 from datetime import datetime, timedelta
@@ -54,7 +55,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from scripts.bar_window import load_window, stats, SOURCES   # noqa: E402
+from scripts.bar_window import load_window, stats, SOURCES, FR   # noqa: E402
 from scripts.backtest_sim import run                          # noqa: E402
 from scripts.sweep_param import parse_val                     # noqa: E402
 from src.liquidity import LiquiditySweeps                     # noqa: E402
@@ -173,6 +174,26 @@ def wr(ts):
     return 100.0 * w / (w + l) if (w + l) else float("nan")
 
 
+def net_r(t):
+    """Per-trade net R after friction — the same formula as src/perf.py with bar_window's FR."""
+    r_usd = t["r"] * FR["point_value"]
+    slip = (FR["slippage_ticks"] * FR["tick"] * FR["point_value"]
+            if t["outcome"] in ("loss", "flatten") else 0.0)
+    return t["rr"] - ((FR["commission_rt"] + slip) / r_usd if r_usd else 0.0)
+
+
+def write_trades_csv(path, trades):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cols = ["fill_dt", "year", "market", "side", "r", "outcome", "rr", "net_r"] + FEATURES + ["range_pos15"]
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for t in trades:
+            w.writerow([t["fill_dt"].isoformat(), t["year"], t["mkt"], t["side"], t["r"],
+                        t["outcome"], t["rr"], round(net_r(t), 6)]
+                       + [t["feat"][f] for f in FEATURES] + [t["feat"]["range_pos15"]])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -184,6 +205,8 @@ def main():
                     help="trade the whole 16:00-09:30 window so every market is measured")
     ap.add_argument("--set", action="append", default=[], metavar="k=v")
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--trades-csv", type=Path,
+                    help="also write one row per trade (r, rr, net R after friction, labels)")
     a = ap.parse_args()
 
     cfg = yaml.safe_load(Path(a.config).read_text())
@@ -274,6 +297,10 @@ def main():
             s = stats(sub)
             result["range_pos15"][nm] = s
             print(f"  {nm:>7} {s['n']:>6}t  WR {s['wr']:5.1f}  g/t {s['gper']:+.4f}  net {s['net']:+8.1f}")
+
+    if a.trades_csv:
+        write_trades_csv(a.trades_csv, trades)
+        print(f"wrote {a.trades_csv}")
 
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)
