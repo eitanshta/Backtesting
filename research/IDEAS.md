@@ -2027,3 +2027,34 @@ armed. In-engine test must be `min_r_pts`-style floor (or a vol-relative floor) 
 train AND test, per market, vs random skip at the same rate.
 Artifacts: `reports/grid_sweep/T26b_{base,asia}{.log,.json,_trades.csv,_analysis.txt}`,
 `reports/grid_sweep/T26b_analyze.py`.
+
+## T27 work order #1 — Stage-L labelling pass on 2020-01 → 2026-10 (v0.34.0): 0 passes, 1 lead, 15 fails
+Battery: `research/T27_ict_test_cases.md` (+ amendment 1). Manager = Fable subagent (orders and
+validation), executor = main session. B0 = `trader_ict_reject.yaml`, full 16:00-09:30 window,
+defer: **20,345 trades, WR 49.1%, -1,125R; IS -638 / HO -488; every year negative.** Script
+`scripts/t27_labels.py`; leak violations 0 on every label (programmatic, all trades). Rule L =
+>= +2 WR pts in IS and HO, >= 5/7 years, both markets, year-stratified null p <= .05 in IS and HO,
+holds ex-2022. Artifacts `reports/grid_sweep/T27_L_{base,wickgate}.*`, `T27_W1_{open,lunch}.*`.
+
+| test | label | WR yes / no | verdict |
+|---|---|---|---|
+| C2 | trade the hour AFTER a 1h C2 (`c3_60`) | 47.9 / 49.4 | FAIL (inverted) |
+| A1 | sweep of PDH/PDL, closed-session H/L, day H/L (`key_sweep`) | 56.2 / 49.0, +35R on 390t | FAIL Rule L — **LEAD**: 1.9% coverage, HO p .067, ex-2022 p .149, Asia worse; all gain in London (+49.6R) |
+| A2 | equal highs/lows | 49.3 / 49.1 | FAIL |
+| B1 | CISD close at the trigger (lowest-low reading) | 48.6 / 49.6 | FAIL — B2 cancelled |
+| B3 | expansion-body trigger | 49.8 / 48.1 | FAIL (HO +1.4, p .082, 4/7 yrs) |
+| C3 | trigger in first 20 min of the hour | 48.8 / 49.3 | FAIL |
+| D1 | gap's move broke a 1m swing | 49.2 / 48.9 | FAIL (67% coverage) |
+| D2 | displacement >= 2x median | 48.5 / 49.6 | FAIL (inverted) |
+| D3 | midnight-open side | IS 48.0/49.8, HO 50.8/48.2 | FAIL (sign flips) |
+| D4 | also inside a 5m gap | 49.7 / 49.1 | FAIL |
+| E2-1 | small setup wick | 48.9 / 49.3 | FAIL |
+| E1b-skip | room >= 2R to the next pool | 48.9 / 49.3 | FAIL |
+| F1 | 1m SMT vs ES | 49.1 / 49.1 | FAIL — family F closed |
+| F2 | 1h SMT on C2 trades | 49.1 / 51.8 | FAIL |
+| W1 | RTH 09:30-10:30 / 12:00-13:00 | IS g/t -0.018 / -0.012 | FAIL (HO-only positive) |
+| ref | `c2_60` on 2020+ | 51.2 / 48.7, IS p .004, HO p .116 | C1 cell (C2 & R>=12): IS +39.2R, HO -3.8R |
+
+Reading: the ICT confluences carry no information on this setup stream, except the big-level sweep
+in London (thin). The 1h C2 lead is carried by the in-sample half. Next: work order #2 (exit
+re-scores E1a/E1b/E4/E5, C1 in-engine with a seeded random-skip null).
