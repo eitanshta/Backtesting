@@ -113,7 +113,7 @@ def prepass(bars, need_setup, need_fill):
             cur_hour, hr_hi, hr_lo, hr_open = hk, None, None, b.o
         name = session_of(b.dt)
         if cur_blk is not None and cur_blk[0] != name:
-            if cur_blk[0] != "outside":
+            if cur_blk[0] not in ("outside", "new_york"):
                 blocks.append(tuple(cur_blk))
             cur_blk = None
         if b.dt.hour == 0 and b.dt.minute == 0:

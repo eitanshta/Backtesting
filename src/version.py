@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.37.0 RULE 3 is now three markets: src/sessions adds new_york (09:30-16:00 ET) ->
+         NEWYORK, so every split shows ASIA / LONDON / NEWYORK. t27_c1.py --window HH:MM-HH:MM
+         and NEWYORK rows. No engine behaviour change (session labels are reporting only).
   0.36.0 T27.B4 (ICT Track A), default OFF, anchor green: entry_mode "trigger_close" —
          the breakout candle is the signal, market fill at the next bar's open, no retest;
          stop_mode "protected_swing" — stop beyond the extreme of the up-close (down-close)
@@ -742,7 +745,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.36.0"
+STRATEGY_VERSION = "0.37.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

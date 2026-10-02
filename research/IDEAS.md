@@ -2169,3 +2169,22 @@ gate, floor 12 + gap-either-side is already positive in Asia in both halves:
 
 That is a NEW hypothesis (session-specific gating: Asia without C2, London with C2), found by slicing —
 it must be pre-registered and re-tested before anyone trusts it. Not adopted.
+
+## T29 — PRE-REGISTERED (written 2026-10-02 before any run): one rule set per market, three markets reported
+Common to every cell: `trader_ict_reject.yaml` rules + `min_r_pts 12` + `fvg_side_mode any`; bars, defer,
+2020-01-01 → 2026-10-01; IS < 2023-06-01 ≤ HO; each market traded as its OWN window (session.mode windows,
+flattened at the window close); v0.37.0. "C2" = `htf_c2_tf_min 60` + `htf_c2_filter true`.
+
+| market | window (ET) | rule set under test | role |
+|---|---|---|---|
+| ASIA | 20:00-00:00 (the trader's killzone, T24) | **no C2** | candidate |
+| LONDON | 02:00-09:30 | **with C2** | candidate |
+| NEW YORK | 09:30-16:00 | with and without C2 | information only — the trader does not trade it |
+
+Pass rules:
+- **ASIA (no C2):** net > 0 in IS and HO; ≥ 5/7 years positive; floor 10 and floor 14 positive in both halves;
+  the wick-gate variant (`setup_wick_rule longer`) positive overall. NOT out-of-sample: this cell was seen in
+  T28 (`G_off_floor`, +72.3R); the new evidence is the neighbours and the wick check.
+- **LONDON (C2):** C2 net > 0 in IS and HO; C2 ≥ no-C2 in IS and HO; C2 beats 25 random-skip runs at its own
+  rejection rate (p ≤ .05 pooled); floor 10 and 14 (with C2) same sign as floor 12 in both halves.
+- **NEW YORK:** the London rules, reported as information.

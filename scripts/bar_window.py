@@ -141,7 +141,7 @@ def main():
         print(f"{r['variant']:<28}" + "".join(f"{r['by_month'].get(m, 0.0):>+9.1f}" for m in all_m))
 
     if not a.pooled_only:
-        for key, order, title in (("by_block", COARSE_ORDER, "ASIA (16:00-02:00 ET) vs LONDON (02:00-09:30 ET)"),
+        for key, order, title in (("by_block", COARSE_ORDER, "ASIA (16:00-02:00 ET) / LONDON (02:00-09:30 ET) / NEW YORK (09:30-16:00 ET)"),
                                   ("by_session", FINE_ORDER, "fine-grained (asia / london rows are the ICT killzones)")):
             print(f"\n=== by trading session — {title} ===")
             print(f"{'variant':<28}" + "".join(f"{k:>26}" for k in order if k != "outside"))

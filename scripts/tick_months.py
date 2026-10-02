@@ -122,7 +122,7 @@ def main():
 
     if not a.pooled_only:      # RULE 3 — never report the sessions pooled only
         pooled_rows = [r for r in rows if r["month"] == "pooled"]
-        for key, order, title in (("by_block", COARSE_ORDER, "ASIA (16:00-02:00 ET) vs LONDON (02:00-09:30 ET)"),
+        for key, order, title in (("by_block", COARSE_ORDER, "ASIA (16:00-02:00 ET) / LONDON (02:00-09:30 ET) / NEW YORK (09:30-16:00 ET)"),
                                   ("by_session", FINE_ORDER, "fine-grained (asia / london = the ICT killzones)")):
             print(f"\n=== by trading session — {title} ===")
             print(f"{'variant':<26}" + "".join(f"{k:>22}" for k in order if k != "outside"))

@@ -37,11 +37,16 @@ def main():
     ap.add_argument("--end", default="2026-10-02")
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--window", action="append", default=[], metavar="HH:MM-HH:MM",
+                    help="trade only these window(s) (session.mode windows, flatten at the window close)")
     ap.add_argument("--keep-session", action="store_true",
                     help="trade the config's own session (e.g. the Asia killzone) instead of 16:00-09:30")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
-    if not a.keep_session:
+    if a.window:
+        cfg["session"] = {"mode": "windows", "windows": [w.split("-") for w in a.window],
+                          "start_et": "00:00", "end_et": "23:59", "flatten": "window"}
+    elif not a.keep_session:
         cfg["session"] = {"mode": "window", "start_et": "16:00", "end_et": "09:30"}
     over = {}
     for kv in a.set:
@@ -60,7 +65,7 @@ def main():
     out["ALL"] = stats(trades)
     for k in ("IS", "HO"):
         out[k] = stats([t for t in trades if (t["fill_dt"] < SPLIT) == (k == "IS")])
-    for m in ("ASIA", "LONDON"):
+    for m in ("ASIA", "LONDON", "NEWYORK"):
         out[m] = stats([t for t in trades if coarse_of(t["fill_dt"]) == m])
         for k in ("IS", "HO"):
             out[f"{m}_{k}"] = stats([t for t in trades if coarse_of(t["fill_dt"]) == m
@@ -83,7 +88,7 @@ def main():
     months = sorted({t["fill_dt"].strftime("%Y-%m") for t in trades})
     out["by_month"] = {m: stats([t for t in trades if t["fill_dt"].strftime("%Y-%m") == m]) for m in months}
     out["market_year"] = {f"{m}_{y}": stats([t for t in trades if coarse_of(t["fill_dt"]) == m and t["fill_dt"].year == y])
-                          for m in ("ASIA", "LONDON") for y in sorted({t["fill_dt"].year for t in trades})}
+                          for m in ("ASIA", "LONDON", "NEWYORK") for y in sorted({t["fill_dt"].year for t in trades})}
     a.output.write_text(json.dumps(out, indent=2, default=str) + "\n")
     s = out["ALL"]
     print(f"[{out['code_version']}] cell {a.cell} {over}: {s['n']}t WR {s['wr']} net {s['net']:+.1f} "

@@ -32,16 +32,17 @@ FINE = [
     ("asia_pm",        0,    2 * 60),
     ("london",     2 * 60,   5 * 60),
     ("london_pm",  5 * 60,   9 * 60 + 30),
-]
+    ("new_york",   9 * 60 + 30, 16 * 60),   # the NY cash session (v0.37.0) — the trader does
+]                                          # NOT trade it; reported so every run shows all 3
 COARSE = {"us_close": "ASIA", "asia": "ASIA", "asia_pm": "ASIA",
-          "london": "LONDON", "london_pm": "LONDON"}
+          "london": "LONDON", "london_pm": "LONDON", "new_york": "NEWYORK"}
 FINE_ORDER = [n for n, _, _ in FINE] + ["outside"]
-COARSE_ORDER = ["ASIA", "LONDON", "outside"]
+COARSE_ORDER = ["ASIA", "LONDON", "NEWYORK", "outside"]
 
 
 def session_of(dt) -> str:
     """Fine-grained session name for a datetime on the ET bar clock.
-    Returns "outside" for 09:30-16:00 ET (the strategy does not trade then)."""
+    09:30-16:00 ET is "new_york" (v0.37.0); "outside" can no longer occur."""
     m = dt.hour * 60 + dt.minute
     for name, lo, hi in FINE:
         if lo <= m < hi:
@@ -50,7 +51,7 @@ def session_of(dt) -> str:
 
 
 def coarse_of(dt) -> str:
-    """ASIA (16:00-02:00 ET) / LONDON (02:00-09:30 ET) / outside."""
+    """ASIA (16:00-02:00 ET) / LONDON (02:00-09:30 ET) / NEWYORK (09:30-16:00 ET)."""
     return COARSE.get(session_of(dt), "outside")
 
 
