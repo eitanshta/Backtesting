@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.42.0 tp_r_mult (default 1.0; 0 = no target): TP at line -/+ k*R in every stop path; a win
+         books |tp - entry| / R (exactly 1.0 at the default). setup_wick_max_pts (N2c: setup
+         own-side wick <= x points, 0 = off). max_hold_bars is now read from config (default
+         480 = the old fixed cap) in backtest_sim, backtest_hybrid and paper_sim (RULE 2).
   0.41.0 strategy_mode "iccisd" (T31.K1, default "default"): the IC-CISD model as its own
          setup rule — previous 1h candle a reversal closure in the trade direction, setup in
          the T-spot (beyond the forming hour's open), trigger + retest entry at the CISD level
@@ -776,7 +780,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.41.0"
+STRATEGY_VERSION = "0.42.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

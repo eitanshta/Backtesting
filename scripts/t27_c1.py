@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--window", action="append", default=[], metavar="HH:MM-HH:MM",
                     help="trade only these window(s) (session.mode windows, flatten at the window close)")
     ap.add_argument("--allow-reserve", action="store_true", help="only for an adoption check")
+    ap.add_argument("--flatten", choices=["window", "day"], help="override session.flatten")
     ap.add_argument("--keep-session", action="store_true",
                     help="trade the config's own session (e.g. the Asia killzone) instead of 16:00-09:30")
     a = ap.parse_args()
@@ -49,6 +50,8 @@ def main():
                           "start_et": "00:00", "end_et": "23:59", "flatten": "window"}
     elif not a.keep_session:
         cfg["session"] = {"mode": "window", "start_et": "16:00", "end_et": "09:30"}
+    if a.flatten:
+        cfg["session"]["flatten"] = a.flatten
     over = {}
     for kv in a.set:
         k, v = kv.split("=", 1)

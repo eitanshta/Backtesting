@@ -87,6 +87,7 @@ class PaperSimEngine:
                  pdh_sweep_filter: bool = False, cancel_on_close_back: bool = False,
                  smt_es_filter: bool = False, smt_fn=None,
                  strategy_mode: str = "default",
+                 tp_r_mult: float = 1.0, setup_wick_max_pts: float = 0.0,
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
@@ -237,6 +238,7 @@ class PaperSimEngine:
                                     cancel_on_close_back=cancel_on_close_back,
                                     smt_es_filter=smt_es_filter, smt_fn=smt_fn,
                                     strategy_mode=strategy_mode,
+                                    tp_r_mult=tp_r_mult, setup_wick_max_pts=setup_wick_max_pts,
                                     skip_prob=skip_prob, skip_seed=skip_seed)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
@@ -472,7 +474,10 @@ class PaperSimEngine:
         if outcome == "loss":
             rr = -1.0
         elif outcome == "win":
-            rr = 1.0
+            # TP at tp_r_mult * R (v0.42.0); exactly 1.0 for the default 1R target
+            rr = abs(p["tp"] - p["entry"]) / p["r"]
+            if abs(rr - 1.0) < 1e-9:
+                rr = 1.0
         else:
             rr = ((px - p["entry"]) if p["side"] == "long"
                   else (p["entry"] - px)) / p["r"]

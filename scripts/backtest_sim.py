@@ -133,6 +133,9 @@ def run(bars, cfg, **override):
         pdh_sweep_filter=st.get("pdh_sweep_filter", False),
         cancel_on_close_back=st.get("cancel_on_close_back", False),
         strategy_mode=st.get("strategy_mode", "default"),   # T31.K1 (v0.41.0)
+        tp_r_mult=st.get("tp_r_mult", 1.0),   # T31.X1 (v0.42.0): 0 = no target
+        setup_wick_max_pts=st.get("setup_wick_max_pts", 0.0),   # T31.N2c
+        max_hold_bars=st.get("max_hold_bars", 480),   # the engine hold cap (was fixed)
         smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
         smt_fn=_smt_fn(st) if st.get("smt_es_filter", False) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null

@@ -394,7 +394,10 @@ class HybridTickEngine:
         if outcome == "loss":
             rr = -1.0
         elif outcome == "win":
-            rr = 1.0
+            # TP at tp_r_mult * R (v0.42.0); exactly 1.0 for the default 1R target
+            rr = abs(position["tp"] - position["entry"]) / position["r"]
+            if abs(rr - 1.0) < 1e-9:
+                rr = 1.0
         else:
             rr = (
                 (px - position["entry"])

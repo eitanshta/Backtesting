@@ -138,6 +138,9 @@ class PaperSim:
             pdh_sweep_filter=cfg["strategy"].get("pdh_sweep_filter", False),
             cancel_on_close_back=cfg["strategy"].get("cancel_on_close_back", False),
             strategy_mode=cfg["strategy"].get("strategy_mode", "default"),   # T31.K1 (v0.41.0)
+            tp_r_mult=cfg["strategy"].get("tp_r_mult", 1.0),   # T31.X1 (v0.42.0): 0 = no target
+            setup_wick_max_pts=cfg["strategy"].get("setup_wick_max_pts", 0.0),   # T31.N2c
+            max_hold_bars=cfg["strategy"].get("max_hold_bars", 480),   # the engine hold cap (was fixed)
             smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),

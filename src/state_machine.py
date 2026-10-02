@@ -300,6 +300,7 @@ class SweepStateMachine:
                  pdh_sweep_filter: bool = False, cancel_on_close_back: bool = False,
                  smt_es_filter: bool = False, smt_fn=None,
                  strategy_mode: str = "default",
+                 tp_r_mult: float = 1.0, setup_wick_max_pts: float = 0.0,
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
         # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
@@ -354,6 +355,11 @@ class SweepStateMachine:
         assert strategy_mode in ("default", "iccisd"), strategy_mode
         assert strategy_mode != "iccisd" or htf_c2_tf_min > 0, "iccisd needs htf_c2_tf_min"
         self.strategy_mode = strategy_mode
+        # tp_r_mult (T31.X1, v0.42.0): take-profit at line -/+ tp_r_mult * R; 0 = NO target
+        # (exit only at the stop, the session/day flatten or the hold cap). Default 1.0.
+        # setup_wick_max_pts (T31.N2c): setup only if its own-side wick <= x points (0 = off).
+        self.tp_r_mult = float(tp_r_mult)
+        self.setup_wick_max_pts = float(setup_wick_max_pts)
         self._htf = {"start": None, "h": None, "l": None, "prev": None}
         # skip_prob (T27 in-engine null, v0.35.0): a setup that passed every gate is
         # dropped with this probability (seeded) — a random filter of the same rate
@@ -680,14 +686,14 @@ class SweepStateMachine:
                     else:
                         stop = swstop if swstop is not None else st["ext"] - self.tick
                     r = st["line"] - stop
-                    tp = st["line"] + r
+                    tp = self._tp(st["line"], r, "long")
                 else:
                     if wkstop is not None:
                         stop = wkstop
                     else:
                         stop = swstop if swstop is not None else st["ext"] + self.tick
                     r = stop - st["line"]
-                    tp = st["line"] - r
+                    tp = self._tp(st["line"], r, "short")
                 # which candle defined the stop: setup candle (wick), swing pivot, or extreme bar
                 if wkstop is not None:
                     stop_dt = st.get("setup_dt")
@@ -830,6 +836,14 @@ class SweepStateMachine:
                                    "line": bar.h if side == "long" else bar.l,
                                    "gate": "smt_es", "why": "es_confirmed_the_sweep"})
                     blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.setup_wick_max_pts > 0:
+            wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
+            if wk > self.setup_wick_max_pts:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "setup_wick_pts", "why": "wick_pts_above_max"})
+                blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.setup_wick_ratio_max > 0:
             rng = bar.h - bar.l
@@ -975,11 +989,11 @@ class SweepStateMachine:
             if st["side"] == "short":
                 stop = ps + buf
                 r = stop - line
-                tp = line - r
+                tp = self._tp(line, r, "short")
             else:
                 stop = ps - buf
                 r = line - stop
-                tp = line + r
+                tp = self._tp(line, r, "long")
             if not (r > 0):
                 return None              # filled already beyond the swing
             return {"stop": stop, "r": r, "tp": tp, "stop_dt": st.get("prot_swing_dt")}
@@ -987,11 +1001,11 @@ class SweepStateMachine:
         if st["side"] == "long":
             stop = st["setup_wick"] - buf
             r = line - stop
-            tp = line + r
+            tp = self._tp(line, r, "long")
         else:
             stop = st["setup_wick"] + buf
             r = stop - line
-            tp = line - r
+            tp = self._tp(line, r, "short")
         return {"stop": stop, "r": r, "tp": tp, "stop_dt": st["setup_dt"]}
 
     # ------------------------------------------------------------------
@@ -1186,6 +1200,14 @@ class SweepStateMachine:
                 "cisd_run_len": len(run),
                 "cisd_level": min(b.l for b in run) if side == "short" else max(b.h for b in run)}
 
+    def _tp(self, line, r, side):
+        """TP price: line -/+ tp_r_mult * R; tp_r_mult 0 -> unreachable (no target)."""
+        if self.tp_r_mult == 0:
+            return float("-inf") if side == "short" else float("inf")
+        if self.tp_r_mult == 1.0:
+            return line - r if side == "short" else line + r     # bit-identical to pre-0.42
+        return line - self.tp_r_mult * r if side == "short" else line + self.tp_r_mult * r
+
     def _day_update(self, bar) -> None:
         """K2: trading day = 18:00 ET -> 17:00 ET; prev = the last completed day with bars."""
         a = bar.dt.replace(hour=18, minute=0, second=0, microsecond=0)
@@ -1336,10 +1358,10 @@ class SweepStateMachine:
                 if c.h > lft.h and c.h > rgt.h and c.h > line:
                     stop = c.h + buf
                     r = stop - line
-                    return {"stop": stop, "r": r, "tp": line - r, "stop_dt": c.dt}
+                    return {"stop": stop, "r": r, "tp": self._tp(line, r, "short"), "stop_dt": c.dt}
             else:
                 if c.l < lft.l and c.l < rgt.l and c.l < line:
                     stop = c.l - buf
                     r = line - stop
-                    return {"stop": stop, "r": r, "tp": line + r, "stop_dt": c.dt}
+                    return {"stop": stop, "r": r, "tp": self._tp(line, r, "long"), "stop_dt": c.dt}
         return None
