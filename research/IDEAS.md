@@ -2083,3 +2083,41 @@ for B. Manager verdict: **PASS on Rule E, on the minimum — adopt-candidate pen
 Flags: Asia HO -4.6 vs +1.2 (test_idea's per-market-per-half gate says SCRAP by 0.8R); the null
 had only 5 draws; most of the gain is IS 2021-22 and London. Work order #3 = confirmation suite
 (25-seed null, tick months, wick-gate agreement, Asia-only G2, floor 10/14 stability).
+
+## T27 — the ICT / IC-CISD battery: OUTCOME (work orders #1-#3, 2026-10-02)
+24 pre-registered tests, manager = Fable subagent, window 2020-01 → 2026-10 (RULE 4), B0 =
+`trader_ict_reject.yaml` 16:00-09:30, bars, defer. **0 of 15 Stage-L labels pass; A1 (session-level
+sweep) a London-only lead at 1.9% coverage; families E (exits) and F (SMT vs ES) closed; W1 (the
+source's RTH windows) fails; T27.C1 PASSES as a research result.**
+
+**T27.C1 = `min_r_pts 12` + 1h C2 gate (`htf_c2_tf_min 60`, `htf_c2_filter true`)** —
+`config/trader_ict_c2_floor12.yaml` (reproduced by bar_window at v0.35.2: 1,104t, +55.2R).
+
+| year | C1 net (n) | floor 12 alone | random-thinning null, mean of 25 |
+|---|---|---|---|
+| 2020 | -10.4 (133) | -55.0 (529) | -9.2 |
+| 2021 | +19.3 (90) | +1.2 (327) | +3.5 |
+| 2022 | +22.0 (182) | -3.6 (718) | +5.3 |
+| 2023 | +2.9 (82) | -6.5 (257) | -2.8 |
+| 2024 | +18.0 (127) | +21.5 (461) | +8.0 |
+| 2025 | -0.6 (217) | -85.6 (878) | -18.3 |
+| 2026 | +3.9 (273) | +17.0 (1,152) | -2.3 |
+| **all** | **+55.2 (1,104), WR 53.5, maxDD 14R** | -110.9 (4,322), maxDD ~150R | -15.8 |
+
+- **Null:** 25 seeds of random skip at the gate's own rate (81.8%): none reach +55.2 (pooled p .038);
+  per half IS p .077, HO p .115 — the holdout alone is not distinguishable from thinning. Trade-
+  matched q .85: all 5 below.
+- **Second base config (wick gate ON):** floor 12 -85.8 → +12.6 with C2 (IS +51.6 / HO +46.8) — agrees.
+- **Stability:** floor 10 +68.2 (IS +48.2 / HO +20.0), floor 14 +37.1 (IS +21.0 / HO +16.0) — not fitted.
+- **Attribution:** C2 alone -73R, floor alone -111R; only the pair is positive (floor cuts friction
+  per trade, the hourly sweep picks the hour).
+- **Where:** LONDON / NY pre-open +52.4R (730t; IS +30.9 / HO +21.5; positive 6/7 years);
+  ASIA +2.8R (374t; HO -4.6). Long +66.9R / short -11.7R. 82 months, 45 positive; worst month
+  2026-05 -9.6R. Asia killzone G2: the gate leaves 12-24 trades/yr there — **fails G2**, nothing
+  to deploy in Asia.
+- **Size:** ~+0.05R/trade, ~+8R/yr.
+
+**Status: PASS as research, LEAD for deployment, NOT adopted** — the profit sits in the hours the
+trader excludes (BACKLOG trader Q15). Recommended: forward paper-sim on the research config.
+Tick months not required (avgR 20pt; the files were lost, see BACKLOG tick-data incident).
+Next: work order #4 = B4 (Track A: market entry on the trigger close + protected-swing stop).
