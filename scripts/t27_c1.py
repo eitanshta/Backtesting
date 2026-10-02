@@ -37,9 +37,12 @@ def main():
     ap.add_argument("--end", default="2026-10-02")
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--keep-session", action="store_true",
+                    help="trade the config's own session (e.g. the Asia killzone) instead of 16:00-09:30")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
-    cfg["session"] = {"mode": "window", "start_et": "16:00", "end_et": "09:30"}
+    if not a.keep_session:
+        cfg["session"] = {"mode": "window", "start_et": "16:00", "end_et": "09:30"}
     over = {}
     for kv in a.set:
         k, v = kv.split("=", 1)
@@ -49,7 +52,8 @@ def main():
     trades, events, _ = run(bars, copy.deepcopy(cfg), same_bar_tp="defer")
     gates = Counter(e.get("gate", e.get("why", "?")) for e in events if e["kind"] == "setup_filtered")
     installed = sum(1 for e in events if e["kind"] == "setup")
-    out = {"cell": a.cell, "code_version": code_version(), "override": over, "bars": len(bars),
+    out = {"cell": a.cell, "code_version": code_version(), "config": a.config,
+           "keep_session": a.keep_session, "session": cfg["session"], "override": over, "bars": len(bars),
            "setups_installed": installed, "setup_filtered_by_gate": dict(gates)}
     if "htf_c2" in gates:
         out["htf_c2_reject_rate"] = round(gates["htf_c2"] / (gates["htf_c2"] + installed), 4)
@@ -63,6 +67,10 @@ def main():
                                      and (t["fill_dt"] < SPLIT) == (k == "IS")])
     for y in sorted({t["fill_dt"].year for t in trades}):
         out[str(y)] = stats([t for t in trades if t["fill_dt"].year == y])
+    months = sorted({t["fill_dt"].strftime("%Y-%m") for t in trades})
+    out["by_month"] = {m: stats([t for t in trades if t["fill_dt"].strftime("%Y-%m") == m]) for m in months}
+    out["market_year"] = {f"{m}_{y}": stats([t for t in trades if coarse_of(t["fill_dt"]) == m and t["fill_dt"].year == y])
+                          for m in ("ASIA", "LONDON") for y in sorted({t["fill_dt"].year for t in trades})}
     a.output.write_text(json.dumps(out, indent=2, default=str) + "\n")
     s = out["ALL"]
     print(f"[{out['code_version']}] cell {a.cell} {over}: {s['n']}t WR {s['wr']} net {s['net']:+.1f} "
