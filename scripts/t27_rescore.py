@@ -49,7 +49,12 @@ def fric(r, tp_exit):
     return (FR["commission_rt"] + slip) / usd
 
 
+IN_WINDOW = None                               # set from --config (src.sessions.flatten_pred)
+
+
 def in_window(dt):
+    if IN_WINDOW is not None:
+        return IN_WINDOW(dt)
     m = dt.hour * 60 + dt.minute
     return not (9 * 60 + 30 <= m < 16 * 60)
 
@@ -129,7 +134,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--trades", required=True, type=Path)
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--config", type=Path, help="flatten at THIS config's window closes (default 16:00-09:30)")
     a = ap.parse_args()
+    global IN_WINDOW
+    if a.config:
+        import yaml
+        from src.sessions import flatten_pred
+        IN_WINDOW = flatten_pred(yaml.safe_load(open(a.config)))
     trades = load_trades(a.trades)
     lo = min(t["fill_dt"] for t in trades).replace(hour=0, minute=0)
     bars, _ = load_window(lo, datetime(2026, 10, 2), SOURCES)
@@ -147,6 +158,7 @@ def main():
         variants.setdefault(name, []).append({**t, "new_rr": rr, "new_net": new_net, "kind": kind,
                                               "amb": amb, "changed": changed})
 
+    res["variant_names"] = ["replay", "E1a", "E1b", "E4", "E5"]
     for t in trades:
         sh = t["side"] == "short"
         same_bar = t["exit_dt"] is not None and t["exit_dt"].replace(second=0, microsecond=0) == t["fill_bar"]

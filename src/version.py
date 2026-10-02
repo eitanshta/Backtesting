@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.38.2 T31 sweep 2 setup: per-market configs t31_{asia,london,ny_noc2,ny_c2}.yaml; t27_c1
+         asserts the fresh-data reserve (no bar >= 2026-10-02 unless --allow-reserve); t27_rescore
+         --config flattens at that config's window closes. No engine change.
   0.38.1 t27_labels.py: --window and --market (analyse one market's trades), NEWYORK rows.
          Comment fix in trader_ict_asia_london.yaml. No engine change.
   0.38.0 htf_c2_windows (default None = everywhere): the 1h C2 filter applies only to
@@ -751,7 +754,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.38.1"
+STRATEGY_VERSION = "0.38.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

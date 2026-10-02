@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--window", action="append", default=[], metavar="HH:MM-HH:MM",
                     help="trade only these window(s) (session.mode windows, flatten at the window close)")
+    ap.add_argument("--allow-reserve", action="store_true", help="only for an adoption check")
     ap.add_argument("--keep-session", action="store_true",
                     help="trade the config's own session (e.g. the Asia killzone) instead of 16:00-09:30")
     a = ap.parse_args()
@@ -54,10 +55,13 @@ def main():
         over[k.strip()] = parse_val(v.strip())
     cfg["strategy"].update(over)
     bars, _ = load_window(datetime.fromisoformat(a.start), datetime.fromisoformat(a.end), SOURCES)
+    RESERVE = datetime(2026, 10, 2)          # T31: bars from here on are the untouched reserve
+    assert bars[-1].dt < RESERVE or a.allow_reserve, f"reserve breached: last bar {bars[-1].dt}"
+    print(f"last bar loaded: {bars[-1].dt}", flush=True)
     trades, events, _ = run(bars, copy.deepcopy(cfg), same_bar_tp="defer")
     gates = Counter(e.get("gate", e.get("why", "?")) for e in events if e["kind"] == "setup_filtered")
     installed = sum(1 for e in events if e["kind"] == "setup")
-    out = {"cell": a.cell, "code_version": code_version(), "config": a.config,
+    out = {"last_bar": str(bars[-1].dt), "cell": a.cell, "code_version": code_version(), "config": a.config,
            "keep_session": a.keep_session, "session": cfg["session"], "override": over, "bars": len(bars),
            "setups_installed": installed, "setup_filtered_by_gate": dict(gates)}
     if "htf_c2" in gates:
