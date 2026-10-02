@@ -1,0 +1,1 @@
+[v0.35.0+9408ab1] cell C {'min_r_pts': 12, 'htf_c2_tf_min': 60, 'htf_c2_filter': True}: 1104t WR 53.5 net +55.2 IS +38.3 HO +16.9 gates {'fvg': 543706, 'htf_c2': 31962}

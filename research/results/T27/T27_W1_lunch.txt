@@ -1,0 +1,17 @@
+=== T27 Stage-L [v0.34.0+141bcb4]  config/trader_ict_reject_rth_lunch.yaml  full_window=False  same_bar_tp=defer ===
+2384478 bars  2020-01-01 18:00:00 -> 2026-10-01 19:47:00  {'data/NQ_1m_10yr.csv': 2262433, 'data/NQ_1m_oos.csv': 122045}
+1040 trades
+
+BASELINE
+  ALL        1040t  WR  50.6  g/t +0.0107  net    -15.0  dd 38.2  cut 148
+  IS          554t  WR  49.0  g/t -0.0121  net    -22.2  dd 38.2  cut 85
+  HO          486t  WR  52.4  g/t +0.0367  net     +7.2  dd 17.8  cut 63
+  outside    1040t  WR  50.6  g/t +0.0107  net    -15.0
+  2020        161t  WR  51.5  g/t +0.0212  net     -1.6
+  2021        151t  WR  43.1  g/t -0.0991  net    -20.0
+  2022        165t  WR  48.6  g/t -0.0187  net     -6.5
+  2023        142t  WR  56.8  g/t +0.1094  net    +11.9
+  2024        142t  WR  48.0  g/t -0.0346  net     -8.4
+  2025        148t  WR  57.7  g/t +0.1428  net    +18.2
+  2026        131t  WR  48.6  g/t -0.0458  net     -8.6
+wrote reports/grid_sweep/T27_W1_lunch.json

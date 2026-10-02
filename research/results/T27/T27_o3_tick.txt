@@ -1,0 +1,18 @@
+=== tick_months  [v0.35.1+d2c6056]  base config/trader_ict_reject.yaml ===
+  floor12                    {'min_r_pts': 12}
+  floor12+c2                 {'min_r_pts': 12, 'htf_c2_tf_min': 60, 'htf_c2_filter': True}
+Traceback (most recent call last):
+  File "/Users/eitanshtainkort/Documents/Backtesting/scripts/tick_months.py", line 144, in <module>
+    main()
+  File "/Users/eitanshtainkort/Documents/Backtesting/scripts/tick_months.py", line 91, in main
+    ticks = TradeTickStore(ROOT / ticks_f)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/eitanshtainkort/Documents/Backtesting/scripts/backtest_hybrid.py", line 47, in __init__
+    frame = DBNStore.from_file(path).to_df()
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/eitanshtainkort/Documents/Backtesting/.venv/lib/python3.11/site-packages/databento/common/dbnstore.py", line 663, in from_file
+    return cls(FileDataSource(validate_path(path, "path")))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/eitanshtainkort/Documents/Backtesting/.venv/lib/python3.11/site-packages/databento/common/dbnstore.py", line 153, in __init__
+    raise FileNotFoundError(source)
+FileNotFoundError: /Users/eitanshtainkort/Documents/Backtesting/data/orderflow/NQ_trades_2022-09.dbn.zst

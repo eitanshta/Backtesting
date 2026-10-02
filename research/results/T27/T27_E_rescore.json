@@ -1,0 +1,649 @@
+{
+  "code_version": "v0.34.1+178cd7b",
+  "trades_csv": "reports/grid_sweep/T27_L_base_trades.csv",
+  "trades": 20345,
+  "replay": {
+    "ALL": {
+      "n": 20345,
+      "wr": 49.1,
+      "gross": -368.2,
+      "net": -1125.4,
+      "actual_net": -1125.4,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "IS": {
+      "n": 10281,
+      "wr": 48.9,
+      "gross": -232.5,
+      "net": -638.0,
+      "actual_net": -638.0,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "HO": {
+      "n": 10064,
+      "wr": 49.3,
+      "gross": -135.7,
+      "net": -487.5,
+      "actual_net": -487.5,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "ASIA": {
+      "n": 10854,
+      "wr": 49.3,
+      "gross": -154.8,
+      "net": -594.0,
+      "actual_net": -594.0,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "LONDON": {
+      "n": 9491,
+      "wr": 48.9,
+      "gross": -213.4,
+      "net": -531.4,
+      "actual_net": -531.4,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2020": {
+      "n": 3005,
+      "wr": 47.9,
+      "gross": -131.4,
+      "net": -249.9,
+      "actual_net": -249.9,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2021": {
+      "n": 2972,
+      "wr": 49.0,
+      "gross": -61.7,
+      "net": -189.9,
+      "actual_net": -189.9,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2022": {
+      "n": 3078,
+      "wr": 48.8,
+      "gross": -81.7,
+      "net": -188.9,
+      "actual_net": -188.9,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2023": {
+      "n": 2888,
+      "wr": 50.0,
+      "gross": 3.0,
+      "net": -123.5,
+      "actual_net": -123.5,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2024": {
+      "n": 3023,
+      "wr": 49.9,
+      "gross": -7.5,
+      "net": -125.7,
+      "actual_net": -125.7,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2025": {
+      "n": 3068,
+      "wr": 49.0,
+      "gross": -54.3,
+      "net": -155.0,
+      "actual_net": -155.0,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "2026": {
+      "n": 2311,
+      "wr": 49.3,
+      "gross": -34.5,
+      "net": -92.5,
+      "actual_net": -92.5,
+      "delta": 0.0,
+      "changed_share": 0.0
+    },
+    "ambiguous": {
+      "n": 41
+    }
+  },
+  "E1a": {
+    "ALL": {
+      "n": 20345,
+      "wr": 33.4,
+      "gross": -289.1,
+      "net": -1161.4,
+      "actual_net": -1125.4,
+      "delta": -36.0,
+      "changed_share": 0.485
+    },
+    "IS": {
+      "n": 10281,
+      "wr": 33.2,
+      "gross": -227.3,
+      "net": -693.9,
+      "actual_net": -638.0,
+      "delta": -55.9,
+      "changed_share": 0.481
+    },
+    "HO": {
+      "n": 10064,
+      "wr": 33.6,
+      "gross": -61.7,
+      "net": -467.5,
+      "actual_net": -487.5,
+      "delta": 20.0,
+      "changed_share": 0.488
+    },
+    "ASIA": {
+      "n": 10854,
+      "wr": 33.6,
+      "gross": -15.9,
+      "net": -520.7,
+      "actual_net": -594.0,
+      "delta": 73.3,
+      "changed_share": 0.489
+    },
+    "LONDON": {
+      "n": 9491,
+      "wr": 33.3,
+      "gross": -273.2,
+      "net": -640.7,
+      "actual_net": -531.4,
+      "delta": -109.3,
+      "changed_share": 0.48
+    },
+    "2020": {
+      "n": 3005,
+      "wr": 32.8,
+      "gross": -101.8,
+      "net": -237.8,
+      "actual_net": -249.9,
+      "delta": 12.1,
+      "changed_share": 0.471
+    },
+    "2021": {
+      "n": 2972,
+      "wr": 32.8,
+      "gross": -101.4,
+      "net": -249.1,
+      "actual_net": -189.9,
+      "delta": -59.2,
+      "changed_share": 0.48
+    },
+    "2022": {
+      "n": 3078,
+      "wr": 33.0,
+      "gross": -91.6,
+      "net": -214.8,
+      "actual_net": -188.9,
+      "delta": -25.9,
+      "changed_share": 0.48
+    },
+    "2023": {
+      "n": 2888,
+      "wr": 33.6,
+      "gross": -17.3,
+      "net": -163.9,
+      "actual_net": -123.5,
+      "delta": -40.3,
+      "changed_share": 0.493
+    },
+    "2024": {
+      "n": 3023,
+      "wr": 35.0,
+      "gross": 93.4,
+      "net": -42.3,
+      "actual_net": -125.7,
+      "delta": 83.4,
+      "changed_share": 0.493
+    },
+    "2025": {
+      "n": 3068,
+      "wr": 32.4,
+      "gross": -130.6,
+      "net": -248.3,
+      "actual_net": -155.0,
+      "delta": -93.3,
+      "changed_share": 0.487
+    },
+    "2026": {
+      "n": 2311,
+      "wr": 34.5,
+      "gross": 60.2,
+      "net": -5.2,
+      "actual_net": -92.5,
+      "delta": 87.2,
+      "changed_share": 0.488
+    },
+    "ambiguous": {
+      "n": 20,
+      "R_swing_if_resolved_as_wins": 60.0,
+      "total_delta": -36.0
+    },
+    "by_wick_small": {
+      "yes": {
+        "n": 10544,
+        "wr": 33.6,
+        "gross": -120.7,
+        "net": -563.9,
+        "actual_net": -614.1,
+        "delta": 50.2,
+        "changed_share": 0.481
+      },
+      "no": {
+        "n": 9801,
+        "wr": 33.2,
+        "gross": -168.3,
+        "net": -597.5,
+        "actual_net": -511.3,
+        "delta": -86.1,
+        "changed_share": 0.488
+      }
+    },
+    "by_R": {
+      "<8": {
+        "n": 11132,
+        "wr": 32.7,
+        "gross": -293.8,
+        "net": -920.9,
+        "actual_net": -834.0,
+        "delta": -86.9,
+        "changed_share": 0.483
+      },
+      "8-12": {
+        "n": 4999,
+        "wr": 34.2,
+        "gross": 15.9,
+        "net": -149.9,
+        "actual_net": -177.3,
+        "delta": 27.4,
+        "changed_share": 0.489
+      },
+      "12-16": {
+        "n": 2097,
+        "wr": 34.3,
+        "gross": 22.4,
+        "net": -26.0,
+        "actual_net": -78.3,
+        "delta": 52.3,
+        "changed_share": 0.484
+      },
+      ">=16": {
+        "n": 2117,
+        "wr": 34.5,
+        "gross": -33.6,
+        "net": -64.5,
+        "actual_net": -35.8,
+        "delta": -28.7,
+        "changed_share": 0.48
+      }
+    }
+  },
+  "E4": {
+    "ALL": {
+      "n": 20345,
+      "wr": 39.9,
+      "gross": -379.5,
+      "net": -1198.2,
+      "actual_net": -1125.4,
+      "delta": -72.8,
+      "changed_share": 0.39
+    },
+    "IS": {
+      "n": 10281,
+      "wr": 39.0,
+      "gross": -226.4,
+      "net": -666.3,
+      "actual_net": -638.0,
+      "delta": -28.4,
+      "changed_share": 0.413
+    },
+    "HO": {
+      "n": 10064,
+      "wr": 40.7,
+      "gross": -153.1,
+      "net": -531.9,
+      "actual_net": -487.5,
+      "delta": -44.4,
+      "changed_share": 0.366
+    },
+    "ASIA": {
+      "n": 10854,
+      "wr": 38.9,
+      "gross": -201.2,
+      "net": -681.7,
+      "actual_net": -594.0,
+      "delta": -87.7,
+      "changed_share": 0.419
+    },
+    "LONDON": {
+      "n": 9491,
+      "wr": 41.0,
+      "gross": -178.4,
+      "net": -516.5,
+      "actual_net": -531.4,
+      "delta": 14.9,
+      "changed_share": 0.356
+    },
+    "2020": {
+      "n": 3005,
+      "wr": 37.7,
+      "gross": -129.2,
+      "net": -257.9,
+      "actual_net": -249.9,
+      "delta": -8.0,
+      "changed_share": 0.427
+    },
+    "2021": {
+      "n": 2972,
+      "wr": 38.2,
+      "gross": -41.7,
+      "net": -182.0,
+      "actual_net": -189.9,
+      "delta": 8.0,
+      "changed_share": 0.449
+    },
+    "2022": {
+      "n": 3078,
+      "wr": 41.1,
+      "gross": -68.6,
+      "net": -182.2,
+      "actual_net": -188.9,
+      "delta": 6.7,
+      "changed_share": 0.349
+    },
+    "2023": {
+      "n": 2888,
+      "wr": 38.7,
+      "gross": 20.3,
+      "net": -119.0,
+      "actual_net": -123.5,
+      "delta": 4.5,
+      "changed_share": 0.471
+    },
+    "2024": {
+      "n": 3023,
+      "wr": 39.7,
+      "gross": -33.4,
+      "net": -162.4,
+      "actual_net": -125.7,
+      "delta": -36.7,
+      "changed_share": 0.41
+    },
+    "2025": {
+      "n": 3068,
+      "wr": 40.7,
+      "gross": -111.9,
+      "net": -219.8,
+      "actual_net": -155.0,
+      "delta": -64.8,
+      "changed_share": 0.329
+    },
+    "2026": {
+      "n": 2311,
+      "wr": 43.7,
+      "gross": -15.0,
+      "net": -75.0,
+      "actual_net": -92.5,
+      "delta": 17.5,
+      "changed_share": 0.27
+    },
+    "ambiguous": {
+      "n": 32
+    },
+    "mechanism": {
+      "saved_losers": 5978,
+      "saved_R": 2691.2,
+      "killed_winners": 1845,
+      "killed_R": -2744.4
+    }
+  },
+  "E5": {
+    "ALL": {
+      "n": 20345,
+      "wr": 37.3,
+      "gross": -318.9,
+      "net": -1414.0,
+      "actual_net": -1125.4,
+      "delta": -288.6,
+      "changed_share": 0.339
+    },
+    "IS": {
+      "n": 10281,
+      "wr": 36.3,
+      "gross": -195.7,
+      "net": -780.0,
+      "actual_net": -638.0,
+      "delta": -142.1,
+      "changed_share": 0.363
+    },
+    "HO": {
+      "n": 10064,
+      "wr": 38.4,
+      "gross": -123.2,
+      "net": -634.0,
+      "actual_net": -487.5,
+      "delta": -146.6,
+      "changed_share": 0.316
+    },
+    "ASIA": {
+      "n": 10854,
+      "wr": 36.4,
+      "gross": -167.6,
+      "net": -804.9,
+      "actual_net": -594.0,
+      "delta": -210.9,
+      "changed_share": 0.359
+    },
+    "LONDON": {
+      "n": 9491,
+      "wr": 38.4,
+      "gross": -151.3,
+      "net": -609.2,
+      "actual_net": -531.4,
+      "delta": -77.7,
+      "changed_share": 0.317
+    },
+    "2020": {
+      "n": 3005,
+      "wr": 34.8,
+      "gross": -117.3,
+      "net": -286.9,
+      "actual_net": -249.9,
+      "delta": -37.0,
+      "changed_share": 0.373
+    },
+    "2021": {
+      "n": 2972,
+      "wr": 35.9,
+      "gross": -49.1,
+      "net": -233.3,
+      "actual_net": -189.9,
+      "delta": -43.4,
+      "changed_share": 0.379
+    },
+    "2022": {
+      "n": 3078,
+      "wr": 37.8,
+      "gross": -50.1,
+      "net": -203.8,
+      "actual_net": -188.9,
+      "delta": -14.9,
+      "changed_share": 0.329
+    },
+    "2023": {
+      "n": 2888,
+      "wr": 36.5,
+      "gross": 3.7,
+      "net": -180.9,
+      "actual_net": -123.5,
+      "delta": -57.4,
+      "changed_share": 0.381
+    },
+    "2024": {
+      "n": 3023,
+      "wr": 38.0,
+      "gross": 2.3,
+      "net": -170.2,
+      "actual_net": -125.7,
+      "delta": -44.5,
+      "changed_share": 0.345
+    },
+    "2025": {
+      "n": 3068,
+      "wr": 38.3,
+      "gross": -84.3,
+      "net": -231.5,
+      "actual_net": -155.0,
+      "delta": -76.5,
+      "changed_share": 0.297
+    },
+    "2026": {
+      "n": 2311,
+      "wr": 40.8,
+      "gross": -24.1,
+      "net": -107.3,
+      "actual_net": -92.5,
+      "delta": -14.8,
+      "changed_share": 0.256
+    },
+    "ambiguous": {
+      "n": 0
+    },
+    "mechanism": {
+      "saved_losers": 4461,
+      "saved_R": 2941.8,
+      "killed_winners": 2358,
+      "killed_R": -2964.5
+    }
+  },
+  "E1b": {
+    "ALL": {
+      "n": 10901,
+      "wr": 20.2,
+      "gross": -105.2,
+      "net": -653.7,
+      "actual_net": -661.0,
+      "delta": 7.3,
+      "changed_share": 0.483
+    },
+    "IS": {
+      "n": 5317,
+      "wr": 20.9,
+      "gross": -64.8,
+      "net": -346.5,
+      "actual_net": -370.1,
+      "delta": 23.7,
+      "changed_share": 0.479
+    },
+    "HO": {
+      "n": 5584,
+      "wr": 19.5,
+      "gross": -40.4,
+      "net": -307.2,
+      "actual_net": -290.8,
+      "delta": -16.4,
+      "changed_share": 0.487
+    },
+    "ASIA": {
+      "n": 6234,
+      "wr": 19.4,
+      "gross": 133.5,
+      "net": -202.9,
+      "actual_net": -403.5,
+      "delta": 200.5,
+      "changed_share": 0.484
+    },
+    "LONDON": {
+      "n": 4667,
+      "wr": 21.2,
+      "gross": -238.7,
+      "net": -450.7,
+      "actual_net": -257.5,
+      "delta": -193.2,
+      "changed_share": 0.482
+    },
+    "2020": {
+      "n": 1558,
+      "wr": 21.2,
+      "gross": 2.7,
+      "net": -78.9,
+      "actual_net": -133.3,
+      "delta": 54.4,
+      "changed_share": 0.473
+    },
+    "2021": {
+      "n": 1465,
+      "wr": 20.3,
+      "gross": -100.6,
+      "net": -185.5,
+      "actual_net": -117.4,
+      "delta": -68.1,
+      "changed_share": 0.472
+    },
+    "2022": {
+      "n": 1715,
+      "wr": 20.5,
+      "gross": -24.7,
+      "net": -106.7,
+      "actual_net": -110.8,
+      "delta": 4.1,
+      "changed_share": 0.48
+    },
+    "2023": {
+      "n": 1344,
+      "wr": 21.5,
+      "gross": 26.4,
+      "net": -54.1,
+      "actual_net": -58.2,
+      "delta": 4.2,
+      "changed_share": 0.493
+    },
+    "2024": {
+      "n": 1623,
+      "wr": 19.5,
+      "gross": -107.0,
+      "net": -195.0,
+      "actual_net": -64.7,
+      "delta": -130.3,
+      "changed_share": 0.494
+    },
+    "2025": {
+      "n": 1810,
+      "wr": 19.1,
+      "gross": -82.5,
+      "net": -165.1,
+      "actual_net": -89.8,
+      "delta": -75.4,
+      "changed_share": 0.49
+    },
+    "2026": {
+      "n": 1386,
+      "wr": 19.3,
+      "gross": 180.6,
+      "net": 131.6,
+      "actual_net": -86.8,
+      "delta": 218.4,
+      "changed_share": 0.479
+    },
+    "ambiguous": {
+      "n": 6,
+      "R_swing_if_resolved_as_wins": 27.8,
+      "total_delta": 7.3
+    }
+  },
+  "replay_mismatch": {
+    "n": 0,
+    "share": 0.0,
+    "examples": []
+  }
+}

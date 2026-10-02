@@ -1,0 +1,1 @@
+[v0.36.0+7781701] cell B4C1 {'entry_mode': 'trigger_close', 'stop_mode': 'protected_swing', 'min_r_pts': 12, 'htf_c2_tf_min': 60, 'htf_c2_filter': True}: 1101t WR 48.4 net -50.1 IS -50.9 HO +0.8 gates {'fvg': 543706, 'htf_c2': 31962}

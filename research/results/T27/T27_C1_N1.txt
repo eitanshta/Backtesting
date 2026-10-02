@@ -1,0 +1,1 @@
+[v0.35.0+9408ab1] cell N1 {'min_r_pts': 12, 'skip_prob': 0.8176, 'skip_seed': 1}: 1275t WR 52.3 net +32.5 IS +24.8 HO +7.8 gates {'fvg': 543631, 'random': 31794}

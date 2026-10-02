@@ -1,0 +1,1 @@
+[v0.36.0+7781701] cell B4 {'entry_mode': 'trigger_close', 'stop_mode': 'protected_swing'}: 22408t WR 49.5 net -980.2 IS -686.4 HO -293.8 gates {'fvg': 541364}

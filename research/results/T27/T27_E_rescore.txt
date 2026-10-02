@@ -1,0 +1,79 @@
+20345 trades, 2384478 bars
+[v0.34.1+178cd7b]
+
+== replay
+  ALL     n  20345  WR  49.1  gross   -368.2  net  -1125.4  actual  -1125.4  delta    +0.0  changed 0.000
+  IS      n  10281  WR  48.9  gross   -232.5  net   -638.0  actual   -638.0  delta    +0.0  changed 0.000
+  HO      n  10064  WR  49.3  gross   -135.7  net   -487.5  actual   -487.5  delta    +0.0  changed 0.000
+  ASIA    n  10854  WR  49.3  gross   -154.8  net   -594.0  actual   -594.0  delta    +0.0  changed 0.000
+  LONDON  n   9491  WR  48.9  gross   -213.4  net   -531.4  actual   -531.4  delta    +0.0  changed 0.000
+  2020    n   3005  WR  47.9  gross   -131.4  net   -249.9  actual   -249.9  delta    +0.0  changed 0.000
+  2021    n   2972  WR  49.0  gross    -61.7  net   -189.9  actual   -189.9  delta    +0.0  changed 0.000
+  2022    n   3078  WR  48.8  gross    -81.7  net   -188.9  actual   -188.9  delta    +0.0  changed 0.000
+  2023    n   2888  WR  50.0  gross     +3.0  net   -123.5  actual   -123.5  delta    +0.0  changed 0.000
+  2024    n   3023  WR  49.9  gross     -7.5  net   -125.7  actual   -125.7  delta    +0.0  changed 0.000
+  2025    n   3068  WR  49.0  gross    -54.3  net   -155.0  actual   -155.0  delta    +0.0  changed 0.000
+  2026    n   2311  WR  49.3  gross    -34.5  net    -92.5  actual    -92.5  delta    +0.0  changed 0.000
+
+== E1a
+  ALL     n  20345  WR  33.4  gross   -289.1  net  -1161.4  actual  -1125.4  delta   -36.0  changed 0.485
+  IS      n  10281  WR  33.2  gross   -227.3  net   -693.9  actual   -638.0  delta   -55.9  changed 0.481
+  HO      n  10064  WR  33.6  gross    -61.7  net   -467.5  actual   -487.5  delta   +20.0  changed 0.488
+  ASIA    n  10854  WR  33.6  gross    -15.9  net   -520.7  actual   -594.0  delta   +73.3  changed 0.489
+  LONDON  n   9491  WR  33.3  gross   -273.2  net   -640.7  actual   -531.4  delta  -109.3  changed 0.480
+  2020    n   3005  WR  32.8  gross   -101.8  net   -237.8  actual   -249.9  delta   +12.1  changed 0.471
+  2021    n   2972  WR  32.8  gross   -101.4  net   -249.1  actual   -189.9  delta   -59.2  changed 0.480
+  2022    n   3078  WR  33.0  gross    -91.6  net   -214.8  actual   -188.9  delta   -25.9  changed 0.480
+  2023    n   2888  WR  33.6  gross    -17.3  net   -163.9  actual   -123.5  delta   -40.3  changed 0.493
+  2024    n   3023  WR  35.0  gross    +93.4  net    -42.3  actual   -125.7  delta   +83.4  changed 0.493
+  2025    n   3068  WR  32.4  gross   -130.6  net   -248.3  actual   -155.0  delta   -93.3  changed 0.487
+  2026    n   2311  WR  34.5  gross    +60.2  net     -5.2  actual    -92.5  delta   +87.2  changed 0.488
+
+== E4
+  ALL     n  20345  WR  39.9  gross   -379.5  net  -1198.2  actual  -1125.4  delta   -72.8  changed 0.390
+  IS      n  10281  WR  39.0  gross   -226.4  net   -666.3  actual   -638.0  delta   -28.4  changed 0.413
+  HO      n  10064  WR  40.7  gross   -153.1  net   -531.9  actual   -487.5  delta   -44.4  changed 0.366
+  ASIA    n  10854  WR  38.9  gross   -201.2  net   -681.7  actual   -594.0  delta   -87.7  changed 0.419
+  LONDON  n   9491  WR  41.0  gross   -178.4  net   -516.5  actual   -531.4  delta   +14.9  changed 0.356
+  2020    n   3005  WR  37.7  gross   -129.2  net   -257.9  actual   -249.9  delta    -8.0  changed 0.427
+  2021    n   2972  WR  38.2  gross    -41.7  net   -182.0  actual   -189.9  delta    +8.0  changed 0.449
+  2022    n   3078  WR  41.1  gross    -68.6  net   -182.2  actual   -188.9  delta    +6.7  changed 0.349
+  2023    n   2888  WR  38.7  gross    +20.3  net   -119.0  actual   -123.5  delta    +4.5  changed 0.471
+  2024    n   3023  WR  39.7  gross    -33.4  net   -162.4  actual   -125.7  delta   -36.7  changed 0.410
+  2025    n   3068  WR  40.7  gross   -111.9  net   -219.8  actual   -155.0  delta   -64.8  changed 0.329
+  2026    n   2311  WR  43.7  gross    -15.0  net    -75.0  actual    -92.5  delta   +17.5  changed 0.270
+
+== E5
+  ALL     n  20345  WR  37.3  gross   -318.9  net  -1414.0  actual  -1125.4  delta  -288.6  changed 0.339
+  IS      n  10281  WR  36.3  gross   -195.7  net   -780.0  actual   -638.0  delta  -142.1  changed 0.363
+  HO      n  10064  WR  38.4  gross   -123.2  net   -634.0  actual   -487.5  delta  -146.6  changed 0.316
+  ASIA    n  10854  WR  36.4  gross   -167.6  net   -804.9  actual   -594.0  delta  -210.9  changed 0.359
+  LONDON  n   9491  WR  38.4  gross   -151.3  net   -609.2  actual   -531.4  delta   -77.7  changed 0.317
+  2020    n   3005  WR  34.8  gross   -117.3  net   -286.9  actual   -249.9  delta   -37.0  changed 0.373
+  2021    n   2972  WR  35.9  gross    -49.1  net   -233.3  actual   -189.9  delta   -43.4  changed 0.379
+  2022    n   3078  WR  37.8  gross    -50.1  net   -203.8  actual   -188.9  delta   -14.9  changed 0.329
+  2023    n   2888  WR  36.5  gross     +3.7  net   -180.9  actual   -123.5  delta   -57.4  changed 0.381
+  2024    n   3023  WR  38.0  gross     +2.3  net   -170.2  actual   -125.7  delta   -44.5  changed 0.345
+  2025    n   3068  WR  38.3  gross    -84.3  net   -231.5  actual   -155.0  delta   -76.5  changed 0.297
+  2026    n   2311  WR  40.8  gross    -24.1  net   -107.3  actual    -92.5  delta   -14.8  changed 0.256
+
+== E1b
+  ALL     n  10901  WR  20.2  gross   -105.2  net   -653.7  actual   -661.0  delta    +7.3  changed 0.483
+  IS      n   5317  WR  20.9  gross    -64.8  net   -346.5  actual   -370.1  delta   +23.7  changed 0.479
+  HO      n   5584  WR  19.5  gross    -40.4  net   -307.2  actual   -290.8  delta   -16.4  changed 0.487
+  ASIA    n   6234  WR  19.4  gross   +133.5  net   -202.9  actual   -403.5  delta  +200.5  changed 0.484
+  LONDON  n   4667  WR  21.2  gross   -238.7  net   -450.7  actual   -257.5  delta  -193.2  changed 0.482
+  2020    n   1558  WR  21.2  gross     +2.7  net    -78.9  actual   -133.3  delta   +54.4  changed 0.473
+  2021    n   1465  WR  20.3  gross   -100.6  net   -185.5  actual   -117.4  delta   -68.1  changed 0.472
+  2022    n   1715  WR  20.5  gross    -24.7  net   -106.7  actual   -110.8  delta    +4.1  changed 0.480
+  2023    n   1344  WR  21.5  gross    +26.4  net    -54.1  actual    -58.2  delta    +4.2  changed 0.493
+  2024    n   1623  WR  19.5  gross   -107.0  net   -195.0  actual    -64.7  delta  -130.3  changed 0.494
+  2025    n   1810  WR  19.1  gross    -82.5  net   -165.1  actual    -89.8  delta   -75.4  changed 0.490
+  2026    n   1386  WR  19.3  gross   +180.6  net   +131.6  actual    -86.8  delta  +218.4  changed 0.479
+
+REPLAY mismatch: 0 / 20345
+E1a ambiguous bars: 20  swing if wins +60.0R  vs total delta -36.0R
+E1b ambiguous bars: 6  swing if wins +27.8R  vs total delta +7.3R
+E4 mechanism: {'saved_losers': 5978, 'saved_R': 2691.2, 'killed_winners': 1845, 'killed_R': -2744.4}
+E5 mechanism: {'saved_losers': 4461, 'saved_R': 2941.8, 'killed_winners': 2358, 'killed_R': -2964.5}
+wrote reports/grid_sweep/T27_E_rescore.json

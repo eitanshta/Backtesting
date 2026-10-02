@@ -6,6 +6,18 @@
 > section at the end of `research/IDEAS.md`. The parameter evidence below remains an accurate
 > record of how each knob was chosen; it is no longer evidence that the config makes money.
 
+> # 🔎 CURRENT RESEARCH CANDIDATE — 2026-10-02 (T27.C1), NOT DEPLOYED
+>
+> `config/trader_ict_c2_floor12.yaml` = the trader's rule set (`trader_ict_reject.yaml`) +
+> `min_r_pts: 12` + `htf_c2_tf_min: 60` + `htf_c2_filter: true` (trade only when the forming
+> 1-hour candle has already swept the previous hour's high/low and the setup closed back inside).
+> 2020-01 → 2026-10, bars, defer, 16:00-09:30: **1,104 trades, WR 53.5% (vs 49.1% without),
+> +55.2R net (vs -1,125.4R), max DD 14R**; IS +38.3 / HO +16.9; 5/7 years positive; beats 25
+> random-skip runs (pooled p .038; per half .077 / .115); stable at floors 10 and 14.
+> **Not adopted:** ~+8R/yr, and the profit is London / NY pre-open (+52.4R) — Asia keeps
+> 12-24 trades/yr. Deployment waits on the trader (BACKLOG Q15) and a forward test.
+> Evidence: `research/IDEAS.md` "T27", `research/T27_ict_test_cases.md` §8, `research/results/T27/`.
+
 # Strategy config — proven baseline & how to extend it
 
 The rule: keep the config to a **few proven parameters**. A parameter is "proven"

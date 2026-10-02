@@ -1,0 +1,1 @@
+[v0.35.0+9408ab1] cell D {'htf_c2_tf_min': 60, 'htf_c2_filter': True}: 4653t WR 51.0 net -73.2 IS -24.7 HO -48.5 gates {'fvg': 543706, 'htf_c2': 31962}

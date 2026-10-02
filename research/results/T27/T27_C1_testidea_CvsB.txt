@@ -1,0 +1,21 @@
+=== test_idea: T27_C1_C_vs_B  [v0.35.0+9408ab1] ===
+data RULE 4 stitched window  (2020-01-01 18:00:00 -> 2026-10-01 19:47:00)  split @ 2023-06-01  same_bar_tp=defer
+override: {'htf_c2_tf_min': 60, 'htf_c2_filter': True}
+friction: $2.86/RT, 1.0 tick slip, $20.0/pt
+
+  train  baseline:    -50.8R  dd  70.7R   1699t  wr 49.6%
+  train  idea    :    +38.3R  dd  12.7R    442t  wr 55.6%
+  train  delta   :    +89.1R  dd -58.0R
+  train  ASIA   : base     -7.9R   606t wr 50.1%  | idea     +7.4R   126t wr 53.6%  | delta   +15.3R
+  train  LONDON : base    -42.9R  1093t wr 49.3%  | idea    +30.9R   316t wr 56.5%  | delta   +73.8R
+
+  test   baseline:    -60.1R  dd 113.9R   2623t  wr 49.7%
+  test   idea    :    +16.9R  dd  14.3R    662t  wr 52.1%
+  test   delta   :    +77.0R  dd -99.6R
+  test   ASIA   : base     +1.2R  1135t wr 50.8%  | idea     -4.6R   248t wr 49.8%  | delta    -5.8R
+  test   LONDON : base    -61.3R  1488t wr 48.9%  | idea    +21.5R   414t wr 53.5%  | delta   +82.8R
+
+  GATE: train dR +89.1R / test dR +77.0R  (tol +/-5.0R) | train dDD -58.0R / test dDD -99.6R
+  >>> SCRAP: regresses net-R in a half or a market (worse than -tol): test/ASIA
+
+VERDICT_JSON: {"label": "T27_C1_C_vs_B", "version": "v0.35.0+9408ab1", "verdict": "SCRAP", "why": "regresses net-R in a half or a market (worse than -tol): test/ASIA", "override": {"htf_c2_tf_min": 60, "htf_c2_filter": true}, "train_dR": 89.1, "test_dR": 77.0, "train_dDD": -58.0, "test_dDD": -99.6, "market_dR": {"train/ASIA": 15.3, "train/LONDON": 73.8, "test/ASIA": -5.8, "test/LONDON": 82.8}, "window": ["2020-01-01 18:00:00", "2026-10-01 19:47:00"], "config": "/private/tmp/claude-501/-Users-eitanshtainkort-Documents-Backtesting/2ea31ba8-fdb2-4e10-bf4a-52793ab33315/scratchpad/b0_minr12.yaml", "same_bar_tp": "defer", "train": {"base": {"trades": 1699, "netR": -50.77623520793523, "dd": 70.68275028275912, "wr": 49.60244648318043, "by_market": {"ASIA": {"trades": 606, "netR": -7.861169174334407, "dd": 33.41444316395291, "wr": 50.08347245409015}, "LONDON": {"trades": 1093, "netR": -42.91506603360084, "dd": 63.806498917634514, "wr": 49.32432432432432}}}, "var": {"trades": 442, "netR": 38.32310167696766, "dd": 12.667587235898015, "wr": 55.60859188544153, "by_market": {"ASIA": {"trades": 126, "netR": 7.443421937765831, "dd": 12.933673506167985, "wr": 53.6}, "LONDON": {"trades": 316, "netR": 30.879679739201798, "dd": 17.349605020914666, "wr": 56.4625850340136}}}}, "test": {"base": {"trades": 2623, "netR": -60.13833336712841, "dd": 113.86511617154505, "wr": 49.72762645914397, "by_market": {"ASIA": {"trades": 1135, "netR": 1.168049373590462, "dd": 53.184941294285814, "wr": 50.84294587400178}, "LONDON": {"trades": 1488, "netR": -61.3063827407184, "dd": 85.0886309642034, "wr": 48.85654885654886}}}, "var": {"trades": 662, "netR": 16.882194108061885, "dd": 14.299745017815905, "wr": 52.086553323029364, "by_market": {"ASIA": {"trades": 248, "netR": -4.603408624782247, "dd": 11.814058717305027, "wr": 49.797570850202426}, "LONDON": {"trades": 414, "netR": 21.485602732844164, "dd": 8.564397024920666, "wr": 53.5}}}}}
