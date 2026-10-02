@@ -1985,3 +1985,45 @@ trades: +0.028 gross vs ~0.043 friction/trade at avgR 8.2pt), and it weakens on 
 base. Same shape as T8 (liquidity sweep): a real but small loss reducer. Only worth an
 in-engine test stacked with a friction lever (min_r_pts) — not on its own.
 Artifacts: `reports/grid_sweep/T26_{base,wickgate}_decade.{txt,json}`.
+
+## T26b — 1h C2 split by stop size: on the base config C2-yes with R >= 12pt is net-positive and (barely) passes the pre-registered rule; the wick-gate config does not agree
+Question: friction is ~fixed in $, so it shrinks with R. Does T26's 1h-C2 advantage clear
+friction on wide-stop trades? Post-hoc over the same ungated T26 streams (no engine change).
+`location_features.py --trades-csv` (v0.33.4) dumps one row per trade (r, rr, net R with
+bar_window FR: NQ $20/pt, $2.86 RT, 1 tick slip on losses/flattens); decade Jun 2016 -> Jul
+2026, full 16:00-09:30 window, `same_bar_tp: defer`. Report stamp `v0.33.4+43b59c8` (clean).
+Pre-registered kill rule (fixed before the split was looked at): C2 goes in-engine only if,
+on the BASE config, C2-yes with R >= 12 is net-positive in BOTH Asia and London AND in >= 7/11 years.
+
+**Base `trader_ict_reject.yaml` — net R (n, WR):**
+
+| R bucket | C2 yes ALL | C2 no ALL | C2 yes ASIA | C2 yes LONDON | C2 no ASIA | C2 no LONDON |
+|---|---|---|---|---|---|---|
+| <8 | -74.0 (3109, 51.4) | -1062.4 (14400, 49.0) | -46.8 | -27.3 | -519.7 | -542.6 |
+| 8-12 | -24.4 (924, 50.0) | -185.6 (4299, 49.3) | +3.5 | -28.0 | -134.0 | -51.6 |
+| 12-16 | +19.0 (362, 53.5) | -76.5 (1697, 48.8) | +8.7 | +10.3 | -29.0 | -47.6 |
+| >=16 | +15.4 (413, 52.8) | -79.6 (1560, 48.3) | +1.5 | +13.9 | +2.9 | -82.5 |
+| **R>=12** | **+34.5 (775, 53.1), +0.045/t** | -156.1 (3257, 48.5), -0.048/t | **+10.2 (259)** | **+24.2 (516)** | -26.1 | -130.0 |
+
+All R>=12 trades: -121.6R, -0.030/t -> C2-yes is +0.075 R/t better than the R floor alone, so
+it is C2, not just the floor (C2-no at R>=12 is as bad as the whole book).
+
+Per year, C2-yes R>=12 net (n): 16 +0.9 (2) · 17 0 (0) · 18 -1.1 (15) · 19 -2.6 (14) ·
+20 +2.3 (92) · 21 +8.3 (59) · 22 +21.2 (139) · 23 +0.04 (58) · 24 +5.0 (89) · 25 -7.0 (157) ·
+26 +7.3 (150) -> **7/11 positive** (C2-no R>=12: 2/11). R>=12 trades per year (all):
+8, 1, 82, 60, 511, 313, 700, 251, 448, 858, 800 — 2016-19 have almost none.
+
+**Verdict vs the rule: PASSES on the base config** (Asia +10.2, London +24.2, 7/11 years) ->
+goes forward to an in-engine test. But it passes on the minimum: two of the seven positive
+years are 2016 (2 trades) and 2023 (+0.04R); t ~ 1.25 on 775 trades; ex-2022 the cell is
++13R. **Wick-gate config (`trader_ict_reject_asia.yaml`, full window) does NOT agree:**
+C2-yes R>=12 -8.2R (429, WR 50.0); Asia +11.5 but London -19.8; 5/11 years; 2025 -6.4 and
+2026 -10.4.
+
+Caveats: (1) R>=12 is a price-level/volatility regime proxy — 96% of these trades are 2020+,
+and the 2016-19 years are near-empty, so "7 of 11 years" is effectively 5 of 7 real years.
+(2) Post-hoc on the ungated stream; an R floor + C2 gate in-engine changes which setups get
+armed. In-engine test must be `min_r_pts`-style floor (or a vol-relative floor) x C2 on
+train AND test, per market, vs random skip at the same rate.
+Artifacts: `reports/grid_sweep/T26b_{base,asia}{.log,.json,_trades.csv,_analysis.txt}`,
+`reports/grid_sweep/T26b_analyze.py`.
