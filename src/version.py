@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.34.0 scripts/t27_labels.py — T27 Stage-L labelling pass (work order #1): key-level
+         sweep, equal highs, CISD at the trigger (lowest-low reading), trigger body,
+         trade inside the hour after a 1h C2, early trigger, FVG+BOS, displacement,
+         midnight-open side, 5m FVG, setup wick class, room to 2R, SMT vs ES / YM, with a
+         year-stratified random null and a per-label leak check. Research only, no engine
+         change. Configs trader_ict_reject_rth_{open,lunch}.yaml for T27.W1.
   0.33.5 scripts/test_idea.py follows RULE 4: defaults to bars 2020-01-01 -> latest
          (10yr + oos CSVs stitched), split 2023-06-01, config trader_ict_reject.yaml,
          same_bar_tp defer; reports each half PER MARKET and scraps an idea that
@@ -713,7 +719,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.33.5"
+STRATEGY_VERSION = "0.34.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
