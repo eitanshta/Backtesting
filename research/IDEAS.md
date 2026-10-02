@@ -1940,3 +1940,48 @@ Housekeeping caught on the way: `scripts/paper_sim.py` held a FOURTH private cop
 predicate that understood only a single start->end block, so a live bot on a disjoint-window config
 would have traded the dead hours the backtest skips. All four call sites now share
 `src.sessions.window_pred` (RULE 2). Artifact: `reports/grid_sweep/S10_hold_across_markets.json`.
+
+## T26 — the trader's 2026-10-02 chart notes, screened as FEATURES: location is dead, HTF C2 is the only signal
+The trader graded six exported charts. Four (03-01, 03-05, 03-12, 03-25) came from the
+`fvg_mode: test` export T19 already rejected; their critique of those is T19 re-derived. The
+notes name the confluences the bot ignores: location in a measured range (premium/discount),
+the gap's 50% level, a gap "not working", range vs trend, HTF "C2" candles. Questions for the
+trader are in BACKLOG.md; we went ahead without them.
+
+`scripts/location_features.py` (v0.33.3) runs one config UNGATED and labels every trade with
+each candidate, definitions pre-registered in its docstring before the first run. Kill rule:
+allowed half beats forbidden by >= 2 WR pts in >= 70% of years AND ahead in both markets.
+Decade Jun 2016 -> Jul 2026, bar engine, `same_bar_tp: defer`, full 16:00-09:30 window.
+(Report stamp reads `-dirty`: BACKLOG.md was uncommitted during the run; no code differed.)
+
+**Base = `trader_ict_reject.yaml` (26,764 trades, WR 49.4%, -1,468R):**
+
+| feature | allowed share | WR allowed / forbidden | gross/t allowed | years >= +2 |
+|---|---|---|---|---|
+| premium/discount vs 15m bracket | 0.34 | 49.2 / 49.6 | -0.016 | 2/11 |
+| premium/discount vs 60m bracket | 0.41 | 49.1 / 49.7 | -0.018 | 1/11 |
+| premium/discount vs day range | 0.43 | 49.0 / 49.8 | -0.020 | 2/11 |
+| setup wick reached gap 50% (CE) | 0.92 | 49.5 / 48.7 | -0.011 | 4/11 |
+| gap intact until the fill | 0.65 | 49.2 / 49.9 | -0.017 | 1/11 |
+| **1h C2 (CRT sweep of prev 1h candle)** | **0.18** | **51.4 / 49.0** | **+0.028** | **6/11, >= 0 in 11/11** |
+| 4h C2 | 0.17 | 48.8 / 49.6 | -0.024 | 1/11 |
+| side agrees with last 15m BOS | 0.56 | 49.3 / 49.7 | -0.016 | 3/11 |
+
+With the setup-wick gate (`trader_ict_reject_asia.yaml` on the full window, 15,114 trades) the
+picture is the same: every location cell flat or inverted, 1h C2 51.4 / 49.3 but 4/11 and
+2026 -4.6.
+
+**Reading.** The trader's central claim — premium/discount — carries NO information, on three
+range definitions, in either market; the forbidden half is if anything slightly better.
+Range-position quintiles are flat (48-50% WR). The March 2026 smoke test (pd60 65.6 vs 44.4%
+WR on 160 trades) was exactly the one-month mirage the method laws predict. CE fires on 92%
+of close_in setups (a close inside the gap usually already reached the middle), so it cannot
+select. "Gap broken before the fill" happens on 35% of trades and those trades are NOT worse.
+BOS-side = trend gate again, dead as expected.
+
+**1h C2 is the one consistent selector** — WR diff >= 0 in every year of the base run — but
+it fails the pre-registered bar (6/11), its allowed half is still net-negative (-64R on 4,808
+trades: +0.028 gross vs ~0.043 friction/trade at avgR 8.2pt), and it weakens on the wick-gate
+base. Same shape as T8 (liquidity sweep): a real but small loss reducer. Only worth an
+in-engine test stacked with a friction lever (min_r_pts) — not on its own.
+Artifacts: `reports/grid_sweep/T26_{base,wickgate}_decade.{txt,json}`.

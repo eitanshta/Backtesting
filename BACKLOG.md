@@ -2,6 +2,33 @@
 
 Deferred ideas and decisions. Newest first.
 
+## TODO with the trader — pin down the 2026-10-02 chart notes
+_Added 2026-10-02. The trader graded six exported charts; we are moving ahead without
+them (T26 screen) and need these answered when they are free._
+
+**First, tell them:** charts 1-4 (03-01, 03-05, 03-12, 03-25) came from
+`reports/setup_charts/A_wick_tests_gap/` — the `fvg_mode: test` reading T19 already rejected
+(-152.7R vs +17.8R). Under the current rules those trades do not exist. Only charts 5 and 6
+are from the current Asia config.
+
+**Blind grading pack (to build, then send):** ~40 trades from the current Asia config, 20 W /
+20 L, outcomes hidden. They mark pass/fail on their location rule and draw the range used.
+Kill the location claim if pass-rate(wins) - pass-rate(losses) < 15pt.
+
+**Questions:**
+1. Which range: nearest swing high/low (which timeframe), the Asia session range, or the
+   prior day? On a breakout, expand to the next swing or redraw from the new leg?
+2. Is premium/discount judged at the setup candle or at the entry (retest) price?
+3. Chart 6 (03-10 22:26 win): the exact high and low you measured. From the 25,065 low the
+   entry is premium; from the nearer 25,078 low it is at/below equilibrium and gets filtered.
+4. Note 1 says avoid ranges until breakout; note 4 says trade premium/discount inside the
+   range. Which — and what makes a range "rangebound" (points? candles?)?
+5. Range vs trend: BOS/MSS on which timeframe? Would you blind-label 20 charts?
+6. C2: which timeframe candle; closed or forming; must it match the 1m direction?
+7. Chart 5: what made it a "clear reversal long" — the higher lows, or the gap 64% eaten?
+8. "Big FVG -> wait for 50%": the size threshold, in points or relative to range/ATR?
+9. "Sometimes the bot looks at the wrong candle" — which chart(s), which candle should it be?
+
 ## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
 _Added 2026-09-23. **BUILT the same day** — `src/sessions.py` + `bar_window.py --by-session`
 (v0.31.1), disjoint windows in v0.32.0. Findings in `research/IDEAS.md` T24._
