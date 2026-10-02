@@ -72,19 +72,20 @@ ES_FILE = "data/ES_1m_2020_2026-10.csv"
 YM_FILE = "data/YM_1m_12mo.csv"
 M1 = timedelta(minutes=1)
 
-LABELS = ["c3_60", "key_sweep", "cisd_at_trigger", "fvg5_in", "eqh", "fvg_bos", "mo_side",
+LABELS = ["c2_wick_small_60", "c2_wick_small_60b", "wick_small_pts", "c3_60", "key_sweep", "cisd_at_trigger", "fvg5_in", "eqh", "fvg_bos", "mo_side",
           "trig_early", "fvg_disp", "trig_expansion", "wick_small", "room_2r", "smt_es",
           "smt60_es", "smt_ym"]
 TEST_ID = {"c3_60": "C2", "key_sweep": "A1", "cisd_at_trigger": "B1", "fvg5_in": "D4",
            "eqh": "A2", "fvg_bos": "D1", "mo_side": "D3", "trig_early": "C3", "fvg_disp": "D2",
            "trig_expansion": "B3", "wick_small": "E2-1", "room_2r": "E1b", "smt_es": "F1",
-           "smt60_es": "F2", "smt_ym": "F1-repl", "c2_60": "T26 ref"}
+           "smt60_es": "F2", "smt_ym": "F1-repl", "c2_60": "T26 ref",
+           "c2_wick_small_60": "K8", "c2_wick_small_60b": "K8-cousin", "wick_small_pts": "K8-pts"}
 BOUND = {k: "setup" for k in LABELS}
 BOUND.update({"cisd_at_trigger": "breakout", "trig_expansion": "breakout",
               "trig_early": "breakout", "room_2r": "fill-1"})
 DESC = ["key_level_name", "eqh_gap_pts", "cisd_run_len", "trig_body_ratio", "prev1h_closure",
         "setup_vs_1h_open", "trig_elapsed_min", "fvg_disp_mult", "mo_hours_since", "fvg5_size",
-        "wick_ratio", "room_r", "room_level_name", "prot_swing", "cisd_level"]
+        "wick_ratio", "c2_wick_ratio_60", "room_r", "room_level_name", "prot_swing", "cisd_level"]
 
 
 def hour_of(dt):
@@ -313,6 +314,17 @@ def t27_label(t, ctx):
         f["prev1h_closure"] = "reversal_with" if rev else ("continuation_with" if cont else "other")
         used["c3_60"] = max(P[4], s.dt)
     f["setup_vs_1h_open"] = "yes" if ((s.c > snap["hr_open"]) if sh else (s.c < snap["hr_open"])) else "no"
+    # K8 (T31): the FORMING 1h candle's own-side wick at the setup close, as a share of its
+    # range so far (setup bar included); and the setup candle's own wick in points
+    hh = s.h if snap["hr_hi"] is None else max(snap["hr_hi"], s.h)
+    hl = s.l if snap["hr_lo"] is None else min(snap["hr_lo"], s.l)
+    hrng = hh - hl
+    wk = (hh - max(snap["hr_open"], s.c)) if sh else (min(snap["hr_open"], s.c) - hl)
+    f["c2_wick_ratio_60"] = None if hrng <= 0 else wk / hrng
+    f["c2_wick_small_60"] = "na" if hrng <= 0 else ("yes" if wk / hrng <= 0.4 else "no")
+    f["c2_wick_small_60b"] = "na" if hrng <= 0 else ("yes" if wk / hrng <= 0.5 else "no")
+    own = (s.h - max(s.o, s.c)) if sh else (min(s.o, s.c) - s.l)
+    f["wick_small_pts"] = "yes" if own <= 3.0 else "no"
 
     # D1 / D2 on the gating 1m gap
     age = t.get("fvg_age_min")

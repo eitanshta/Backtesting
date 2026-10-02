@@ -86,6 +86,7 @@ class PaperSimEngine:
                  trig_late_skip_min: int = 0,
                  pdh_sweep_filter: bool = False, cancel_on_close_back: bool = False,
                  smt_es_filter: bool = False, smt_fn=None,
+                 strategy_mode: str = "default",
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
@@ -235,6 +236,7 @@ class PaperSimEngine:
                                     pdh_sweep_filter=pdh_sweep_filter,
                                     cancel_on_close_back=cancel_on_close_back,
                                     smt_es_filter=smt_es_filter, smt_fn=smt_fn,
+                                    strategy_mode=strategy_mode,
                                     skip_prob=skip_prob, skip_seed=skip_seed)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
@@ -413,7 +415,7 @@ class PaperSimEngine:
              "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
              "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
              "swing_count": ev.get("swing_count"), "ema_dist": ev.get("ema_dist"), "ema2_dist": ev.get("ema2_dist"),
-             **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line")},
+             **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line", "tspot_depth", "c3_htf")},
              "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
              "span": 1}   # the fill bar is bar #1 (walk's k == fill_idx)

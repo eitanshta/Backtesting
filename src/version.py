@@ -7,6 +7,13 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.41.0 strategy_mode "iccisd" (T31.K1, default "default"): the IC-CISD model as its own
+         setup rule — previous 1h candle a reversal closure in the trade direction, setup in
+         the T-spot (beyond the forming hour's open), trigger + retest entry at the CISD level
+         (lowest low of the up-close run); stop/TP from stop_mode. Wired in backtest_sim,
+         backtest_hybrid, paper_sim. The htf tracker keeps the previous two candles' OHLC.
+         t27_labels: K8 labels (forming-1h own-side wick share <= 0.4 / 0.5; setup wick <= 3pt).
+         scripts/t31_k6c.py: K6c stage-2 re-score (exit kinds, target distance, cousins).
   0.40.0 T31 order #3 options, all default OFF (anchor green): pdh_sweep_filter (K2: the
          trading day swept the previous day's high/low and the setup closed back inside);
          entry_mode fvg_edge / trigger_mid (K3: resting entry at the gap's near edge / the
@@ -769,7 +776,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.40.0"
+STRATEGY_VERSION = "0.41.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

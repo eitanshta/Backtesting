@@ -299,6 +299,7 @@ class SweepStateMachine:
                  trig_late_skip_min: int = 0,
                  pdh_sweep_filter: bool = False, cancel_on_close_back: bool = False,
                  smt_es_filter: bool = False, smt_fn=None,
+                 strategy_mode: str = "default",
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
         # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
@@ -341,6 +342,18 @@ class SweepStateMachine:
         self._smt_fn = smt_fn
         assert not self.smt_es_filter or smt_fn is not None, "smt_es_filter needs an ES feed (smt_fn)"
         self._day = {"start": None, "h": None, "l": None, "prev": None}
+        # strategy_mode "iccisd" (T31.K1, v0.41.0): the IC-CISD model as written —
+        #   HTF : the previous completed htf candle (htf_c2_tf_min, normally 60) is a
+        #         REVERSAL closure in the setup's direction (short: its high > the candle
+        #         before's high AND its close < that high); the forming candle is "C3"
+        #   T-spot: the setup candle (the usual sweep + gap rules) closes on the far side
+        #         of the forming htf candle's OPEN (short: close > that open)
+        #   IC-CISD: the trigger/entry line is the CISD level = the lowest low (short) of
+        #         the up-close run into the setup (the setup's own low when there is no run)
+        # Stop/TP come from stop_mode (K1 uses protected_swing +3pt, 1R).
+        assert strategy_mode in ("default", "iccisd"), strategy_mode
+        assert strategy_mode != "iccisd" or htf_c2_tf_min > 0, "iccisd needs htf_c2_tf_min"
+        self.strategy_mode = strategy_mode
         self._htf = {"start": None, "h": None, "l": None, "prev": None}
         # skip_prob (T27 in-engine null, v0.35.0): a setup that passed every gate is
         # dropped with this probability (seeded) — a random filter of the same rate
@@ -835,6 +848,28 @@ class SweepStateMachine:
                                "line": bar.h if side == "long" else bar.l,
                                "gate": "htf_c2", "why": "no_htf_c2", "c2_htf": c2_htf})
                 blocked = True
+        tspot_depth = None
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.strategy_mode == "iccisd":
+            P, PP = self._htf.get("prev_full"), self._htf.get("prev2_full")
+            why = None
+            if P is None or PP is None:
+                why = "no_htf_history"
+            else:
+                rev = (P[1] > PP[1] and P[3] < PP[1]) if side == "short" else (P[2] < PP[2] and P[3] > PP[2])
+                ho = self._htf["o"]
+                tspot = (bar.c > ho) if side == "short" else (bar.c < ho)
+                rng = self._htf["h"] - self._htf["l"]
+                tspot_depth = (((bar.c - ho) if side == "short" else (ho - bar.c)) / rng) if rng > 0 else None
+                if not rev:
+                    why = "prev_htf_not_reversal"
+                elif not tspot:
+                    why = "not_in_tspot"
+            if why is not None:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "iccisd", "why": why})
+                blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.skip_prob > 0:
             if self._skip_rng.random() < self.skip_prob:
@@ -860,7 +895,10 @@ class SweepStateMachine:
                   "ema_dist": ema_dist, "ema2_dist": ema2_dist, **liq_feat,
                   "c2_htf": c2_htf,
                   **self._protected_swing(side),
+                  "tspot_depth": tspot_depth, "c3_htf": True if self.strategy_mode == "iccisd" else None,
                   "setup_dt": bar.dt, "breakout_dt": None}
+            if self.strategy_mode == "iccisd" and st.get("cisd_level") is not None:
+                st["line"] = st["cisd_level"]          # IC-CISD trigger + retest entry level
             if self.entry_mode in ("break_retest", "trigger_close", "fvg_edge", "trigger_mid"):
                 # trigger_close waits for the same break of the line; only the
                 # entry after it differs (market at the next open, no retest).
@@ -1184,9 +1222,11 @@ class SweepStateMachine:
         if h["start"] != s:
             if h["start"] is not None:
                 h["prev"] = (h["h"], h["l"])
-            h.update(start=s, h=bar.h, l=bar.l)
+                h["prev2_full"] = h.get("prev_full")
+                h["prev_full"] = (h["o"], h["h"], h["l"], h["c"])
+            h.update(start=s, h=bar.h, l=bar.l, o=bar.o, c=bar.c)
         else:
-            h["h"], h["l"] = max(h["h"], bar.h), min(h["l"], bar.l)
+            h["h"], h["l"], h["c"] = max(h["h"], bar.h), min(h["l"], bar.l), bar.c
 
     def _htf_c2(self, bar, side):
         """True/False = this setup sits in an htf C2 of its own direction; None = no

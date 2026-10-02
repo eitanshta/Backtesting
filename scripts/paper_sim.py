@@ -137,6 +137,7 @@ class PaperSim:
             trig_late_skip_min=cfg["strategy"].get("trig_late_skip_min", 0),
             pdh_sweep_filter=cfg["strategy"].get("pdh_sweep_filter", False),
             cancel_on_close_back=cfg["strategy"].get("cancel_on_close_back", False),
+            strategy_mode=cfg["strategy"].get("strategy_mode", "default"),   # T31.K1 (v0.41.0)
             smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),

@@ -132,6 +132,7 @@ def run(bars, cfg, **override):
         trig_late_skip_min=st.get("trig_late_skip_min", 0),
         pdh_sweep_filter=st.get("pdh_sweep_filter", False),
         cancel_on_close_back=st.get("cancel_on_close_back", False),
+        strategy_mode=st.get("strategy_mode", "default"),   # T31.K1 (v0.41.0)
         smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
         smt_fn=_smt_fn(st) if st.get("smt_es_filter", False) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
