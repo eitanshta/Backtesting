@@ -7,6 +7,14 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.36.0 T27.B4 (ICT Track A), default OFF, anchor green: entry_mode "trigger_close" —
+         the breakout candle is the signal, market fill at the next bar's open, no retest;
+         stop_mode "protected_swing" — stop beyond the extreme of the up-close (down-close)
+         run into the setup candle + the setup candle, +/- swing_stop_ticks. A market fill
+         at the open makes the fill bar post-entry: a fill-bar TP counts, stop+TP in the
+         same bar resolves as a loss and is counted (entry_bar_ambiguous). Setups record
+         prot_swing / cisd_run_len / cisd_level. Options pass through every engine that
+         already forwards entry_mode / stop_mode (backtest_sim, backtest_hybrid, paper_sim).
   0.35.2 config/trader_ict_c2_floor12.yaml (T27.C1 research config: min_r_pts 12 + 1h C2
          gate, full 16:00-09:30). tick_months.py exits with a readable message when a tick
          file is missing (the three tick months were symlinks into a deleted worktree).
@@ -734,7 +742,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.35.2"
+STRATEGY_VERSION = "0.36.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

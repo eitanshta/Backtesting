@@ -67,6 +67,19 @@ def main():
                                      and (t["fill_dt"] < SPLIT) == (k == "IS")])
     for y in sorted({t["fill_dt"].year for t in trades}):
         out[str(y)] = stats([t for t in trades if t["fill_dt"].year == y])
+    kinds = Counter(e["kind"] for e in events)
+    out["event_counts"] = dict(kinds)
+    out["rejected_by_reason"] = dict(Counter(e.get("reason") for e in events if e["kind"] == "rejected"))
+    out["skipped_by_reason"] = dict(Counter(e.get("reason") for e in events if e["kind"] == "skipped"))
+    out["armed_not_filled"] = kinds.get("armed", 0) - kinds.get("open", 0)
+    rs = sorted(t["r"] for t in trades)
+    if rs:
+        q = lambda f: rs[min(len(rs) - 1, int(f * len(rs)))]
+        out["r_quartiles"] = {"p25": q(0.25), "median": q(0.5), "p75": q(0.75)}
+    amb = [t for t in trades if t.get("entry_bar_ambiguous")]
+    out["entry_bar_ambiguous"] = {"n": len(amb), "R_swing_if_won": 2.0 * len(amb)}
+    out["fill_bar_wins"] = sum(1 for t in trades if t["outcome"] == "win" and t["exit_dt"] == t["fill_dt"])
+    out["fill_bar_losses"] = sum(1 for t in trades if t["outcome"] == "loss" and t["exit_dt"] == t["fill_dt"])
     months = sorted({t["fill_dt"].strftime("%Y-%m") for t in trades})
     out["by_month"] = {m: stats([t for t in trades if t["fill_dt"].strftime("%Y-%m") == m]) for m in months}
     out["market_year"] = {f"{m}_{y}": stats([t for t in trades if coarse_of(t["fill_dt"]) == m and t["fill_dt"].year == y])

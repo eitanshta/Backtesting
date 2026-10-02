@@ -160,6 +160,7 @@ class PaperSimEngine:
         # filter means the backtest stops predicting live.
         self._liq = LiquidityLevels(liq_tf_min, liq_pivot_k) if self._liq_on else None
         self.n_liq_gated = 0
+        self.n_entry_bar_ambiguous = 0      # T27.B4 fill-bar stop+TP cases
         # Trailing exit (0 disables). Once favourable excursion reaches
         # +trail_after_r*R the fixed 1R TP is dropped and the stop trails
         # trail_buffer_r*R behind the high-water mark, ratcheting only toward
@@ -401,7 +402,7 @@ class PaperSimEngine:
              "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
              "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
              "swing_count": ev.get("swing_count"), "ema_dist": ev.get("ema_dist"), "ema2_dist": ev.get("ema2_dist"),
-             **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf")},
+             **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "cisd_run_len", "cisd_level", "at_open_entry")},
              "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
              "span": 1}   # the fill bar is bar #1 (walk's k == fill_idx)
@@ -418,8 +419,16 @@ class PaperSimEngine:
             sl_hit, tp_hit = bar.h >= p["stop"], bar.l <= p["tp"]
         if p["trail_armed"]:
             tp_hit = False
+        # T27.B4: a market entry at THIS bar's open (entry_mode trigger_close) makes
+        # the whole bar post-fill, so a fill-bar TP is genuinely reachable; when the
+        # stop is ALSO inside the bar the order is unknowable on 1m -> adverse (the
+        # stop wins below) and the case is counted.
+        if p.get("at_open_entry"):
+            if sl_hit and tp_hit:
+                self.n_entry_bar_ambiguous += 1
+                p["entry_bar_ambiguous"] = True
         # Z1: the fill-bar TP may be unreachable (see self.same_bar_tp).
-        if tp_hit and self.same_bar_tp != "allow":
+        elif tp_hit and self.same_bar_tp != "allow":
             if self.same_bar_tp == "defer":
                 tp_hit = False
             else:   # "guard" | "frac"
