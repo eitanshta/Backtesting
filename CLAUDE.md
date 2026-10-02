@@ -38,10 +38,25 @@ below are non-negotiable; they exist because both were violated and caused real 
   05:00-09:30 ET NY pre-open block was the worst bucket in every one (IDEAS.md T24).
   Every result before that date pooled all three and is stated at the wrong resolution.
 
+## RULE 4 — Data from 2020-01-01 onward ONLY
+- Every backtest, screen and sweep uses bars from **2020-01-01** on — never the full
+  2016+ decade. Default window: **2020-01-01 → latest** (`data/NQ_1m_10yr.csv` stitched
+  with `data/NQ_1m_oos.csv`; the 10yr file stops at 2026-05-31).
+- Validation split inside it: **in-sample 2020-01-01 → 2023-06-01**, **holdout
+  2023-06-01 → latest**, plus per-year signs. A change is kept only if it helps (or is
+  neutral) in **both** halves AND both markets (RULE 3). The 3 tick-exact months
+  (Sep 2022, Mar 2026, Jun 2026) remain the check for small-stop configs.
+- Why (user, 2026-10-02): pre-2020 NQ traded at a much lower price and different volume,
+  so a fixed-point stop or friction meant something else; T26b found 96% of wide-stop
+  trades fall in 2020+. Results quoted before this date over 2016-2026 ("decade",
+  "11 years") are at the old window — re-run on 2020+ before comparing.
+- `data/NQ_1m_train.csv` / `NQ_1m_test.csv` (2025-05 → 2026-05) are the legacy 12-month
+  split; do not use them as the validation halves any more.
+
 ## Config & reporting
 - The deployable config follows **CONFIG.md**: a few OOS-proven params only. Add
-  candidates **one at a time**, validate on `data/NQ_1m_train.csv` AND
-  `data/NQ_1m_test.csv`, and keep only what helps/neutral in **both** halves.
+  candidates **one at a time**, validate on both RULE 4 halves (2020-01 → 2023-06 and
+  2023-06 → latest), and keep only what helps/neutral in **both** halves.
 - `backtest_sim` persists each run to `reports/<ts>__<version>__<label>/`
   (report.txt + events.jsonl + trades.csv + config.json). Use `scripts/analyze.py`
   (`--compare`) to compare configs / runs / versions.
