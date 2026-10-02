@@ -2188,3 +2188,22 @@ Pass rules:
 - **LONDON (C2):** C2 net > 0 in IS and HO; C2 ≥ no-C2 in IS and HO; C2 beats 25 random-skip runs at its own
   rejection rate (p ≤ .05 pooled); floor 10 and 14 (with C2) same sign as floor 12 in both halves.
 - **NEW YORK:** the London rules, reported as information.
+
+### T29 — RESULTS (v0.37.0+0908fca, 74 runs) — ASIA PASS, LONDON PASS, NEW YORK FAIL
+| market (own window) | rule set | trades/mo | WR | net R | IS / HO | years + | maxDD | verdict |
+|---|---|---|---|---|---|---|---|---|
+| **ASIA 20:00-00:00** | floor 12 + gap either side, **no C2** | 12.9 | **54.6** | **+72.3** | +32.8 / +39.4 | 6/7 | 22.7 | **PASS** — floor 10 +34.0 / +19.5, floor 14 +32.1 / +38.4, wick-gate variant +17.7 |
+| ASIA (C2 added, descriptive) | + C2 | 3.5 | 54.1 | +16.3 | +4.8 / +11.5 | 5/7 | 12.0 | C2 cuts Asia's profit |
+| **LONDON 02:00-09:30** | floor 12 + gap either side **+ C2** | 13.0 | **53.6** | **+51.4** | +25.9 / +25.5 | 5/7 | 22.8 | **PASS** — vs no-C2 -186.8 (-97.8 / -88.9); 0/25 random-skip runs (q .8127) reach it in ALL / IS / HO (null max -10.7 / +20.0 / -1.2), p .038; floor 10 C2 +6.9 / +44.9, floor 14 C2 +11.6 / +10.5 |
+| NEW YORK 09:30-16:00 | + C2 | 21.9 | 49.7 | -38.4 | -24.6 / -13.8 | 3/7 | 66.6 | **FAIL** — beats no-C2 (-261.0) but not the random-skip null (p .154) |
+| NEW YORK (no C2) | floor 12 + gap either side | 79.6 | 48.6 | -261.0 | -133.4 / -127.7 | 1/7 | 277.2 | — |
+
+Years ASIA: +11.3 +7.9 +18.7 -10.9 +4.9 +5.2 +35.1 (74 months, 43 positive, worst -6.1R).
+Years LONDON C2: -0.2 +18.2 +8.1 +6.4 +12.2 +12.0 -5.2.
+
+**Reading.** The C2 gate is a LONDON-specific filter; Asia's edge stands on the floor + gap rule alone; New
+York has no edge either way. Asia + London together ≈ +124R over 6.75 years (~+18R/yr, ~26 trades a month),
+measured as two separate windows (non-overlapping, so close to additive; a single-config run needs a per-window
+gate option that does not exist yet). Caveats: the Asia cell was selected in T28 before this test (only its
+neighbours and wick check are new evidence); London's window includes 05:00-09:30, which the trader excluded;
+London 2026 is -5.2R. Not deployed. Artifacts `research/results/T27/T29_*.json`.
