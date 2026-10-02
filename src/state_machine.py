@@ -294,7 +294,9 @@ class SweepStateMachine:
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
                  setup_wick_rule: str = "off",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
-                 htf_c2_windows=None,
+                 htf_c2_windows=None, htf_c2_anchor_min: int = 0,
+                 trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
+                 trig_late_skip_min: int = 0,
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
         # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
@@ -310,6 +312,16 @@ class SweepStateMachine:
         # recorded). None/empty = everywhere. T29: C2 is a LONDON filter — it turns
         # London -187R into +51R and cuts Asia +72R to +16R.
         self._c2_wins = [(_hm(w[0]), _hm(w[1])) for w in (htf_c2_windows or [])]
+        # T31 (v0.39.0), all default OFF:
+        #   htf_c2_anchor_min    shift the htf candle boundaries by this many minutes (K7 probe)
+        #   trig_body_min        arm only if the BREAKOUT candle's |close-open|/(high-low) >= x (N1)
+        #   setup_wick_ratio_max setup only if its own-side wick / range <= x (N2; short = upper wick)
+        #   trig_late_skip_min   arm only if the breakout closes within the first x minutes of the
+        #                        clock hour (minute + 1 <= x) (R11)
+        self.htf_c2_anchor_min = int(htf_c2_anchor_min)
+        self.trig_body_min = float(trig_body_min)
+        self.setup_wick_ratio_max = float(setup_wick_ratio_max)
+        self.trig_late_skip_min = int(trig_late_skip_min)
         self._htf = {"start": None, "h": None, "l": None, "prev": None}
         # skip_prob (T27 in-engine null, v0.35.0): a setup that passed every gate is
         # dropped with this probability (seeded) — a random filter of the same rate
@@ -639,6 +651,12 @@ class SweepStateMachine:
                         ok, reason = False, "filter"
                 if ok and self.overext_filter and not self._overext_ok(st):
                     ok, reason = False, "overext"
+                if ok and self.trig_body_min > 0:
+                    rng = bar.h - bar.l
+                    if rng <= 0 or abs(bar.c - bar.o) / rng < self.trig_body_min:
+                        ok, reason = False, "trig_body"
+                if ok and self.trig_late_skip_min > 0 and bar.dt.minute + 1 > self.trig_late_skip_min:
+                    ok, reason = False, "trig_late"
                 if ok:
                     st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt,
                               stop_dt=stop_dt, armed_idx=self._bar_i)
@@ -672,7 +690,7 @@ class SweepStateMachine:
                 and not blocked and self.swing_count_window_min > 0:
             swing_count = self._swing_count(bar, side)
             if swing_count < self.swing_count_min:
-                swing_fail = {"type": "setup_filtered", "dt": bar.dt, "side": side,
+                swing_fail = {"type": "setup_filtered", "dt": bar.dt, "side": side, "gate": "swing_count",
                               "line": bar.h if side == "long" else bar.l,
                               "swing_count": swing_count,
                               "window_min": self.swing_count_window_min,
@@ -733,6 +751,15 @@ class SweepStateMachine:
                                "gate": "setup_wick", "why": why,
                                "rule": self.setup_wick_rule,
                                "swing_dt": None if sw is None else sw.dt})
+                blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.setup_wick_ratio_max > 0:
+            rng = bar.h - bar.l
+            wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
+            if rng <= 0 or wk / rng > self.setup_wick_ratio_max:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "setup_wick_ratio", "why": "wick_ratio_above_max"})
                 blocked = True
         c2_htf = None
         if not consumed and side is not None and self.run_len >= self.min_successive \
@@ -1060,11 +1087,11 @@ class SweepStateMachine:
         return any((lo <= m < hi) if lo <= hi else (m >= lo or m < hi) for lo, hi in self._c2_wins)
 
     def _htf_start(self, dt):
-        tf = self.htf_c2_tf_min
+        tf, sh = self.htf_c2_tf_min, self.htf_c2_anchor_min
         if tf <= 60:
-            m = dt.replace(second=0, microsecond=0)
-            return m - timedelta(minutes=m.minute % tf)
-        anchor = dt.replace(hour=18, minute=0, second=0, microsecond=0)
+            m = dt.replace(second=0, microsecond=0) - timedelta(minutes=sh)
+            return m - timedelta(minutes=m.minute % tf) + timedelta(minutes=sh)
+        anchor = dt.replace(hour=18, minute=0, second=0, microsecond=0) + timedelta(minutes=sh)
         if anchor > dt:
             anchor -= timedelta(days=1)
         k = int((dt - anchor).total_seconds() // 60) // tf

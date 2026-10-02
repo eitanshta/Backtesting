@@ -131,6 +131,10 @@ class PaperSim:
             htf_c2_tf_min=cfg["strategy"].get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
             htf_c2_filter=cfg["strategy"].get("htf_c2_filter", False),
             htf_c2_windows=cfg["strategy"].get("htf_c2_windows", None),   # T29 (v0.38.0)
+            htf_c2_anchor_min=cfg["strategy"].get("htf_c2_anchor_min", 0),   # T31 (v0.39.0)
+            trig_body_min=cfg["strategy"].get("trig_body_min", 0.0),
+            setup_wick_ratio_max=cfg["strategy"].get("setup_wick_ratio_max", 0.0),
+            trig_late_skip_min=cfg["strategy"].get("trig_late_skip_min", 0),
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),
             entry_embargo_bars=cfg["strategy"].get("entry_embargo_bars", 0),
