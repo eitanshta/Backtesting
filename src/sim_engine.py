@@ -81,6 +81,7 @@ class PaperSimEngine:
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
                  setup_wick_rule: str = "off",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
+                 htf_c2_windows=None,
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
@@ -224,6 +225,7 @@ class PaperSimEngine:
                                     sweep_mode=sweep_mode, entry_mode=entry_mode,
                                     setup_wick_rule=setup_wick_rule,
                                     htf_c2_tf_min=htf_c2_tf_min, htf_c2_filter=htf_c2_filter,
+                                    htf_c2_windows=htf_c2_windows,
                                     skip_prob=skip_prob, skip_seed=skip_seed)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None

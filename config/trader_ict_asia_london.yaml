@@ -1,0 +1,63 @@
+# RESEARCH — T29 combined: one rule set per market (NOT DEPLOYED).
+#   ASIA   20:00-00:00 ET : the trader's rules + stop >= 12pt + a gap on EITHER side
+#   LONDON 02:00-09:30 ET : the same + the 1h C2 filter (the forming 1-hour candle has already
+#                           swept the previous hour's high/low and the setup closed back inside)
+#   NEW YORK is not traded (T29: no edge with or without C2).
+# T29 (2020-01 -> 2026-10, bars, defer), measured as two separate windows:
+#   ASIA +72.3R (1,044t, WR 54.6%, IS +32.8 / HO +39.4), LONDON +51.4R (1,053t, WR 53.6%,
+#   IS +25.9 / HO +25.5). See research/IDEAS.md T28-T29.
+# THE TRADER'S RULES as re-confirmed in person 2026-09-23 (ICT liquidity sweep).
+# Working config for the reject_high sessions — research, not deployed.
+#
+#   setup   : the candle's HIGH exceeds the previous candle's HIGH, and its CLOSE
+#             comes back BELOW that same previous high  (sweep_mode: reject_high).
+#             The candle's own body direction is irrelevant.
+#   gate    : that candle's CLOSE must sit INSIDE a fair-value gap of the RIGHT SIDE
+#             (fvg_filter + fvg_mode: close_in + fvg_side_mode: directional) — a short
+#             needs a gap above price, a long a gap below. The trader described this as "tests the gap but
+#             does not break it"; measured tick-exact, the literal wider reading
+#             (wick in, close not through) loses badly — see IDEAS.md T19.
+#   line    : the setup candle's LOW (short) / HIGH (long).
+#   trigger : a later candle CLOSES through that line.
+#   entry   : resting limit at the same line, filled when price returns to it.
+#   stop    : the nearest confirmed swing high (short) / low (long) to the LEFT of
+#             the ENTRY candle that lies beyond the entry, + 3 points
+#             (stop_mode: swing_entry, swing_stop_ticks: 12). No fallback — if no
+#             such swing exists the entry is declined.
+#   tp      : 1R.
+#   session : overnight only, 16:00-09:30 ET, one position at a time.
+connection: {host: "127.0.0.1", port: 7497, client_id: 12}
+instrument: {symbol: "NQ", exchange: "CME"}
+session:
+  mode: "windows"
+  windows: [["20:00", "00:00"], ["02:00", "09:30"]]   # Asia killzone + London / NY pre-open
+  start_et: "16:00"
+  end_et: "09:30"
+  flatten: "window"            # a trade still open at a window close is flattened there
+strategy:
+  tick: 0.25
+  min_successive_sweeps: 1
+  sweep_mode: "reject_high"     # v0.27.0 — the ICT sweep candle
+  entry_mode: "break_retest"    # break the line, enter on the return
+  fvg_filter: true
+  fvg_side_mode: "any"          # T28/T29: a gap on EITHER side (was "directional")  # a SHORT is judged only against a gap ABOVE price
+                                # (formed by a down move), a LONG only against a gap
+                                # BELOW it. T21 (tick-exact, 3 months): at this stop
+                                # +17.8 -> +39.5R net, drawdown 43.3 -> 25.1R, and the
+                                # SHORT side flips -8.4 -> +15.0R.
+  fvg_mode: "close_in"          # the setup candle's CLOSE must sit INSIDE the gap.
+                                # T19 (2026-09-23, tick-exact): the looser "wick tests
+                                # the gap" reading is -152.7R vs +17.8R for this one.
+  stop_mode: "swing_entry"
+  swing_stop_ticks: 12          # trader: 3 points beyond the swing
+  # every one of OUR own filters stays off — this is the trader's rule set alone
+  min_r_pts: 12.0              # T27/T29 floor
+  max_r_pts: 0.0
+  vol_gate_pts: 0.0
+  max_r_vol_mult: 0.0
+  same_side_replace: false
+  liq_filter: false
+  htf_c2_tf_min: 60            # 1h Candle-Range-Theory C2 ...
+  htf_c2_filter: true
+  htf_c2_windows: [["02:00", "09:30"]]   # ... applied in LONDON only (T29)
+logging: {dir: "runs/trader_ict_asia_london", heartbeat_min: 15}

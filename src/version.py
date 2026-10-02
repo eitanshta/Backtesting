@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.38.0 htf_c2_windows (default None = everywhere): the 1h C2 filter applies only to
+         setups inside the listed ET windows — wired in backtest_sim, backtest_hybrid and
+         paper_sim (RULE 2). config/trader_ict_asia_london.yaml: Asia 20:00-00:00 without C2
+         + London 02:00-09:30 with C2, floor 12, gap either side (T29). Research, not deployed.
   0.37.0 RULE 3 is now three markets: src/sessions adds new_york (09:30-16:00 ET) ->
          NEWYORK, so every split shows ASIA / LONDON / NEWYORK. t27_c1.py --window HH:MM-HH:MM
          and NEWYORK rows. No engine behaviour change (session labels are reporting only).
@@ -745,7 +749,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.37.0"
+STRATEGY_VERSION = "0.38.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

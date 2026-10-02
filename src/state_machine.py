@@ -130,6 +130,12 @@ from __future__ import annotations
 
 import random
 from collections import deque
+
+
+def _hm(hhmm) -> int:
+    h, m = str(hhmm).split(":")
+    return int(h) * 60 + int(m)
+
 from datetime import timedelta
 
 from src.liquidity import LiquiditySweeps
@@ -288,6 +294,7 @@ class SweepStateMachine:
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
                  setup_wick_rule: str = "off",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
+                 htf_c2_windows=None,
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
         # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
@@ -298,6 +305,11 @@ class SweepStateMachine:
         # With htf_c2_filter False the flag is only recorded on setups/trades.
         self.htf_c2_tf_min = int(htf_c2_tf_min)
         self.htf_c2_filter = bool(htf_c2_filter)
+        # htf_c2_windows (T29, v0.38.0): ET windows [["HH:MM","HH:MM"], ...] in which the
+        # C2 FILTER applies; setups outside them are not filtered (the flag is still
+        # recorded). None/empty = everywhere. T29: C2 is a LONDON filter — it turns
+        # London -187R into +51R and cuts Asia +72R to +16R.
+        self._c2_wins = [(_hm(w[0]), _hm(w[1])) for w in (htf_c2_windows or [])]
         self._htf = {"start": None, "h": None, "l": None, "prev": None}
         # skip_prob (T27 in-engine null, v0.35.0): a setup that passed every gate is
         # dropped with this probability (seeded) — a random filter of the same rate
@@ -726,7 +738,7 @@ class SweepStateMachine:
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.htf_c2_tf_min > 0:
             c2_htf = self._htf_c2(bar, side)
-            if self.htf_c2_filter and not c2_htf:
+            if self.htf_c2_filter and not c2_htf and self._c2_applies(bar.dt):
                 events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
                                "line": bar.h if side == "long" else bar.l,
                                "gate": "htf_c2", "why": "no_htf_c2", "c2_htf": c2_htf})
@@ -1040,6 +1052,12 @@ class SweepStateMachine:
         return {"prot_swing": pick.h if side == "short" else pick.l, "prot_swing_dt": pick.dt,
                 "cisd_run_len": len(run),
                 "cisd_level": min(b.l for b in run) if side == "short" else max(b.h for b in run)}
+
+    def _c2_applies(self, dt) -> bool:
+        if not self._c2_wins:
+            return True
+        m = dt.hour * 60 + dt.minute
+        return any((lo <= m < hi) if lo <= hi else (m >= lo or m < hi) for lo, hi in self._c2_wins)
 
     def _htf_start(self, dt):
         tf = self.htf_c2_tf_min
