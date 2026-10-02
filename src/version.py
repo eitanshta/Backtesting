@@ -7,6 +7,9 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.35.2 config/trader_ict_c2_floor12.yaml (T27.C1 research config: min_r_pts 12 + 1h C2
+         gate, full 16:00-09:30). tick_months.py exits with a readable message when a tick
+         file is missing (the three tick months were symlinks into a deleted worktree).
   0.35.1 scripts/t27_c1.py: --keep-session (run a config's own window, e.g. the Asia
          killzone), monthly and market x year tables. Harness only; no engine change.
   0.35.0 Two engine options, default OFF (anchor green), wired into backtest_sim,
@@ -731,7 +734,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.35.1"
+STRATEGY_VERSION = "0.35.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -2,6 +2,17 @@
 
 Deferred ideas and decisions. Newest first.
 
+## Tick-data incident (2026-10-02) — the 3 purchased tick months are GONE
+_Added 2026-10-02._ `data/orderflow/NQ_trades_2022-09.dbn.zst`, `NQ_trades_2026-03.dbn.zst` and
+`NQ_tbbo_2026-06.dbn.zst` (+ `NQ_tbbo_2026-06_1m.parquet`) were **symlinks into an orca worktree**
+(`~/orca/workspaces/Backtesting/taniwha/...`) that was deleted; its trash was emptied 2026-09-24.
+Not on disk, no Time Machine, no Databento batch copies (they were timeseries pulls). Only the
+`.manifest.json` files survive (request, cost, sha256). Re-buying: Sep 2022 trades $12.49,
+Mar 2026 trades $11.00, Jun 2026 trades $11.55 / tbbo $19.25; ~$17 credit left.
+**Rule from now on: purchased data lives under `data/` as REAL files, never symlinks into a
+worktree.** `scripts/tick_months.py` now exits with a readable error when a tick file is missing
+(v0.35.2). T27 manager: tick months not required for C1 (avgR ~20pt); if one is re-bought, Mar 2026.
+
 ## TODO with the trader — pin down the 2026-10-02 chart notes
 _Added 2026-10-02. The trader graded six exported charts; we are moving ahead without
 them (T26 screen) and need these answered when they are free._
@@ -37,6 +48,13 @@ Kill the location claim if pass-rate(wins) - pass-rate(losses) < 15pt.
     first candle? Does the run include the sweep candle itself?
 13. Stop: 1-2 ticks beyond the protected swing (source) or your 3 points?
 14. Full T27 question list: research/T27_ict_test_cases.md sections 6 and 7.
+15. You excluded 05:00-09:30 ET because it lost. With the T27.C1 rule (1h candle already swept
+    the previous hour + stop >= 12pt) that block is the ONLY profitable one: 730 trades, +52R,
+    positive 6 of 7 years 2020-26 (Asia killzone keeps 12-24 trades/yr, flat). Would you trade it
+    there? Config: config/trader_ict_c2_floor12.yaml.
+16. (Q1 follow-up, T27.A1) Sweeps of SESSION highs/lows (Asia/London block H/L, PDH/PDL) won 56%
+    vs 49% — but only ~60 trades a year and only in London. Which levels do you actually mark,
+    and how far beyond them must price go to count as a sweep?
 
 ## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
 _Added 2026-09-23. **BUILT the same day** — `src/sessions.py` + `bar_window.py --by-session`

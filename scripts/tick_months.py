@@ -88,6 +88,10 @@ def main():
         bars_f, ticks_f, start, end = MONTHS[m]
         t0 = time.time()
         bars = load_bars(str(ROOT / bars_f))
+        if not (ROOT / ticks_f).resolve().is_file():
+            sys.exit(f"ERROR: tick file missing: {ROOT / ticks_f} (a broken symlink?). "
+                     "Purchased tick data must live under data/orderflow/ as REAL files — "
+                     "see BACKLOG.md 'tick-data incident'.")
         ticks = TradeTickStore(ROOT / ticks_f)
         print(f"\n--- {m}  ({bars_f}, {len(ticks.ts):,} ticks, {time.time()-t0:.0f}s) ---", flush=True)
         for lbl, over in variants:
