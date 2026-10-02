@@ -74,6 +74,8 @@ def main():
         for k in ("IS", "HO"):
             out[f"{m}_{k}"] = stats([t for t in trades if coarse_of(t["fill_dt"]) == m
                                      and (t["fill_dt"] < SPLIT) == (k == "IS")])
+    for sd in ("long", "short"):
+        out[sd] = stats([t for t in trades if t["side"] == sd])
     for y in sorted({t["fill_dt"].year for t in trades}):
         out[str(y)] = stats([t for t in trades if t["fill_dt"].year == y])
     kinds = Counter(e["kind"] for e in events)
