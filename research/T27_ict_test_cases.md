@@ -579,3 +579,70 @@ C1 = four engine runs; everything else is conditional.
     setup in the same 1h candle, or wait for the next HTF candle? (The follow-on in section 5.)
 11. **Still open from T19**: is "break the line" a CLOSE through it (what we run) or a wick?
     Is the 3pt stop buffer fixed?
+
+## 7. Amendment 1 (2026-10-02, before any run) — the IC-CISD cheat-sheet delta
+
+The user supplied a fuller IC-CISD cheat sheet. The manager (Fable) accepted the delta; this
+section OVERRIDES the earlier text wherever they conflict. Battery is now **24 pre-registered
+tests; expect ~1.5 false IS passes; same five defences.**
+
+**Shared definitions (replace the up-close-run bullet; add three):**
+- **Up-close run (short):** the maximal series of consecutive 1m candles with close > open ending
+  at the setup candle if it is an up-close, else at setup−1 if that is; neither → "na".
+  **CISD level (short) = the LOWEST LOW of the run** (source: "a full LTF candle close below the
+  lowest low of the entire up-close series"). **Protected swing (short) = the HIGHEST HIGH over
+  the run ∪ the setup candle**; with no run, the setup candle's high. Long mirrors. For a run of
+  length 1 the CISD level equals our line, so B1 bites only on runs ≥ 2.
+- **Midnight open** = open of the most recent 00:00 ET 1m bar at or before the setup candle
+  (16:00-00:00 setups reference the previous midnight); "na" if none in the last 24h.
+- **5m FVG** = the engine's three-candle gap on clock-aligned 5m candles, tracked directionally,
+  marked broken on a 5m close through the far edge (as `_fvg_update` on 1m).
+- **Structural target pool (short)** = closed-session lows of the current trading day, running day
+  low before the fill, PDL (long mirrors). "Room" = entry → nearest pool level in the trade
+  direction, in R.
+
+**Test edits:**
+- **B1/B2:** CISD level = the corrected lowest-low definition everywhere; B2's limit rests AT the
+  CISD level, stop `swing_entry` unchanged. Corrected before any run.
+- **NEW B4 — Track A, market entry on the trigger close (engine):** fill at the open of the bar
+  after the breakout candle (`entry_mode: "trigger_close"`), stop anchored on the protected swing
+  (`stop_mode: "protected_swing"`), buffer = existing `swing_stop_ticks` (**3pt kept**, one change
+  at a time). Rule E; tick months mandatory. Built in order #3 regardless of labels. Prior negative.
+- **C3:** early threshold **30 → 20 min**; late → model trades C4, labelled only.
+- **C2:** descriptive fields `prev1h_closure` ∈ {reversal_with, continuation_with, other} and
+  `setup_vs_1h_open` (short: setup close above the forming 1h open).
+- **NEW D3 — midnight-open side (label):** short only if setup close > midnight open, long only
+  if below. Rule L. Expected dead (T26). The old "gap freshness" note becomes unnumbered.
+- **NEW D4 — POI is a 5m FVG (label):** `fvg5_in` = setup close inside an unbroken directional 5m
+  FVG. Rule L. Genuinely open.
+- **E1 rewritten — 2R minimum / structural target:** E1a TP = flat 2R; E1b TP = nearest pool level
+  if room ≥ 2R, else SKIP (label `room_2r`, Stage L in order #1). Adverse bar-path re-score; tick
+  months for the engine stage. Kill: re-scored net ≥ actual in IS and HO, ≥ 5/7 years, both markets.
+  Old [1R, 2R] band dropped.
+- **E2:** step 2 = "E1a split by wick class" (no extra run).
+- **NEW E4 — structural invalidation exit:** exit at the close of the first post-fill bar that
+  closes beyond the protected swing, unless the stop fired first (same bar → the stop stands).
+  Bar-exact re-score, then `exit_on_close_beyond`. Kill as E1; gain must come from saved losers.
+  Prior negative (C5 breakeven law).
+- **NEW E5 — displacement time-stop:** exit at the close of the 3rd completed bar after the fill
+  bar if that close is not in the trade's favour vs the entry, unless stop/TP resolved. One param
+  (3). Re-score, then a wired `max_hold_bars`-style option (RULE 2). Prior negative (C4).
+- **NEW W1 — the model's own RTH windows (no build):** B0 with `session.mode: windows`
+  `[["09:30","10:30"]]` and `[["12:00","13:00"]]`, `flatten: window`. A window is a lead only if
+  gross R/t > 0 in IS and HO and ≥ 5/7 years. Not deployable without the trader (they excluded RTH).
+- **Deferred:** continuation order blocks / nested continuations; 50%-retrace invalidation;
+  the 1-2-tick protected-swing buffer (only after B4 passes at 3pt); C4 re-entry after a late C3.
+
+**Run order:** Stage-L pass reads **C2, A1, B1, D4, A2, D1, D3, C3, D2, B3, E2-step1, room_2r,
+F1, F2**; then E1a/E1b/E4/E5 re-scores (order #2); then C1 in-engine and B4 (order #3); W1 anytime.
+
+**Pushbacks recorded:** SMT "mandatory" is still judged as a Rule-L test against the null (a 30-50%
+trade cut must beat random skip); Track A uses our 3pt buffer, not the source's 1-2 ticks; the
+time-stop threshold is fixed at "close not beyond the entry at bar 3" so it cannot be tuned later.
+
+**Trader questions added:**
+12. The source's NQ windows are 09:30-10:30 and 12:00-13:00 ET (RTH); you excluded 09:30-16:00.
+    Rule or preference — would you trade this model there?
+13. CISD level: lowest low of the up-close series, or the open of its first candle? Does the
+    series include the sweep candle itself?
+14. Stop: 1-2 ticks beyond the protected swing (source) or your 3pt?
