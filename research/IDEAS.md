@@ -2121,3 +2121,18 @@ source's RTH windows) fails; T27.C1 PASSES as a research result.**
 trader excludes (BACKLOG trader Q15). Recommended: forward paper-sim on the research config.
 Tick months not required (avgR 20pt; the files were lost, see BACKLOG tick-data incident).
 Next: work order #4 = B4 (Track A: market entry on the trigger close + protected-swing stop).
+
+## T27 — closing: B4 FAIL, battery complete (v0.36.0)
+**B4 (ICT Track A: market entry on the trigger close, stop beyond the protected swing,
+`entry_mode trigger_close` + `stop_mode protected_swing`, default OFF):** 22,408t WR 49.5%
+-980.2R vs B0 -1,125.4R — IS worse (-686.4 vs -638.0), HO better (-293.8 vs -487.5), gross
+still negative → **FAIL** (one-half improvement). B4 + C1 gates: -50.1R vs C1's +55.2R — the
+retest entry is part of C1's mechanism. Fill-bar stop+TP ambiguity: 6 trades (immaterial).
+
+| ledger | battery | result |
+|---|---|---|
+| **T27** | 24 ICT / TTrades cases pre-registered (`research/T27_ict_test_cases.md` §8) | **1 pass-as-research (C1: 1h C2 + 12pt floor, London-carried, not deployed), 1 lead (A1 session-level sweeps), 22 fail/cancelled** |
+
+The post-hoc side split of C1 (long +66.9R / short -11.7R) is **descriptive, not actionable**.
+Deployment of C1 is the user's and trader's call (BACKLOG Q15); zero-cost next evidence =
+forward paper-sim on `config/trader_ict_c2_floor12.yaml`.

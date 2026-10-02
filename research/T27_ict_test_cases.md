@@ -646,3 +646,44 @@ time-stop threshold is fixed at "close not beyond the entry at bar 3" so it cann
 13. CISD level: lowest low of the up-close series, or the open of its first candle? Does the
     series include the sweep candle itself?
 14. Stop: 1-2 ticks beyond the protected swing (source) or your 3pt?
+
+## 8. Status (2026-10-02) — battery COMPLETE
+
+Window 2020-01 → 2026-10, bars, defer; manager verdicts from work orders #1-#4 (details in
+`research/IDEAS.md`, T27 sections). **24 pre-registered tests → 1 pass-as-research (C1), 1 lead
+(A1), 22 fail or cancelled.** (This section supersedes a per-row verdict column in section 4.)
+
+| test | verdict | plain-language |
+|---|---|---|
+| A1 key-level sweep | FAIL, **lead** | Sweeps of session highs/lows are the only trades with a positive gross edge, but ~60 a year, London only, too few to pass. By level: session H/L 324t WR 57.8% +39.4R; PDH/PDL 40t 53.8% +2.2R; day H/L 26t 40.0% -6.5R. |
+| A2 equal highs/lows | FAIL | Carry no information. |
+| A3 re-anchored setup | cancelled | Parent A1 did not pass. |
+| B1 CISD at the trigger | FAIL | The deeper confirmation makes trades slightly worse (keeps losers). |
+| B2 CISD-level entry | cancelled | Parent B1 failed. |
+| B3 expansion trigger | FAIL | Helps a little in Asia only. |
+| B4 Track A market entry | FAIL | Loses less overall but only in the holdout; in-sample worse by 48R; still a losing coin. |
+| B4C1 (descriptive) | — | Floor 12 + 1h C2 with the market entry: -50.1R vs +55.2R with the retest — the retest does real work inside C1. |
+| C1 1h C2 + 12pt floor | **PASS as research / LEAD for deployment** | +55R on 1,104 trades, 53.5% WR, positive both halves and 5/7 years, beats 25 random-thinning runs (p .038 pooled, marginal per half), agrees on the wick-gate config, stable at floors 10/14 — all of it in London / NY pre-open; Asia keeps 12-24 trades/yr. Research config `config/trader_ict_c2_floor12.yaml`, not deployed. |
+| C2 trade the hour after a 1h C2 | FAIL | Worse than trading during the sweep hour. |
+| C3 early in the hour | FAIL | Noise. |
+| D1 FVG + BOS | FAIL | 67% of gaps already break a swing; cannot select. |
+| D2 displacement | FAIL | Bigger moves behind the gap do not help. |
+| D3 midnight-open side | FAIL | Sign flips between halves. |
+| D4 5m FVG | FAIL | Adds nothing to the 1m gap. |
+| E1a 2R target | FAIL | Wins a third of the time, ends slightly worse. |
+| E1b structural target | FAIL | 20%-hit lottery, no net gain. |
+| E2 wick class | FAIL | No information. |
+| E3 trail | cancelled | The exit side is dead. |
+| E4 close-beyond-swing exit | FAIL | Saves as many losers as it kills winners. |
+| E5 3-bar time stop | FAIL | Costs ~290R. |
+| F1 / F2 SMT vs ES | FAIL | Zero information over 6.7 years. |
+| W1 RTH windows | FAIL | No positive gross edge across both halves. |
+| G1 / G2 | no-op / FAIL | One survivor; too thin in the Asia killzone. |
+
+**Post-hoc, descriptive only (not actionable, not pre-registered; side selection is a closed
+axis):** C1 long +66.9R / short -11.7R.
+
+**Method notes carried forward:** the year-stratified random null and the in-engine `skip_prob`
+null caught what pooled WR gaps would have passed (A1, B3); an identity-replay check before any
+re-score and a mechanics smoke test before any new entry mode (B4's caught a routing bug);
+purchased tick data must be real files under `data/`.
