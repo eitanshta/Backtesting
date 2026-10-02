@@ -2207,3 +2207,13 @@ measured as two separate windows (non-overlapping, so close to additive; a singl
 gate option that does not exist yet). Caveats: the Asia cell was selected in T28 before this test (only its
 neighbours and wick check are new evidence); London's window includes 05:00-09:30, which the trader excluded;
 London 2026 is -5.2R. Not deployed. Artifacts `research/results/T27/T29_*.json`.
+
+## T30 — PRE-REGISTERED (2026-10-02, before any run): the T27 labels re-tested on the NEW base, per market
+Combined config `config/trader_ict_asia_london.yaml` (v0.38.0) reproduces T29 exactly: 2,097t, WR 54.1%,
++123.7R (IS +58.7 / HO +65.0), ASIA +72.3 / LONDON +51.4, maxDD 14.7R; years +11.1 +26.1 +26.8 -4.5 +17.2
++17.1 +29.9. The 15 Stage-L labels of T27 (+ `c2_60`) were judged on the old losing B0; here they are
+re-judged on this base, **separately inside ASIA and inside LONDON** (and inside NEW YORK on the NY window
+with the London rule set, information only). Rule L applied within each market, unchanged: yes-minus-no WR
+>= +2 pts in IS AND HO; gap > 0 in >= 5 of the years with >= 20 trades on each side; year-stratified null
+p <= .05 in IS and HO; holds ex-2022 (IS-ex-2022 p <= .05); yes-share 3-85%. A label passing in one market
+is a candidate for THAT market only, and still needs an in-engine test vs random skip before adoption.

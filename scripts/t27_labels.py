@@ -445,6 +445,10 @@ def main():
     ap.add_argument("--output", type=Path)
     ap.add_argument("--trades-csv", type=Path)
     ap.add_argument("--baseline-only", action="store_true", help="W1: no labels, just the stream tables")
+    ap.add_argument("--window", action="append", default=[], metavar="HH:MM-HH:MM",
+                    help="trade only these ET window(s), flattened at the window close")
+    ap.add_argument("--market", choices=["ASIA", "LONDON", "NEWYORK"],
+                    help="analyse only the trades filled in this market (the engine run is unchanged)")
     a = ap.parse_args()
 
     cfg = yaml.safe_load(Path(a.config).read_text())
@@ -453,6 +457,9 @@ def main():
         cfg["strategy"][k.strip()] = parse_val(v.strip())
     if a.full_window:
         cfg["session"] = {"mode": "window", "start_et": "16:00", "end_et": "09:30"}
+    if a.window:
+        cfg["session"] = {"mode": "windows", "windows": [w.split("-") for w in a.window],
+                          "start_et": "00:00", "end_et": "23:59", "flatten": "window"}
     lo, hi = datetime.fromisoformat(a.start), datetime.fromisoformat(a.end)
     if lo < datetime(2020, 1, 1):
         print("WARNING: window starts before 2020-01-01 — violates CLAUDE.md RULE 4")
@@ -466,7 +473,9 @@ def main():
         t["year"], t["mkt"], t["sess"] = t["fill_dt"].year, coarse_of(t["fill_dt"]), session_of(t["fill_dt"])
         t["split"] = "IS" if t["fill_dt"] < SPLIT else "HO"
         t["net_r"] = net_r(t)
-    print(f"{len(trades)} trades", flush=True)
+    if a.market:
+        trades = [t for t in trades if t["mkt"] == a.market]
+    print(f"{len(trades)} trades{' in ' + a.market if a.market else ''}", flush=True)
     res = {"code_version": version, "config": a.config, "window": [a.start, a.end], "bars": len(bars),
            "first_bar": str(bars[0].dt), "last_bar": str(bars[-1].dt), "same_bar_tp": a.same_bar_tp,
            "full_window": a.full_window, "trades": len(trades)}
@@ -475,7 +484,7 @@ def main():
     base = {"ALL": grp(trades)}
     for k in ("IS", "HO"):
         base[k] = grp([t for t in trades if t["split"] == k])
-    for m in ("ASIA", "LONDON", "outside"):
+    for m in ("ASIA", "LONDON", "NEWYORK"):
         sub = [t for t in trades if t["mkt"] == m]
         if sub:
             base[m] = grp(sub)
@@ -531,7 +540,7 @@ def main():
                 if g:
                     out[part][v] = {**grp(g), "share": round(len(g) / len(sub), 3)}
         out["market"] = {}
-        for m in ("ASIA", "LONDON"):
+        for m in ("ASIA", "LONDON", "NEWYORK"):
             out["market"][m] = {v: grp([t for t in trades if t["mkt"] == m and t["t27"][lab] == v])
                                 for v in ("yes", "no")}
         out["year"] = {}
@@ -601,6 +610,7 @@ def main():
         mk = o["market"]
         print(f"{'':<16}  ASIA WR {mk['ASIA']['yes']['wr']}/{mk['ASIA']['no']['wr']} net {mk['ASIA']['yes']['net']:+.1f}"
               f"   LDN WR {mk['LONDON']['yes']['wr']}/{mk['LONDON']['no']['wr']} net {mk['LONDON']['yes']['net']:+.1f}"
+              f"   NY WR {mk['NEWYORK']['yes']['wr']}/{mk['NEWYORK']['no']['wr']} net {mk['NEWYORK']['yes']['net']:+.1f}"
               f"   IS-ex22 p {o['null_p']['IS_ex2022']}")
         print(f"{'':<16}  years gap: " + " ".join(f"{y % 100:02d}:{v['wr_gap']:+.1f}" if v["wr_gap"] is not None else f"{y % 100:02d}:na"
                                                 for y, v in o["year"].items()))

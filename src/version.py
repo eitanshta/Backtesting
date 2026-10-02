@@ -7,6 +7,8 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.38.1 t27_labels.py: --window and --market (analyse one market's trades), NEWYORK rows.
+         Comment fix in trader_ict_asia_london.yaml. No engine change.
   0.38.0 htf_c2_windows (default None = everywhere): the 1h C2 filter applies only to
          setups inside the listed ET windows — wired in backtest_sim, backtest_hybrid and
          paper_sim (RULE 2). config/trader_ict_asia_london.yaml: Asia 20:00-00:00 without C2
@@ -749,7 +751,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.38.0"
+STRATEGY_VERSION = "0.38.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
