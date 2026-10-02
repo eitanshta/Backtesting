@@ -39,6 +39,22 @@ from scripts.signal_scanner import load_bars
 
 
 
+def _smt_fn(st):
+    """N3 (v0.40.0): aligned ES 1m bars for smt_es_filter — backtest only; the live engines
+    have no ES feed yet and refuse the option."""
+    import csv as _csv
+    from datetime import datetime as _dt
+    path = Path(__file__).resolve().parent.parent / st.get("smt_es_file", "data/ES_1m_2020_2026-10.csv")
+    es = {}
+    for row in _csv.DictReader(open(path)):
+        es[_dt.fromisoformat(row["datetime"])] = (float(row["high"]), float(row["low"]))
+
+    def fn(dt, prev_dt):
+        a, b = es.get(dt), es.get(prev_dt)
+        return None if a is None or b is None else (a[0], a[1], b[0], b[1])
+    return fn
+
+
 def run(bars, cfg, **override):
     """Run one config, capturing the full event stream + trades."""
     st = {**cfg["strategy"], **override}
@@ -114,6 +130,10 @@ def run(bars, cfg, **override):
         trig_body_min=st.get("trig_body_min", 0.0),
         setup_wick_ratio_max=st.get("setup_wick_ratio_max", 0.0),
         trig_late_skip_min=st.get("trig_late_skip_min", 0),
+        pdh_sweep_filter=st.get("pdh_sweep_filter", False),
+        cancel_on_close_back=st.get("cancel_on_close_back", False),
+        smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
+        smt_fn=_smt_fn(st) if st.get("smt_es_filter", False) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
         skip_seed=st.get("skip_seed", 0),
         entry_embargo_bars=st.get("entry_embargo_bars", 0),

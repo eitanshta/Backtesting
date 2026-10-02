@@ -135,6 +135,9 @@ class PaperSim:
             trig_body_min=cfg["strategy"].get("trig_body_min", 0.0),
             setup_wick_ratio_max=cfg["strategy"].get("setup_wick_ratio_max", 0.0),
             trig_late_skip_min=cfg["strategy"].get("trig_late_skip_min", 0),
+            pdh_sweep_filter=cfg["strategy"].get("pdh_sweep_filter", False),
+            cancel_on_close_back=cfg["strategy"].get("cancel_on_close_back", False),
+            smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),
             entry_embargo_bars=cfg["strategy"].get("entry_embargo_bars", 0),
@@ -373,6 +376,13 @@ class PaperSim:
                 self.ib.disconnect()
             except Exception:
                 pass
+
+
+def _no_live_es(flag):
+    if flag:
+        raise NotImplementedError("smt_es_filter (T31.N3) needs an aligned ES 1m feed; only "
+                                  "scripts/backtest_sim.py provides one")
+    return False
 
 
 def main() -> None:

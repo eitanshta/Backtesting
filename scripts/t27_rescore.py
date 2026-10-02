@@ -30,7 +30,7 @@ import bisect
 import csv
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,6 +102,7 @@ def load_trades(path):
         t["fill_bar"] = t["fill_dt"].replace(second=0, microsecond=0)
         t["exit_dt"] = datetime.fromisoformat(row["exit_dt"]) if row["exit_dt"] not in ("", "None") else None
         t["year"] = int(row["year"])
+        t["setup_dt"] = datetime.fromisoformat(row["setup_dt"]) if row.get("setup_dt") not in (None, "", "None") else None
         out.append(t)
     return out
 
@@ -158,7 +159,20 @@ def main():
         variants.setdefault(name, []).append({**t, "new_rr": rr, "new_net": new_net, "kind": kind,
                                               "amb": amb, "changed": changed})
 
-    res["variant_names"] = ["replay", "E1a", "E1b", "E4", "E5"]
+    res["variant_names"] = ["replay", "E1a", "E1b", "E4", "E5", "K6", "K6c"]
+    # K6 (T31): hourly / daily structure for the HTF targets
+    hours, days = {}, {}
+    for b in bars:
+        hk = b.dt.replace(minute=0, second=0, microsecond=0)
+        h = hours.setdefault(hk, [b.h, b.l]); h[0], h[1] = max(h[0], b.h), min(h[1], b.l)
+        a18 = b.dt.replace(hour=18, minute=0, second=0, microsecond=0)
+        dk = a18 if a18 <= b.dt else a18 - timedelta(days=1)
+        d = days.setdefault(dk, [b.h, b.l]); d[0], d[1] = max(d[0], b.h), min(d[1], b.l)
+    hkeys, dkeys = sorted(hours), sorted(days)
+
+    def prev_of(keys, table, k):
+        j = bisect.bisect_left(keys, k) - 1
+        return None if j < 0 else table[keys[j]]
     for t in trades:
         sh = t["side"] == "short"
         same_bar = t["exit_dt"] is not None and t["exit_dt"].replace(second=0, microsecond=0) == t["fill_bar"]
@@ -193,6 +207,24 @@ def main():
                    (lambda b, span, ps=ps: b.c if b.c < ps else None)
             rr, _, kind, amb = walk(t, bars, dts, tp1, test)
             finish("E4", t, rr, kind, amb)
+        # K6: TP at the previous hour's opposite extreme (short: its low) if >= 1R, else 1R;
+        # K6c: the same with the previous trading day's low/high
+        if t["setup_dt"] is not None:
+            hk = t["setup_dt"].replace(minute=0, second=0, microsecond=0)
+            a18 = t["setup_dt"].replace(hour=18, minute=0, second=0, microsecond=0)
+            dk = a18 if a18 <= t["setup_dt"] else a18 - timedelta(days=1)
+            for name, ref in (("K6", prev_of(hkeys, hours, hk)), ("K6c", prev_of(dkeys, days, dk))):
+                tpx = tp1
+                if ref is not None:
+                    lvl = ref[1] if sh else ref[0]
+                    dist = (t["entry"] - lvl) if sh else (lvl - t["entry"])
+                    if dist >= t["r"]:
+                        tpx = lvl
+                if same_bar:
+                    finish(name, t, t["rr"], "recorded", False)
+                else:
+                    rr, _, kind, amb = walk(t, bars, dts, tpx)
+                    finish(name, t, rr, kind, amb)
         # E5
         i_f = bisect.bisect_left(dts, t["fill_bar"])
         if i_f + 3 < len(bars) and t["exit_dt"] is not None and t["exit_dt"] > bars[i_f + 3].dt \

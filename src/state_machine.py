@@ -144,7 +144,7 @@ SESSION_GAP_MIN = 90
 
 
 SWEEP_MODES = ("close", "reject_high", "reject_close", "reject_low", "reject_body")
-ENTRY_MODES = ("break_retest", "sweep_close", "sweep_mid", "trigger_close")
+ENTRY_MODES = ("break_retest", "sweep_close", "sweep_mid", "trigger_close", "fvg_edge", "trigger_mid")
 
 
 def sweep_of(prev, cur, mode: str = "close"):
@@ -297,6 +297,8 @@ class SweepStateMachine:
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
                  trig_late_skip_min: int = 0,
+                 pdh_sweep_filter: bool = False, cancel_on_close_back: bool = False,
+                 smt_es_filter: bool = False, smt_fn=None,
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
         # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
@@ -322,6 +324,23 @@ class SweepStateMachine:
         self.trig_body_min = float(trig_body_min)
         self.setup_wick_ratio_max = float(setup_wick_ratio_max)
         self.trig_late_skip_min = int(trig_late_skip_min)
+        # T31 order #3 (v0.40.0), all default OFF:
+        #   pdh_sweep_filter     (K2) the forming trading day (18:00 ET ->), including the setup
+        #                        bar, has traded beyond the PREVIOUS trading day's high (short) /
+        #                        low (long) and the setup closed back inside it; no previous day
+        #                        yet -> the gate stands down
+        #   cancel_on_close_back (K5) a resting entry placed AWAY from the trigger line
+        #                        (entry_mode fvg_edge / trigger_mid) is cancelled when a candle
+        #                        closes back on the setup side of the trigger line before the fill
+        #   smt_es_filter        (N3) a short setup qualifies only if ES did NOT exceed its previous
+        #                        candle's high on the setup candle (long mirrors); smt_fn(dt, prev_dt)
+        #                        -> (es_h, es_l, es_prev_h, es_prev_l) or None (missing -> pass)
+        self.pdh_sweep_filter = bool(pdh_sweep_filter)
+        self.cancel_on_close_back = bool(cancel_on_close_back)
+        self.smt_es_filter = bool(smt_es_filter)
+        self._smt_fn = smt_fn
+        assert not self.smt_es_filter or smt_fn is not None, "smt_es_filter needs an ES feed (smt_fn)"
+        self._day = {"start": None, "h": None, "l": None, "prev": None}
         self._htf = {"start": None, "h": None, "l": None, "prev": None}
         # skip_prob (T27 in-engine null, v0.35.0): a setup that passed every gate is
         # dropped with this probability (seeded) — a random filter of the same rate
@@ -352,8 +371,8 @@ class SweepStateMachine:
         #   the highest high (short) / lowest low (long) over the up-close (down-close)
         #   run that drove into the setup candle, plus the setup candle itself
         #   (T27 section 2), +/- swing_stop_ticks. Only valid with a market entry.
-        assert stop_mode != "protected_swing" or entry_mode in ("trigger_close", "sweep_close"), \
-            "stop_mode protected_swing needs a market entry (trigger_close / sweep_close)"
+        # v0.40.0 (K4): protected_swing / protected_body also work with the retest entry —
+        # the stop is fixed at the break from the setup-time protected swing.
         # setup_wick_rule (trader, 2026-09-23; default "off" = every prior result
         # untouched): a SETUP gate on top of every existing rule. The setup candle's
         # wick on its own side must beat the NEAREST PREVIOUS CONFIRMED swing high
@@ -506,6 +525,8 @@ class SweepStateMachine:
         self.recent.append(bar)
         if self.htf_c2_tf_min > 0:
             self._htf_update(bar)
+        if self.pdh_sweep_filter:
+            self._day_update(bar)
         # FVG: judge this candle against the gaps that PREDATE it, then let it
         # form / break gaps for the candles that follow.
         fvg_short = self._fvg_features(bar, "short")
@@ -577,6 +598,13 @@ class SweepStateMachine:
                 else:
                     events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
                     self.state = None
+            elif self.cancel_on_close_back and self.state is not None and self.state[0] == "PENDING" \
+                    and st.get("trigger_line") is not None:
+                back = (bar.c > st["trigger_line"]) if st["side"] == "short" else (bar.c < st["trigger_line"])
+                if back:
+                    events.append({"type": "cancelled", "dt": bar.dt, "reason": "close_back",
+                                   "side": st["side"], "line": st["line"]})
+                    self.state = None
 
         # 2) SETUP: breakout on CLOSE?
         if self.state and self.state[0] == "SETUP":
@@ -599,14 +627,31 @@ class SweepStateMachine:
                 events.append({"type": "armed", "dt": bar.dt, **st})
                 consumed = True
             elif broke:
-                if self.stop_mode == "swing":
+                if self.entry_mode in ("fvg_edge", "trigger_mid"):
+                    # K3: the resting order is placed AWAY from the trigger line.
+                    st["trigger_line"] = st["line"]
+                    if self.entry_mode == "fvg_edge":
+                        # the gating gap's near edge: short -> fvg_lo, long -> fvg_hi; when that
+                        # edge is not beyond the line (the gap starts below/above it) the line stays
+                        lo, hi = st.get("fvg_lo"), st.get("fvg_hi")
+                        if st["side"] == "short" and lo is not None:
+                            st["line"] = max(st["line"], lo)
+                        elif st["side"] == "long" and hi is not None:
+                            st["line"] = min(st["line"], hi)
+                    else:
+                        st["line"] = round((bar.h + bar.l) / 2 / self.tick) * self.tick
+                if self.stop_mode in ("protected_swing", "protected_body"):
+                    ps = st["prot_swing"] if self.stop_mode == "protected_swing" else st["prot_body"]
+                    buf = self.swing_stop_ticks * self.tick
+                    sw = ((ps + buf) if st["side"] == "short" else (ps - buf), st.get("prot_swing_dt"))
+                elif self.stop_mode == "swing":
                     sw = self._swing_stop(st)
                 elif self.stop_mode == "swing_entry":
                     # PROVISIONAL: the real stop is resolved at the touch (entry_stop).
                     # Same scan, anchored at the break bar, so `armed` has numbers.
                     pv = self.entry_stop(st, list(self.recent))
                     sw = (pv["stop"], pv["stop_dt"]) if pv is not None else None
-                else:
+                elif self.stop_mode not in ("protected_swing", "protected_body"):
                     sw = None
                 swstop, swdt = sw if sw is not None else (None, None)
                 # B2 "wick": stop beyond the SETUP candle's own far wick + k ticks.
@@ -753,6 +798,26 @@ class SweepStateMachine:
                                "swing_dt": None if sw is None else sw.dt})
                 blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.pdh_sweep_filter and self._day["prev"] is not None:
+            ph, pl = self._day["prev"]
+            ok = (self._day["h"] > ph and bar.c < ph) if side == "short" else (self._day["l"] < pl and bar.c > pl)
+            if not ok:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "pdh_sweep", "why": "no_prev_day_sweep"})
+                blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.smt_es_filter:
+            es = self._smt_fn(bar.dt, prev.dt)
+            if es is not None:
+                eh, el, ph, pl = es
+                diverged = (eh <= ph) if side == "short" else (el >= pl)
+                if not diverged:
+                    events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                                   "line": bar.h if side == "long" else bar.l,
+                                   "gate": "smt_es", "why": "es_confirmed_the_sweep"})
+                    blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.setup_wick_ratio_max > 0:
             rng = bar.h - bar.l
             wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
@@ -796,7 +861,7 @@ class SweepStateMachine:
                   "c2_htf": c2_htf,
                   **self._protected_swing(side),
                   "setup_dt": bar.dt, "breakout_dt": None}
-            if self.entry_mode in ("break_retest", "trigger_close"):
+            if self.entry_mode in ("break_retest", "trigger_close", "fvg_edge", "trigger_mid"):
                 # trigger_close waits for the same break of the line; only the
                 # entry after it differs (market at the next open, no retest).
                 self.state = ("SETUP", st)
@@ -866,8 +931,9 @@ class SweepStateMachine:
         wick). Returns {stop, r, tp, stop_dt}, or None when no swing qualifies."""
         if self.stop_mode in ("swing", "swing_entry"):
             return self.entry_stop(dict(st, line=line), bars)
-        if self.stop_mode == "protected_swing":
-            ps, buf = st["prot_swing"], self.swing_stop_ticks * self.tick
+        if self.stop_mode in ("protected_swing", "protected_body"):
+            ps = st["prot_swing"] if self.stop_mode == "protected_swing" else st["prot_body"]
+            buf = self.swing_stop_ticks * self.tick
             if st["side"] == "short":
                 stop = ps + buf
                 r = stop - line
@@ -1070,6 +1136,7 @@ class SweepStateMachine:
             end = None
         if end is None:
             return {"prot_swing": s.h if side == "short" else s.l, "prot_swing_dt": s.dt,
+                    "prot_body": max(s.o, s.c) if side == "short" else min(s.o, s.c),
                     "cisd_run_len": None, "cisd_level": None}
         k = end
         while k - 1 >= 0 and up(bars[k - 1]):
@@ -1077,8 +1144,21 @@ class SweepStateMachine:
         run, ext = bars[k:end + 1], bars[k:end + 1] + ([s] if end != len(bars) - 1 else [])
         pick = max(ext, key=lambda b: b.h) if side == "short" else min(ext, key=lambda b: b.l)
         return {"prot_swing": pick.h if side == "short" else pick.l, "prot_swing_dt": pick.dt,
+                "prot_body": max(pick.o, pick.c) if side == "short" else min(pick.o, pick.c),
                 "cisd_run_len": len(run),
                 "cisd_level": min(b.l for b in run) if side == "short" else max(b.h for b in run)}
+
+    def _day_update(self, bar) -> None:
+        """K2: trading day = 18:00 ET -> 17:00 ET; prev = the last completed day with bars."""
+        a = bar.dt.replace(hour=18, minute=0, second=0, microsecond=0)
+        start = a if a <= bar.dt else a - timedelta(days=1)
+        d = self._day
+        if d["start"] != start:
+            if d["start"] is not None:
+                d["prev"] = (d["h"], d["l"])
+            d.update(start=start, h=bar.h, l=bar.l)
+        else:
+            d["h"], d["l"] = max(d["h"], bar.h), min(d["l"], bar.l)
 
     def _c2_applies(self, dt) -> bool:
         if not self._c2_wins:

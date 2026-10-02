@@ -35,6 +35,13 @@ from src import perf
 from src.hybrid_engine import HybridTickEngine
 
 
+def _no_live_es(flag):
+    if flag:
+        raise NotImplementedError("smt_es_filter (T31.N3) needs an aligned ES 1m feed; only "
+                                  "scripts/backtest_sim.py provides one")
+    return False
+
+
 def utc_ns_from_et(value) -> int:
     stamp = pd.Timestamp(value)
     return int(stamp.tz_localize("America/New_York").tz_convert("UTC").value)
@@ -120,6 +127,9 @@ def build_engine(cfg, *, liq: bool | None = None):
         trig_body_min=st.get("trig_body_min", 0.0),
         setup_wick_ratio_max=st.get("setup_wick_ratio_max", 0.0),
         trig_late_skip_min=st.get("trig_late_skip_min", 0),
+        pdh_sweep_filter=st.get("pdh_sweep_filter", False),
+        cancel_on_close_back=st.get("cancel_on_close_back", False),
+        smt_es_filter=_no_live_es(st.get("smt_es_filter", False)),   # N3 needs an ES feed
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
         skip_seed=st.get("skip_seed", 0),
     )
