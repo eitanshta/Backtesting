@@ -2058,3 +2058,28 @@ holds ex-2022. Artifacts `reports/grid_sweep/T27_L_{base,wickgate}.*`, `T27_W1_{
 Reading: the ICT confluences carry no information on this setup stream, except the big-level sweep
 in London (thin). The 1h C2 lead is carried by the in-sample half. Next: work order #2 (exit
 re-scores E1a/E1b/E4/E5, C1 in-engine with a seeded random-skip null).
+
+## T27 work order #2 — exits closed; 1h C2 + 12pt floor PASSES Rule E on the minimum (v0.34.1 / v0.35.0)
+**Exits** (`scripts/t27_rescore.py`; identity replay reproduces all 20,345 outcomes): E1a flat 2R
+-36.0R (IS -55.9 / HO +20.0, London -109) FAIL; E1b pool target +7.3R but IS +23.7 / HO -16.4,
+Asia +200 / London -193, WR 20% FAIL; E4 close-beyond-protected-swing -72.8R (saved 5,978 losers
++2,691R, killed 1,845 winners -2,744R) FAIL; E5 3-bar time stop -288.6R, every year negative
+FAIL. **Family E closed, E3 trailing not built** — the fixed 1R target is the right exit for a
+~50% coin (C4/C5 laws confirmed).
+
+**C1 in-engine** (`htf_c2_tf_min` / `htf_c2_filter`, `skip_prob` / `skip_seed` — v0.35.0, default
+OFF, wired in backtest_sim + backtest_hybrid + paper_sim; engine flag == T26 label on 788/788):
+
+| cell | trades | WR | net R | IS | HO | ASIA | LONDON |
+|---|---|---|---|---|---|---|---|
+| A base | 20,345 | 49.1 | -1,125.4 | -638.0 | -487.5 | -594.0 | -531.4 |
+| B min_r_pts 12 | 4,322 | 49.7 | -110.9 | -50.8 | -60.1 | -6.7 | -104.2 |
+| **C B + 1h C2** | **1,104** | **53.5** | **+55.2** | **+38.3** | **+16.9** | +2.8 | +52.4 |
+| D 1h C2 alone | 4,653 | 51.0 | -73.2 | -24.7 | -48.5 | -50.4 | -22.8 |
+| null: B + random skip 81.8% (5 seeds) | ~1,300 | 48.2-52.3 | mean -31.3, max +32.5 | | | | |
+
+C per year: -10.4 +19.3 +22.0 +2.9 +18.0 -0.6 +3.9 (5/7; ex-2022 +33.2); max DD ~17R vs ~150R
+for B. Manager verdict: **PASS on Rule E, on the minimum — adopt-candidate pending confirmation.**
+Flags: Asia HO -4.6 vs +1.2 (test_idea's per-market-per-half gate says SCRAP by 0.8R); the null
+had only 5 draws; most of the gain is IS 2021-22 and London. Work order #3 = confirmation suite
+(25-seed null, tick months, wick-gate agreement, Asia-only G2, floor 10/14 stability).
