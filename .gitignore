@@ -17,3 +17,4 @@ reports/*/
 # Purchased order-flow payloads are large; manifests carry their sha256.
 data/orderflow/*.dbn.zst
 data/orderflow/*.parquet
+dashboard/data/

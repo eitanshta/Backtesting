@@ -1,0 +1,271 @@
+# Plain-language text for the strategy-versions dashboard (scripts/build_dashboard.py reads it).
+# One entry per strategy version in scripts/version_report.py VERSIONS. Keep it in step with
+# docs/VERSIONS.md (RULE 5): when a new S-version is added there, add its entry here too.
+#
+#   title      short name
+#   status     current | candidate | superseded | legacy
+#   summary    one sentence
+#   compare_to the version this one was built from (the dashboard shows deltas against it)
+#   steps      the rules in trading order: {name, text, cfg: "key: value, ..."}
+#   changes    what is different from compare_to
+#   verdict    what the backtest says, in one or two sentences
+
+glossary:
+  - term: Candle (1m)
+    text: One minute of price action, with its open, high, low and close. Every rule here looks at 1-minute candles unless it says otherwise.
+  - term: Sweep
+    text: Price pokes past an obvious level (here the previous candle's high or low), triggers the orders resting there, then comes back. The strategy bets on that reversal.
+  - term: Fair-value gap (FVG)
+    text: A three-candle pattern where candle 1 and candle 3 do not overlap, leaving a price zone in the middle that was crossed in one fast move. Drawn as a shaded box on the charts.
+  - term: Line
+    text: The price level the trade is built around (the setup candle's low for a short, its high for a long). The entry order rests here.
+  - term: Trigger
+    text: A later candle that closes through the line. It confirms the reversal is under way.
+  - term: Retest
+    text: After the trigger, price comes back to the line. The resting limit order fills there.
+  - term: Swing high / low
+    text: A candle whose high (low) is higher (lower) than the candles on both sides of it. The stop goes just beyond the nearest one.
+  - term: R
+    text: The trade's risk, the distance from entry to stop. +1R means you won what you risked; -1R means the stop was hit. Results are counted in R so trades with different stop sizes add up fairly.
+  - term: Net R
+    text: R after costs. Each trade pays $2.86 commission, and every exit that is not the target pays 1 tick (0.25 point) of slippage. On NQ 1 point = $20.
+  - term: Win rate (WR)
+    text: Winners divided by winners plus losers. Trades closed at a time limit are left out of it.
+  - term: Max drawdown
+    text: The largest drop in cumulative net R from a peak to a later low. A rough measure of how painful the worst losing stretch was.
+  - term: In-sample / holdout
+    text: In-sample is Jan 2020 to May 2023, the data rules were tuned on. Holdout is June 2023 to Oct 2026. A rule we keep has to work in both halves.
+  - term: Markets
+    text: "Each trade is labelled by the time it filled (US Eastern): Asia 16:00-02:00, London 02:00-09:30, New York 09:30-16:00."
+  - term: Hourly sweep (C2)
+    text: From Candle Range Theory. The current 1-hour candle has already gone past the previous hour's high (for a short) or low (for a long). Used as context in London.
+  - term: Flatten
+    text: Closing an open trade at market because a time limit was reached (end of the trading window, or the 8-hour maximum hold).
+
+versions:
+  S6c:
+    title: London short-wick filter
+    status: candidate
+    summary: S6's London rules plus one extra filter, a setup candle whose rejection wick is at most 3 points. Not adopted; it waits for the forward test.
+    compare_to: S6
+    steps:
+      - name: When it trades
+        text: London only, 02:00-09:30 ET. This candidate does not touch Asia; S6's Asia rules stay as they are.
+        cfg: "session.windows: [02:00-09:30], flatten: window"
+      - name: 1. Setup candle (the sweep)
+        text: A 1-minute candle whose high goes above the previous candle's high, then closes back below it (short). For a long, the low goes under the previous low and the close comes back above it. Candle colour does not matter.
+        cfg: "sweep_mode: reject_high"
+      - name: 2. New - short wick only
+        text: The setup candle's rejection wick (the part that poked past the previous candle) must be 3 points or less. Long wicks are skipped.
+        cfg: "setup_wick_max_pts: 3.0"
+      - name: 3. Gap filter
+        text: The setup candle must close inside a fair-value gap. The gap can point either way.
+        cfg: "fvg_filter: true, fvg_mode: close_in, fvg_side_mode: any"
+      - name: 4. Hourly-sweep filter
+        text: The current 1-hour candle must already have taken out the previous hour's high (short) or low (long), and the setup closed back inside.
+        cfg: "htf_c2_tf_min: 60, htf_c2_filter: true"
+      - name: 5. Line and trigger
+        text: The line is the setup candle's low (short) or high (long). Wait for a later candle to close through it.
+        cfg: "entry_mode: break_retest"
+      - name: 6. Entry
+        text: A limit order rests at the line and fills when price comes back to it.
+      - name: 7. Stop
+        text: 3 points beyond the nearest swing high (short) or swing low (long) to the left of the entry candle. No swing, no trade.
+        cfg: "stop_mode: swing_entry, swing_stop_ticks: 12"
+      - name: 8. Skip small stops
+        text: If the stop is closer than 12 points, skip the trade. Costs are about $5.40 a trade, which small stops cannot pay for.
+        cfg: "min_r_pts: 12"
+      - name: 9. Target and time limits
+        text: Take profit at 1R (as far as the stop, in the other direction). Close at market at 09:30 or after 8 hours, whichever comes first. One position at a time.
+        cfg: "tp_r_mult: 1.0, max_hold_bars: 480"
+    changes:
+      - Adds the short-wick rule (3 points or less) to London.
+      - "London result: +62.9R vs +51.4R for S6 London, with drawdown 12.8R vs 22.8R."
+      - Beat 25 random-skip runs that removed the same number of trades, in both halves.
+      - "Caveats: the gain is small (about +1.7R a year), it is the third wording of the same idea, and it hurts Asia, so it needs a London-only setting before it can go into S6."
+    verdict: Forward-test only. Better than S6 in London in both halves, but too small and too tuned to adopt from backtests alone.
+
+  S6:
+    title: Asia + London (current best)
+    status: current
+    summary: The trader's rules with three additions from our tests. A 12-point stop floor, a gap on either side, and the hourly-sweep filter in London only. Two trading windows.
+    compare_to: S5
+    steps:
+      - name: When it trades
+        text: Two windows, US Eastern time. Asia 20:00-00:00 and London 02:00-09:30. Nothing is traded 00:00-02:00 or in New York. A trade still open when its window ends is closed there.
+        cfg: "session.windows: [20:00-00:00], [02:00-09:30], flatten: window"
+      - name: 1. Setup candle (the sweep)
+        text: A 1-minute candle whose high goes above the previous candle's high, then closes back below it, which sets up a short. For a long, the low goes under the previous low and the close comes back above it. Candle colour does not matter.
+        cfg: "sweep_mode: reject_high"
+      - name: 2. Gap filter
+        text: The setup candle must close inside a fair-value gap. The gap may point either way (either side measured better than right side only over 2020-26).
+        cfg: "fvg_filter: true, fvg_mode: close_in, fvg_side_mode: any"
+      - name: 3. Hourly-sweep filter (London only)
+        text: In London, a setup counts only if the current 1-hour candle has already taken out the previous hour's high (short) or low (long), and the setup closed back inside. Asia trades without this filter, because it helps London and hurts Asia.
+        cfg: "htf_c2_tf_min: 60, htf_c2_filter: true, htf_c2_windows: [02:00-09:30]"
+      - name: 4. Line
+        text: The setup candle's low (short) or high (long). Any newer qualifying setup, on either side, replaces one that is still waiting.
+        cfg: "same_side_replace: false"
+      - name: 5. Trigger
+        text: Wait for a later candle to close through the line. This confirms the move away from the sweep.
+        cfg: "entry_mode: break_retest"
+      - name: 6. Entry
+        text: A limit order rests at the line and fills when price comes back to it (the retest).
+      - name: 7. Stop
+        text: 3 points beyond the nearest swing high (short) or swing low (long) to the left of the entry candle. If there is no such swing, there is no trade.
+        cfg: "stop_mode: swing_entry, swing_stop_ticks: 12 (=3 pt)"
+      - name: 8. Skip small stops
+        text: If the stop is closer than 12 points, skip the trade. Costs are about $5.40 a trade, and small stops cannot pay for them.
+        cfg: "min_r_pts: 12"
+      - name: 9. Target
+        text: Take profit at 1R, the same distance as the stop in the other direction.
+        cfg: "tp_r_mult: 1.0"
+      - name: 10. Time limits
+        text: One position at a time. A trade is closed at market at its window's end or after 8 hours, whichever comes first.
+        cfg: "max_hold_bars: 480"
+    changes:
+      - The hourly-sweep filter now applies in London only. S5 used it everywhere, and it hurt Asia.
+      - "Two windows (Asia 20:00-00:00, London 02:00-09:30) instead of one long 16:00-09:30 window."
+      - The gap may point either way. S5 required the right side only, a choice made on 3 tick months that did not hold over 2020-26.
+      - "Result: 2,097 trades, +123.7R, both halves positive, 6 of 7 years positive, max drawdown 14.7R."
+    verdict: The best rule set so far. Research only, not deployed. Next step is a live paper forward test.
+
+  S5:
+    title: Hourly sweep + 12-pt floor
+    status: superseded
+    summary: The trader's rules (S3) plus two gates over the whole overnight session. Stops must be at least 12 points, and the 1-hour candle must already have swept the previous hour.
+    compare_to: S3
+    steps:
+      - name: When it trades
+        text: One window, 16:00-09:30 ET (the whole overnight session). One position at a time.
+        cfg: "session.mode: window, 16:00-09:30"
+      - name: 1. Setup candle (the sweep)
+        text: A candle whose high goes above the previous candle's high and closes back below it (short), or the mirror for a long.
+        cfg: "sweep_mode: reject_high"
+      - name: 2. Gap filter (right side only)
+        text: The setup candle must close inside a fair-value gap on the right side, a gap above price for a short or below price for a long.
+        cfg: "fvg_filter: true, fvg_mode: close_in, fvg_side_mode: directional"
+      - name: 3. Hourly-sweep filter (everywhere)
+        text: The current 1-hour candle must already have taken out the previous hour's high (short) or low (long), and the setup closed back inside.
+        cfg: "htf_c2_tf_min: 60, htf_c2_filter: true"
+      - name: 4. Line, trigger, entry
+        text: The line is the setup candle's low (short) or high (long). After a candle closes through it, a limit order at the line fills on the retest.
+        cfg: "entry_mode: break_retest"
+      - name: 5. Stop
+        text: 3 points beyond the nearest swing to the left of the entry candle.
+        cfg: "stop_mode: swing_entry, swing_stop_ticks: 12"
+      - name: 6. Skip small stops
+        text: Skip the trade if the stop is closer than 12 points.
+        cfg: "min_r_pts: 12"
+      - name: 7. Target and time limits
+        text: Take profit at 1R. Close after 8 hours or at 09:30.
+        cfg: "tp_r_mult: 1.0, max_hold_bars: 480"
+    changes:
+      - Adds the 12-point stop floor.
+      - Adds the hourly-sweep (C2) filter.
+      - "The first rule set to pass every pre-registered test: -1,125R became +55.2R, positive in both halves and 5 of 7 years."
+      - Almost all of its profit came from London. The Asia window kept only 12-24 trades a year, which led to S6.
+    verdict: Replaced by S6, which keeps the filter in London and drops it in Asia.
+
+  S4:
+    title: Asia killzone + wick rule
+    status: superseded
+    summary: S3's rules, traded only in the Asia window 20:00-00:00, plus the trader's rule that the setup candle's wick must be longer than the nearest swing candle's wick.
+    compare_to: S3
+    steps:
+      - name: When it trades
+        text: Only 20:00-00:00 ET (the Asia "killzone"). A trade open at 00:00 is closed there.
+        cfg: "session.windows: [20:00-00:00], flatten: window"
+      - name: 1. Setup candle (the sweep)
+        text: A candle whose high goes above the previous candle's high and closes back below it (short), or the mirror for a long.
+        cfg: "sweep_mode: reject_high"
+      - name: 2. Wick rule
+        text: The setup candle's wick must be longer than the wick of the nearest earlier swing candle.
+        cfg: "setup_wick_rule: longer"
+      - name: 3. Gap filter (right side only)
+        text: The setup candle must close inside a fair-value gap on the right side.
+        cfg: "fvg_filter: true, fvg_mode: close_in, fvg_side_mode: directional"
+      - name: 4. Line, trigger, entry
+        text: The line is the setup low (short) or high (long). After a close through it, a limit order at the line fills on the retest.
+        cfg: "entry_mode: break_retest"
+      - name: 5. Stop and target
+        text: 3 points beyond the nearest swing left of the entry. Take profit at 1R. No stop-size floor.
+        cfg: "stop_mode: swing_entry, swing_stop_ticks: 12, min_r_pts: 0"
+    changes:
+      - Trades the Asia window only.
+      - Adds the trader's wick rule.
+    verdict: "Positive on 2026 alone (+8.4R), but -141.6R over 2020-26. The 2026 result did not hold up on the other years."
+
+  S3:
+    title: Trader's ICT rules
+    status: superseded
+    summary: The trader's rule set as confirmed in person. A rejection sweep candle that closes inside a fair-value gap, with entry on the retest of the line. No extra filters.
+    compare_to: S2
+    steps:
+      - name: When it trades
+        text: 16:00-09:30 ET, one position at a time.
+        cfg: "session.mode: window, 16:00-09:30"
+      - name: 1. Setup candle (the sweep)
+        text: A candle whose high goes above the previous candle's high and closes back below it (short), or the mirror for a long.
+        cfg: "sweep_mode: reject_high"
+      - name: 2. Gap filter (right side only)
+        text: The setup candle must close inside a fair-value gap on the right side.
+        cfg: "fvg_filter: true, fvg_mode: close_in, fvg_side_mode: directional"
+      - name: 3. Line, trigger, entry
+        text: The line is the setup low (short) or high (long). After a close through it, a limit order at the line fills on the retest.
+        cfg: "entry_mode: break_retest"
+      - name: 4. Stop and target
+        text: 3 points beyond the nearest swing left of the entry. Take profit at 1R. No floor and no other filters.
+        cfg: "stop_mode: swing_entry, swing_stop_ticks: 12, tp_r_mult: 1.0"
+    changes:
+      - New setup definition, a rejection candle instead of a candle that closes beyond the previous one.
+      - Adds the fair-value-gap filter. It is the one filter that clearly beats random skipping (8-9 of 11 years).
+    verdict: "Still a coin flip (49% wins) that loses to costs: -1,125R over 2020-26. Kept as the reference base the later tests were built on."
+
+  S2:
+    title: Trader basics
+    status: superseded
+    summary: The trader's entry and stop mechanics on the original setup (a candle that closes beyond the previous candle), with every filter of ours removed.
+    compare_to: S1
+    steps:
+      - name: When it trades
+        text: 16:00-09:30 ET, one position at a time.
+        cfg: "session.mode: window, 16:00-09:30"
+      - name: 1. Setup candle
+        text: A candle that closes beyond the previous candle's high or low.
+        cfg: "sweep_mode: close"
+      - name: 2. Line, trigger, entry
+        text: The line is the setup candle's far end. After a close through it, a limit order at the line fills on the retest.
+        cfg: "entry_mode: break_retest"
+      - name: 3. Stop and target
+        text: 3 points beyond the nearest swing left of the entry. Take profit at 1R. No floor, no filters.
+        cfg: "stop_mode: swing_entry, swing_stop_ticks: 12, min_r_pts: 0"
+    changes:
+      - Removes all of S1's filters (volatility gate, stop floor, wick stop, liquidity filter).
+      - Uses the trader's swing stop.
+    verdict: "Tens of thousands of trades at a 48.7% win rate; costs on that many trades make it the worst result (-4,411R)."
+
+  S1:
+    title: Legacy baseline (MTLS)
+    status: legacy
+    summary: The original "proven baseline". A candle that closes beyond the previous one, a stop just past its own wick, and our own filters.
+    compare_to: null
+    steps:
+      - name: When it trades
+        text: 16:00-09:30 ET, one position at a time.
+        cfg: "session.mode: window, 16:00-09:30"
+      - name: 1. Setup candle
+        text: A candle that closes beyond the previous candle's high or low.
+        cfg: "sweep_mode: close"
+      - name: 2. Filters
+        text: Skip the trade if recent volatility is under 7.75 points, if the stop is under 8 points or over 2x volatility, or if a 5-minute liquidity level sits in the way.
+        cfg: "vol_gate_pts: 7.75, min_r_pts: 8, max_r_vol_mult: 2.0, liq_filter: true (5m, k=2)"
+      - name: 3. Line, trigger, entry
+        text: After a close through the line, a limit order at the line fills on the retest. An opposite-side setup does not cancel a waiting one; only a newer same-side setup replaces it.
+        cfg: "entry_mode: break_retest, same_side_replace: true"
+      - name: 4. Stop and target
+        text: 1 tick beyond the setup candle's own wick. Take profit at 1R.
+        cfg: "stop_mode: wick, wick_stop_ticks: 1"
+    changes:
+      - The starting point.
+    verdict: Looked profitable under an optimistic fill rule that credited targets which never printed. Measured honestly over 2020-26 it is -456.5R.
