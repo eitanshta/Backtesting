@@ -16,26 +16,26 @@ working carry their reason, written before their result was seen.
 
 | id | idea | origin | plan | status |
 |---|---|---|---|---|
-| B01 | **V2b: TP = 1.5 × vol24, London** (cousin 1.25) | T32 V2 cousin (+60.9 vs +51.4, WR 61%) — a COUSIN lead → one re-test | T33 | |
-| B02 | V2b in **Asia** (same test, separate market row) | brief / T32 (Asia 1.5 cousin +72.4 ≈ base) | T33 (same test as B01) | |
+| B01 | **V2b: TP = 1.5 × vol24, London** (cousin 1.25) | T32 V2 cousin (+60.9 vs +51.4, WR 61%) — a COUSIN lead → one re-test | T33 || T33: stage-1 pass, DID NOT PASS P2-X (concentration) |
+| B02 | V2b in **Asia** (same test, separate market row) | brief / T32 (Asia 1.5 cousin +72.4 ≈ base) | T33 (same test as B01) || T33: neutral, DID NOT PASS P2-X |
 | B03 | **Session-only vol measure for the setup WICK** (London): wick ≤ k × tr120 (mean 1m TR of the last 120 bars, excludes the NY day session from the overnight measure) | T32 not-tried | T34 (k calibrated on IS bars before the run) | |
 | B04 | Session-only vol measure for the **FLOOR**: floor = max(12, k × previous-day range) | T32 not-tried | T34 | |
-| B05 | Session-only vol measure for the **TARGET** (tr120 / pdr) | T32 not-tried | **conditional on B01**: same family as V2b — if V2b fails, not re-opened in this program (anti-churn) | |
-| B06 | V3 vol-wick **scoped to London inside B2** (`setup_wick_windows`) | T32 / brief | T33 plumbing: option built (v0.44.0) + combined-config identity run. NOT a new test: V3-London already failed stage 2 and the combined run is arithmetically Asia-OFF + V3-London (windows do not overlap; flatten at window close). Also builds the scoped N2c config for the forward shadow. | |
-| B07 | **NY SMT-1h + 20-day SMA (with)** stacked | T32 lead (SMT-NY IS −5.2 / HO +25.2) + T31 R1a (NY loss-cutter) | T33 | |
-| B08 | **NY SMT-1h + K1** (IC-CISD, 1R) stacked | T32 not-tried | T33 | |
-| B09 | **A3 as an OVERLAY** on the normal prev-candle sweep (the forming hour raided a key level; setup closes back inside) | T32 not-tried | T33 | |
-| B10 | A3 with **London-killzone (02:00-05:00) levels** in the pool | T32 not-tried | deferred into B09's follow-up: run only if B09 passes stage 1 in any market. Reason: A3 replacement had 54-178 trades per market; adding one more level to a pool that already did not pass is underpowered on its own. | |
-| B11 | **K1 4h → 15m** (htf 4h, setup/CISD/protected swing on 15m) | T31/T32 not-tried | T33 — the **3m trigger is not built**: trigger + retest entry stay on 1m (declared deviation) | |
+| B05 | Session-only vol measure for the **TARGET** (tr120 / pdr) | T32 not-tried | **conditional on B01**: same family as V2b — if V2b fails, not re-opened in this program (anti-churn) || DROPPED (anti-churn: V2b failed) |
+| B06 | V3 vol-wick **scoped to London inside B2** (`setup_wick_windows`) | T32 / brief | T33 plumbing: option built (v0.44.0) + combined-config identity run. NOT a new test: V3-London already failed stage 2 and the combined run is arithmetically Asia-OFF + V3-London (windows do not overlap; flatten at window close). Also builds the scoped N2c config for the forward shadow. || T33: built + identity verified |
+| B07 | **NY SMT-1h + 20-day SMA (with)** stacked | T32 lead (SMT-NY IS −5.2 / HO +25.2) + T31 R1a (NY loss-cutter) | T33 || T33: stage-1 pass, DID NOT PASS stage 2 (p .192) |
+| B08 | **NY SMT-1h + K1** (IC-CISD, 1R) stacked | T32 not-tried | T33 || T33: DID NOT PASS |
+| B09 | **A3 as an OVERLAY** on the normal prev-candle sweep (the forming hour raided a key level; setup closes back inside) | T32 not-tried | T33 || T33: DID NOT PASS (all) |
+| B10 | A3 with **London-killzone (02:00-05:00) levels** in the pool | T32 not-tried | deferred into B09's follow-up: run only if B09 passes stage 1 in any market. Reason: A3 replacement had 54-178 trades per market; adding one more level to a pool that already did not pass is underpowered on its own. || DEFERRED (B09 had no stage-1 pass) |
+| B11 | **K1 4h → 15m** (htf 4h, setup/CISD/protected swing on 15m) | T31/T32 not-tried | T33 — the **3m trigger is not built**: trigger + retest entry stay on 1m (declared deviation) || T33: DID NOT PASS (all) |
 | B12 | K1m5 with the **1m FVG kept** instead of the 5m FVG | T32 not-tried | T34 (needs code: `iccisd_ltf_fvg: 1m`) | |
-| B13 | **C2 on 2h / 4h in Asia** | T32 not-tried | T33 (4h primary, 2h cousin) | |
-| B14 | **Long-only Asia** (side gap: base Asia longs +63.6R vs shorts +8.7R) | T31/T32 not-tried "where the side gap is large" | T33 — CAVEAT written now: the side split was seen in the base trades, so stage 1 is largely pre-determined; the new evidence is the engine substitution + the null | |
-| B15 | **Long-only London on the N2c base** (N2c longs +44.8 vs shorts +18.1; HO shorts +3.9) | T31 not-tried ("London wick") | T33 (secondary; base = the N2c cell) | |
+| B13 | **C2 on 2h / 4h in Asia** | T32 not-tried | T33 (4h primary, 2h cousin) || T33: DID NOT PASS |
+| B14 | **Long-only Asia** (side gap: base Asia longs +63.6R vs shorts +8.7R) | T31/T32 not-tried "where the side gap is large" | T33 — CAVEAT written now: the side split was seen in the base trades, so stage 1 is largely pre-determined; the new evidence is the engine substitution + the null || T33: DID NOT PASS |
+| B15 | **Long-only London on the N2c base** (N2c longs +44.8 vs shorts +18.1; HO shorts +3.9) | T31 not-tried ("London wick") | T33 (secondary; base = the N2c cell) || T33: DID NOT PASS |
 | B16 | Long-only on the **Asia no-target hold** (X1) | T31 not-tried ("Asia hold") | T34 — first measure X1's side split on its T31 definition (`--flatten day`); test only if the gap is large (≥ 2:1 in both halves), else deferred with that reason | |
 | B17 | **D4: vol24-tilted sizing** (WR by vol24 quintile was monotone in the legacy data) | IDEAS.md X-campaign "STILL OPEN (c)" | T34 — re-score of the base trade list (sizing does not change which trades are taken, so a re-score is exact); size-neutral (mean size 1) | |
 | B18 | **max_hold_bars neighbourhood** on B2 (240 / 720 vs 480) | skill: "hidden parameters — probe the neighbourhood" | T34 (exit change → P2-X) | |
 | B19 | **Asia full block 18:00-02:00** instead of the 20:00-00:00 killzone | new idea, reason written now: T28 measured the same rule set over the whole Asia block at +98.2R (IS +45.9 / HO +52.4) vs the killzone's +72.3 (32.8 / 39.4) — better in both halves on a slightly different run — and the killzone was the trader's choice, never tested against its neighbours as a window | T34 (a loosening: no thinning null; cousin 19:00-01:00) | |
-| B20 | Stacks of passed/held London items (N2c + V2b target) | new idea, reason: two independent London levers (selection and exit) | conditional on B01 passing; otherwise deferred | |
+| B20 | Stacks of passed/held London items (N2c + V2b target) | new idea, reason: two independent London levers (selection and exit) | conditional on B01 passing; otherwise deferred || DROPPED (anti-churn: V2b failed) |
 | B21 | London 02:00-05:00 only (the trader's own killzone, Q15) | START_HERE §7 Q15, T29 caveat | T34 probe (descriptive; the trader's answer decides, not the backtest) | |
 
 ## BLOCKED

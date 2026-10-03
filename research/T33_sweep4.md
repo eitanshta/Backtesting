@@ -97,3 +97,93 @@ the London V3 / N2c cell exactly. Research configs only (forward-shadow material
 
 Primary cells this sweep: V2b 3 + LOA 3 + LOL 1 + SMTS 1 + SMTK 1 + A3o 3 + C2A4 1 + K1H4 3 = **16**.
 Chance expectation: ~1 false stage-1 pass per 15-20 cells → ~1 here; stage 2 exists for that.
+
+### Clarification written before any V2b result was read (P2-X concentration, operational)
+tail_gain = the top-5% trades' rr sum in ON minus the same in OFF; pass if gain > 0 and tail_gain ≤ 0.5 × gain.
+Best year: the gain with the year of the largest ON − OFF removed must stay ≥ 0. Slippage stress from the
+trade CSVs (2 ticks on stop losses, 4 on flattens). Tool: `scripts/p2x_guards.py`.
+
+---
+
+# Results (code v0.44.0+890b7c5, all stamps clean, reserve assertion printed in every run)
+
+**Identity:** all six OFF cells reproduce T31/T32 exactly (ASIA 1,044t +72.3 · LONDON 1,053t +51.4 · NY-C2
+1,772t −38.4 · NY-noC2 6,450t −261.0 · K1-NY 1,135t −18.6 · N2c 593t +62.9). **B06:** the scoped combined
+configs reproduce Asia-OFF exactly in the ASIA row and the V3 / N2c London cells exactly in the LONDON row —
+`setup_wick_windows` works; `config/t33_b2_n2c_scoped.yaml` is the single-config form of S6 + S6c's London
+gate (forward-shadow material, nothing adopted).
+
+## Verdicts
+
+| test | market | ON net (IS / HO) vs OFF | verdict | plain words |
+|---|---|---|---|---|
+| V2b TP 1.5×vol24 | LONDON | +60.9 (+32.1 / +28.7) vs +51.4 (+25.9 / +25.5); dd 16.0 vs 22.8; 4/7 yrs; cousin 1.25 +57.2 (+31.4 / +25.8) agrees | **passed stage 1; DID NOT PASS P2-X**: concentration — the top-5% trades supply +33.1R more than OFF's against a +9.4 gain (ex-tail ON is 23.7R worse); cousin's gain dies without its best year. Stress (2/4 ticks) and drawdown pass. | The volatility-sized target makes London a bit more money with a smaller drawdown, but the extra money comes from a handful of large wins (targets far above 1R in busy tape). Anti-churn: the vol-target family is not re-opened in this program (B05, B20 dropped). |
+| V2b | ASIA | +72.4 (+31.4 / +41.0) vs +72.3; cousin 1.25 +61.4 | passed stage 1 (neutral within tolerance); DID NOT PASS P2-X (gain +0.2; concentration; −5.8 without 2020; IS stress) | No change in Asia. |
+| V2b | NY | −43.0 vs −38.4 | DID NOT PASS | — |
+| LOA long-only | ASIA | +40.1 (+24.0 / +16.0), 705t vs +72.3; dd 14.5 | DID NOT PASS | Removing the shorts loses a third of Asia's profit in the engine, although the shorts' own trades net only +8.7R post-hoc: with the shorts gone the slot fills with longs that the shorts used to pre-empt, and those are worse. A clean example of "labels screen, the engine decides". |
+| LOA cousin (shorts below 20d SMA) | ASIA | +66.1 (+38.3 / +27.8) | — | Better in-sample, worse holdout. |
+| LOA | L / NY | +30.1 vs +51.4 · −5.3 (−5.3 / −0.0) vs −38.4 | DID NOT PASS | NY long-only nearly flat — a big loss-cutter, not positive. |
+| LOL long-only on N2c | LONDON | +41.5 (+12.8 / +28.7), 302t, dd 8.4 vs +62.9, dd 12.8 | DID NOT PASS | Cousin (shorts below the 20d SMA): +58.9 (+23.6 / **+35.3**), dd 9.9 — HO above N2c, IS below. |
+| SMTS SMT-1h + 20d SMA | NY | **+21.7 (+3.4 / +18.3)**, 254t, WR 55.2, dd 8.8, 5/7 yrs; cousin (30m SMT) +11.9 (+2.2 / +9.7) agrees | **passed stage 1; DID NOT PASS stage 2**: installed-ratio null (q .8705, 296t, +16% → not decisive) p .115 / .346 / .077; **trade-matched null (q .89, 255t) p .192 ALL / .346 IS / .115 HO** | The first NY filter stack positive in both halves, but random thinning of the NY cell to ~250 trades reaches +30R in one seed of 25 and beats it in 4 — not distinguishable from luck. (T31: C2 + 20d SMA alone was +26.1, HO +1.2.) |
+| SMTK K1 + SMT-1h | NY | +11.5 (−3.9 / +15.4), 102t vs K1-NY −18.6 | DID NOT PASS (IS < 0) | Thin; cousin (30m) −2.1. |
+| A3o key-level raid by the forming hour | A / L / NY | −18.3 · −8.9 (+7.7 / −16.6) · −16.4 | DID NOT PASS (all) | Requiring the hour to have raided a day/session level removes 75-85% of trades and the profit with them. Cousin (setup bar raids) the same. |
+| C2A4 C2 on the 4h candle | ASIA | −3.3 (241t) vs +72.3; 2h cousin −2.4 | DID NOT PASS | Every C2 candle size tried so far cuts Asia. |
+| K1H4 4h → 15m | A / L / NY | −2.3 (37t) · +15.4 (+10.7 / +4.6, 121t, WR 58.3) vs +51.4 · −0.2 | DID NOT PASS (all) | London's K1-4h is positive in both halves on its own but far below B2. Cousin 4h→5m: A +6.4, L +1.9, NY +16.7 (+24.5 / −7.8). |
+
+## Raw stage-1 table (each market cell alone; ON vs its OFF cell)
+
+`yrs` = years not worse than OFF (0.5R tolerance). Per year 2020 → 2026.
+
+| cell | trades | WR | net | IS | HO | dd (IS/HO) | g/t | yrs | per year |
+|---|---|---|---|---|---|---|---|---|---|
+| OFF_asia | 1044 | 54.6 | +72.3 | +32.8 | +39.4 | 22.7 (9.4/15.2) | +0.086 | – | +11.3 +7.9 +18.7 −10.9 +4.9 +5.2 +35.1 |
+| V2b_asia | 1063 | 56.9 | +72.4 | +31.4 | +41.0 | 19.6 (10.0/15.3) | +0.084 | 4 | +17.2 +1.0 +18.0 −9.1 +7.5 +10.2 +27.5 |
+| V2bc_asia | 1074 | 61.0 | +61.4 | +26.2 | +35.2 | 15.4 (8.2/15.4) | +0.072 | 4 | +16.9 −0.1 +11.8 −7.1 +4.8 +8.4 +26.7 |
+| LOA_asia | 705 | 53.6 | +40.1 | +24.0 | +16.0 | 14.5 (10.9/14.5) | +0.073 | 2 | +18.6 +5.3 +1.7 −2.2 −1.6 +3.9 +14.2 |
+| LOAc_asia | 913 | 54.7 | +66.1 | +38.3 | +27.8 | 23.1 (8.8/19.0) | +0.088 | 4 | +17.2 +8.0 +15.9 −6.4 −4.6 −1.1 +37.1 |
+| A3o_asia | 142 | 44.6 | −18.3 | −4.1 | −14.1 | 22.2 | −0.111 | 1 | −1.6 +0.1 −2.6 +0.1 +4.1 −8.1 −10.4 |
+| A3oc_asia | 46 | 40.5 | −8.6 | −3.6 | −5.0 | 9.6 | −0.170 | 1 | |
+| C2A4_asia | 241 | 49.8 | −3.3 | −6.2 | +2.9 | 20.1 | +0.003 | 1 | −6.1 +0.2 +0.3 −0.6 −4.0 +0.3 +6.6 |
+| C2A4c_asia | 271 | 51.1 | −2.4 | −5.8 | +3.4 | 23.8 | +0.008 | 1 | |
+| K1H4_asia | 37 | 42.9 | −2.3 | +1.4 | −3.6 | 5.7 | −0.044 | 1 | |
+| K1H4c_asia | 80 | 56.1 | +6.4 | +2.0 | +4.4 | 6.6 | +0.095 | 1 | |
+| OFF_london | 1053 | 53.6 | +51.4 | +25.9 | +25.5 | 22.8 (22.8/14.9) | +0.065 | – | −0.2 +18.2 +8.1 +6.4 +12.2 +12.0 −5.2 |
+| V2b_london | 1064 | 61.0 | +60.9 | +32.1 | +28.7 | 16.0 (16.0/14.8) | +0.072 | 4 | +6.1 +14.9 +14.9 −1.9 +10.3 +20.5 −3.9 |
+| V2bc_london | 1067 | 65.2 | +57.2 | +31.4 | +25.8 | 14.4 (14.4/14.1) | +0.068 | 4 | +7.0 +7.9 +18.1 +1.2 +7.9 +16.5 −1.2 |
+| LOA_london | 560 | 53.8 | +30.1 | +9.4 | +20.7 | 18.7 | +0.070 | 3 | |
+| LOAc_london | 830 | 53.9 | +45.4 | +22.2 | +23.2 | 20.2 | +0.070 | 4 | |
+| A3o_london | 238 | 49.1 | −8.9 | +7.7 | −16.6 | 23.5 | −0.022 | 1 | |
+| A3oc_london | 61 | 54.2 | +3.5 | −2.8 | +6.2 | 5.2 | +0.072 | 1 | |
+| K1H4_london | 121 | 58.3 | +15.4 | +10.7 | +4.6 | 7.3 (3.1/5.2) | +0.137 | 1 | −0.9 +2.5 +6.3 −2.3 +5.7 +3.3 +0.7 |
+| K1H4c_london | 278 | 50.6 | +1.9 | +6.4 | −4.6 | 18.1 | +0.021 | 3 | |
+| OFF_n2c | 593 | 56.8 | +62.9 | +29.3 | +33.7 | 12.8 (10.4/12.8) | +0.122 | – | +10.3 +12.8 +9.5 +3.4 +13.5 +18.5 −5.1 |
+| LOL_london | 302 | 58.5 | +41.5 | +12.8 | +28.7 | 8.4 (8.4/7.5) | +0.153 | 1 | +5.5 +5.3 +7.4 −0.6 +10.5 +15.9 −2.4 |
+| LOLc_london | 445 | 58.2 | +58.9 | +23.6 | +35.3 | 9.9 (9.9/8.6) | +0.148 | 3 | +10.3 +8.0 +11.6 +0.4 +12.2 +17.2 −0.7 |
+| OFF_nyc2 | 1772 | 49.7 | −38.4 | −24.6 | −13.8 | 66.6 | −0.008 | – | +10.3 −1.8 −26.4 +0.8 +3.8 −8.7 −16.4 |
+| V2b_nyc2 | 1820 | 63.5 | −43.0 | −31.4 | −11.6 | 65.8 | −0.011 | 3 | |
+| V2bc_nyc2 | 1828 | 67.6 | −33.9 | −22.0 | −11.9 | 52.0 | −0.007 | 5 | |
+| LOA_nyc2 | 953 | 50.4 | −5.3 | −5.3 | −0.0 | 34.7 | +0.008 | 5 | |
+| LOAc_nyc2 | 1300 | 50.4 | −8.8 | −0.5 | −8.3 | 35.4 | +0.006 | 6 | |
+| A3o_nyc2 | 610 | 49.3 | −16.4 | +1.3 | −17.7 | 51.2 | −0.014 | 3 | |
+| A3oc_nyc2 | 195 | 49.0 | −6.2 | +2.0 | −8.2 | 16.3 | −0.020 | 4 | |
+| SMTS_nyc2 | 254 | 55.2 | +21.7 | +3.4 | +18.3 | 8.8 (8.8/6.4) | +0.099 | 5 | +1.5 −4.6 +3.8 +9.4 +7.0 +10.0 −5.4 |
+| SMTSc_nyc2 | 135 | 55.3 | +11.9 | +2.2 | +9.7 | 9.6 | +0.102 | 4 | +2.7 −4.3 −2.1 +10.6 +1.4 +1.8 +1.8 |
+| OFF_k1ny | 1135 | 49.9 | −18.6 | −38.5 | +19.9 | 53.2 | −0.003 | – | +1.2 −24.2 −6.9 −16.7 +5.7 +14.6 +7.8 |
+| SMTK_ny | 102 | 57.3 | +11.5 | −3.9 | +15.4 | 10.8 | +0.125 | 5 | +5.0 −4.7 −2.1 +2.8 +6.8 +3.5 +0.3 |
+| SMTKc_ny | 101 | 50.5 | −2.1 | −7.9 | +5.8 | 9.0 | −0.006 | 3 | |
+| K1H4_ny | 115 | 51.8 | −0.2 | −3.5 | +3.3 | 9.5 | +0.004 | 3 | |
+| K1H4c_ny | 330 | 52.5 | +16.7 | +24.5 | −7.8 | 16.2 | +0.059 | 3 | −5.8 +19.9 +12.5 −7.1 +1.0 −3.3 −0.4 |
+
+P2-X detail (`scripts/p2x_guards.py`): V2b-L gain +9.4, top-5% ON 85.1 vs OFF 52.0 (tail +33.1) FAIL; without 2025 +0.8
+PASS; stress IS +28.7 vs +21.6, HO +24.7 vs +20.9 PASS; dd IS 16.0 vs 22.8, HO 14.8 vs 14.9 PASS. V2b-A gain +0.2,
+tail +39.2 FAIL; without 2020 −5.8 FAIL; stress IS +28.2 vs +29.0 FAIL. Nulls: `research/results/T33/null_SMTS*.json`.
+
+## Multiple-testing accounting (T33)
+
+16 primary cells → 3 stage-1 passes (V2b-A within tolerance, V2b-L, SMTS-NY; ~1 expected by chance) → 0 survived
+stage 2 / P2-X. Program running count (T33 →): **16 cells, 3 stage-1 passes, 0 full passes.**
+
+## Not tried / next
+Session-vol wick and floor (B03, B04), K1m5 with the 1m gap (B12), X1 long-only (B16, conditional), D4 vol
+sizing (B17), max-hold neighbourhood (B18), Asia full block (B19), London 02:00-05:00 probe (B21) → T34.
+Dropped under anti-churn: session-vol target (B05) and N2c + V2b stack (B20).

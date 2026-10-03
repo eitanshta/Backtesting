@@ -2253,3 +2253,12 @@ Also discovered: `max_hold_bars` 480 is a live strategy parameter (now in config
 | **T32** | 9 pre-registered tests x 3 markets on B2 (code v0.43.0): vol-relative floor (replace / stacked), vol-relative TP, vol-relative setup wick, K1 on 5m structure (1R and no target), C2 on 15m / 30m (+ phase probes), A3 key-level setup reference, SMT on the hourly candle vs ES | **0 passes. V3 (London wick ≤ 0.53×vol24: +67.9 vs +51.4, dd 12.5) passed stage 1, failed stage 2 in IS (trade-matched null p .192; ALL/HO .038) — it is N2c plus extra 2025-26 trades, held beside N2c. Leads: TP = 1.5×vol24 in London (cousin: +60.9, WR 61%); SMT-1h in NY (+20.0, IS −5.2 / HO +25.2). Vol-scaled floors fail everywhere (the 12pt floor is a friction lever). Everything else DID NOT PASS on this base.** |
 Also found: `backtest_hybrid.py` could not build an engine since v0.35 (fixed v0.43.0); `pytest -q` at the repo root
 fails at collection (use `pytest -q tests`). Fresh reserve from 2026-10-02 untouched.
+
+## T33 — Sweep 4 OUTCOME (2026-10-03) → full write-up `research/T33_sweep4.md`
+
+| sweep | scope | outcome |
+|---|---|---|
+| **T33** | 8 pre-registered tests, 16 primary cells on B2 (code v0.44.0): V2b TP 1.5×vol24 (the one re-test of the T32 cousin lead), Asia long-only, London long-only on N2c, NY SMT-1h + 20d SMA, NY K1 + SMT-1h, A3 key-level raid as an overlay, Asia C2 on 4h, K1 4h → 15m | **0 passes. 3 stage-1 passes (~1 expected): V2b London (+60.9 vs +51.4, dd 16.0) fails P2-X on concentration — the gain is tail-driven; V2b Asia neutral; NY SMT-1h + 20d SMA (+21.7, IS +3.4 / HO +18.3, first NY stack positive in both halves) fails the trade-matched null (p .192). Asia long-only loses a third of Asia's profit in the engine despite the shorts netting only +8.7R post-hoc (substitution). Vol-target family closed for this program (anti-churn).** |
+Also built: `side_mode`, `setup_wick_windows` (the London wick gate can now live inside B2 — `config/t33_b2_n2c_scoped.yaml`
+reproduces S6-Asia + S6c-London exactly), `key_level_filter`, `vol_measure`; `scripts/sweep_tools.py`, `scripts/p2x_guards.py`.
+Positives ledger: `research/POSITIVES.md`. Backlog: `research/BACKLOG_RESEARCH.md`.

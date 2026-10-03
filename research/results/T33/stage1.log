@@ -1,0 +1,42 @@
+41 jobs, P=9
+V2b_asia: [v0.44.0+890b7c5] cell V2b_asia {'tp_vol_mult': 1.5}: 1063t WR 56.9 net +72.4 IS +31.4 HO +41.0 gates {'fvg': 121677}
+OFF_asia: [v0.44.0+890b7c5] cell OFF_asia {}: 1044t WR 54.6 net +72.3 IS +32.8 HO +39.4 gates {'fvg': 121677}
+OFF_k1ny: [v0.44.0+890b7c5] cell OFF_k1ny {'strategy_mode': 'iccisd', 'htf_c2_filter': False, 'stop_mode': 'protected_swing'}: 1135t WR 49.9 net -18.6 IS -38.5 HO +19.9 gates {'fvg': 250691, 'iccisd': 17900}
+OFF_n2c: [v0.44.0+890b7c5] cell OFF_n2c {'setup_wick_max_pts': 3.0}: 593t WR 56.8 net +62.9 IS +29.3 HO +33.7 gates {'fvg': 254365, 'htf_c2': 16243, 'setup_wick_pts': 6771}
+OFF_london: [v0.44.0+890b7c5] cell OFF_london {}: 1053t WR 53.6 net +51.4 IS +25.9 HO +25.5 gates {'fvg': 254276, 'htf_c2': 21714}
+V2b_london: [v0.44.0+890b7c5] cell V2b_london {'tp_vol_mult': 1.5}: 1064t WR 61.0 net +60.9 IS +32.1 HO +28.7 gates {'fvg': 254276, 'htf_c2': 21714}
+OFF_nyc2: [v0.44.0+890b7c5] cell OFF_nyc2 {}: 1772t WR 49.7 net -38.4 IS -24.6 HO -13.8 gates {'fvg': 250543, 'htf_c2': 16356}
+V2b_nyc2: [v0.44.0+890b7c5] cell V2b_nyc2 {'tp_vol_mult': 1.5}: 1820t WR 63.5 net -43.0 IS -31.4 HO -11.6 gates {'fvg': 250543, 'htf_c2': 16356}
+OFF_nynoc2: [v0.44.0+890b7c5] cell OFF_nynoc2 {}: 6450t WR 48.6 net -261.0 IS -133.4 HO -127.7 gates {'fvg': 249668}
+LOA_asia: [v0.44.0+890b7c5] cell LOA_asia {'side_mode': 'long'}: 705t WR 53.6 net +40.1 IS +24.0 HO +16.0 gates {'side': 68905, 'fvg': 60644}
+LOA_london: [v0.44.0+890b7c5] cell LOA_london {'side_mode': 'long'}: 560t WR 53.8 net +30.1 IS +9.4 HO +20.7 gates {'fvg': 127560, 'side': 140317, 'htf_c2': 10947}
+LOA_nyc2: [v0.44.0+890b7c5] cell LOA_nyc2 {'side_mode': 'long'}: 953t WR 50.4 net -5.3 IS -5.3 HO -0.0 gates {'fvg': 125481, 'side': 135548, 'htf_c2': 8224}
+V2bc_asia: [v0.44.0+890b7c5] cell V2bc_asia {'tp_vol_mult': 1.25}: 1074t WR 61.0 net +61.4 IS +26.2 HO +35.2 gates {'fvg': 121677}
+V2bc_nyc2: [v0.44.0+890b7c5] cell V2bc_nyc2 {'tp_vol_mult': 1.25}: 1828t WR 67.6 net -33.9 IS -22.0 HO -11.9 gates {'fvg': 250543, 'htf_c2': 16356}
+V2bc_london: [v0.44.0+890b7c5] cell V2bc_london {'tp_vol_mult': 1.25}: 1067t WR 65.2 net +57.2 IS +31.4 HO +25.8 gates {'fvg': 254276, 'htf_c2': 21714}
+LOAc_asia: [v0.44.0+890b7c5] cell LOAc_asia {'trend_ema_len': 20, 'trend_ma_type': 'sma', 'trend_ma_tf_min': 1440, 'trend_short_rule': 'below', 'trend_long_rule': 'any'}: 913t WR 54.7 net +66.1 IS +38.3 HO +27.8 gates {'fvg': 83527, 'trend': 43233}
+LOAc_london: [v0.44.0+890b7c5] cell LOAc_london {'trend_ema_len': 20, 'trend_ma_type': 'sma', 'trend_ma_tf_min': 1440, 'trend_short_rule': 'below', 'trend_long_rule': 'any'}: 830t WR 53.9 net +45.4 IS +22.2 HO +23.2 gates {'fvg': 174276, 'htf_c2': 14624, 'trend': 88983}
+LOAc_nyc2: [v0.44.0+890b7c5] cell LOAc_nyc2 {'trend_ema_len': 20, 'trend_ma_type': 'sma', 'trend_ma_tf_min': 1440, 'trend_short_rule': 'below', 'trend_long_rule': 'any'}: 1300t WR 50.4 net -8.8 IS -0.5 HO -8.3 gates {'fvg': 171056, 'htf_c2': 11196, 'trend': 86219}
+LOL_london: [v0.44.0+890b7c5] cell LOL_london {'setup_wick_max_pts': 3.0, 'side_mode': 'long'}: 302t WR 58.5 net +41.5 IS +12.8 HO +28.7 gates {'fvg': 127593, 'side': 140340, 'htf_c2': 8141, 'setup_wick_pts': 3482}
+LOLc_london: [v0.44.0+890b7c5] cell LOLc_london {'setup_wick_max_pts': 3.0, 'trend_ema_len': 20, 'trend_ma_type': 'sma', 'trend_ma_tf_min': 1440, 'trend_short_rule': 'below', 'trend_long_rule': 'any'}: 445t WR 58.2 net +58.9 IS +23.6 HO +35.3 gates {'fvg': 174334, 'htf_c2': 10400, 'setup_wick_pts': 5219, 'trend': 88994}
+A3o_asia: [v0.44.0+890b7c5] cell A3o_asia {'key_level_filter': 'htf'}: 142t WR 44.6 net -18.3 IS -4.1 HO -14.1 gates {'fvg': 122282, 'key_level': 14104}
+A3o_london: [v0.44.0+890b7c5] cell A3o_london {'key_level_filter': 'htf'}: 238t WR 49.1 net -8.9 IS +7.7 HO -16.6 gates {'fvg': 254587, 'key_level': 22914, 'htf_c2': 2844}
+A3o_nyc2: [v0.44.0+890b7c5] cell A3o_nyc2 {'key_level_filter': 'htf'}: 610t WR 49.3 net -16.4 IS +1.3 HO -17.7 gates {'fvg': 250791, 'key_level': 16402, 'htf_c2': 2835}
+SMTK_ny: [v0.44.0+890b7c5] cell SMTK_ny {'strategy_mode': 'iccisd', 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'smt_htf_filter': True}: 102t WR 57.3 net +11.5 IS -3.9 HO +15.4 gates {'fvg': 250887, 'smt_htf': 19122, 'iccisd': 1177}
+SMTKc_ny: [v0.44.0+890b7c5] cell SMTKc_ny {'strategy_mode': 'iccisd', 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'smt_htf_filter': True, 'smt_htf_tf_min': 30}: 101t WR 50.5 net -2.1 IS -7.9 HO +5.8 gates {'fvg': 250884, 'smt_htf': 19027, 'iccisd': 1269}
+SMTSc_nyc2: [v0.44.0+890b7c5] cell SMTSc_nyc2 {'smt_htf_filter': True, 'smt_htf_tf_min': 30, 'trend_ema_len': 20, 'trend_ma_type': 'sma', 'trend_ma_tf_min': 1440, 'trend_short_rule': 'with', 'trend_long_rule': 'with'}: 135t WR 55.3 net +11.9 IS +2.2 HO +9.7 gates {'fvg': 126517, 'smt_htf': 9711, 'htf_c2': 438, 'trend': 134466}
+SMTS_nyc2: [v0.44.0+890b7c5] cell SMTS_nyc2 {'smt_htf_filter': True, 'trend_ema_len': 20, 'trend_ma_type': 'sma', 'trend_ma_tf_min': 1440, 'trend_short_rule': 'with', 'trend_long_rule': 'with'}: 254t WR 55.2 net +21.7 IS +3.4 HO +18.3 gates {'fvg': 126506, 'smt_htf': 9772, 'htf_c2': 101, 'trend': 134460}
+A3oc_asia: [v0.44.0+890b7c5] cell A3oc_asia {'key_level_filter': 'bar'}: 46t WR 40.5 net -8.6 IS -3.6 HO -5.0 gates {'fvg': 122346, 'key_level': 15022}
+A3oc_london: [v0.44.0+890b7c5] cell A3oc_london {'key_level_filter': 'bar'}: 61t WR 54.2 net +3.5 IS -2.8 HO +6.2 gates {'fvg': 254654, 'key_level': 25863, 'htf_c2': 768}
+C2A4_asia: [v0.44.0+890b7c5] cell C2A4_asia {'htf_c2_tf_min': 240, 'htf_c2_filter': True}: 241t WR 49.8 net -3.3 IS -6.2 HO +2.9 gates {'fvg': 122249, 'htf_c2': 13445}
+C2A4c_asia: [v0.44.0+890b7c5] cell C2A4c_asia {'htf_c2_tf_min': 120, 'htf_c2_filter': True}: 271t WR 51.1 net -2.4 IS -5.8 HO +3.4 gates {'fvg': 122204, 'htf_c2': 12832}
+A3oc_nyc2: [v0.44.0+890b7c5] cell A3oc_nyc2 {'key_level_filter': 'bar'}: 195t WR 49.0 net -6.2 IS +2.0 HO -8.2 gates {'fvg': 250891, 'key_level': 19289, 'htf_c2': 897}
+K1H4_asia: [v0.44.0+890b7c5] cell K1H4_asia {'strategy_mode': 'iccisd', 'htf_c2_tf_min': 240, 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'iccisd_ltf_min': 15}: 37t WR 42.9 net -2.3 IS +1.4 HO -3.6 gates {'fvg_ltf': 10350, 'iccisd': 944}
+K1H4_london: [v0.44.0+890b7c5] cell K1H4_london {'strategy_mode': 'iccisd', 'htf_c2_tf_min': 240, 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'iccisd_ltf_min': 15}: 121t WR 58.3 net +15.4 IS +10.7 HO +4.6 gates {'fvg_ltf': 20540, 'iccisd': 1449}
+K1H4_ny: [v0.44.0+890b7c5] cell K1H4_ny {'strategy_mode': 'iccisd', 'htf_c2_tf_min': 240, 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'iccisd_ltf_min': 15}: 115t WR 51.8 net -0.2 IS -3.5 HO +3.3 gates {'fvg_ltf': 18483, 'iccisd': 1177}
+K1H4c_asia: [v0.44.0+890b7c5] cell K1H4c_asia {'strategy_mode': 'iccisd', 'htf_c2_tf_min': 240, 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'iccisd_ltf_min': 5}: 80t WR 56.1 net +6.4 IS +2.0 HO +4.4 gates {'fvg_ltf': 30136, 'iccisd': 2763}
+B06_v3: [v0.44.0+890b7c5] cell B06_v3 {}: 1845t WR 55.0 net +140.1 IS +60.8 HO +79.3 gates {'fvg': 376001, 'setup_wick_vol': 4985, 'htf_c2': 17701}
+B06_n2c: [v0.44.0+890b7c5] cell B06_n2c {}: 1637t WR 55.4 net +135.2 IS +62.1 HO +73.1 gates {'fvg': 376042, 'htf_c2': 16243, 'setup_wick_pts': 6771}
+K1H4c_london: [v0.44.0+890b7c5] cell K1H4c_london {'strategy_mode': 'iccisd', 'htf_c2_tf_min': 240, 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'iccisd_ltf_min': 5}: 278t WR 50.6 net +1.9 IS +6.4 HO -4.6 gates {'fvg_ltf': 59087, 'iccisd': 4511}
+K1H4c_ny: [v0.44.0+890b7c5] cell K1H4c_ny {'strategy_mode': 'iccisd', 'htf_c2_tf_min': 240, 'htf_c2_filter': False, 'stop_mode': 'protected_swing', 'iccisd_ltf_min': 5}: 330t WR 52.5 net +16.7 IS +24.5 HO -7.8 gates {'fvg_ltf': 54104, 'iccisd': 3399}
+B06_base: [v0.44.0+890b7c5] cell B06_base {}: 2097t WR 54.1 net +123.7 IS +58.7 HO +65.0 gates {'fvg': 375953, 'htf_c2': 21714}
