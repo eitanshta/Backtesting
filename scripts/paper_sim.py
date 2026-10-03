@@ -152,6 +152,7 @@ class PaperSim:
             setup_wick_windows=cfg["strategy"].get("setup_wick_windows", None),   # T33: scope of the wick gates
             key_level_filter=cfg["strategy"].get("key_level_filter", "off"),   # T33.A3o
             vol_measure=cfg["strategy"].get("vol_measure", "vol24"),   # T33: vol24 | tr120 | pdr
+            iccisd_ltf_fvg=cfg["strategy"].get("iccisd_ltf_fvg", "ltf"),   # T34.B12: ltf | 1m
             smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),

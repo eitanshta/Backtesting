@@ -94,6 +94,7 @@ class PaperSimEngine:
                  smt_htf_tf_min: int = 0,
                  side_mode: str = "both", setup_wick_windows=None,
                  key_level_filter: str = "off", vol_measure: str = "vol24",
+                 iccisd_ltf_fvg: str = "ltf",
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
@@ -251,6 +252,7 @@ class PaperSimEngine:
                                     smt_htf_filter=smt_htf_filter, smt_htf_tf_min=smt_htf_tf_min,
                                     side_mode=side_mode, setup_wick_windows=setup_wick_windows,
                                     key_level_filter=key_level_filter, vol_measure=vol_measure,
+                                    iccisd_ltf_fvg=iccisd_ltf_fvg,
                                     skip_prob=skip_prob, skip_seed=skip_seed)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None

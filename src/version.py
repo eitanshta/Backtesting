@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.45.0 T34: iccisd_ltf_fvg (ltf default | 1m: the K1 N-minute setup candle must close inside a standing
+         1m gap instead of an N-minute gap; RULE 2 wiring in backtest_sim / backtest_hybrid / paper_sim).
+         scripts/d4_vol_sizing.py (vol24-tilted sizing re-score + year-stratified shuffle null),
+         scripts/p2x_guards.py (exit tail guards from trade CSVs). Default OFF; anchor green.
   0.44.0 T33 options, all default OFF (anchor green): side_mode (both|long|short — the other side's
          setups are filtered before every gate), setup_wick_windows (ET scope for the setup-wick gates,
          same pattern as htf_c2_windows), key_level_filter (A3 as an overlay: htf = the forming clock
@@ -809,7 +813,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.44.0"
+STRATEGY_VERSION = "0.45.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

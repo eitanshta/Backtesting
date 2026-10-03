@@ -307,8 +307,14 @@ class SweepStateMachine:
                  smt_htf_tf_min: int = 0,
                  side_mode: str = "both", setup_wick_windows=None,
                  key_level_filter: str = "off", vol_measure: str = "vol24",
+                 iccisd_ltf_fvg: str = "ltf",
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        # T34 (v0.45.0): iccisd_ltf_fvg "ltf" (default, the K1-5m rule: the N-minute setup candle
+        # closes inside an N-minute gap) | "1m": it must close inside a standing 1m gap instead
+        # (the 1m gaps that predate the candle's last minute; same close_in / side rules).
+        assert iccisd_ltf_fvg in ("ltf", "1m"), iccisd_ltf_fvg
+        self.iccisd_ltf_fvg = iccisd_ltf_fvg
         # T33 (v0.44.0), all default OFF (anchor untouched):
         #   side_mode          "both" (default) | "long" | "short": a setup of the other side is
         #                      filtered (gate "side") BEFORE every other gate, so it neither installs
@@ -1545,7 +1551,8 @@ class SweepStateMachine:
         if done is None and bar.dt.minute % n == n - 1:
             done, L["cur"] = L["cur"], None
         if done is not None:
-            L["feat"] = {sd: self._fvg_feat_from(done, sd, L["down"], L["up"]) for sd in ("short", "long")}
+            gd, gu = (self.fvg_down, self.fvg_up) if self.iccisd_ltf_fvg == "1m" else (L["down"], L["up"])
+            L["feat"] = {sd: self._fvg_feat_from(done, sd, gd, gu) for sd in ("short", "long")}
             L["bars"].append(done)
             L["down"], L["up"] = self._fvg_advance(L["down"], L["up"], done, L["bars"])
         return done

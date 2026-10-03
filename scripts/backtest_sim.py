@@ -147,6 +147,7 @@ def run(bars, cfg, **override):
         setup_wick_windows=st.get("setup_wick_windows", None),   # T33: scope of the wick gates
         key_level_filter=st.get("key_level_filter", "off"),   # T33.A3o
         vol_measure=st.get("vol_measure", "vol24"),   # T33: vol24 | tr120 | pdr
+        iccisd_ltf_fvg=st.get("iccisd_ltf_fvg", "ltf"),   # T34.B12: ltf | 1m
         smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
         smt_fn=_smt_fn(st) if (st.get("smt_es_filter", False) or st.get("smt_htf_filter", False)) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null

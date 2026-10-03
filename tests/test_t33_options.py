@@ -62,3 +62,14 @@ def test_side_mode_filters_before_install():
     ev = sm.on_bar(B(t + timedelta(minutes=1), 100, 102, 99.5, 100.5), True)   # sweeps the high, closes back
     gates = [e.get("gate") for e in ev if e["type"] == "setup_filtered"]
     assert gates == ["side"] and sm.state is None
+
+
+def test_iccisd_ltf_fvg_option():
+    assert SweepStateMachine().iccisd_ltf_fvg == "ltf"
+    sm = SweepStateMachine(strategy_mode="iccisd", htf_c2_tf_min=60, iccisd_ltf_min=5, iccisd_ltf_fvg="1m")
+    sm.fvg_down = {"lo": 99.0, "hi": 101.0, "dt": datetime(2022, 1, 3, 9, 50), "kind": "down",
+                   "broken": False, "attempts": 0, "broken_dt": None}
+    t = datetime(2022, 1, 3, 10, 0)
+    for i in range(5):
+        sm._ltf_update(B(t + timedelta(minutes=i), 100, 100.5, 99.5, 100))
+    assert sm._ltf["feat"]["short"]["fvg_in"] is True        # judged against the standing 1m gap
