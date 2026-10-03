@@ -2268,3 +2268,8 @@ Positives ledger: `research/POSITIVES.md`. Backlog: `research/BACKLOG_RESEARCH.m
 | sweep | scope | outcome |
 |---|---|---|
 | **T34** | 12 counted cells on B2 (code v0.45.0): setup wick ≤ k × tr120 (session-only vol), floor max(12, k × previous-day range), K1 1h→5m with the 1m gap, vol24-tilted sizing (D4), max-hold 240 (vacuous), Asia 18:00-02:00 window; probe London 02:00-05:00 | **0 passes. 2 stage-1 passes: London wick ≤ 0.68×tr120 (+69.3 vs +51.4, dd 15.0) fails IS on the null (p .269) and its cousin disagrees in IS; London D4 sizing (+61.6) fails IS (shuffle p .230) — its tercile cousin meets the stage-2 numbers (p .020 / .085 / .047) → one re-test (T35). `max_hold_bars` never binds B2 at 1R (longest London trade 226 bars). The trader's London killzone 02:00-05:00 alone = +8.1R (05:00-09:30 carries London).** |
+
+## T35 — Sweep 6 OUTCOME (2026-10-03) → `research/T35_sweep6.md`
+One test: the anti-churn re-test of the T34 D4 tercile cousin, on the N2c London base: +66.7 vs +62.9 (IS −0.7 / HO
++4.4), shuffle null p .098 / .484 / .039 — **did not pass stage 2**. Program T33-T35: 29 primary cells, 6 stage-1 passes,
+0 full passes; backlog exhausted (`research/BACKLOG_RESEARCH.md`), positives in `research/POSITIVES.md`.

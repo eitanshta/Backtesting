@@ -21,3 +21,26 @@ re-score) and add no evidence, so the re-test is moved to the nearest DIFFERENT 
 - Anti-churn: if this fails, no further sizing variants in this program.
 
 Cells: 1. Program count before T35: 28 cells, 5 stage-1 passes, 0 full passes.
+
+---
+
+# Result (re-score of `reports/grid_sweep/T33/OFF_n2c.csv`, v0.44.0+890b7c5 trades; `research/results/T35/`)
+
+| rule | IS | HO | ALL | dd | years ≥ base | shuffle null p (ALL / IS / HO) |
+|---|---|---|---|---|---|---|
+| base N2c (size 1) | +29.3 | +33.7 | +62.9 | 12.8 | – | – |
+| **D4t tercile (primary)** | +28.6 | **+38.1** | +66.7 | 16.5 | 5/7 | **.098 / .484 / .039** |
+| D4 median (cousin) | +33.0 | +33.8 | +66.8 | 18.1 | 4/7 | .134 / .289 / .161 |
+
+**T35.D4t / LONDON (N2c base): passed stage 1 (IS −0.7 within tolerance, HO +4.5, 5/7 years); DID NOT PASS stage 2**
+(pooled p .098 > .05, IS p .484). The cousin agrees in sign in both halves. Plain words: on the candidate base the
+vol tilt adds ~+4R, all of it in the holdout, and the drawdown grows from 12.8 to 16.5; random re-weighting within
+each year does as well about one time in ten. Under the anti-churn rule the sizing family is not re-opened in this
+program.
+
+## Program total (T33-T35)
+**29 primary cells, 6 stage-1 passes (V2b-A, V2b-L, SMTS-NY, WT-L, D4-L, D4t-L(N2c)), 0 full passes.** By chance
+alone ~1.5-2 stage-1 passes were expected (the skill's 1 per 15-20 cells); 6 is more than that, and 5 of the 6 sit
+in LONDON with the same shape — better holdout, in-sample indistinguishable from random thinning. Read that as: the
+2023-26 London tape rewards selectivity (short wicks, volatility) more than 2020-23 did, which a backtest cannot
+separate from luck; the forward sample can.

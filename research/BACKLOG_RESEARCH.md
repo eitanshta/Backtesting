@@ -56,5 +56,15 @@ working carry their reason, written before their result was seen.
 
 ## Ledger (filled as sweeps run)
 
-Primary cells tested / stage-1 passes / full passes — see the per-sweep docs and the running count at the
-bottom of each `research/T3x_*.md`.
+| sweep | primary cells | stage-1 passes | full passes |
+|---|---|---|---|
+| T33 | 16 | 3 (V2b-A, V2b-L, SMTS-NY) | 0 |
+| T34 | 12 (+1 vacuous, not counted) | 2 (WT-L, D4-L) | 0 |
+| T35 | 1 (D4 tercile re-test on N2c) | 1 | 0 |
+| **total** | **29** | **6** | **0** |
+
+Chance expectation: ~1 false stage-1 pass per 15-20 cells (≈ 1.5-2 here). **Status: every TESTABLE-NOW item is tested
+or deferred with its reason (B10, B16: pre-set conditions not met; B05, B20: dropped under anti-churn). Program stopped
+after T35 (3 of the 6 allowed sweeps).** Remaining work is BLOCKED (table above) — chiefly the forward sample.
+Not built (would be new ideas): K1F as an ADDITIONAL setup source beside B2 London (needs a second state-machine
+track), a real 3m trigger for K1 4h→15m.

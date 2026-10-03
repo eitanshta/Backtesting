@@ -26,3 +26,10 @@ null that random thinning reaches easily, or a cousin that disagrees.
 | P13 | T34.K1F | K1 1h→5m with the 1m gap, London standalone | LONDON +12.2 / +20.0 (+32.3, 566t, dd 11.6); T32's 5m-gap version −0.1 | — | **weak** (below B2; a second setup source, untested as an addition) |
 | P14 | T34.D4 | Asia vol tilt: drawdown | ASIA +35.9 / +43.7 vs +32.8 / +39.4, dd 15.1 vs 22.7, but 3/7 years, null p .42 | — | **likely-noise** |
 | P15 | T34.AW | Asia 18:00-02:00 / 19:00-01:00: in-sample only | ASIA +39.3 / +33.6 and +42.7 / +29.2 vs +32.8 / +39.4 | — | **likely-noise** |
+| P16 | T35.D4t | London tercile vol24 sizing on the **N2c** base (the cousin lead's one re-test) | LONDON N2c +28.6 / **+38.1** vs +29.3 / +33.7 (+66.7 vs +62.9), dd 16.5 vs 12.8, 5/7 yrs | shuffle null p .098 / .484 / .039; median cousin agrees | **weak** — holdout-only, as in T34; sizing family closed for this program |
+
+## Reading across the ledger (T33-T35)
+29 primary cells, 6 stage-1 passes, 0 full passes. The recurring shape: **London selectivity (short setup wick in any
+unit — points / vol24 / tr120 — and volatility-aware target/sizing) improves the 2023-26 holdout and the drawdown, while
+the 2020-23 half is not separable from random thinning.** N2c (3pt wick) remains the only member that also beat the null
+in-sample (T31). Nothing in New York survives a null; the best NY shape is SMT-1h + 20-day SMA (+21.7, both halves).
