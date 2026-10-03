@@ -80,3 +80,16 @@ shadows; windows above 240 min.
 
 # Results
 (filled after the runs)
+
+## Stage-2 addenda, pre-registered before running (written after the first stage-2 nulls, 2026-10-03)
+Installed-ratio nulls: D3_asia p .192 / IS .115 / HO .577 (null trades 979.6 vs the cell's 890, gap 10.1%);
+D2_london p .269 / .231 / .423 (gap 3.9%); D4c_london p .038 / IS .308 / HO .038 (gap −3.4%).
+1. **D3_asia trade-matched null** (the gap is on the 10% line): `skip_prob 0.24`, 25 seeds, same cell, decisive if it
+   disagrees with the installed-ratio null. No change to the pass rule.
+2. **T36.D4r — the cousin lead's one re-test** (anti-churn: D4c = `same_flow` setups 60 min k=2 in London beat
+   base +69.1 vs +51.4, pooled null p .038 but IS p .308 and the k=1 neighbour fails stage 1). Re-test on the
+   nearest DIFFERENT trade stream that matters, as T35 did: the **N2c London cell** (`t31_london` +
+   `setup_wick_max_pts 3.0`, +62.9 = IS +29.3 / HO +33.7). Same definition, no new parameter. Pass = the stage-1
+   rule vs the N2c OFF cell AND the 25-seed installed-ratio null at p ≤ .05 pooled and ≤ .10 per half. Honest
+   note: N2c's trades are a subset of London's, so this is not independent data; a pass means "the flow gate
+   survives on the candidate base", nothing more. If it fails, the setup-flow family stops for this program.
