@@ -1,0 +1,4 @@
+# T36 OFF reference cells (v0.46.0, option off) — three markets
+OFF_asia   --config config/t31_asia.yaml
+OFF_london --config config/t31_london.yaml
+OFF_nyc2   --config config/t31_ny_c2.yaml

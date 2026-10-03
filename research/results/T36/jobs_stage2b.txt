@@ -1,0 +1,28 @@
+# D3_asia trade-matched null q=0.24 + D4r on the N2c base
+tD3_asia_s1 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=1
+tD3_asia_s2 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=2
+tD3_asia_s3 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=3
+tD3_asia_s4 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=4
+tD3_asia_s5 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=5
+tD3_asia_s6 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=6
+tD3_asia_s7 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=7
+tD3_asia_s8 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=8
+tD3_asia_s9 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=9
+tD3_asia_s10 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=10
+tD3_asia_s11 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=11
+tD3_asia_s12 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=12
+tD3_asia_s13 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=13
+tD3_asia_s14 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=14
+tD3_asia_s15 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=15
+tD3_asia_s16 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=16
+tD3_asia_s17 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=17
+tD3_asia_s18 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=18
+tD3_asia_s19 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=19
+tD3_asia_s20 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=20
+tD3_asia_s21 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=21
+tD3_asia_s22 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=22
+tD3_asia_s23 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=23
+tD3_asia_s24 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=24
+tD3_asia_s25 --config config/t31_asia.yaml --set skip_prob=0.24 --set skip_seed=25
+OFF_n2c --config config/t31_london.yaml --set setup_wick_max_pts=3.0
+D4r_n2c --config config/t31_london.yaml --set setup_wick_max_pts=3.0 --set setup_flow_source=setups --set setup_flow_gate=same_flow --set setup_flow_window_min=60 --set setup_flow_min=2

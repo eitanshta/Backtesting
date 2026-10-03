@@ -1,0 +1,22 @@
+# T36 stage 1 — 4 definitions x Asia/London primary, NY measured; cousins in the same batch (reported as cousins)
+D1_asia    --config config/t31_asia.yaml  --set setup_flow_source=setups --set setup_flow_gate=opp_flow  --set setup_flow_window_min=60  --set setup_flow_min=1
+D1_london  --config config/t31_london.yaml --set setup_flow_source=setups --set setup_flow_gate=opp_flow  --set setup_flow_window_min=60  --set setup_flow_min=1
+D1_nyc2    --config config/t31_ny_c2.yaml --set setup_flow_source=setups --set setup_flow_gate=opp_flow  --set setup_flow_window_min=60  --set setup_flow_min=1
+D2_asia    --config config/t31_asia.yaml  --set setup_flow_source=sweeps --set setup_flow_gate=same_loss --set setup_flow_window_min=60  --set setup_flow_min=2
+D2_london  --config config/t31_london.yaml --set setup_flow_source=sweeps --set setup_flow_gate=same_loss --set setup_flow_window_min=60  --set setup_flow_min=2
+D2_nyc2    --config config/t31_ny_c2.yaml --set setup_flow_source=sweeps --set setup_flow_gate=same_loss --set setup_flow_window_min=60  --set setup_flow_min=2
+D3_asia    --config config/t31_asia.yaml  --set setup_flow_source=sweeps --set setup_flow_gate=opp_win   --set setup_flow_window_min=30  --set setup_flow_min=1
+D3_london  --config config/t31_london.yaml --set setup_flow_source=sweeps --set setup_flow_gate=opp_win   --set setup_flow_window_min=30  --set setup_flow_min=1
+D3_nyc2    --config config/t31_ny_c2.yaml --set setup_flow_source=sweeps --set setup_flow_gate=opp_win   --set setup_flow_window_min=30  --set setup_flow_min=1
+D4_asia    --config config/t31_asia.yaml  --set setup_flow_source=setups --set setup_flow_gate=same_flow --set setup_flow_window_min=60  --set setup_flow_min=1
+D4_london  --config config/t31_london.yaml --set setup_flow_source=setups --set setup_flow_gate=same_flow --set setup_flow_window_min=60  --set setup_flow_min=1
+D4_nyc2    --config config/t31_ny_c2.yaml --set setup_flow_source=setups --set setup_flow_gate=same_flow --set setup_flow_window_min=60  --set setup_flow_min=1
+# cousins
+D1c_asia   --config config/t31_asia.yaml  --set setup_flow_source=setups --set setup_flow_gate=opp_flow  --set setup_flow_window_min=30  --set setup_flow_min=1
+D1c_london --config config/t31_london.yaml --set setup_flow_source=setups --set setup_flow_gate=opp_flow  --set setup_flow_window_min=30  --set setup_flow_min=1
+D2c_asia   --config config/t31_asia.yaml  --set setup_flow_source=sweeps --set setup_flow_gate=same_loss --set setup_flow_window_min=120 --set setup_flow_min=2
+D2c_london --config config/t31_london.yaml --set setup_flow_source=sweeps --set setup_flow_gate=same_loss --set setup_flow_window_min=120 --set setup_flow_min=2
+D3c_asia   --config config/t31_asia.yaml  --set setup_flow_source=sweeps --set setup_flow_gate=opp_win   --set setup_flow_window_min=60  --set setup_flow_min=1
+D3c_london --config config/t31_london.yaml --set setup_flow_source=sweeps --set setup_flow_gate=opp_win   --set setup_flow_window_min=60  --set setup_flow_min=1
+D4c_asia   --config config/t31_asia.yaml  --set setup_flow_source=setups --set setup_flow_gate=same_flow --set setup_flow_window_min=60  --set setup_flow_min=2
+D4c_london --config config/t31_london.yaml --set setup_flow_source=setups --set setup_flow_gate=same_flow --set setup_flow_window_min=60  --set setup_flow_min=2

@@ -78,8 +78,6 @@ shadows; windows above 240 min.
 
 ---
 
-# Results
-(filled after the runs)
 
 ## Stage-2 addenda, pre-registered before running (written after the first stage-2 nulls, 2026-10-03)
 Installed-ratio nulls: D3_asia p .192 / IS .115 / HO .577 (null trades 979.6 vs the cell's 890, gap 10.1%);
@@ -93,3 +91,77 @@ D2_london p .269 / .231 / .423 (gap 3.9%); D4c_london p .038 / IS .308 / HO .038
    rule vs the N2c OFF cell AND the 25-seed installed-ratio null at p ≤ .05 pooled and ≤ .10 per half. Honest
    note: N2c's trades are a subset of London's, so this is not independent data; a pass means "the flow gate
    survives on the candidate base", nothing more. If it fails, the setup-flow family stops for this program.
+
+# Results (v0.46.0+cc590ff / +351287c, 2026-10-03; archive `research/results/T36/`)
+
+Each cell: trades / WR / net R (IS / HO) / max drawdown. OFF = the S6 per-market cell under v0.46.0 (identical to S6).
+Stage-1 judge: `scripts/sweep_tools.py judge`. Null p = pooled / IS / HO over 25 seeds.
+
+## ASIA (OFF 1044t / 54.6% / +72.3 = +32.8 / +39.4, dd 22.7)
+| cell | definition | trades / WR / net (IS / HO) / dd | stage 1 | stage 2 |
+|---|---|---|---|---|
+| D1 | opp_flow setups 60m k1 | 657 / 52.9 / **+25.1** (−0.1 / +25.1) / 20.1 | no (1/7 yrs) | – |
+| D1c | … 30m | 862 / 52.9 / +34.1 (+6.8 / +27.3) / 20.9 | no | – |
+| D2 | same_loss sweeps 60m k2 | 973 / 53.8 / +52.6 (+28.5 / +24.1) / 22.3 | no | – |
+| D2c | … 120m | 997 / 53.7 / +54.0 (+25.9 / +28.1) / 24.8 | no | – |
+| **D3** | opp_win sweeps 30m k1 | 890 / **55.5** / **+77.4** (+38.8 / +38.5) / **29.2** | **PASS** (IS +6.0, HO −0.9, 4/7) | installed-ratio null (q .102, 980t) p .192 / .115 / .577; **trade-matched null (q .24, 889t) p .038 / .038 / .269 → DID NOT PASS (HO)**; cousin D3c worse than base in both halves |
+| D3c | … 60m | 927 / 54.7 / +67.4 (+30.9 / +36.6) / 20.5 | no (c1) | – |
+| D4 | same_flow setups 60m k1 | 726 / 54.2 / +40.9 (+22.7 / +18.2) / 22.1 | no | – |
+| D4c | … k2 | 932 / 53.9 / +47.1 (+33.3 / +13.8) / 30.9 | no | – |
+
+**T36.D3 / ASIA: DID NOT PASS** — definition "skip when an opposite-side raw-sweep shadow won in the last 30 min and
+none lost", base S6-Asia, window 2020-01 → 2026-10: WR 55.5 vs 54.6 and +5.1R, but the whole gain is in-sample (+6.0),
+the holdout is −0.9, the drawdown is WORSE (29.2 vs 22.7; HO 20.3 vs 15.2), the trade-matched null is not beaten in
+the holdout (p .269), and the 60-minute cousin is below base in both halves (point peak). Longs in HO got worse
+(+23.4 vs +35.5), shorts better (+15.2 vs +4.0). A WR rise that does not survive the holdout or the null.
+Every other Asia definition is below base in at least one half; D1 (the user's own wording) costs two thirds of
+Asia's profit in the engine (replacement already uses the opposing-setup information; reading it before the setup
+removes good trades).
+
+## LONDON (OFF 1053t / 53.6% / +51.4 = +25.9 / +25.5, dd 22.8)
+| cell | definition | trades / WR / net (IS / HO) / dd | stage 1 | stage 2 |
+|---|---|---|---|---|
+| D1 | opp_flow setups 60m k1 | 959 / 53.5 / +42.6 (+27.2 / +15.4) / 22.9 | no | – |
+| D1c | … 30m | 1029 / 53.4 / +45.4 (+28.0 / +17.4) / 26.4 | no | – |
+| **D2** | same_loss sweeps 60m k2 | 890 / 54.2 / **+54.6** (+29.8 / +24.8) / 17.2 | **PASS** (IS +3.9, HO −0.7, 6/7) | null (q .155, 925t) **p .269 / .231 / .423 → DID NOT PASS**; cousin D2c +52.5 (+23.8 / +28.7): opposite half pattern |
+| D2c | … 120m | 940 / 53.8 / +52.5 (+23.8 / +28.7) / 22.1 | pass (as a cousin) | – |
+| D3 | opp_win sweeps 30m k1 | 835 / 53.3 / +34.8 (+23.1 / +11.6) / 16.9 | no | – |
+| D3c | … 60m | 868 / 53.0 / +30.8 (+16.1 / +14.7) / 16.9 | no | – |
+| D4 | same_flow setups 60m k1 | 880 / 53.8 / +45.6 (+21.9 / +23.7) / 14.1 | no | – |
+| **D4c** | … k2 (cousin) | 1002 / **54.6** / **+69.1** (+28.6 / **+40.6**) / 20.7 | pass (as a cousin; 6/7) | null (q .100, 968t) p .038 / **IS .308** / .038 → not clean in-sample; the k1 neighbour fails stage 1 (point peak) |
+| **D4r** | D4c on the **N2c** base (the one re-test) | 579 / 57.0 / +65.8 (+31.4 / +34.4) / 12.8 vs N2c 593 / 56.8 / +62.9 (+29.3 / +33.7) | pass (IS +2.1, HO +0.7, 5/7; 14 trades removed) | null (q .077, 558t) **p .038 / .154 / .192 → DID NOT PASS** |
+
+**T36.D2 / LONDON: DID NOT PASS** — +3.2R (all in-sample), drawdown 17.2 vs 22.8, random thinning at the same rate
+does as well one time in four. **T36.D4c / LONDON: DID NOT PASS** — the k=2 cousin ("a third same-side qualifying
+setup inside the hour") is +17.7R over base and lowers the drawdown, but 15 of those 18 R are in the holdout, the
+in-sample half is not separable from random thinning (p .308), the k=1 neighbour is below base, and on the N2c base
+the gate removes only 14 trades (+2.9R, null p .154 / .192). The family stops for this program (anti-churn).
+
+## NEW YORK (OFF 1772t / 49.7% / −38.4 = −24.6 / −13.8) — measured rows
+D1 1655 / 50.1 / −23.9 (−9.6 / −14.4); D2 1566 / 50.0 / −25.8 (−27.8 / **+2.1**); D3 1395 / 49.5 / −36.4 (−29.0 /
+−7.3); D4 1529 / 49.6 / −34.9 (−18.1 / −16.8). No definition makes NY positive in both halves. D2 (same-side raw
+sweeps failing) is the first NY cell with a positive holdout under a flow gate, −27.8 in-sample.
+
+## Program count
+8 primary cells (D1-D4 × Asia/London) + 4 NY measured rows + 8 cousins + 1 re-test. **2 primary stage-1 passes
+(D3-Asia, D2-London) vs ~0.5 expected by chance; 1 cousin stage-1 pass (D4c-London); 0 full passes.** The labels
+(288 tests, 5 hits at p ≤ .05, ~14 expected) said the same thing before the engine did.
+
+## Plain words
+We built the thing the idea needs — a ledger that follows every setup of both sides to its own stop or target, so
+"how many longs / shorts set up lately and how many of them worked" can be read honestly at each setup candle.
+On this base it does not predict the next trade well enough to beat taking fewer trades at random: the best Asia
+version raises the win rate from 54.6% to 55.5% and adds +5R, but only in 2020-23, with a bigger drawdown; the best
+London version adds +18R but almost all of it in 2023-26, and on the London candidate base it removes 14 trades.
+The user's trigger observation stands — opposing setups between the setup and the fill DO mark bad trades — and S6
+already uses it (the newer setup replaces the waiting one); reading the flow BEFORE the setup is a different question
+and the answer on this base is no.
+
+## Not tried / next
+- Stacks (D2 + D4), fill-time cancel variants (the gate re-evaluated while the order rests), continuous scores
+  (shadow WR as a size tilt), windows > 240 min, session-scoped "first setup of the night" (a time-of-day idea).
+- Raw-sweep flow for D1/D4 and qualifying-setup flow for D2/D3 (the sources were fixed per definition).
+- The shadow ledger itself is reusable: it gives, for every bar, a resolved population ~15× the trade stream — a
+  base-rate monitor for the forward test (does the shadow WR per side move before the real WR does?).
+- Forward shadow: log `flow_*` on every paper_sim setup (already recorded when `setup_flow_source` is on, gate off)
+  and re-test D3-Asia / D4c-London on the forward sample only, with the rule fixed now.

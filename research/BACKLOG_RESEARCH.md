@@ -36,6 +36,7 @@ working carry their reason, written before their result was seen.
 | B18 | **max_hold_bars neighbourhood** on B2 (240 / 720 vs 480) | skill: "hidden parameters — probe the neighbourhood" | T34 (exit change → P2-X) || T34: UNJUDGEABLE — vacuous (no trade > 226 bars) |
 | B19 | **Asia full block 18:00-02:00** instead of the 20:00-00:00 killzone | new idea, reason written now: T28 measured the same rule set over the whole Asia block at +98.2R (IS +45.9 / HO +52.4) vs the killzone's +72.3 (32.8 / 39.4) — better in both halves on a slightly different run — and the killzone was the trader's choice, never tested against its neighbours as a window | T34 (a loosening: no thinning null; cousin 19:00-01:00) || T34: DID NOT PASS (HO −5.8) |
 | B20 | Stacks of passed/held London items (N2c + V2b target) | new idea, reason: two independent London levers (selection and exit) | conditional on B01 passing; otherwise deferred || DROPPED (anti-churn: V2b failed) |
+| B22 | **Setup-flow gates on a shadow setup ledger** (user idea 2026-10-03: rate of long/short setups + their shadow success rate) | user | T36 — built `src/shadow_ledger.py` + 4 gates; see `research/T36_setup_flow.md` || T36: DID NOT PASS (2 stage-1 passes, 0 full); not tried: stacks, fill-time cancel, continuous score, > 240 min windows, first-setup-of-night |
 | B21 | London 02:00-05:00 only (the trader's own killzone, Q15) | START_HERE §7 Q15, T29 caveat | T34 probe (descriptive; the trader's answer decides, not the backtest) || T34 probe: +8.1R (05:00-09:30 carries London) |
 
 ## BLOCKED
@@ -61,7 +62,8 @@ working carry their reason, written before their result was seen.
 | T33 | 16 | 3 (V2b-A, V2b-L, SMTS-NY) | 0 |
 | T34 | 12 (+1 vacuous, not counted) | 2 (WT-L, D4-L) | 0 |
 | T35 | 1 (D4 tercile re-test on N2c) | 1 | 0 |
-| **total** | **29** | **6** | **0** |
+| T36 | 8 (setup-flow gates on the shadow ledger, D1-D4 × Asia/London; + NY rows, cousins, 1 re-test) | 2 (D3-A, D2-L) + 1 cousin (D4c-L) | 0 |
+| **total** | **37** | **8** | **0** |
 
 Chance expectation: ~1 false stage-1 pass per 15-20 cells (≈ 1.5-2 here). **Status: every TESTABLE-NOW item is tested
 or deferred with its reason (B10, B16: pre-set conditions not met; B05, B20: dropped under anti-churn). Program stopped

@@ -2273,3 +2273,11 @@ Positives ledger: `research/POSITIVES.md`. Backlog: `research/BACKLOG_RESEARCH.m
 One test: the anti-churn re-test of the T34 D4 tercile cousin, on the N2c London base: +66.7 vs +62.9 (IS −0.7 / HO
 +4.4), shuffle null p .098 / .484 / .039 — **did not pass stage 2**. Program T33-T35: 29 primary cells, 6 stage-1 passes,
 0 full passes; backlog exhausted (`research/BACKLOG_RESEARCH.md`), positives in `research/POSITIVES.md`.
+
+## T36 — Setup flow on the shadow ledger (2026-10-03, v0.46.0) → `research/T36_setup_flow.md`
+
+| sweep | scope | outcome |
+|---|---|---|
+| **T36** | The user's idea: the rate of long / short setups and the rate at which each side's setups succeed as a reason not to take the next one. Built `src/shadow_ledger.py` (every qualifying setup or raw sweep of both sides resolved by the strategy's own rules without the one-position constraint; outcomes usable only from the bar they resolved on — prefix-invariance test) + 4 gates (`setup_flow_gate` opp_flow / same_flow / same_loss / opp_win), RULE 2 wired. Stage 0: 288 label tests, 5 hits at p ≤ .05 (~14 expected). Stage 1: 4 definitions × Asia / London + NY rows, cousins, 1 re-test on N2c | **0 passes. 2 primary stage-1 passes (~0.5 expected): Asia "opposite side just won" (+77.4 vs +72.3, WR 55.5, dd 29.2 vs 22.7) is in-sample only and fails the trade-matched null in HO (p .269), cousin collapses; London "same-side sweeps failing" (+54.6) fails the null (p .269). Cousin lead London "third same-side setup inside the hour" (+69.1, HO-driven) fails IS on the null (p .308) and its N2c re-test (p .154 / .192). The user's own wording (opposite setup in the last hour) costs 2/3 of Asia's profit — S6's replacement rule already uses that information. NY never positive in both halves. Family stopped (anti-churn).** |
+Reusable: the ledger gives a resolved shadow population ~15× the trade stream (Asia 1,744 resolved vs 1,044 trades on
+qualifying setups; 19,269 on raw sweeps) — a base-rate monitor for the forward test. Fresh reserve untouched.
