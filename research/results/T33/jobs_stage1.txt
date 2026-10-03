@@ -1,0 +1,50 @@
+# T33 stage 1 (v0.44.0). name  t27_c1 args (runner adds --keep-session --cell --output)
+OFF_asia      --config config/t31_asia.yaml
+OFF_london    --config config/t31_london.yaml
+OFF_nyc2      --config config/t31_ny_c2.yaml
+OFF_nynoc2    --config config/t31_ny_noc2.yaml
+OFF_k1ny      --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_filter=false --set stop_mode=protected_swing
+OFF_n2c       --config config/t31_london.yaml --set setup_wick_max_pts=3.0
+# V2b
+V2b_asia      --config config/t31_asia.yaml   --set tp_vol_mult=1.5
+V2b_london    --config config/t31_london.yaml --set tp_vol_mult=1.5
+V2b_nyc2      --config config/t31_ny_c2.yaml  --set tp_vol_mult=1.5
+V2bc_asia     --config config/t31_asia.yaml   --set tp_vol_mult=1.25
+V2bc_london   --config config/t31_london.yaml --set tp_vol_mult=1.25
+V2bc_nyc2     --config config/t31_ny_c2.yaml  --set tp_vol_mult=1.25
+# LOA
+LOA_asia      --config config/t31_asia.yaml   --set side_mode=long
+LOA_london    --config config/t31_london.yaml --set side_mode=long
+LOA_nyc2      --config config/t31_ny_c2.yaml  --set side_mode=long
+LOAc_asia     --config config/t31_asia.yaml   --set trend_ema_len=20 --set trend_ma_type=sma --set trend_ma_tf_min=1440 --set trend_short_rule=below --set trend_long_rule=any
+LOAc_london   --config config/t31_london.yaml --set trend_ema_len=20 --set trend_ma_type=sma --set trend_ma_tf_min=1440 --set trend_short_rule=below --set trend_long_rule=any
+LOAc_nyc2     --config config/t31_ny_c2.yaml  --set trend_ema_len=20 --set trend_ma_type=sma --set trend_ma_tf_min=1440 --set trend_short_rule=below --set trend_long_rule=any
+# LOL (base N2c)
+LOL_london    --config config/t31_london.yaml --set setup_wick_max_pts=3.0 --set side_mode=long
+LOLc_london   --config config/t31_london.yaml --set setup_wick_max_pts=3.0 --set trend_ema_len=20 --set trend_ma_type=sma --set trend_ma_tf_min=1440 --set trend_short_rule=below --set trend_long_rule=any
+# SMTS / SMTK (NY)
+SMTS_nyc2     --config config/t31_ny_c2.yaml --set smt_htf_filter=true --set trend_ema_len=20 --set trend_ma_type=sma --set trend_ma_tf_min=1440 --set trend_short_rule=with --set trend_long_rule=with
+SMTSc_nyc2    --config config/t31_ny_c2.yaml --set smt_htf_filter=true --set smt_htf_tf_min=30 --set trend_ema_len=20 --set trend_ma_type=sma --set trend_ma_tf_min=1440 --set trend_short_rule=with --set trend_long_rule=with
+SMTK_ny       --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_filter=false --set stop_mode=protected_swing --set smt_htf_filter=true
+SMTKc_ny      --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_filter=false --set stop_mode=protected_swing --set smt_htf_filter=true --set smt_htf_tf_min=30
+# A3o
+A3o_asia      --config config/t31_asia.yaml   --set key_level_filter=htf
+A3o_london    --config config/t31_london.yaml --set key_level_filter=htf
+A3o_nyc2      --config config/t31_ny_c2.yaml  --set key_level_filter=htf
+A3oc_asia     --config config/t31_asia.yaml   --set key_level_filter=bar
+A3oc_london   --config config/t31_london.yaml --set key_level_filter=bar
+A3oc_nyc2     --config config/t31_ny_c2.yaml  --set key_level_filter=bar
+# C2A4
+C2A4_asia     --config config/t31_asia.yaml --set htf_c2_tf_min=240 --set htf_c2_filter=true
+C2A4c_asia    --config config/t31_asia.yaml --set htf_c2_tf_min=120 --set htf_c2_filter=true
+# K1H4
+K1H4_asia     --config config/t31_asia.yaml    --set strategy_mode=iccisd --set htf_c2_tf_min=240 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=15
+K1H4_london   --config config/t31_london.yaml  --set strategy_mode=iccisd --set htf_c2_tf_min=240 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=15
+K1H4_ny       --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_tf_min=240 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=15
+K1H4c_asia    --config config/t31_asia.yaml    --set strategy_mode=iccisd --set htf_c2_tf_min=240 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=5
+K1H4c_london  --config config/t31_london.yaml  --set strategy_mode=iccisd --set htf_c2_tf_min=240 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=5
+K1H4c_ny      --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_tf_min=240 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=5
+# B06 plumbing (combined configs)
+B06_v3        --config config/t33_b2_v3_scoped.yaml
+B06_n2c       --config config/t33_b2_n2c_scoped.yaml
+B06_base      --config config/trader_ict_asia_london.yaml
