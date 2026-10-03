@@ -7,6 +7,16 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.43.0 T32 sweep-3 options, all default OFF (anchor green, 213 tests): min_r_vol_mult (V1: R floor
+         = max(min_r_pts, k*vol24)), tp_vol_mult (V2: TP distance = k*vol24 pts), setup_wick_max_vol_mult
+         (V3: setup own-side wick <= k*vol24), iccisd_ltf_min (K1 on N-minute structure: setup/T-spot/
+         CISD/protected swing on completed clock-aligned N-min candles, trigger+entry on 1m), sweep_ref
+         session_level / session_only (A3: the setup candle raids a key level — previous-day high/low and
+         the last completed Asia/London/NY ranges — instead of the previous candle), smt_htf_filter +
+         smt_htf_tf_min (SMT on the hourly candle vs ES; backtest only, live engines refuse it).
+         Wired in backtest_sim, backtest_hybrid, paper_sim (RULE 2). FIX: HybridTickEngine never
+         accepted the v0.35+ state-machine options, so backtest_hybrid.build_engine raised TypeError
+         for every config; it now forwards them (**sm_opts). t27_c1: --trades-out, top5pct block.
   0.42.2 Consolidation (2026-10-03): config/current.yaml = the current best (S6, identical to
          trader_ict_asia_london.yaml but its log folder); docs/START_HERE.md (entry point: state,
          strategy, map, commands, rules, known bugs) and docs/VERSIONS.md (every strategy version
@@ -790,7 +800,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.42.2"
+STRATEGY_VERSION = "0.43.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

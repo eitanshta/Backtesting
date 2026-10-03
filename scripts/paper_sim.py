@@ -141,6 +141,13 @@ class PaperSim:
             tp_r_mult=cfg["strategy"].get("tp_r_mult", 1.0),   # T31.X1 (v0.42.0): 0 = no target
             setup_wick_max_pts=cfg["strategy"].get("setup_wick_max_pts", 0.0),   # T31.N2c
             max_hold_bars=cfg["strategy"].get("max_hold_bars", 480),   # the engine hold cap (was fixed)
+            min_r_vol_mult=cfg["strategy"].get("min_r_vol_mult", 0.0),   # T32.V1 (v0.43.0)
+            tp_vol_mult=cfg["strategy"].get("tp_vol_mult", 0.0),   # T32.V2
+            setup_wick_max_vol_mult=cfg["strategy"].get("setup_wick_max_vol_mult", 0.0),   # T32.V3
+            iccisd_ltf_min=cfg["strategy"].get("iccisd_ltf_min", 0),   # T32.K1-5m
+            sweep_ref=cfg["strategy"].get("sweep_ref", "prev_candle"),   # T32.A3
+            smt_htf_filter=_no_live_es(cfg["strategy"].get("smt_htf_filter", False)),   # T32 SMT-1h needs an ES feed
+            smt_htf_tf_min=cfg["strategy"].get("smt_htf_tf_min", 0),
             smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),
@@ -384,7 +391,7 @@ class PaperSim:
 
 def _no_live_es(flag):
     if flag:
-        raise NotImplementedError("smt_es_filter (T31.N3) needs an aligned ES 1m feed; only "
+        raise NotImplementedError("smt_es_filter / smt_htf_filter (T31.N3, T32) need an aligned ES 1m feed; only "
                                   "scripts/backtest_sim.py provides one")
     return False
 

@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--window", action="append", default=[], metavar="HH:MM-HH:MM",
                     help="trade only these window(s) (session.mode windows, flatten at the window close)")
+    ap.add_argument("--trades-out", type=Path, help="also write the trade list (csv) here")
     ap.add_argument("--allow-reserve", action="store_true", help="only for an adoption check")
     ap.add_argument("--flatten", choices=["window", "day"], help="override session.flatten")
     ap.add_argument("--keep-session", action="store_true",
@@ -98,6 +99,19 @@ def main():
     out["by_month"] = {m: stats([t for t in trades if t["fill_dt"].strftime("%Y-%m") == m]) for m in months}
     out["market_year"] = {f"{m}_{y}": stats([t for t in trades if coarse_of(t["fill_dt"]) == m and t["fill_dt"].year == y])
                           for m in ("ASIA", "LONDON", "NEWYORK") for y in sorted({t["fill_dt"].year for t in trades})}
+    srt = sorted((t["rr"] for t in trades), reverse=True)
+    k5 = max(1, len(srt) // 20) if srt else 0
+    out["top5pct"] = {"n": k5, "sum_rr": round(sum(srt[:k5]), 2), "gross_rr": round(sum(srt), 2)}
+    if a.trades_out:
+        import csv as _csv
+        with a.trades_out.open("w", newline="") as f:
+            w = _csv.writer(f)
+            w.writerow(["fill_dt", "exit_dt", "side", "market", "entry", "stop", "tp", "r", "rr",
+                        "outcome", "exit_kind", "bars_held", "vol24"])
+            for t in trades:
+                w.writerow([t["fill_dt"], t.get("exit_dt"), t["side"], coarse_of(t["fill_dt"]), t["entry"],
+                            t["stop"], t["tp"], t["r"], round(t["rr"], 4), t["outcome"], t["exit_kind"],
+                            t.get("bars_held"), t.get("vol24")])
     a.output.write_text(json.dumps(out, indent=2, default=str) + "\n")
     s = out["ALL"]
     print(f"[{out['code_version']}] cell {a.cell} {over}: {s['n']}t WR {s['wr']} net {s['net']:+.1f} "

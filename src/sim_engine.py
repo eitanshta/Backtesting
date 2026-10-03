@@ -88,6 +88,10 @@ class PaperSimEngine:
                  smt_es_filter: bool = False, smt_fn=None,
                  strategy_mode: str = "default",
                  tp_r_mult: float = 1.0, setup_wick_max_pts: float = 0.0,
+                 min_r_vol_mult: float = 0.0, tp_vol_mult: float = 0.0,
+                 setup_wick_max_vol_mult: float = 0.0, iccisd_ltf_min: int = 0,
+                 sweep_ref: str = "prev_candle", smt_htf_filter: bool = False,
+                 smt_htf_tf_min: int = 0,
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
@@ -239,6 +243,10 @@ class PaperSimEngine:
                                     smt_es_filter=smt_es_filter, smt_fn=smt_fn,
                                     strategy_mode=strategy_mode,
                                     tp_r_mult=tp_r_mult, setup_wick_max_pts=setup_wick_max_pts,
+                                    min_r_vol_mult=min_r_vol_mult, tp_vol_mult=tp_vol_mult,
+                                    setup_wick_max_vol_mult=setup_wick_max_vol_mult,
+                                    iccisd_ltf_min=iccisd_ltf_min, sweep_ref=sweep_ref,
+                                    smt_htf_filter=smt_htf_filter, smt_htf_tf_min=smt_htf_tf_min,
                                     skip_prob=skip_prob, skip_seed=skip_seed)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None

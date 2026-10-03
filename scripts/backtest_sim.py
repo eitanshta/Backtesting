@@ -136,8 +136,15 @@ def run(bars, cfg, **override):
         tp_r_mult=st.get("tp_r_mult", 1.0),   # T31.X1 (v0.42.0): 0 = no target
         setup_wick_max_pts=st.get("setup_wick_max_pts", 0.0),   # T31.N2c
         max_hold_bars=st.get("max_hold_bars", 480),   # the engine hold cap (was fixed)
+        min_r_vol_mult=st.get("min_r_vol_mult", 0.0),   # T32.V1 (v0.43.0)
+        tp_vol_mult=st.get("tp_vol_mult", 0.0),   # T32.V2
+        setup_wick_max_vol_mult=st.get("setup_wick_max_vol_mult", 0.0),   # T32.V3
+        iccisd_ltf_min=st.get("iccisd_ltf_min", 0),   # T32.K1-5m
+        sweep_ref=st.get("sweep_ref", "prev_candle"),   # T32.A3
+        smt_htf_filter=st.get("smt_htf_filter", False),   # T32.SMT-1h (ES feed, backtest only)
+        smt_htf_tf_min=st.get("smt_htf_tf_min", 0),
         smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
-        smt_fn=_smt_fn(st) if st.get("smt_es_filter", False) else None,
+        smt_fn=_smt_fn(st) if (st.get("smt_es_filter", False) or st.get("smt_htf_filter", False)) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
         skip_seed=st.get("skip_seed", 0),
         entry_embargo_bars=st.get("entry_embargo_bars", 0),

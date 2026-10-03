@@ -95,7 +95,12 @@ class HybridTickEngine:
         setup_wick_rule: str = "off",
         on_trade: Callable | None = None,
         on_event: Callable | None = None,
+        **sm_opts,
     ):
+        # v0.43.0: every other SweepStateMachine option (htf_c2_*, trig_*, setup_wick_*,
+        # strategy_mode, tp_r_mult, the T32 options, skip_*, ...) is forwarded verbatim.
+        # backtest_hybrid has passed them since v0.35 but this constructor never accepted
+        # them (build_engine raised TypeError); an unknown key still raises in the machine.
         self.in_session = in_session          # when a trade may be OPENED
         self.in_day = in_day if in_day is not None else in_session   # when it is force-flattened
         self.tick = tick
@@ -151,6 +156,7 @@ class HybridTickEngine:
             sweep_mode=sweep_mode,
             entry_mode=entry_mode,
             setup_wick_rule=setup_wick_rule,
+            **sm_opts,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None

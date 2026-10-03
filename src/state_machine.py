@@ -301,8 +301,51 @@ class SweepStateMachine:
                  smt_es_filter: bool = False, smt_fn=None,
                  strategy_mode: str = "default",
                  tp_r_mult: float = 1.0, setup_wick_max_pts: float = 0.0,
+                 min_r_vol_mult: float = 0.0, tp_vol_mult: float = 0.0,
+                 setup_wick_max_vol_mult: float = 0.0, iccisd_ltf_min: int = 0,
+                 sweep_ref: str = "prev_candle", smt_htf_filter: bool = False,
+                 smt_htf_tf_min: int = 0,
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        # T32 (v0.43.0), all default OFF (anchor untouched):
+        #   min_r_vol_mult  (V1) R floor = max(min_r_pts, k * vol24) where vol24 = vol_fn() (the
+        #                   owner's 24h mean 1m true range); vol24 unavailable (<= 0) -> min_r_pts
+        #   tp_vol_mult     (V2) take-profit distance = k * vol24 points (tick-rounded) instead of
+        #                   tp_r_mult * R; vol24 unavailable -> the tp_r_mult target
+        #   setup_wick_max_vol_mult (V3) setup only if its own-side wick <= k * vol24
+        #                   (vol24 unavailable -> the gate stands down)
+        #   iccisd_ltf_min  (K1-5m) with strategy_mode iccisd: the setup / T-spot / CISD /
+        #                   protected swing are read on completed N-minute candles (clock
+        #                   aligned, N <= 60) instead of 1m; trigger, retest entry and fills stay 1m
+        #   sweep_ref       (A3) "prev_candle" (default) | "session_level" | "session_only" (the
+        #                   cousin: the same pool without the previous day's high/low): the setup candle must
+        #                   raid a key level instead of the previous candle's extreme (pool: the
+        #                   previous trading day's high/low and the last COMPLETED Asia 20:00-00:00,
+        #                   London 02:00-09:30, New York 09:30-16:00 ranges); short: prev.h < L,
+        #                   open < L, high > L, close < L (long mirrors); two sides -> bigger raid
+        #   smt_htf_filter  (SMT-1h) the forming htf candle (htf_c2_tf_min) has traded beyond the
+        #                   previous htf candle's high (short) / low (long) on NQ while ES's forming
+        #                   htf candle has NOT (ES feed via smt_fn; missing ES data -> pass);
+        #                   smt_htf_tf_min = that candle's minutes (0 = htf_c2_tf_min); NQ and ES
+        #                   candles for this gate are tracked separately from the C2 tracker
+        self.min_r_vol_mult = float(min_r_vol_mult)
+        self.tp_vol_mult = float(tp_vol_mult)
+        self.setup_wick_max_vol_mult = float(setup_wick_max_vol_mult)
+        self.iccisd_ltf_min = int(iccisd_ltf_min)
+        assert self.iccisd_ltf_min == 0 or (strategy_mode == "iccisd" and 2 <= self.iccisd_ltf_min <= 60
+                                            and 60 % self.iccisd_ltf_min == 0), "iccisd_ltf_min"
+        self._ltf = {"key": None, "cur": None, "bars": deque(maxlen=400), "down": None, "up": None,
+                     "feat": None, "done": None}
+        assert sweep_ref in ("prev_candle", "session_level", "session_only"), sweep_ref
+        self.sweep_ref = sweep_ref
+        self._sess = {k: {"cur": None, "last": None} for k in ("asia", "london", "ny")}
+        self.smt_htf_filter = bool(smt_htf_filter)
+        self.smt_htf_tf_min = int(smt_htf_tf_min) or int(htf_c2_tf_min)
+        assert not self.smt_htf_filter or (smt_fn is not None and 0 < self.smt_htf_tf_min <= 60
+                                           and 60 % self.smt_htf_tf_min == 0), \
+            "smt_htf_filter needs an ES feed (smt_fn) and a clock-aligned tf <= 60"
+        self._es_htf = {"start": None, "h": None, "l": None, "prev": None}
+        self._nq_smt = {"start": None, "h": None, "l": None, "prev": None}
         # htf_c2 (T27.C1, v0.35.0): "Candle Range Theory C2" on htf_c2_tf_min-minute
         # candles (<= 60 clock-aligned, larger ones anchored at 18:00 ET). A short
         # setup qualifies when the FORMING htf candle (including the setup bar) has
@@ -544,8 +587,13 @@ class SweepStateMachine:
         self.recent.append(bar)
         if self.htf_c2_tf_min > 0:
             self._htf_update(bar)
-        if self.pdh_sweep_filter:
+        if self.pdh_sweep_filter or self.sweep_ref == "session_level":
             self._day_update(bar)
+        if self.sweep_ref != "prev_candle":
+            self._sess_update(bar)
+        if self.smt_htf_filter:
+            self._es_htf_update(bar)
+        ltf_done = self._ltf_update(bar) if self.iccisd_ltf_min > 0 else None
         # FVG: judge this candle against the gaps that PREDATE it, then let it
         # form / break gaps for the candles that follow.
         fvg_short = self._fvg_features(bar, "short")
@@ -701,7 +749,7 @@ class SweepStateMachine:
                     stop_dt = swdt
                 else:
                     stop_dt = st.get("ext_dt")
-                ok = r > 0 and r >= self.min_r_pts
+                ok = r > 0 and r >= self._floor()
                 reason = None if ok else "below_floor"
                 if ok and self.max_r_pts > 0 and r > self.max_r_pts:
                     ok, reason = False, "above_cap"
@@ -732,8 +780,14 @@ class SweepStateMachine:
                     self.state = None
                 consumed = True
 
+        if self.iccisd_ltf_min > 0:
+            # K1-5m: setups come only from completed N-minute candles (never from 1m).
+            events.extend(self._ltf_install(bar, ltf_done, consumed))
+            return events
+
         # 3) sweep-run tracking + install/replace
-        side = sweep_of(prev, bar, self.sweep_mode)
+        side = (sweep_of(prev, bar, self.sweep_mode) if self.sweep_ref == "prev_candle"
+                else self._level_sweep(prev, bar))
         if side is not None:
             self.run_len = self.run_len + 1 if side == self.run_side else 1
             self.run_side = side
@@ -844,6 +898,21 @@ class SweepStateMachine:
                                "line": bar.h if side == "long" else bar.l,
                                "gate": "setup_wick_pts", "why": "wick_pts_above_max"})
                 blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.setup_wick_max_vol_mult > 0:
+            v = self.vol_fn() if self.vol_fn is not None else 0.0
+            wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
+            if v > 0 and wk > self.setup_wick_max_vol_mult * v:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "setup_wick_vol", "why": "wick_above_k_vol24"})
+                blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.smt_htf_filter and not self._smt_htf_ok(side):
+            events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                           "line": bar.h if side == "long" else bar.l,
+                           "gate": "smt_htf", "why": "no_htf_smt_divergence"})
+            blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.setup_wick_ratio_max > 0:
             rng = bar.h - bar.l
@@ -962,7 +1031,7 @@ class SweepStateMachine:
     # ------------------------------------------------------------------
     def _r_gates(self, r):
         """The R floor/cap checks, shared by every arm path. (ok, reason)."""
-        if not (r > 0) or r < self.min_r_pts:
+        if not (r > 0) or r < self._floor():
             return False, "below_floor"
         if self.max_r_pts > 0 and r > self.max_r_pts:
             return False, "above_cap"
@@ -1086,7 +1155,12 @@ class SweepStateMachine:
         far side, else count a wick that reached in as an attempt — then detect a new
         gap with this candle as candle 3 (bars[-3..-1]). A new gap replaces only the
         gap of its OWN direction."""
-        for g in (self.fvg_down, self.fvg_up):
+        self.fvg_down, self.fvg_up = self._fvg_advance(self.fvg_down, self.fvg_up, bar, self.recent)
+
+    @staticmethod
+    def _fvg_advance(fvg_down, fvg_up, bar, recent):
+        """The body of _fvg_update on explicit state (also used for the K1-5m candles)."""
+        for g in (fvg_down, fvg_up):
             if g is None or g["broken"]:
                 continue
             if (g["kind"] == "down" and bar.c > g["hi"]) or \
@@ -1096,15 +1170,16 @@ class SweepStateMachine:
             elif (g["kind"] == "down" and bar.h >= g["lo"]) or \
                  (g["kind"] == "up" and bar.l <= g["hi"]):
                 g["attempts"] += 1           # reached into the zone, did not close through
-        if len(self.recent) < 3:
-            return
-        c1, c3 = self.recent[-3], self.recent[-1]
+        if len(recent) < 3:
+            return fvg_down, fvg_up
+        c1, c3 = recent[-3], recent[-1]
         if c3.h < c1.l:                      # down move: zone ABOVE price -> shorts
-            self.fvg_down = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False,
-                             "attempts": 0, "broken_dt": None}
+            fvg_down = {"lo": c3.h, "hi": c1.l, "dt": c3.dt, "kind": "down", "broken": False,
+                        "attempts": 0, "broken_dt": None}
         elif c3.l > c1.h:                    # up move: zone BELOW price -> longs
-            self.fvg_up = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False,
-                           "attempts": 0, "broken_dt": None}
+            fvg_up = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False,
+                      "attempts": 0, "broken_dt": None}
+        return fvg_down, fvg_up
 
     def _fvg_features(self, bar, side) -> dict:
         """How this candle sits relative to the gap it is judged against.
@@ -1114,10 +1189,15 @@ class SweepStateMachine:
         "any" (default, pre-0.30.0): the most recently formed gap of either kind,
         where `side` only fixed which edge "eaten" was measured from.
         Always returns the full feature dict (None values = no usable gap)."""
+        return self._fvg_feat_from(bar, side, self.fvg_down, self.fvg_up)
+
+    def _fvg_feat_from(self, bar, side, fvg_down, fvg_up) -> dict:
+        """_fvg_features on explicit gaps (also used for the K1-5m candles)."""
         if self.fvg_side_mode == "directional":
-            g = self.fvg_down if side == "short" else self.fvg_up
+            g = fvg_down if side == "short" else fvg_up
         else:
-            g = self.last_fvg
+            gaps = [x for x in (fvg_down, fvg_up) if x is not None]
+            g = max(gaps, key=lambda x: x["dt"]) if gaps else None
         out = {"fvg_in": False, "fvg_tested": False, "fvg_kind": None, "fvg_lo": None, "fvg_hi": None,
                "fvg_size": None, "fvg_eaten": None, "fvg_wick_broke": None, "fvg_age_min": None,
                "fvg_attempts": None}
@@ -1171,13 +1251,13 @@ class SweepStateMachine:
         return None
 
     # ------------------------------------------------------------------
-    def _protected_swing(self, side) -> dict:
+    def _protected_swing(self, side, bars=None) -> dict:
         """T27 section 2: the up-close (short) / down-close (long) run ending at the
         setup candle (self.recent[-1]) if it is one, else at the candle before it.
         prot_swing = the extreme over that run plus the setup candle (no run -> the
         setup candle's own extreme); cisd_level = the run's lowest low (short) /
         highest high (long), None with no run."""
-        bars = list(self.recent)
+        bars = list(self.recent) if bars is None else bars
         s = bars[-1]
         up = (lambda b: b.c > b.o) if side == "short" else (lambda b: b.c < b.o)
         if up(s):
@@ -1202,6 +1282,11 @@ class SweepStateMachine:
 
     def _tp(self, line, r, side):
         """TP price: line -/+ tp_r_mult * R; tp_r_mult 0 -> unreachable (no target)."""
+        if self.tp_vol_mult > 0:
+            v = self.vol_fn() if self.vol_fn is not None else 0.0
+            if v > 0:
+                d = max(self.tick, round(self.tp_vol_mult * v / self.tick) * self.tick)
+                return line - d if side == "short" else line + d
         if self.tp_r_mult == 0:
             return float("-inf") if side == "short" else float("inf")
         if self.tp_r_mult == 1.0:
@@ -1259,6 +1344,172 @@ class SweepStateMachine:
         if side == "short":
             return self._htf["h"] > prev[0] and bar.c < prev[0]
         return self._htf["l"] < prev[1] and bar.c > prev[1]
+
+    # ------------------------------------------------------------------ T32 helpers
+    def _floor(self) -> float:
+        """V1: the R floor — max(min_r_pts, min_r_vol_mult * vol24); vol24 <= 0 -> min_r_pts."""
+        if self.min_r_vol_mult > 0 and self.vol_fn is not None:
+            v = self.vol_fn()
+            if v > 0:
+                return max(self.min_r_pts, self.min_r_vol_mult * v)
+        return self.min_r_pts
+
+    _SESS_WINS = {"asia": (1200, 1440), "london": (120, 570), "ny": (570, 960)}
+
+    def _sess_update(self, bar) -> None:
+        """A3: running range of each session while it trades; at its first bar outside the
+        window the range becomes `last` (the completed level set)."""
+        m = bar.dt.hour * 60 + bar.dt.minute
+        for k, (lo, hi) in self._SESS_WINS.items():
+            d = self._sess[k]
+            if lo <= m < hi:
+                if d["cur"] is None:
+                    d["cur"] = [bar.h, bar.l]
+                else:
+                    d["cur"][0], d["cur"][1] = max(d["cur"][0], bar.h), min(d["cur"][1], bar.l)
+            elif d["cur"] is not None:
+                d["last"], d["cur"] = tuple(d["cur"]), None
+
+    def key_levels(self):
+        """A3 pool standing before the current bar: [(name, high, low), ...]."""
+        out = []
+        if self.sweep_ref == "session_level" and self._day.get("prev") is not None:
+            out.append(("pd", self._day["prev"][0], self._day["prev"][1]))
+        for k, d in self._sess.items():
+            if d["last"] is not None:
+                out.append((k, d["last"][0], d["last"][1]))
+        return out
+
+    def _level_sweep(self, prev, cur):
+        """A3: which side (if any) `cur` sets up by raiding a key level (see sweep_ref)."""
+        up = dn = 0.0
+        for _, hi, lo in self.key_levels():
+            if prev.h < hi and cur.o < hi and cur.h > hi and cur.c < hi:
+                up = max(up, cur.h - hi)
+            if prev.l > lo and cur.o > lo and cur.l < lo and cur.c > lo:
+                dn = max(dn, lo - cur.l)
+        if up > 0 and dn > 0:
+            if up == dn:
+                return None
+            return "short" if up > dn else "long"
+        if up > 0:
+            return "short"
+        if dn > 0:
+            return "long"
+        return None
+
+    @staticmethod
+    def _fold(h, start, hi, lo) -> None:
+        """Fold one 1m (hi, lo) into the forming candle h (hi None = no data this minute)."""
+        if h["start"] != start:
+            if h["start"] is not None:
+                h["prev"] = (h["h"], h["l"]) if h["h"] is not None else None
+            h.update(start=start, h=None, l=None)
+        if hi is not None:
+            h["h"] = hi if h["h"] is None else max(h["h"], hi)
+            h["l"] = lo if h["l"] is None else min(h["l"], lo)
+
+    def _es_htf_update(self, bar) -> None:
+        """SMT-1h: fold this bar into NQ's and ES's forming smt_htf_tf_min candles (clock aligned)."""
+        tf = self.smt_htf_tf_min
+        m = bar.dt.replace(second=0, microsecond=0)
+        start = m - timedelta(minutes=m.minute % tf)
+        es = self._smt_fn(bar.dt, bar.dt)
+        self._fold(self._nq_smt, start, bar.h, bar.l)
+        self._fold(self._es_htf, start, es[0] if es else None, es[1] if es else None)
+
+    def _smt_htf_ok(self, side) -> bool:
+        """SMT-1h: NQ's forming htf candle took the previous one's high (short) and ES's did not."""
+        n = self._nq_smt
+        prev = n["prev"]
+        if prev is None or n["h"] is None:
+            return False                         # no NQ reference -> no divergence to read
+        nq = (n["h"] > prev[0]) if side == "short" else (n["l"] < prev[1])
+        if not nq:
+            return False
+        e = self._es_htf
+        if e["prev"] is None or e["h"] is None:
+            return True                          # missing ES data -> pass (as N3)
+        return (e["h"] <= e["prev"][0]) if side == "short" else (e["l"] >= e["prev"][1])
+
+    def _ltf_update(self, bar):
+        """K1-5m: fold the 1m bar into the forming N-minute candle (clock aligned). Returns the
+        candle COMPLETED by this bar (its last minute closed, or a new bucket started), else None.
+        On completion the candle is judged against the N-minute gaps that predate it, then it
+        forms / breaks gaps for the candles after it (same order as the 1m FVG)."""
+        from types import SimpleNamespace
+        n, L = self.iccisd_ltf_min, self._ltf
+        start = bar.dt.replace(second=0, microsecond=0)
+        start -= timedelta(minutes=start.minute % n)
+        done = None
+        if L["cur"] is not None and L["key"] != start:
+            done = L["cur"]                      # bucket ended without its last minute
+            L["cur"] = None
+        if L["cur"] is None:
+            L["cur"] = SimpleNamespace(dt=start, o=bar.o, h=bar.h, l=bar.l, c=bar.c, end=bar.dt)
+            L["key"] = start
+        else:
+            c = L["cur"]
+            c.h, c.l, c.c, c.end = max(c.h, bar.h), min(c.l, bar.l), bar.c, bar.dt
+        if done is None and bar.dt.minute % n == n - 1:
+            done, L["cur"] = L["cur"], None
+        if done is not None:
+            L["feat"] = {sd: self._fvg_feat_from(done, sd, L["down"], L["up"]) for sd in ("short", "long")}
+            L["bars"].append(done)
+            L["down"], L["up"] = self._fvg_advance(L["down"], L["up"], done, L["bars"])
+        return done
+
+    def _ltf_install(self, bar, C, consumed) -> list:
+        """K1-5m: the IC-CISD setup on the completed N-minute candle C (see iccisd_ltf_min)."""
+        if C is None or consumed:
+            return []
+        cs = list(self._ltf["bars"])
+        if len(cs) < 2 or cs[-1] is not C:
+            return []
+        side = sweep_of(cs[-2], C, self.sweep_mode)
+        if side is None:
+            return []
+        dline = C.h if side == "long" else C.l
+
+        def filt(gate, why):
+            return [{"type": "setup_filtered", "dt": bar.dt, "side": side, "line": dline,
+                     "gate": gate, "why": why}]
+        fvg = self._ltf["feat"][side]
+        why = self._fvg_reject(fvg)
+        if why is not None:
+            return filt("fvg_ltf", why)
+        c2_htf = self._htf_c2(C, side) if self.htf_c2_tf_min > 0 else None
+        if self.htf_c2_filter and not c2_htf and self._c2_applies(bar.dt):
+            return filt("htf_c2", "no_htf_c2")
+        P, PP = self._htf.get("prev_full"), self._htf.get("prev2_full")
+        if P is None or PP is None:
+            return filt("iccisd", "no_htf_history")
+        rev = (P[1] > PP[1] and P[3] < PP[1]) if side == "short" else (P[2] < PP[2] and P[3] > PP[2])
+        ho = self._htf["o"]
+        if not rev:
+            return filt("iccisd", "prev_htf_not_reversal")
+        if not ((C.c > ho) if side == "short" else (C.c < ho)):
+            return filt("iccisd", "not_in_tspot")
+        if self.skip_prob > 0 and self._skip_rng.random() < self.skip_prob:
+            return filt("random", "random_skip")
+        rng = self._htf["h"] - self._htf["l"]
+        tspot_depth = (((C.c - ho) if side == "short" else (ho - C.c)) / rng) if rng > 0 else None
+        ps = self._protected_swing(side, cs)
+        out = []
+        if self.state and self.state[0] == "PENDING":
+            out.append({"type": "pending_replaced", "dt": bar.dt, "old_side": self.state[1]["side"]})
+        st = {"side": side,
+              "line": ps["cisd_level"] if ps["cisd_level"] is not None else dline,
+              "ext": C.l if side == "long" else C.h,
+              "setup_wick": C.l if side == "long" else C.h,
+              "ext_dt": bar.dt, "swing_count": None, **(fvg or {}),
+              "ema_dist": None, "ema2_dist": None,
+              "liq_swept": None, "liq_level": None, "liq_sweep_age": None,
+              "c2_htf": c2_htf, **ps, "tspot_depth": tspot_depth, "c3_htf": True,
+              "ltf_dt": C.dt, "setup_dt": bar.dt, "breakout_dt": None}
+        self.state = ("SETUP", st)
+        out.append({"type": "setup", "dt": bar.dt, "side": side, "line": st["line"]})
+        return out
 
     def nearest_prior_swing(self, side):
         """The most recent CONFIRMED swing pivot BEFORE the setup candle.
