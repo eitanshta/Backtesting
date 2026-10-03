@@ -2262,3 +2262,9 @@ fails at collection (use `pytest -q tests`). Fresh reserve from 2026-10-02 untou
 Also built: `side_mode`, `setup_wick_windows` (the London wick gate can now live inside B2 — `config/t33_b2_n2c_scoped.yaml`
 reproduces S6-Asia + S6c-London exactly), `key_level_filter`, `vol_measure`; `scripts/sweep_tools.py`, `scripts/p2x_guards.py`.
 Positives ledger: `research/POSITIVES.md`. Backlog: `research/BACKLOG_RESEARCH.md`.
+
+## T34 — Sweep 5 OUTCOME (2026-10-03) → full write-up `research/T34_sweep5.md`
+
+| sweep | scope | outcome |
+|---|---|---|
+| **T34** | 12 counted cells on B2 (code v0.45.0): setup wick ≤ k × tr120 (session-only vol), floor max(12, k × previous-day range), K1 1h→5m with the 1m gap, vol24-tilted sizing (D4), max-hold 240 (vacuous), Asia 18:00-02:00 window; probe London 02:00-05:00 | **0 passes. 2 stage-1 passes: London wick ≤ 0.68×tr120 (+69.3 vs +51.4, dd 15.0) fails IS on the null (p .269) and its cousin disagrees in IS; London D4 sizing (+61.6) fails IS (shuffle p .230) — its tercile cousin meets the stage-2 numbers (p .020 / .085 / .047) → one re-test (T35). `max_hold_bars` never binds B2 at 1R (longest London trade 226 bars). The trader's London killzone 02:00-05:00 alone = +8.1R (05:00-09:30 carries London).** |

@@ -19,3 +19,10 @@ null that random thinning reaches easily, or a cousin that disagrees.
 | P6 | T33.LOA | Asia long-only: drawdown only | ASIA dd 14.5 vs 22.7, but +24.0 / +16.0 vs +32.8 / +39.4 | — | **likely-noise** (a drawdown cut that costs a third of the profit) |
 | P7 | T33.LOAc | Asia shorts only below the 20-day SMA | ASIA **+38.3** / +27.8 vs +32.8 / +39.4 | — | **likely-noise** — IS better, HO worse |
 | P8 | T33.LOA | NY long-only as a loss-cutter | NY −5.3 / −0.0 vs −24.6 / −13.8 | — | **weak** as a loss-cutter; NY still not positive |
+| P9 | T34.WT | **London setup wick ≤ 0.68 × tr120** (session-only vol) | LONDON +32.2 / +37.1 vs +25.9 / +25.5 (+69.3 vs +51.4), 830t, WR 55.5, dd 15.0 vs 22.8, 6/7 yrs | installed null p .038 / .269 / .077; trade-matched .077 / .154 / .077; cousin 0.78 disagrees in IS (−2.1) | **moderate-weak** — fourth wording of the London short-wick idea (N2c passed; V3, WT fail IS) — the family is consistent in HO, never clean in IS except N2c |
+| P10 | T34.D4 | **London vol24-tilted sizing** (1.5 above / 0.5 below the IS median vol24) | LONDON +27.9 / +33.8 vs +25.9 / +25.5 (+61.6), dd 24.3 vs 22.8 | shuffle null p .040 / .230 / .038 | **weak** |
+| P11 | T34.D4c | London tercile tilt (cousin) | LONDON +32.3 / +30.8 (+63.1), dd 21.1 | shuffle null p .020 / .085 / .047 (meets the stage-2 numbers as a cousin) | **moderate (cousin)** → T35 re-test |
+| P12 | T34.WT | Asia wick ≤ 0.68 × tr120: drawdown / in-sample | ASIA +40.9 / +33.3 vs +32.8 / +39.4; dd 12.4 vs 22.7 | — | **weak** (HO −6.1) |
+| P13 | T34.K1F | K1 1h→5m with the 1m gap, London standalone | LONDON +12.2 / +20.0 (+32.3, 566t, dd 11.6); T32's 5m-gap version −0.1 | — | **weak** (below B2; a second setup source, untested as an addition) |
+| P14 | T34.D4 | Asia vol tilt: drawdown | ASIA +35.9 / +43.7 vs +32.8 / +39.4, dd 15.1 vs 22.7, but 3/7 years, null p .42 | — | **likely-noise** |
+| P15 | T34.AW | Asia 18:00-02:00 / 19:00-01:00: in-sample only | ASIA +39.3 / +33.6 and +42.7 / +29.2 vs +32.8 / +39.4 | — | **likely-noise** |
