@@ -156,6 +156,7 @@ class HybridTickEngine:
             sweep_mode=sweep_mode,
             entry_mode=entry_mode,
             setup_wick_rule=setup_wick_rule,
+            max_hold_bars=max_hold_bars,      # T36: the shadow ledger resolves with the same hold cap
             **sm_opts,
         )
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)

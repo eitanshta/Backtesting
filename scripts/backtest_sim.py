@@ -57,6 +57,7 @@ def _smt_fn(st):
 
 def run(bars, cfg, **override):
     """Run one config, capturing the full event stream + trades."""
+    on_engine = override.pop("_on_engine", None)      # research hook: callable(engine) after construction
     st = {**cfg["strategy"], **override}
     events, trades, cur, cum = [], [], {"dt": None}, {"r": 0.0}
 
@@ -148,6 +149,10 @@ def run(bars, cfg, **override):
         key_level_filter=st.get("key_level_filter", "off"),   # T33.A3o
         vol_measure=st.get("vol_measure", "vol24"),   # T33: vol24 | tr120 | pdr
         iccisd_ltf_fvg=st.get("iccisd_ltf_fvg", "ltf"),   # T34.B12: ltf | 1m
+        setup_flow_source=st.get("setup_flow_source", "off"),   # T36 (v0.46.0): shadow ledger
+        setup_flow_gate=st.get("setup_flow_gate", "off"),   # T36: opp_flow | same_flow | same_loss | opp_win
+        setup_flow_window_min=st.get("setup_flow_window_min", 0),
+        setup_flow_min=st.get("setup_flow_min", 1),
         smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
         smt_fn=_smt_fn(st) if (st.get("smt_es_filter", False) or st.get("smt_htf_filter", False)) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
@@ -156,6 +161,8 @@ def run(bars, cfg, **override):
         embargo_mode=st.get("embargo_mode", "wait"),
         max_concurrent=st.get("max_concurrent", 1),
         on_event=on_event, on_trade=on_trade)
+    if on_engine is not None:
+        on_engine(eng)
     for b in bars:
         cur["dt"] = b.dt
         eng.on_bar(b)

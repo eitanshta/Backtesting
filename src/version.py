@@ -7,6 +7,15 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.46.0 T36: shadow setup ledger (src/shadow_ledger.py) + setup-flow gates, all default OFF (anchor
+         green, 225 tests). setup_flow_source off | setups | sweeps: every qualifying setup (or every
+         sweep candle) of either side is resolved by the strategy's own rules (trigger, retest fill,
+         swing_entry stop, R floor, 1R target, hold cap, window flatten) WITHOUT the one-position
+         constraint; an outcome exists only from the bar it resolved on (prefix-invariance test).
+         setup_flow_gate opp_flow | same_flow | same_loss | opp_win with setup_flow_window_min /
+         setup_flow_min; features flow_* recorded on setups and trades. Wired in backtest_sim,
+         backtest_hybrid, paper_sim (RULE 2; computable live from 1m bars). backtest_sim.run takes a
+         research hook (_on_engine). scripts/t36_flow_labels.py: stage-0 label screen + hand-check print.
   0.45.0 T34: iccisd_ltf_fvg (ltf default | 1m: the K1 N-minute setup candle must close inside a standing
          1m gap instead of an N-minute gap; RULE 2 wiring in backtest_sim / backtest_hybrid / paper_sim).
          scripts/d4_vol_sizing.py (vol24-tilted sizing re-score + year-stratified shuffle null),
@@ -813,7 +822,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.45.0"
+STRATEGY_VERSION = "0.46.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

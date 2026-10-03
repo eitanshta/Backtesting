@@ -139,6 +139,7 @@ def _hm(hhmm) -> int:
 from datetime import timedelta
 
 from src.liquidity import LiquiditySweeps
+from src.shadow_ledger import ShadowLedger
 
 SESSION_GAP_MIN = 90
 
@@ -308,8 +309,44 @@ class SweepStateMachine:
                  side_mode: str = "both", setup_wick_windows=None,
                  key_level_filter: str = "off", vol_measure: str = "vol24",
                  iccisd_ltf_fvg: str = "ltf",
+                 setup_flow_source: str = "off", setup_flow_gate: str = "off",
+                 setup_flow_window_min: int = 0, setup_flow_min: int = 1,
+                 max_hold_bars: int = 480, same_bar_tp: str = "defer",
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        # T36 (v0.46.0): the shadow setup ledger + setup-flow gates, all default OFF.
+        #   setup_flow_source  "off" | "setups" (every sweep that passed every setup gate, i.e. the
+        #                      engine's install candidates — before skip_prob and before this gate) |
+        #                      "sweeps" (every sweep candle of either side, before any gate). Each
+        #                      entry is resolved by the strategy's own rules without the one-position
+        #                      constraint (src/shadow_ledger.py). Needs entry_mode break_retest and
+        #                      stop_mode swing_entry (the only resolution rules built).
+        #   setup_flow_gate    "off" | "opp_flow" (filter the setup when >= setup_flow_min entries of
+        #                      the OTHER side set up in the last setup_flow_window_min minutes) |
+        #                      "same_flow" (>= k entries of the SAME side in the window) |
+        #                      "same_loss" (>= k same-side shadow LOSSES resolved in the window and no
+        #                      same-side shadow win) | "opp_win" (>= k opposite-side shadow WINS resolved
+        #                      in the window and no opposite-side loss).
+        #   Features are read at the setup candle's close BEFORE the setup is added to the ledger,
+        #   from resolutions dated no later than that close (see the ledger's causality note), and
+        #   are recorded on every setup / trade as flow_n_same, flow_n_opp, flow_w_same, flow_l_same,
+        #   flow_w_opp, flow_l_opp (None when the source is off).
+        assert setup_flow_source in ("off", "setups", "sweeps"), setup_flow_source
+        assert setup_flow_gate in ("off", "opp_flow", "same_flow", "same_loss", "opp_win"), setup_flow_gate
+        assert setup_flow_gate == "off" or setup_flow_source != "off", "setup_flow_gate needs a setup_flow_source"
+        assert setup_flow_gate == "off" or setup_flow_window_min > 0, "setup_flow_gate needs setup_flow_window_min"
+        assert setup_flow_source == "off" or (entry_mode == "break_retest" and stop_mode == "swing_entry"
+                                              and iccisd_ltf_min == 0 and strategy_mode == "default"), \
+            "setup_flow_source resolves shadows only for break_retest + swing_entry on the default model"
+        self.setup_flow_source = setup_flow_source
+        self.setup_flow_gate = setup_flow_gate
+        self.setup_flow_window_min = int(setup_flow_window_min)
+        self.setup_flow_min = int(setup_flow_min)
+        self.flow = None
+        if setup_flow_source != "off":
+            self.flow = ShadowLedger(stop_fn=self.entry_stop, floor_fn=self._floor,
+                                     max_hold_bars=max_hold_bars, same_bar_tp=same_bar_tp,
+                                     keep_min=max(300, 2 * self.setup_flow_window_min))
         # T34 (v0.45.0): iccisd_ltf_fvg "ltf" (default, the K1-5m rule: the N-minute setup candle
         # closes inside an N-minute gap) | "1m": it must close inside a standing 1m gap instead
         # (the 1m gaps that predate the candle's last minute; same close_in / side rules).
@@ -625,6 +662,9 @@ class SweepStateMachine:
         self._bar_i += 1
         prev, self.prev = self.prev, bar
         self.recent.append(bar)
+        if self.flow is not None:
+            # T36: resolve the shadow entries on this bar BEFORE any gate reads them
+            self.flow.on_bar(bar, in_session, list(self.recent)[:-1])
         if self.htf_c2_tf_min > 0:
             self._htf_update(bar)
         if self.pdh_sweep_filter or self.sweep_ref == "session_level" \
@@ -846,6 +886,11 @@ class SweepStateMachine:
             self.run_side = side
         else:
             self.run_side, self.run_len = None, 0
+        flow_feat = None
+        if self.flow is not None and side is not None and self.run_len >= self.min_successive \
+                and self.setup_flow_source == "sweeps":
+            flow_feat = self.flow.features(side, bar.dt, self.setup_flow_window_min)
+            self.flow.add(side, bar)
         cur_side = self.state[1]["side"] if self.state else None
         # same_side_replace: an opposite-side sweep must NOT replace the current
         # setup/pending — it just gets ignored and the existing one lives on.
@@ -1019,6 +1064,17 @@ class SweepStateMachine:
                                "gate": "iccisd", "why": why})
                 blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.flow is not None:
+            if self.setup_flow_source == "setups":
+                flow_feat = self.flow.features(side, bar.dt, self.setup_flow_window_min)
+                self.flow.add(side, bar)
+            why = self._flow_reject(flow_feat)
+            if why is not None:
+                events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                               "line": bar.h if side == "long" else bar.l,
+                               "gate": "setup_flow", "why": why, **self._flow_rec(flow_feat)})
+                blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.skip_prob > 0:
             if self._skip_rng.random() < self.skip_prob:
                 events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
@@ -1044,6 +1100,7 @@ class SweepStateMachine:
                   "c2_htf": c2_htf,
                   **self._protected_swing(side),
                   "tspot_depth": tspot_depth, "c3_htf": True if self.strategy_mode == "iccisd" else None,
+                  **self._flow_rec(flow_feat),
                   "setup_dt": bar.dt, "breakout_dt": None}
             if self.strategy_mode == "iccisd" and st.get("cisd_level") is not None:
                 st["line"] = st["cisd_level"]          # IC-CISD trigger + retest entry level
@@ -1357,6 +1414,26 @@ class SweepStateMachine:
         if self.tp_r_mult == 1.0:
             return line - r if side == "short" else line + r     # bit-identical to pre-0.42
         return line - self.tp_r_mult * r if side == "short" else line + self.tp_r_mult * r
+
+    # ------------------------------------------------------------------ T36 helpers
+    FLOW_KEYS = ("n_same", "n_opp", "w_same", "l_same", "w_opp", "l_opp")
+
+    @classmethod
+    def _flow_rec(cls, f) -> dict:
+        return {f"flow_{k}": (None if f is None else f[k]) for k in cls.FLOW_KEYS}
+
+    def _flow_reject(self, f):
+        """None = passes the setup-flow gate (or gate off); else the reason."""
+        g, k = self.setup_flow_gate, self.setup_flow_min
+        if g == "off" or f is None:
+            return None
+        if g == "opp_flow":
+            return "opp_flow" if f["n_opp"] >= k else None
+        if g == "same_flow":
+            return "same_flow" if f["n_same"] >= k else None
+        if g == "same_loss":
+            return "same_loss" if (f["l_same"] >= k and f["w_same"] == 0) else None
+        return "opp_win" if (f["w_opp"] >= k and f["l_opp"] == 0) else None
 
     def _day_update(self, bar) -> None:
         """K2: trading day = 18:00 ET -> 17:00 ET; prev = the last completed day with bars."""

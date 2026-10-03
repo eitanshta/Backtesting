@@ -95,6 +95,8 @@ class PaperSimEngine:
                  side_mode: str = "both", setup_wick_windows=None,
                  key_level_filter: str = "off", vol_measure: str = "vol24",
                  iccisd_ltf_fvg: str = "ltf",
+                 setup_flow_source: str = "off", setup_flow_gate: str = "off",
+                 setup_flow_window_min: int = 0, setup_flow_min: int = 1,
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
@@ -253,6 +255,11 @@ class PaperSimEngine:
                                     side_mode=side_mode, setup_wick_windows=setup_wick_windows,
                                     key_level_filter=key_level_filter, vol_measure=vol_measure,
                                     iccisd_ltf_fvg=iccisd_ltf_fvg,
+                                    # T36 (v0.46.0): shadow ledger + setup-flow gate; the ledger
+                                    # resolves with this engine's hold cap and fill-bar TP bound
+                                    setup_flow_source=setup_flow_source, setup_flow_gate=setup_flow_gate,
+                                    setup_flow_window_min=setup_flow_window_min, setup_flow_min=setup_flow_min,
+                                    max_hold_bars=max_hold_bars, same_bar_tp=same_bar_tp,
                                     skip_prob=skip_prob, skip_seed=skip_seed)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
@@ -431,7 +438,7 @@ class PaperSimEngine:
              "tp": ev["tp"], "r": ev["r"], "setup_dt": ev["setup_dt"],
              "breakout_dt": ev["breakout_dt"], "stop_dt": ev.get("stop_dt"),
              "swing_count": ev.get("swing_count"), "ema_dist": ev.get("ema_dist"), "ema2_dist": ev.get("ema2_dist"),
-             **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line", "tspot_depth", "c3_htf")},
+             **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line", "tspot_depth", "c3_htf", "flow_n_same", "flow_n_opp", "flow_w_same", "flow_l_same", "flow_w_opp", "flow_l_opp")},
              "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
              "span": 1}   # the fill bar is bar #1 (walk's k == fill_idx)
