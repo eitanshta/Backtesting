@@ -1,0 +1,27 @@
+OFF_asia      --config config/t31_asia.yaml
+OFF_london    --config config/t31_london.yaml
+OFF_nyc2      --config config/t31_ny_c2.yaml
+WT_asia       --config config/t31_asia.yaml   --set vol_measure=tr120 --set setup_wick_max_vol_mult=0.68
+WT_london     --config config/t31_london.yaml --set vol_measure=tr120 --set setup_wick_max_vol_mult=0.68
+WT_nyc2       --config config/t31_ny_c2.yaml  --set vol_measure=tr120 --set setup_wick_max_vol_mult=0.68
+WTc_asia      --config config/t31_asia.yaml   --set vol_measure=tr120 --set setup_wick_max_vol_mult=0.78
+WTc_london    --config config/t31_london.yaml --set vol_measure=tr120 --set setup_wick_max_vol_mult=0.78
+WTc_nyc2      --config config/t31_ny_c2.yaml  --set vol_measure=tr120 --set setup_wick_max_vol_mult=0.78
+FP_asia       --config config/t31_asia.yaml   --set vol_measure=pdr --set min_r_vol_mult=0.047
+FP_london     --config config/t31_london.yaml --set vol_measure=pdr --set min_r_vol_mult=0.047
+FP_nyc2       --config config/t31_ny_c2.yaml  --set vol_measure=pdr --set min_r_vol_mult=0.047
+FPc_asia      --config config/t31_asia.yaml   --set vol_measure=pdr --set min_r_vol_mult=0.057
+FPc_london    --config config/t31_london.yaml --set vol_measure=pdr --set min_r_vol_mult=0.057
+FPc_nyc2      --config config/t31_ny_c2.yaml  --set vol_measure=pdr --set min_r_vol_mult=0.057
+K1F_asia      --config config/t31_asia.yaml    --set strategy_mode=iccisd --set htf_c2_tf_min=60 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=5 --set iccisd_ltf_fvg=1m
+K1F_london    --config config/t31_london.yaml  --set strategy_mode=iccisd --set htf_c2_tf_min=60 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=5 --set iccisd_ltf_fvg=1m
+K1F_ny        --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_tf_min=60 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=5 --set iccisd_ltf_fvg=1m
+K1Fc_asia     --config config/t31_asia.yaml    --set strategy_mode=iccisd --set htf_c2_tf_min=60 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=15 --set iccisd_ltf_fvg=1m
+K1Fc_london   --config config/t31_london.yaml  --set strategy_mode=iccisd --set htf_c2_tf_min=60 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=15 --set iccisd_ltf_fvg=1m
+K1Fc_ny       --config config/t31_ny_noc2.yaml --set strategy_mode=iccisd --set htf_c2_tf_min=60 --set htf_c2_filter=false --set stop_mode=protected_swing --set iccisd_ltf_min=15 --set iccisd_ltf_fvg=1m
+MH_london     --config config/t31_london.yaml --set max_hold_bars=240
+MHc_london    --config config/t31_london.yaml --set max_hold_bars=360
+MH720_london  --config config/t31_london.yaml --set max_hold_bars=720
+AW_asia       --config config/t31_asia.yaml --window 18:00-02:00
+AWc_asia      --config config/t31_asia.yaml --window 19:00-01:00
+P_L0205       --config config/t31_london.yaml --window 02:00-05:00
