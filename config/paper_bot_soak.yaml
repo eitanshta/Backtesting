@@ -1,3 +1,4 @@
+# LEGACY (S1 MTLS rules) — NOT the current strategy; use config/current.yaml (docs/VERSIONS.md).
 connection:
   host: 127.0.0.1
   port: 7497

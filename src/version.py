@@ -7,6 +7,14 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.42.2 Consolidation (2026-10-03): config/current.yaml = the current best (S6, identical to
+         trader_ict_asia_london.yaml but its log folder); docs/START_HERE.md (entry point: state,
+         strategy, map, commands, rules, known bugs) and docs/VERSIONS.md (every strategy version
+         S1-S6c, latest first, results per market x year) + CLAUDE.md RULE 5; optimize-research skill
+         rewritten for the per-market / pre-registered / Fable-manager workflow; README rewritten;
+         legacy paper configs labelled; unused research/MTLS configs moved to config/archive/;
+         superseded handoff docs to research/archive/ and docs/archive/; dangling tick-data
+         symlinks removed. No engine change (208 tests green, current.yaml reproduces S6 exactly).
   0.42.1 scripts/version_report.py: re-runs every strategy version (S1-S6c) on one yardstick
          (2020-01 -> 2026-10-01, defer, three markets, per year) for docs/VERSIONS.md.
   0.42.0 tp_r_mult (default 1.0; 0 = no target): TP at line -/+ k*R in every stop path; a win
@@ -782,7 +790,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.42.1"
+STRATEGY_VERSION = "0.42.2"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

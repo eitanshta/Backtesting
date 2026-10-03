@@ -1,10 +1,18 @@
-> # ⛔ SUPERSEDED — 2026-09-02
+> # Where the current state lives (2026-10-03)
 >
-> The "proven baseline" below was proven against the LEGACY 1m fill-bar resolution, which
-> tick data has since shown to be optimistic. Honest decade result for this exact config:
-> **50.40% WR / -199.8R net** (max DD 257R), and the program is CLOSED — see the CLOSURE
-> section at the end of `research/IDEAS.md`. The parameter evidence below remains an accurate
-> record of how each knob was chosen; it is no longer evidence that the config makes money.
+> **Current best config: `config/trader_ict_asia_london.yaml` (strategy version S6)** — see
+> `docs/START_HERE.md` for the state of the project and `docs/VERSIONS.md` for every version's
+> rules, config and results per market and year on one yardstick. The banners below are the
+> history of how we got here.
+>
+> # Legacy baseline (S1) — superseded 2026-09-02
+>
+> The "proven baseline" further down (`config/paper_sim_nq.yaml`) was validated under the LEGACY
+> 1m fill-bar convention, which tick data later showed to be optimistic. On the honest convention
+> it loses (2020-26 yardstick: **−456.5R**, see VERSIONS.md S1). Its parameter evidence remains an
+> accurate record of how each knob was chosen under that base; it is not evidence that the config
+> makes money. The "program CLOSED" wording used at the time is withdrawn: the ideas failed under
+> that definition and base, and several were re-tested on later bases (T30-T31).
 
 > # 🔎 CURRENT RESEARCH CANDIDATE — 2026-10-02 (T27.C1), NOT DEPLOYED
 >

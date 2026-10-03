@@ -1,3 +1,4 @@
+# LEGACY (S1 MTLS rules) — NOT the current strategy; use config/current.yaml (docs/VERSIONS.md).
 # Self-simulated paper run, ROUND-THE-CLOCK (mode: always) — trades regardless
 # of time-of-day. Strategy filters (R-floor 8pt + vol-gate 7.75pt) are KEPT;
 # only the clock/session gating is removed. Fills resolved by US against IBKR's

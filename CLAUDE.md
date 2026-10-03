@@ -1,8 +1,11 @@
 # Backtesting / live-trading project — working rules
 
-Personal-use MTLS sweep-reversion strategy for index futures (overnight). Doesn't
-need to scale — but it MUST be accurate and report exactly what it did. Two rules
-below are non-negotiable; they exist because both were violated and caused real bugs.
+> **New session? Read `docs/START_HERE.md` first** (state, strategy, map, bugs, next steps);
+> **strategy versions and results are in `docs/VERSIONS.md`** (latest first).
+
+Personal-use ICT sweep-reversion strategy for NQ futures (overnight, Asia + London). Doesn't
+need to scale — but it MUST be accurate and report exactly what it did. The rules
+below are non-negotiable; each exists because it was violated and caused a real bug.
 
 ## RULE 1 — Bump the version before running after code changes
 - `src/version.py` `STRATEGY_VERSION` is the **single source of truth**, formal
@@ -55,10 +58,23 @@ below are non-negotiable; they exist because both were violated and caused real 
 - `data/NQ_1m_train.csv` / `NQ_1m_test.csv` (2025-05 → 2026-05) are the legacy 12-month
   split; do not use them as the validation halves any more.
 
+## RULE 5 — Every strategy change updates `docs/VERSIONS.md`
+- A strategy version = a config (+ overrides) listed in `scripts/version_report.py` `VERSIONS`.
+  When a rule or parameter changes (new config, new default, adopted option): add the S-version
+  there, rerun `scripts/version_report.py --output research/results/versions.json`, and add the
+  section at the TOP of `docs/VERSIONS.md` (plain-language what/why, config, code versions, status,
+  results per market × year). Update `docs/START_HERE.md` §1 at the same time.
+- When the CURRENT BEST changes, copy it to `config/current.yaml` (the stable name the forward test
+  uses) and keep the two files identical except `logging.dir`.
+- Research verdicts follow the `optimize-research` skill: pre-registered rule, per-market stage 1,
+  in-engine `skip_prob` null + cousin at stage 2, engine (not re-score) for exits, fresh reserve from
+  2026-10-02 untouched. A failed test is "did not pass on this base" — never "closed / dead".
+
 ## Config & reporting
-- The deployable config follows **CONFIG.md**: a few OOS-proven params only. Add
-  candidates **one at a time**, validate on both RULE 4 halves (2020-01 → 2023-06 and
-  2023-06 → latest), and keep only what helps/neutral in **both** halves.
+- Current best = `config/trader_ict_asia_london.yaml` (S6) — research, not deployed. **CONFIG.md**
+  holds the parameter evidence (its first section is the legacy S1 baseline). Add candidates
+  **one at a time**, validate on both RULE 4 halves and all three markets, and keep only what
+  helps/neutral in **both** halves.
 - `backtest_sim` persists each run to `reports/<ts>__<version>__<label>/`
   (report.txt + events.jsonl + trades.csv + config.json). Use `scripts/analyze.py`
   (`--compare`) to compare configs / runs / versions.

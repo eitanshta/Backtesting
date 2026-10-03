@@ -1,143 +1,133 @@
 ---
 name: optimize-research
-description: Test strategy-improvement ideas one at a time against the proven NQ baseline. Use when the user wants to research, screen, or run experiments on the trading strategy — e.g. "test this idea", "try a trailing stop", "run the next batch of ideas", "can we improve performance". Each idea must beat the baseline in-engine on BOTH halves of the 2020+ window (2020-23 / 2023-26) and in both markets, or it is scrapped.
+description: Run a pre-registered research sweep on the NQ strategy — test ideas one at a time against the current best config (docs/VERSIONS.md, latest S-version), per market (Asia / London / New York), with an in-engine random-thinning null and a holdout half. Use when the user wants to research, screen, test or sweep strategy ideas ("test this idea", "try X", "run the next batch", "can we improve", "re-open Y on the new base"). Failed tests are reported as "did not pass on this base", never as "closed".
 ---
 
 # optimize-research
 
-A disciplined loop for improving the strategy WITHOUT breaking what's proven.
-Ideas live in `research/IDEAS.md`; each is screened in-engine by a sub-agent;
-only ones that clear the gate get promoted into the deployed config. **NQ only.**
+How a research sweep is run in this project (the way it was done in T27 and T31, Sweep 2).
+Read `docs/START_HERE.md` first for the state of the project and the known traps; the strategy
+and its results per version are in `docs/VERSIONS.md`. Ideas and results live in
+`research/IDEAS.md` (ledger) plus one file per sweep (`research/T27_ict_test_cases.md`,
+`research/T31_sweep2.md`). **NQ only.**
 
-**Data window (CLAUDE.md RULE 4, 2026-10-02): bars from 2020-01-01 on ONLY.**
-Train = 2020-01-01 -> 2023-06-01, test = 2023-06-01 -> latest (10yr CSV stitched with
-the oos CSV). Pre-2020 NQ had a different price level and volume, so fixed-point stops
-and friction meant something else. Any result quoted over 2016+ ("decade", "11 years")
-is stale until re-run on 2020+. Every half is reported PER MARKET (RULE 3).
+## Roles — Fable is the manager, main Claude executes
 
-## The non-negotiables (why this skill exists)
+- A **Fable subagent is the work manager**: it designs the battery, pre-registers definitions and
+  pass rules, picks the run order, issues ONE work order at a time, validates every result against
+  the pre-registered rule, and writes the verdicts. Keep its context by continuing it with
+  `SendMessage`; do not re-design on its behalf.
+- **Main Claude is the executor**: builds options (default OFF, RULE 2 wiring), bumps the version
+  (RULE 1), runs, archives artifacts, and returns RAW numbers — never a verdict.
+- **The user reads a plain-language report per test** (what was tested, result, verdict, what was
+  not tried, what is next). The user does not choose the order or do the validation.
 
-1. **Judged in-engine, never post-hoc.** The strategy is single-position, so a filter
-   that "removes bad trades" on paper usually does nothing live — the freed slot
-   takes the next setup (substitution). Every idea is JUDGED by re-running the
-   real engine via `scripts/test_idea.py` (which calls `scripts.backtest_sim.run`).
-   A post-hoc label screen (`scripts/location_features.py`, T26) is allowed only as a
-   cheap Stage 0 to KILL ideas before building them — never to promote one.
-2. **One idea = one hypothesis.** Test exactly one change at a time so the result
-   is attributable. (Bundling exception below.)
-3. **Beat the baseline in BOTH halves AND both markets (Asia / London), or it's
-   scrapped.** No exceptions, no
-   "looks promising so let's keep it." The ledger records scrapped ideas so we
-   never retry them.
+## The base and the yardstick
 
-## Step 1 — pick the idea(s) and judge any bundle request
+- Base = the current best S-version in `docs/VERSIONS.md` (now S6, `config/trader_ict_asia_london.yaml`)
+  and its **single-market cells** (`config/t31_asia.yaml`, `t31_london.yaml`, `t31_ny_noc2.yaml`,
+  `t31_ny_c2.yaml`). Markets do not overlap, so a per-market test runs the market's cell alone.
+- Window 2020-01-01 → 2026-10-01 (RULE 4), `same_bar_tp: defer`, NQ costs, IS < 2023-06-01 ≤ HO,
+  per year, three market rows (RULE 3). **Fresh reserve: bars from 2026-10-02 are never loaded**
+  (`t27_c1.py` asserts it); they are the one-shot sign-check for an adoption candidate.
+- Results before 2026-10-02 (2016+, `allow`/`guard`) are not comparable — re-run on the yardstick.
 
-Read `research/IDEAS.md`. Take the idea(s) the user named (or the next `proposed`
-ones). A sub-agent may request to combine 2–3 indicators as one change — **you**
-(main agent) judge it:
-- **Allow** only if the parts are mechanically inseparable in a single mechanism
-  (e.g. ATR driving both the stop buffer and the target = one "ATR-regime" idea;
-  partial-take + breakeven = one "scale-out" mechanism).
-- **Reject** stacking independent hypotheses (EMA + RSI + time gate). A winning
-  stack can't be attributed; a losing one scraps ideas that might work alone.
+## Pre-registration (before the first run)
 
-## Step 2 — spawn one sub-agent per idea (parallel, worktree-isolated)
+For each test: name, one-line hypothesis, exactly which current rule changes (config key / state-
+machine step), the new rule defined causally (what is known at which candle close), **at most one
+free parameter with its value fixed**, a **cousin** (neighbouring value or alternative wording) named
+in advance, stage (label / re-score / engine), what is measured, the pass rule, the honest prior.
+A second parameter value is a NEW numbered test. The battery counts its tests; expect ~1 false
+stage-1 pass per 15-20 cells, which is what stage 2 is for.
 
-Use the Agent tool, `isolation: "worktree"` (the agents write engine code, so
-they MUST be isolated to run in parallel without clobbering each other). One
-agent per idea.
+## Stage 0 — labels and re-scores (cheap; screen, never adopt)
 
-**Worktree environment (tell every agent — it's bitten us):** the worktree may be
-checked out at a STALE commit, and `.venv/` + `data/*.csv` are gitignored so they
-aren't present. Each agent must, first thing: `git checkout main -- src scripts
-tests config research .claude` to sync tracked files to the latest, then symlink
-the data it needs from the main repo
-(`ln -s /Users/eitanshtainkort/Documents/Backtesting/data/NQ_1m_10yr.csv /Users/eitanshtainkort/Documents/Backtesting/data/NQ_1m_oos.csv data/`),
-and use the ABSOLUTE interpreter `/Users/eitanshtainkort/Documents/Backtesting/.venv/bin/python`.
-Before spawning, YOU run the baseline once in the main repo
-(`test_idea.py --set <any no-op key>=<its current value>`) and give every agent its
-train/test baseline net-R and trade counts; each agent must reproduce them before
-trusting any variant number — that's the proof the environment is correct.
+- `scripts/t27_labels.py` labels an existing trade stream (causal features). Rule L: allowed vs
+  forbidden ≥ +2 WR pts in IS and HO, ≥ 5/7 years, both markets, year-stratified random null p ≤ .05.
+  A label cannot see substitution (one position: a dropped setup frees the slot) — it kills ideas,
+  it does not promote them.
+- `scripts/t27_rescore.py` / `t31_x1.py` / `t31_k6c.py` re-score exits on the same trades. Before
+  trusting a re-scorer run its **identity replay** (stop + 1R must reproduce every recorded outcome,
+  0 mismatches). Re-scores are DIAGNOSTIC (concentration, streaks, cousin shape, slippage):
+  **exits are judged in the engine**, because holding longer occupies the slot and the engine takes
+  fewer trades.
 
-Give each agent this contract:
+## Stage 1 — engine, ON vs OFF, per market (P2)
 
-> You are screening ONE idea (`<ID>: <hypothesis>`) for the NQ trading strategy.
-> This is Stage-1 screening in a throwaway worktree — your code is a prototype to
-> get faithful in-engine numbers, not a release.
->
-> 1. If the idea is expressible with an EXISTING strategy knob, skip to step 3.
->    Otherwise add it as a NEW config-gated option, **default OFF**, in
->    `src/state_machine.py` and/or `src/sim_engine.py`, and plumb the new kwarg
->    into `scripts/backtest_sim.py`'s `run()` → `PaperSimEngine(...)` call so
->    `--set <key>=<val>` reaches the engine. Do NOT touch `paper_sim.py` (that's
->    promotion-time parity, not needed for screening). Keep `tests/test_sim_engine.py`
->    green — the option defaulting OFF guarantees this; run `pytest -q` to confirm.
-> 2. Implement the mechanism faithfully to the hypothesis. If you believe it needs
->    2–3 inseparable indicators, STOP and report the bundle request instead of
->    guessing — the main agent must approve it first.
-> 3. Run: `python scripts/test_idea.py --label <ID>_<slug> --set <key>=<val> [--set ...]`
->    (defaults are already RULE 4: bars 2020-01-01 -> latest stitched from
->    data/NQ_1m_10yr.csv + data/NQ_1m_oos.csv, config/trader_ict_reject.yaml,
->    same_bar_tp=defer, $20/pt, $2.86/RT, split 2023-06-01, per-market rows).
->    Never pass a --start earlier than 2020-01-01. If the idea's stops are small
->    (avg R < ~10pt), ALSO run it on the 3 tick months with scripts/tick_months.py.
->    Do NOT bump STRATEGY_VERSION, do NOT commit to main, do NOT merge.
-> 4. Return ONLY: the `VERDICT_JSON` line from test_idea.py, a 2-line description
->    of the mechanism you implemented, the exact `--set` overrides used, and which
->    files you edited. Nothing else.
+Run the cell runner (`scripts/t27_c1.py --config <cell> --keep-session --set k=v ...`) or
+`scripts/test_idea.py`. A market cell passes stage 1 only if ALL hold:
+1. net ≥ OFF in IS and HO (±3R tolerance) and strictly better in at least one;
+2. ≥ 4/7 years not worse (cells are ~150 trades/market/yr — per-year WR gaps are too noisy to require);
+3. gross R/trade of ON positive (otherwise it is a loss-reducer: "lead", not adopt).
+New York: a cell counts only if it makes NY **net-positive in both halves** (NY has no accepted rule).
 
-Prefer the `schema` option so each agent returns structured JSON (verdict, deltas,
-override, files_edited, mechanism, bundle_request?).
+## Stage 2 — null and cousin (only for stage-1 passes)
 
-## Step 3 — apply the gate (both-halves, R-or-drawdown)
+- **In-engine random-thinning null:** `skip_prob q`, `skip_seed 1..25`, on the same cell with the
+  option OFF. **q = 1 − installed_ON / installed_OFF** (the skip acts at the install step; a
+  gate-filtered / candidates ratio overstates q when another gate sits downstream). When the null's
+  trade count differs from the cell's by > 10% (gates that also change occupancy), run a
+  **trade-matched q** as the decisive null and report both. Pass: p ≤ .05 pooled AND ≤ .10 in
+  each half (p = (k+1)/(n+1), k = seeds ≥ the cell).
+- **Cousin agrees** in sign in both halves. A collapse at the neighbouring value = a point peak.
+- Then: reserve sign-check, trader question if the rule touches their definitions, the other
+  base's agreement if one exists (e.g. the wick-gate variant), and only then "adopt-candidate".
+- Adopting means: option default OFF in the engine, ON in the yaml, RULE 2 wiring verified, anchor
+  green, version bump, **new S-version in `scripts/version_report.py` and `docs/VERSIONS.md` (RULE 5)**,
+  forward test before deployment.
 
-For each returned verdict:
-- **PROMOTE** = net-R >= baseline in BOTH train AND test (within tol), no market
-  (Asia / London) regressing beyond tol in either half, AND
-  (strictly better net-R in >=1 half) OR (neutral net-R both + strictly lower
-  drawdown in BOTH). `test_idea.py` computes this; trust its verdict but eyeball
-  the raw deltas.
-- **SCRAP** = anything else. Don't rationalize a near-miss into a pass.
+## Exit changes — the tail guards (P2-X)
 
-**A screen-PROMOTE is a CANDIDATE, not a winner.** Before Step 4, any idea with a
-free parameter or an indicator/proxy MUST survive a robustness re-check: re-run with
-2–3 alternative formulations (a different trend proxy, neighbouring parameter values,
-an alternate measure). If the both-halves pass hinges on ONE specific choice while
-the alternatives regress a half, it's an artifact — SCRAP. (A1 died exactly here: the
-momentum proxy passed both halves, but sma + ema both regressed the train half, so
-the only robust signal was a hot-test-window gain — the overfit signature.)
+A changed exit re-times EVERY trade, so no skip-null applies; the risks are different:
+- top 5% of trades by R must not supply > 50% of the gain over base, and the gain must survive
+  removing the single best year;
+- max drawdown in each half ≤ 2× base; report max consecutive losses and the worst 3 months;
+- cousins (e.g. TP 3R / 5R / none) monotone or plateau in both halves — erratic = unjudgeable;
+- slippage stress (4 ticks on flattens, 2 on stops) still ≥ base;
+- judged on ENGINE trades (⑦); re-scores only for the diagnostics;
+- path-dependent exits (trailing) need `trail_mode adverse` and `lagged` to agree in sign, else
+  "unjudgeable on bars" (needs tick data).
 
-**Path-dependent exits (trailing stops, dynamic targets) — bound the intrabar
-assumption.** The within-bar price path is UNOBSERVABLE on 1m OHLC, so any exit
-whose trigger level moves with the same bar's extreme has two defensible answers.
-The engine exposes both via `trail_mode`: `adverse` (worst-case high-then-low, the
-honest DEFAULT) and `lagged` (best-case). Run BOTH. If they diverge materially the
-idea is NOT verifiable on 1m data — SCRAP it (or get tick/second bars); do not pick
-the flattering bound. (C1 trailing: lagged +180R vs adverse −270R on the same config
-— a ~450R swing — proves trailing exits are unjudgeable here.)
+## Mechanics checks before any number is believed
 
-## Step 4 — record, then promote or scrap
+- New entry/stop mode: print 20 trades (fill price, stop, the levels it used) and check them by
+  hand; verify the option actually fires on a known month; confirm the identity run (option at its
+  default) reproduces the base exactly. (`trigger_close` was once routed into the wrong branch —
+  the smoke test caught it before a single number was quoted.)
+- New filter: `setup_filtered` counts by gate and `installed` ON/OFF (for q).
+- Every run: clean stamp (no `-dirty`), reserve assertion printed, three market rows, dd for IS and
+  HO, per-year net, long/short split.
+- Archive cited JSONs to `research/results/` (`reports/` is git-ignored).
 
-ALWAYS update `research/IDEAS.md`:
-- **Scrap:** move the row to the "Scrapped" section with `train dR / test dR` and
-  the version it was tested at. The worktree is discarded.
-- **Promote (Stage 2 — do this cleanly on a branch off `main`, not the worktree):**
-  1. Re-implement the option properly, config-gated default OFF, read from config
-     and passed into `PaperSimEngine(...)` in **BOTH** `scripts/backtest_sim.py`
-     **AND** `scripts/paper_sim.py` (RULE 2 — backtest must predict live).
-  2. Turn it ON in the working config (`config/trader_ict_reject.yaml` and the
-     session variant it was validated on, e.g. `trader_ict_reject_asia.yaml`)
-     with a comment citing the 2020-23 / 2023-26 evidence per market.
-  3. `pytest -q` stays green (anchor test +211.0R / 3930 trades). Bump
-     `STRATEGY_VERSION` (PATCH=param, MINOR=new lever) per RULE 1 + changelog.
-  4. Update `CONFIG.md`'s candidate ledger (PROMOTED + evidence) and `research/IDEAS.md`
-     (status → promoted). Commit with the Co-Authored-By trailer.
+## Verdict template (mandatory wording)
 
-## Don't waste an idea re-discovering (see IDEAS.md T1-T26b)
-WR sits at ~49-51% under nearly every filter: gates change WHICH coin-flips are taken,
-not the coin. Already dead: MA/EMA trend gates on every timeframe, BOS-direction,
-premium/discount vs 15m/60m/day range (T26), swing counts, P&L-reactive gates,
-entering at the rejection candle, holding across the market gap. Real but small
-selectors: FVG close_in (the base), Asia over London (T24), 1h C2 at stops >= 12pt
-(T26b). Screen the friction arithmetic FIRST (gross edge per trade vs cost in R —
-cost falls as the stop widens). The open ICT battery is `research/T27_ict_test_cases.md`.
+`T<sweep>.<id> / MARKET: PASS | DID NOT PASS | UNJUDGEABLE — definition D, base B, window W:
+<numbers>. Not tried: … Next: …` plus one plain-language sentence for the user.
+
+**No premature closure.** A failed test says only that THIS definition, on THIS base, over THIS
+window did not pass. Never write "dead", "closed", "nothing helps", "stop exploring", or "the axis
+is closed". Every negative summary lists what was NOT tried and what to try next. Older "CLOSED"
+findings are "failed under that base" and are re-testable when the base changes — T31 re-ran the
+earlier scrapped families on S6 for exactly that reason. The guardrails above protect against luck;
+they are not a reason to stop looking. State confidence in proportion to the test.
+
+## Lessons that shape the design (not laws)
+
+- Filters change WHICH coin-flips are taken; on a losing base (S3, 49% WR) no filter made money and
+  T27's 15 labels all failed there — several behaved differently on S6. Judge ideas on the best base.
+- Effects are per market: the hourly-sweep (C2) filter helps London and hurts Asia; the "right-side
+  gap" rule helps neither on S6; the small-wick gate helps London and hurts Asia.
+- The C2 edge is specific to the clock-hour candle (shifting the boundary 15/30/45 min decays it
+  monotonically to −80R) — a real hour-anchored effect and a thing to watch forward.
+- Friction ratio: ~$5.4 per trade; in R it is 0.043 at 8pt, 0.029 at 12pt, 0.020 at 17pt. A 12-point
+  floor is a friction lever, not a signal. MNQ costs are ~the same $ per trade on 1/10 the point
+  value, so MNQ makes the ratio 10× worse — size with NQ, or accept it.
+- Same-bar TP credit is a function of R (13-20% at 2-5pt, ~0 at 17pt); use `defer` on bars and
+  ticks for small stops (tick months currently lost — see START_HERE).
+- 1R is the exit that survives on this base: 2R, structural bail-outs, time-stops, pool targets,
+  partial/breakeven all failed on S3 and on S6; the no-target hold is a tail bet (forward-only).
+- Hidden parameters exist: `max_hold_bars` 480 silently shaped every result until 2026-10-02.
+  When a result depends on a default, declare it and probe its neighbourhood.
+- Worktrees: stale checkout, no `.venv`/`data` — sync tracked files, symlink data INTO the worktree,
+  use the absolute interpreter, reproduce the base before trusting a variant number.

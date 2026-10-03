@@ -1,3 +1,4 @@
+# LEGACY (S1 MTLS rules) — NOT the current strategy; use config/current.yaml (docs/VERSIONS.md).
 # NQ (full-size) self-simulated paper trader — the VALIDATED deployed config.
 # Fills resolved by US against IBKR's closed candles (zero broker orders), so
 # delayed data doesn't corrupt P&L. Overnight session = the validated edge regime

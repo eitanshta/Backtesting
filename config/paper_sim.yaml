@@ -1,3 +1,4 @@
+# LEGACY (S1 MTLS rules) — NOT the current strategy; use config/current.yaml (docs/VERSIONS.md).
 # Self-simulated paper run — strategy fills resolved by US (against IBKR's
 # CLOSED 1m candles), NOT by IBKR's paper engine. Delayed data is fine here:
 # we control the clock, so the only cost of delay is that we act late; the

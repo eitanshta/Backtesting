@@ -1,0 +1,244 @@
+# START HERE — the state of the project (updated 2026-10-03)
+
+Read this first in any new session. It says where we stand, what the strategy does, how the
+repo is organised, how we work, and every bug or trap we have found. Version history and the
+results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research detail lives in
+`research/` (see the map below).
+
+---
+
+## 1. Where we stand
+
+| item | state |
+|---|---|
+| **Current best known config** | **`config/current.yaml`** = `config/trader_ict_asia_london.yaml` ("B2", strategy version **S6**, code v0.38+). 2020-01 → 2026-10-01, 1m bars, pessimistic fill convention: **2,097 trades, WR 54.1%, +123.7R** (in-sample +58.7 / holdout +65.0), max drawdown 14.7R. Asia +72.3R, London +51.4R, New York not traded (it loses with every rule tried). |
+| **Status** | Research config, **not deployed**. The next step is a forward test (`scripts/paper_sim.py` on B2 — needs the user's go). The real-order bot `scripts/paper_bot.py` is stale (see Known bugs) and must not be used. |
+| **Adopt-candidate** | **S6c**: B2's London cell + `setup_wick_max_pts: 3.0` (only setup candles with a rejection wick ≤ 3 points). +62.9R vs +51.4R in London, drawdown 12.8 vs 22.8, beat a trade-matched random-thinning null 0/25 in every split. **Forward-test only** — small (+1.7R/yr), third wording of one idea, hurts Asia (needs a London-only scope before it can live inside B2). |
+| **Held leads** (not adopted; forward-sample material) | Asia **no-target hold** (exit only at stop / 09:30 / 8h) doubles backtest profit with 4× drawdown from a few trend nights; **K1 (TTrades sequence) in New York with no target** is the first NY cell positive in both halves (two years and the short side carry it); Asia trigger-body ≥ 0.6 and London next-candle re-touch cancel keep the profit on fewer trades. Details: `research/T31_sweep2.md`. |
+| **Last sweeps** | T27 (ICT battery on the old base), T28-T30 (new base found), **T31 Sweep 2** (the IC-CISD sheet + every earlier idea re-opened, per market). 0 adoptions from backtests alone, by design. |
+| **Fresh-data reserve** | Bars from **2026-10-02** onward are never loaded by research runs (`t27_c1.py` asserts it). They are the one-shot sign-check for any candidate before adoption. |
+| **Yardstick** | Every number in this doc and in VERSIONS.md: bars 2020-01-01 → 2026-10-01, `same_bar_tp: defer`, NQ $20/pt, $2.86 round trip, 1 tick slippage on non-TP exits, IS < 2023-06-01 ≤ HO, three markets. Numbers quoted elsewhere (IDEAS.md before 2026-10-02, CONFIG.md's legacy section) were measured on other windows/conventions and are **not comparable**. |
+
+---
+
+## 2. What the strategy does (plain language)
+
+NQ futures, 1-minute candles, one position at a time, overnight only. Every rule below is the
+trader's, as confirmed in person; the two additions marked (+) came from our own tests.
+
+1. **Setup candle (the sweep).** A 1m candle whose HIGH pokes above the PREVIOUS candle's high and
+   whose CLOSE comes back below that previous high (`sweep_mode: reject_high`). Mirror for longs
+   (low under the previous low, close back above). Body colour does not matter.
+2. **Gap gate.** That candle must CLOSE inside a fair-value gap (a 3-candle gap: candle 1's wick
+   range and candle 3's share no price; `fvg_filter`, `fvg_mode: close_in`). The gap may have formed
+   in either direction (`fvg_side_mode: any` — (+) measured better than "right side only" over 2020-26).
+3. **Line.** The setup candle's LOW (short) / HIGH (long).
+4. **Trigger.** A later candle CLOSES through the line.
+5. **Entry.** A resting limit order AT the line, filled when price comes back to it (the retest).
+6. **Stop.** 3 points beyond the nearest confirmed swing high (short) / low (long) to the left of
+   the entry candle (`stop_mode: swing_entry`, `swing_stop_ticks: 12`). No swing → no trade.
+7. **Target.** 1R (`tp_r_mult: 1.0`).
+8. **(+) Stop-size floor.** Trades with a stop under 12 points are skipped (`min_r_pts: 12`):
+   friction is ~$5.4 a trade, so small stops cannot pay.
+9. **Sessions.** Asia **20:00-00:00 ET** and London **02:00-09:30 ET** (`session.mode: windows`);
+   the dead hours 00:00-02:00 and New York 09:30-16:00 are not traded. A position still open when
+   its window closes is flattened there (`flatten: window`).
+10. **(+) London only: the hourly-sweep filter.** In London a setup counts only if the FORMING
+    1-hour candle has already swept the previous hour's high (short) / low (long) and the setup
+    closed back inside (`htf_c2_tf_min: 60`, `htf_c2_filter: true`, `htf_c2_windows: [["02:00","09:30"]]`).
+    This is Candle Range Theory's "C2". It helps London and hurts Asia, hence the scope. The effect
+    is specific to the clock-hour candle (shifting the boundary 30 min removes it).
+11. **Hidden until 2026-10-02, now explicit: 8-hour maximum hold** (`max_hold_bars: 480`) — a
+    position is force-flattened after 480 one-minute bars. Every result ever reported included it.
+12. A newer qualifying setup replaces a waiting one (`same_side_replace: false`).
+
+Win rate is ~54% on ~310 trades a year; profit ≈ +18R/yr ≈ $7k/yr per NQ contract at 20-point stops.
+The edge is small and lives in the setup selection (gap + session + hourly sweep), not in exits.
+
+---
+
+## 3. Project map (what matters, what it is for)
+
+**Engine (one copy of the logic — RULE 2)**
+- `src/state_machine.py` — setup → trigger → entry → stop; every strategy option lives here.
+- `src/sim_engine.py` — fills, exits, position, flatten rules, `max_hold_bars`, trailing bounds.
+- `src/hybrid_engine.py` — tick-exact replay (needs tick data; the three bought months are LOST — see bugs).
+- `src/sessions.py` — the three market labels (ASIA 16:00-02:00, LONDON 02:00-09:30, NEWYORK 09:30-16:00) and the window predicate.
+- `src/liquidity.py` — HTF pivot/liquidity trackers (used by the `liq_*` options).
+- `src/version.py` — `STRATEGY_VERSION` + CHANGELOG (code versions). Stamped into every report.
+
+**Drivers**
+- `scripts/backtest_sim.py` — the backtest (`run()`), used by every harness.
+- `scripts/paper_sim.py` — live self-simulation against IBKR data, same engine. The forward-test tool.
+- `scripts/paper_bot.py` — real IBKR paper ORDERS. **Stale, do not run** (BACKLOG Q19).
+
+**Research harnesses (use these)**
+- `scripts/t27_c1.py` — the cell runner: one config/override → ALL/IS/HO, three markets, per year, gate counts; `--window`, `--keep-session`, `--flatten`; asserts the fresh reserve.
+- `scripts/test_idea.py` — ON-vs-OFF harness with the RULE 4 defaults and per-market verdict.
+- `scripts/version_report.py` — re-runs every strategy version S1…S6c on the yardstick → `research/results/versions.json` → `docs/VERSIONS.md`.
+- `scripts/t27_labels.py` — post-hoc labels on a trade stream (cheap screening; never for adoption).
+- `scripts/t27_rescore.py`, `scripts/t31_x1.py`, `scripts/t31_k6c.py` — exit re-scorers (diagnostic only; see "engine, not re-score").
+- `scripts/bar_window.py`, `scripts/tick_months.py` — variants over a bar window / the tick months.
+- `scripts/location_features.py` — the T26 labeller (superseded by t27_labels).
+
+**Configs**
+- `config/current.yaml` — **the current best (S6)**, the stable name for paper_sim; identical to `config/trader_ict_asia_london.yaml` except its log folder (RULE 5: update both).
+- `config/trader_ict_asia_london.yaml` — B2 = S6 under its research name.
+- `config/t31_asia.yaml`, `t31_london.yaml`, `t31_ny_noc2.yaml`, `t31_ny_c2.yaml` — B2's single-market cells (per-market tests run these).
+- `config/trader_ict_c2_floor12.yaml` (S5), `trader_ict_reject.yaml` (S3), `trader_ict_reject_asia.yaml` (S4), `trader_basics.yaml` (S2), `paper_sim_nq.yaml` (S1) — earlier strategy versions, kept so VERSIONS.md can replay them.
+- `config/archive/` — one-off research variants and unused MTLS configs (nothing reads them; README inside). `config/mtls_v1.yaml`, `mtls_nq_futures.yaml`, `mtls_volume_rsi.yaml` stay in place because legacy scripts / `src/runner.py` read them. `config/paper_*.yaml` are LEGACY S1 (labelled).
+- `scripts/README.md` — which scripts are current and which are legacy.
+
+**Documents**
+- `docs/START_HERE.md` (this), `docs/VERSIONS.md` (version results, latest first), `docs/IB_GATEWAY_IBC_SETUP.md`.
+- `CLAUDE.md` — the working rules. `CONFIG.md` — parameter evidence (legacy section + current banner). `BACKLOG.md` — trader questions Q1-Q19, incidents.
+- `research/IDEAS.md` — the full lab notebook (T1…T31; older numbers on old yardsticks). `research/T27_ict_test_cases.md` — the ICT battery design + status. `research/T31_sweep2.md` — Sweep 2 verdicts, leads, not-tried list.
+- `research/results/` — archived key JSONs (`reports/` is git-ignored).
+- `.claude/skills/optimize-research/SKILL.md` — how a research sweep is run.
+
+---
+
+## 4. Standard checks — how to run them
+
+```bash
+# the engine still pins to its anchor (208 tests)
+.venv/bin/python -m pytest -q
+
+# current best on the yardstick, three markets, per year (same numbers as VERSIONS.md S6)
+.venv/bin/python scripts/t27_c1.py --config config/trader_ict_asia_london.yaml --keep-session \
+    --cell S6 --output reports/grid_sweep/check_S6.json
+
+# one idea ON vs OFF, per-market verdict (RULE 4 defaults)
+.venv/bin/python scripts/test_idea.py --config config/t31_london.yaml --label demo --set setup_wick_max_pts=3.0
+
+# a per-market cell with an override (how Sweep 2 cells were run)
+.venv/bin/python scripts/t27_c1.py --config config/t31_asia.yaml --keep-session --cell X \
+    --set tp_r_mult=0 --flatten day --output reports/grid_sweep/X.json
+
+# in-engine random-thinning null for a filter (25 seeds): q = 1 - installed_ON / installed_OFF
+.venv/bin/python scripts/t27_c1.py --config config/t31_london.yaml --keep-session --cell null1 \
+    --set skip_prob=0.51 --set skip_seed=1 --output reports/grid_sweep/null1.json
+
+# regenerate the version doc data (10-15 min)
+.venv/bin/python scripts/version_report.py --output research/results/versions.json
+```
+
+Before any run after a code change: bump `STRATEGY_VERSION`, commit, confirm the report stamp has
+no `-dirty`. Archive the JSONs you will cite into `research/results/` (reports/ is git-ignored).
+
+---
+
+## 5. How we work (the rules, short form)
+
+- **RULE 1** bump `STRATEGY_VERSION` + commit before running after any code change; `-dirty` = draft.
+- **RULE 2** one engine: every option is read from config and passed to `PaperSimEngine(...)` in
+  `backtest_sim.py`, `backtest_hybrid.py` AND `paper_sim.py`; an option a live engine cannot honour must raise, not be ignored.
+- **RULE 3** three market rows always (Asia / London / New York), never pooled verdicts.
+- **RULE 4** data 2020-01-01 → latest; IS < 2023-06-01 ≤ HO; per-year signs.
+- **RULE 5** every strategy change updates `docs/VERSIONS.md` (new S-version in `version_report.py`, rerun, paste).
+- **Pre-registration.** Definitions, parameter values, pass rules and cousins are written down before
+  the first run; a second parameter value is a new numbered test.
+- **Stage 1 → Stage 2.** Stage 1 = ON vs OFF per market (net ≥ OFF in IS and HO ±3R, strictly better in
+  one; ≥ 4/7 years not worse; gross/t > 0). Stage 2 = 25-seed in-engine `skip_prob` null at
+  **q = 1 − installed_ON / installed_OFF** (p ≤ .05 pooled and ≤ .10 per half); when the null's trade
+  count diverges from the cell's by >10%, use a **trade-matched q**; a **cousin** (neighbouring value or
+  alternative wording) must agree in sign in both halves; then the reserve sign-check.
+- **Exits are judged in the engine, not by re-score.** A re-score keeps the same trades; the engine
+  takes fewer when positions are held longer (slot occupancy). Re-scores are diagnostics
+  (concentration, streaks, cousin shape). Path-dependent exits (trailing) need both intrabar bounds
+  to agree, else "unjudgeable on bars".
+- **Tail guards for exit changes (P2-X):** top-5% of trades must not supply > 50% of the gain;
+  drawdown ≤ 2× base in each half; cousins monotone/plateau; slippage stress.
+- **Smoke-test mechanics before believing numbers:** identity replay for any re-scorer (0 mismatches),
+  20 printed trades for any new entry/stop mode (fill price, stop, levels), option verified to fire.
+- **Workflow:** a Fable subagent is the work manager (order, validation, verdicts); main Claude executes
+  (build, bump, run, raw numbers); the user gets a plain-language report per test.
+- **No premature closure.** A failed test is reported only as "this definition, on this base, over this
+  window, did not pass", with what was NOT tried and what to try next. Never "dead / closed / nothing
+  helps". The guardrails protect against luck; they are not a reason to stop looking. Old "CLOSED"
+  verdicts (MTLS program, P&L-reactive gates, embargo, cross-ticker, setup-candle, trend gates, exits,
+  SMT…) are "failed under that base", re-testable — several were re-tested in T31 and most failed
+  again on B2, which is a result about B2, not about the ideas.
+
+---
+
+## 6. Known bugs & traps (everything we have been bitten by)
+
+**Data / environment**
+- **Tick data lost.** The three purchased tick months (Sep 2022, Mar 2026, Jun 2026) were symlinks into an
+  orca worktree that was deleted. Only the `.manifest.json` files remain. Rule: purchased data lives
+  under `data/` as real files. `tick_months.py` now fails with a readable message. Re-buy only for a
+  specific question (first: trailing stop R10d); ~$17 credit.
+- **`data/NQ_1m_10yr.csv` stops at 2026-05-31.** Always stitch with `data/NQ_1m_oos.csv` (to 2026-10-01);
+  `bar_window.load_window` does this. A single-file run silently yields a short window.
+- **`reports/` is git-ignored.** Anything cited must be copied to `research/results/`.
+- **Worktrees** check out stale commits and lack `.venv/` and `data/`; sync tracked files and symlink
+  data (into the worktree, never the other way round).
+- **zsh and `$VAR` in launch commands:** zsh does not word-split an unquoted variable the way bash does,
+  so a command string held in a variable runs as ONE argument; use arrays or `eval`, and watch `=word`
+  (zsh's equals expansion) at the start of an argument. Also: an UNQUOTED glob such as `--include=*.py` is expanded by
+  zsh and errors with "no matches found" — quote every pattern (`--include='*.py'`).
+- `code_version()` returns `-dirty` if ANY tracked file (even a .md) is edited while a run is in flight —
+  commit docs before launching long runs, or accept a draft stamp.
+
+**Engine / logic**
+- **`max_hold_bars` 480 was a hidden 8-hour time-stop** in every result until v0.42.0; it is now read from
+  config (default 480) and is a live parameter. The no-target hold's result depends on it (peak 360-480, collapses at 720).
+- **Re-score ≠ engine.** Exit re-scores keep the baseline's trade set; the engine takes fewer trades
+  when exits are longer. Judge exits on engine numbers (P2-X ⑦ amendment).
+- **Null over-trading.** `skip_prob` acts at the install step; for gates that also change occupancy,
+  q = 1 − installed ratio gives a null with up to 40% more trades than the cell. Use the trade-matched q
+  as the decisive null; report both.
+- **K5 is vacuous with a limit at the line:** "cancel if a candle closes back through the line before
+  the fill" can never fire — price must trade through the line (= fill) first. Only meaningful with
+  deeper entry modes (`fvg_edge`, `trigger_mid`).
+- **`trigger_close` was routed into the `sweep_mid` branch** when first built (caught by the smoke test
+  before any run; fixed in v0.36.0). Always print 20 trades of any new entry mode.
+- **RULE 1 failure in history:** v0.24.0 → v0.26.1 reports are stamped `v0.23.0+<hash>` because the bump
+  edited the changelog, not the constant; the hash still identifies the code.
+- **The old single-slot gap** (pre v0.30.0) let a short be judged against a bullish gap below price; fixed
+  with two tracked gaps (`fvg_side_mode`). Note the "directional" setting then chosen on 3 tick months
+  turned out WORSE than `any` over 2020-26 once the floor and C2 were added — under-tested early choices
+  are not settled.
+- **Same-bar TP optimism (Z1/Z2, T18, T20):** crediting a take-profit inside the fill bar inflated every
+  result before 2026-08; the credit share is a function of R (13-20% at 2-5pt, ~0 at 17pt). Use `defer`
+  on bars; judge small-stop configs on ticks (currently impossible — see tick data).
+- **Flatten-at-window vs hold-through:** disjoint windows flatten at the window close; `flatten: day`
+  holds through the dead hours. Results differ materially for no-target exits.
+- **One-position substitution:** a filter that drops trades frees the slot for the next setup, so
+  post-hoc label gains do not transfer to the engine. Labels screen; the engine decides.
+- **Legacy numbers:** IDEAS.md T1-T26 and CONFIG.md's "proven baseline" were measured on 2016+ with
+  `allow`/`guard` and 12-month splits; the +206R / +211R anchor numbers are convention artifacts (the
+  anchor test still pins the engine, it is not a performance claim).
+
+**Live / broker (from earlier sessions; still true)**
+- `paper_bot.py` does not read `sweep_mode`, `fvg_*`, `setup_wick_*`, `entry_mode`, `htf_c2_*`,
+  `tp_r_mult`, `max_hold_bars` — it would trade a different strategy. Wire and verify vs backtest first.
+- IBKR paper invents the 2nd lot of a split multi-lot stop (~30pt offset) → `max_contracts: 1`.
+- An un-placeable stop once stranded a naked position (fixed v0.8.1: reconcile bot vs broker).
+- TWS auto-logs-off nightly 23:45 IL; Sunday needs a manual login; real-time CME data needs ≥$500 funded.
+- Rejection messages used to name the wrong rule (fixed v0.14.1 — one shared `reject_msg`).
+
+---
+
+## 7. Open questions for the trader
+
+`BACKLOG.md` Q1-Q19. The decision-relevant ones now: **Q15** trade 05:00-09:30 with the hourly-sweep
+rule (that block carries London's profit); **Q10/Q16** where their 1h/4h candles start and which
+session levels they mark; **Q12/Q13** CISD level (lowest low vs first open) and stop (1-2 ticks vs 3pt);
+**Q17** would they hold overnight with no target; **Q18** wick rule in points or share, on the 1m
+setup or the hourly candle; **Q19** paper_bot must be rewired before any real order.
+
+---
+
+## 8. What to do next
+
+1. **Forward test B2** with `paper_sim.py` (user's consent), and the N2c London shadow once a
+   `setup_wick_windows` scope exists (RULE 2 wiring) or as a London-only config alongside.
+2. **Keep the reserve clean** (2026-10-02 →); first sign-check when ≥ 6 months have accrued.
+3. **Next sweep candidates** (`research/T31_sweep2.md` "Not tried yet"): K1 on 5m structure
+   (1h → 5m → 1m), session/PD level as the setup reference (A3), volatility-relative floor/target/wick,
+   long-only variants where the side gap is large, 15m/30m C2 phase probes, SMT on the hourly candle,
+   trailing stop on tick data; and every DID-NOT-PASS re-run on whatever base the forward sample confirms.
+4. **Rewire `paper_bot.py`** before any real-order session (Q19).
+5. On any strategy change: new S-version in `scripts/version_report.py`, rerun, update `docs/VERSIONS.md` (RULE 5).

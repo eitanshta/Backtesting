@@ -1,78 +1,43 @@
-# MTLS v1.0 Backtester
+# NQ sweep-reversion research (backtest + paper trading)
 
-Backtester for the **Micro-Timeframe Liquidity Sweep** strategy on 1-minute QQQ.
-Full spec: [`mtls_v1_spec.md`](mtls_v1_spec.md).
+Personal research project: an ICT-style 1-minute liquidity-sweep reversion strategy on NQ futures,
+traded overnight (Asia and London sessions), backtested on 2020-2026 data and paper-traded against
+IBKR. One engine drives the backtest and the live simulation.
+
+- **New session? Read [`docs/START_HERE.md`](docs/START_HERE.md)** — where we stand, what the
+  strategy does, the project map, the working rules, every known bug and trap, what to do next.
+- **Strategy versions and results:** [`docs/VERSIONS.md`](docs/VERSIONS.md) — every version, plain
+  language, config, results per market and year on one yardstick, latest first.
+- Working rules: [`CLAUDE.md`](CLAUDE.md). Parameter evidence: [`CONFIG.md`](CONFIG.md).
+  Trader questions and incidents: [`BACKLOG.md`](BACKLOG.md). Lab notebook: [`research/IDEAS.md`](research/IDEAS.md).
 
 ## Setup
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
+python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+.venv/bin/python -m pytest -q          # 208 tests, anchor green
 ```
 
-Copy your Alpaca credentials into `.env` (template in `.env.example`):
+Data lives under `data/` (git-ignored): `NQ_1m_10yr.csv` (to 2026-05-31) stitched with
+`NQ_1m_oos.csv` (to 2026-10-01); `ES_1m_2020_2026-10.csv`. Fetchers: `scripts/fetch_databento.py`,
+`scripts/fetch_nq_data.py`. Bars from 2026-10-02 on are a fresh reserve — research runs never load them.
 
-```
-APCA_API_KEY_ID=your_key_here
-APCA_API_SECRET_KEY=your_secret_here
-```
-
-## Fetch data
+## Run
 
 ```bash
-python scripts/fetch_qqq_data.py \
-    --ticker QQQ \
-    --start 2025-05-26 \
-    --end 2026-05-26 \
-    --output data/QQQ_1m_2025-05-26_2026-05-26.csv
+# current best config on the standard yardstick (three markets, per year)
+.venv/bin/python scripts/t27_c1.py --config config/trader_ict_asia_london.yaml --keep-session \
+    --cell S6 --output reports/grid_sweep/S6.json
+
+# a plain backtest over one bar file, with a persisted report under reports/
+.venv/bin/python scripts/backtest_sim.py data/NQ_1m_oos.csv --config config/trader_ict_asia_london.yaml --label demo
+
+# live self-simulation against IBKR (TWS/Gateway on 7497) — the forward test
+.venv/bin/python scripts/paper_sim.py --config config/trader_ict_asia_london.yaml
 ```
 
-Uses Alpaca's free IEX feed. Filters to RTH only; no forward-fill of missing minutes.
+`scripts/paper_bot.py` (real paper orders) is stale and must be rewired before use — see START_HERE §6.
 
-## Run a backtest
-
-```bash
-python -m src.runner \
-    --config config/mtls_v1.yaml \
-    --data data/QQQ_1m_2025-05-26_2026-05-26.csv
-```
-
-Outputs land in `runs/<timestamp>/`:
-
-- `config.yaml` — snapshot of the config used
-- `trades.csv` — per-trade ledger
-- `equity.csv` — per-bar equity curve
-- `summary.json` — aggregate metrics + funnel counters
-
-## Tests
-
-```bash
-pytest tests/ -v
-```
-
-Unit tests cover setup detection, trailing re-sweep, invalidation, and order-math
-rejection paths (max-SL cap, insufficient cash). Synthetic OHLCV fixtures only —
-no Alpaca access required.
-
-## Project layout
-
-```
-config/             YAML config
-data/               CSVs (gitignored)
-scripts/            Alpaca fetch script
-src/
-  logic.py          Pure decision logic (unit-tested)
-  strategy.py       bt.Strategy state machine S0→S3
-  data_feed.py      CSV loader
-  analyzers.py      Equity curve analyzer
-  reporting.py      Output writers
-  runner.py         Cerebro orchestration (CLI entry)
-runs/               Per-run outputs (gitignored)
-tests/              Pytest unit tests
-```
-
-## Scope
-
-v1 only — see spec §12 for items intentionally deferred to v2 (risk-based sizing,
-extended hours, live trading, plotting, multi-symbol, parameter sweep, etc.).
+The original QQQ/Alpaca MTLS v1.0 backtester this repo started as is documented in
+[`mtls_v1_spec.md`](docs/archive/mtls_v1_spec.md) (historical).

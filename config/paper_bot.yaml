@@ -1,3 +1,4 @@
+# LEGACY (S1 MTLS rules) — NOT the current strategy; use config/current.yaml (docs/VERSIONS.md).
 # Paper-trading bot configuration.
 # All times are ET (America/New_York) — the strategy's native timezone.
 # (Israel time = ET + 7h during summer.)
