@@ -143,6 +143,10 @@ def run(bars, cfg, **override):
         sweep_ref=st.get("sweep_ref", "prev_candle"),   # T32.A3
         smt_htf_filter=st.get("smt_htf_filter", False),   # T32.SMT-1h (ES feed, backtest only)
         smt_htf_tf_min=st.get("smt_htf_tf_min", 0),
+        side_mode=st.get("side_mode", "both"),   # T33 (v0.44.0)
+        setup_wick_windows=st.get("setup_wick_windows", None),   # T33: scope of the wick gates
+        key_level_filter=st.get("key_level_filter", "off"),   # T33.A3o
+        vol_measure=st.get("vol_measure", "vol24"),   # T33: vol24 | tr120 | pdr
         smt_es_filter=st.get("smt_es_filter", False),   # N3: ES feed from data/ (backtest only)
         smt_fn=_smt_fn(st) if (st.get("smt_es_filter", False) or st.get("smt_htf_filter", False)) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null

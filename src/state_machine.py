@@ -305,8 +305,42 @@ class SweepStateMachine:
                  setup_wick_max_vol_mult: float = 0.0, iccisd_ltf_min: int = 0,
                  sweep_ref: str = "prev_candle", smt_htf_filter: bool = False,
                  smt_htf_tf_min: int = 0,
+                 side_mode: str = "both", setup_wick_windows=None,
+                 key_level_filter: str = "off", vol_measure: str = "vol24",
                  skip_prob: float = 0.0, skip_seed: int = 0):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        # T33 (v0.44.0), all default OFF (anchor untouched):
+        #   side_mode          "both" (default) | "long" | "short": a setup of the other side is
+        #                      filtered (gate "side") BEFORE every other gate, so it neither installs
+        #                      nor replaces a waiting setup (substitution is the engine's, as for any gate)
+        #   setup_wick_windows ET windows [["HH:MM","HH:MM"], ...] in which the setup-wick gates
+        #                      (setup_wick_max_pts / _max_vol_mult / _ratio_max) apply; None = everywhere.
+        #                      Same pattern as htf_c2_windows (lets the London wick gate live in B2).
+        #   key_level_filter   "off" | "htf" | "bar" (A3 as an OVERLAY on the normal sweep): a short
+        #                      setup qualifies only if some pool level L (previous trading day high and
+        #                      the last COMPLETED Asia / London / NY highs, the A3 pool) was raided and
+        #                      the setup closed back below it: "htf" = the FORMING clock-hour candle
+        #                      (incl. the setup bar) traded above L and setup.close < L; "bar" = the
+        #                      setup candle itself: setup.high > L > setup.close. Long mirrors with lows.
+        #                      Empty pool -> the gate stands down.
+        #   vol_measure        which volatility the T32 vol-relative options (min_r_vol_mult,
+        #                      tp_vol_mult, setup_wick_max_vol_mult) read: "vol24" (default, the
+        #                      owner's 24h mean 1m TR, includes the NY session) | "tr120" (mean 1m true
+        #                      range of the last 120 completed bars = the local / session tape) |
+        #                      "pdr" (the previous trading day's high - low, 18:00->17:00 ET).
+        #                      Not ready (< 120 bars / no previous day) -> 0 = the option stands down.
+        assert side_mode in ("both", "long", "short"), side_mode
+        self.side_mode = side_mode
+        self._wick_wins = [(_hm(w[0]), _hm(w[1])) for w in (setup_wick_windows or [])]
+        assert key_level_filter in ("off", "htf", "bar"), key_level_filter
+        self.key_level_filter = key_level_filter
+        self._kl_hour = {"start": None, "h": None, "l": None}
+        assert vol_measure in ("vol24", "tr120", "pdr"), vol_measure
+        self.vol_measure = vol_measure
+        self._tr120: deque = deque(maxlen=120)
+        self._tr_prev_c = None
+        assert iccisd_ltf_min == 0 or (side_mode == "both" and key_level_filter == "off"), \
+            "side_mode / key_level_filter are not applied on the iccisd N-minute install path"
         # T32 (v0.43.0), all default OFF (anchor untouched):
         #   min_r_vol_mult  (V1) R floor = max(min_r_pts, k * vol24) where vol24 = vol_fn() (the
         #                   owner's 24h mean 1m true range); vol24 unavailable (<= 0) -> min_r_pts
@@ -587,10 +621,23 @@ class SweepStateMachine:
         self.recent.append(bar)
         if self.htf_c2_tf_min > 0:
             self._htf_update(bar)
-        if self.pdh_sweep_filter or self.sweep_ref == "session_level":
+        if self.pdh_sweep_filter or self.sweep_ref == "session_level" \
+                or self.key_level_filter != "off" or self.vol_measure == "pdr":
             self._day_update(bar)
-        if self.sweep_ref != "prev_candle":
+        if self.sweep_ref != "prev_candle" or self.key_level_filter != "off":
             self._sess_update(bar)
+        if self.key_level_filter != "off":
+            hs = bar.dt.replace(minute=0, second=0, microsecond=0)
+            k = self._kl_hour
+            if k["start"] != hs:
+                k.update(start=hs, h=bar.h, l=bar.l)
+            else:
+                k["h"], k["l"] = max(k["h"], bar.h), min(k["l"], bar.l)
+        if self.vol_measure == "tr120":
+            pc = self._tr_prev_c
+            self._tr120.append(bar.h - bar.l if pc is None else
+                               max(bar.h - bar.l, abs(bar.h - pc), abs(bar.l - pc)))
+            self._tr_prev_c = bar.c
         if self.smt_htf_filter:
             self._es_htf_update(bar)
         ltf_done = self._ltf_update(bar) if self.iccisd_ltf_min > 0 else None
@@ -797,6 +844,12 @@ class SweepStateMachine:
         # same_side_replace: an opposite-side sweep must NOT replace the current
         # setup/pending — it just gets ignored and the existing one lives on.
         blocked = self.same_side_replace and cur_side is not None and cur_side != side
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.side_mode != "both" and side != self.side_mode:
+            events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                           "line": bar.h if side == "long" else bar.l,
+                           "gate": "side", "why": f"side_mode_{self.side_mode}"})
+            blocked = True
         swing_count = None
         swing_fail = None            # OR mode: the swing gate's verdict, decided together with FVG
         fvg_gate_on = (self.fvg_filter or self.fvg_max_eaten > 0 or self.fvg_min_size_pts > 0
@@ -891,7 +944,7 @@ class SweepStateMachine:
                                    "gate": "smt_es", "why": "es_confirmed_the_sweep"})
                     blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
-                and not blocked and self.setup_wick_max_pts > 0:
+                and not blocked and self.setup_wick_max_pts > 0 and self._wick_applies(bar.dt):
             wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
             if wk > self.setup_wick_max_pts:
                 events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
@@ -899,8 +952,8 @@ class SweepStateMachine:
                                "gate": "setup_wick_pts", "why": "wick_pts_above_max"})
                 blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
-                and not blocked and self.setup_wick_max_vol_mult > 0:
-            v = self.vol_fn() if self.vol_fn is not None else 0.0
+                and not blocked and self.setup_wick_max_vol_mult > 0 and self._wick_applies(bar.dt):
+            v = self._vol()
             wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
             if v > 0 and wk > self.setup_wick_max_vol_mult * v:
                 events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
@@ -908,13 +961,19 @@ class SweepStateMachine:
                                "gate": "setup_wick_vol", "why": "wick_above_k_vol24"})
                 blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.key_level_filter != "off" and not self._key_level_ok(bar, side):
+            events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                           "line": bar.h if side == "long" else bar.l,
+                           "gate": "key_level", "why": f"no_key_level_raid_{self.key_level_filter}"})
+            blocked = True
+        if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.smt_htf_filter and not self._smt_htf_ok(side):
             events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
                            "line": bar.h if side == "long" else bar.l,
                            "gate": "smt_htf", "why": "no_htf_smt_divergence"})
             blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
-                and not blocked and self.setup_wick_ratio_max > 0:
+                and not blocked and self.setup_wick_ratio_max > 0 and self._wick_applies(bar.dt):
             rng = bar.h - bar.l
             wk = (bar.h - max(bar.o, bar.c)) if side == "short" else (min(bar.o, bar.c) - bar.l)
             if rng <= 0 or wk / rng > self.setup_wick_ratio_max:
@@ -1283,7 +1342,7 @@ class SweepStateMachine:
     def _tp(self, line, r, side):
         """TP price: line -/+ tp_r_mult * R; tp_r_mult 0 -> unreachable (no target)."""
         if self.tp_vol_mult > 0:
-            v = self.vol_fn() if self.vol_fn is not None else 0.0
+            v = self._vol()
             if v > 0:
                 d = max(self.tick, round(self.tp_vol_mult * v / self.tick) * self.tick)
                 return line - d if side == "short" else line + d
@@ -1348,11 +1407,43 @@ class SweepStateMachine:
     # ------------------------------------------------------------------ T32 helpers
     def _floor(self) -> float:
         """V1: the R floor — max(min_r_pts, min_r_vol_mult * vol24); vol24 <= 0 -> min_r_pts."""
-        if self.min_r_vol_mult > 0 and self.vol_fn is not None:
-            v = self.vol_fn()
+        if self.min_r_vol_mult > 0:
+            v = self._vol()
             if v > 0:
                 return max(self.min_r_pts, self.min_r_vol_mult * v)
         return self.min_r_pts
+
+    # ------------------------------------------------------------------ T33 helpers
+    def _vol(self) -> float:
+        """The vol the T32 vol-relative options read (vol_measure); 0 = not ready."""
+        if self.vol_measure == "tr120":
+            return sum(self._tr120) / len(self._tr120) if len(self._tr120) == 120 else 0.0
+        if self.vol_measure == "pdr":
+            p = self._day.get("prev")
+            return (p[0] - p[1]) if p is not None else 0.0
+        return self.vol_fn() if self.vol_fn is not None else 0.0
+
+    def _wick_applies(self, dt) -> bool:
+        if not self._wick_wins:
+            return True
+        m = dt.hour * 60 + dt.minute
+        return any((lo <= m < hi) if lo <= hi else (m >= lo or m < hi) for lo, hi in self._wick_wins)
+
+    def _key_level_ok(self, bar, side) -> bool:
+        """T33.A3o: was a pool level raided (forming clock hour / the setup bar) with the
+        setup closing back inside it? Empty pool -> True (stands down)."""
+        pool = []
+        if self._day.get("prev") is not None:
+            pool.append(self._day["prev"])
+        pool += [d["last"] for d in self._sess.values() if d["last"] is not None]
+        if not pool:
+            return True
+        k = self._kl_hour
+        if side == "short":
+            ext = k["h"] if self.key_level_filter == "htf" else bar.h
+            return any(ext > hi and bar.c < hi for hi, _ in pool)
+        ext = k["l"] if self.key_level_filter == "htf" else bar.l
+        return any(ext < lo and bar.c > lo for _, lo in pool)
 
     _SESS_WINS = {"asia": (1200, 1440), "london": (120, 570), "ny": (570, 960)}
 

@@ -148,6 +148,10 @@ class PaperSim:
             sweep_ref=cfg["strategy"].get("sweep_ref", "prev_candle"),   # T32.A3
             smt_htf_filter=_no_live_es(cfg["strategy"].get("smt_htf_filter", False)),   # T32 SMT-1h needs an ES feed
             smt_htf_tf_min=cfg["strategy"].get("smt_htf_tf_min", 0),
+            side_mode=cfg["strategy"].get("side_mode", "both"),   # T33 (v0.44.0)
+            setup_wick_windows=cfg["strategy"].get("setup_wick_windows", None),   # T33: scope of the wick gates
+            key_level_filter=cfg["strategy"].get("key_level_filter", "off"),   # T33.A3o
+            vol_measure=cfg["strategy"].get("vol_measure", "vol24"),   # T33: vol24 | tr120 | pdr
             smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),

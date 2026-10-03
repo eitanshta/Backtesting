@@ -80,6 +80,10 @@ def main():
                                      and (t["fill_dt"] < SPLIT) == (k == "IS")])
     for sd in ("long", "short"):
         out[sd] = stats([t for t in trades if t["side"] == sd])
+    # T33: side x market x half (long-only screens, side-gap checks)
+    out["side_split"] = {f"{m}_{k}_{sd}": stats([t for t in trades if coarse_of(t["fill_dt"]) == m and t["side"] == sd
+                                                 and (t["fill_dt"] < SPLIT) == (k == "IS")])
+                         for m in ("ASIA", "LONDON", "NEWYORK") for k in ("IS", "HO") for sd in ("long", "short")}
     for y in sorted({t["fill_dt"].year for t in trades}):
         out[str(y)] = stats([t for t in trades if t["fill_dt"].year == y])
     kinds = Counter(e["kind"] for e in events)

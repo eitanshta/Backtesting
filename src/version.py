@@ -7,6 +7,15 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.44.0 T33 options, all default OFF (anchor green): side_mode (both|long|short — the other side's
+         setups are filtered before every gate), setup_wick_windows (ET scope for the setup-wick gates,
+         same pattern as htf_c2_windows), key_level_filter (A3 as an overlay: htf = the forming clock
+         hour raided a pool level — previous day H/L, last completed Asia/London/NY H/L — and the setup
+         closed back inside; bar = the setup candle itself raided it), vol_measure (what the T32
+         vol-relative options read: vol24 | tr120 = mean 1m TR of the last 120 bars | pdr = previous
+         trading day's range). Wired in backtest_sim, backtest_hybrid, paper_sim (RULE 2; all computable
+         live from 1m bars). t27_c1: side x market x half block. scripts/sweep_tools.py: parallel cell
+         runner + stage-1 judge + null scorer.
   0.43.0 T32 sweep-3 options, all default OFF (anchor green, 213 tests): min_r_vol_mult (V1: R floor
          = max(min_r_pts, k*vol24)), tp_vol_mult (V2: TP distance = k*vol24 pts), setup_wick_max_vol_mult
          (V3: setup own-side wick <= k*vol24), iccisd_ltf_min (K1 on N-minute structure: setup/T-spot/
@@ -800,7 +809,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.43.0"
+STRATEGY_VERSION = "0.44.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
