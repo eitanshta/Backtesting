@@ -55,6 +55,14 @@ Kill the location claim if pass-rate(wins) - pass-rate(losses) < 15pt.
 16. (Q1 follow-up, T27.A1) Sweeps of SESSION highs/lows (Asia/London block H/L, PDH/PDL) won 56%
     vs 49% — but only ~60 trades a year and only in London. Which levels do you actually mark,
     and how far beyond them must price go to count as a sweep?
+17. (T31.X1) Holding Asia trades overnight with NO target (exit only at the stop or 09:30 / 8 hours) doubled the
+    backtest profit but with ~4x deeper drawdowns and the gain from a few trend nights. Would you hold like that,
+    and with what stop?
+18. (T31.N2c) Short rejection wick on the setup candle (≤ 3pt) helps in London. Do you judge the wick in points or
+    as a share of the candle, and on the 1m setup candle or the hourly C2 candle?
+19. scripts/paper_bot.py (real IBKR paper orders) is STALE: it does not read sweep_mode, fvg_mode, fvg_side_mode,
+    setup_wick_rule, entry_mode, htf_c2_*, tp_r_mult — must be wired and checked vs the backtest before any
+    real-order run. paper_sim.py (self-sim) reads everything.
 
 ## Report every run split by TRADING SESSION (Asia / London / New York), never pooled
 _Added 2026-09-23. **BUILT the same day** — `src/sessions.py` + `bar_window.py --by-session`

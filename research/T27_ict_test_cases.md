@@ -687,3 +687,7 @@ axis):** C1 long +66.9R / short -11.7R.
 null caught what pooled WR gaps would have passed (A1, B3); an identity-replay check before any
 re-score and a mechanics smoke test before any new entry mode (B4's caught a routing bug);
 purchased tick data must be real files under `data/`.
+
+
+## 9. Sweep 2 → `research/T31_sweep2.md`
+The second sweep (per market, on the T29 base, every earlier closure re-opened) is written up there.

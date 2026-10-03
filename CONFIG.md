@@ -18,6 +18,15 @@
 > 12-24 trades/yr. Deployment waits on the trader (BACKLOG Q15) and a forward test.
 > Evidence: `research/IDEAS.md` "T27", `research/T27_ict_test_cases.md` §8, `research/results/T27/`.
 
+> # 🔎 2026-10-03 — research base B2 and its one adopt-candidate (T29-T31), NOT DEPLOYED
+>
+> **B2** `config/trader_ict_asia_london.yaml`: Asia 20:00-00:00 (floor 12, gap either side) + London
+> 02:00-09:30 (same + 1h C2) — 2,097t, WR 54.1%, +123.7R (IS +58.7 / HO +65.0), maxDD 14.7R.
+> **Adopt-candidate (forward test only):** London `setup_wick_max_pts: 3.0` — +62.9R vs +51.4R, maxDD 12.8 vs
+> 22.8; needs a London-only scope before it can run inside B2 (it hurts Asia).
+> **`max_hold_bars` (default 480 = an 8-hour time-stop)** is a live strategy parameter that every result to date
+> included; it is now read from config. Evidence: `research/T31_sweep2.md`.
+
 # Strategy config — proven baseline & how to extend it
 
 The rule: keep the config to a **few proven parameters**. A parameter is "proven"

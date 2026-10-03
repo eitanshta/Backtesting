@@ -2232,3 +2232,12 @@ failing on the null or the years):
 Everything else flat or inverted. NEW YORK: nothing helps (base -38.4R). Artifacts `research/results/T27/T30_*.json`.
 Reading: the ICT confluences still do not select on the new base; the edge is the floor + gap + (London) C2
 structure itself. The three near-misses are leads only, each failing a pre-registered condition.
+
+
+## T31 — Sweep 2 OUTCOME (2026-10-03) → full write-up `research/T31_sweep2.md`
+| ledger | battery | result |
+|---|---|---|
+| **T31** | ~40 tests x 3 markets on base B2 (`trader_ict_asia_london.yaml`, +123.7R), every earlier closure re-opened | **1 adopt-candidate (N2c: London setup wick ≤ 3pt, +62.9 vs +51.4, dd 12.8 vs 22.8, trade-matched null p .038 in ALL/IS/HO) → forward sample; held leads: ASIA no-target hold, K1-NY no-target; everything else DID NOT PASS on this base** |
+Also discovered: `max_hold_bars` 480 is a live strategy parameter (now in config); the full IC-CISD sequence
+(`strategy_mode iccisd`) loses in all three markets on 1m NQ; London's C2 edge is tied to the clock-hour candle
+(phase probe :00 +51 → :30 -17 → :45 -80). Fresh reserve from 2026-10-02 untouched.
