@@ -1,0 +1,838 @@
+{
+ "NULL_V3q19": [
+  {
+   "file": "NULL_V3q19_s10_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 10
+   },
+   "n": 901,
+   "ALL": 44.0,
+   "IS": 29.4,
+   "HO": 14.6,
+   "dd": 19.0,
+   "installed": 4106
+  },
+  {
+   "file": "NULL_V3q19_s11_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 11
+   },
+   "n": 883,
+   "ALL": 12.9,
+   "IS": 16.6,
+   "HO": -3.7,
+   "dd": 23.3,
+   "installed": 4064
+  },
+  {
+   "file": "NULL_V3q19_s12_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 12
+   },
+   "n": 908,
+   "ALL": 58.2,
+   "IS": 38.3,
+   "HO": 19.9,
+   "dd": 15.5,
+   "installed": 4114
+  },
+  {
+   "file": "NULL_V3q19_s13_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 13
+   },
+   "n": 897,
+   "ALL": 30.4,
+   "IS": 22.6,
+   "HO": 7.8,
+   "dd": 21.0,
+   "installed": 4062
+  },
+  {
+   "file": "NULL_V3q19_s14_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 14
+   },
+   "n": 899,
+   "ALL": 44.5,
+   "IS": 32.8,
+   "HO": 11.7,
+   "dd": 19.2,
+   "installed": 4052
+  },
+  {
+   "file": "NULL_V3q19_s15_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 15
+   },
+   "n": 915,
+   "ALL": 52.8,
+   "IS": 20.7,
+   "HO": 32.1,
+   "dd": 25.8,
+   "installed": 4106
+  },
+  {
+   "file": "NULL_V3q19_s16_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 16
+   },
+   "n": 909,
+   "ALL": 56.1,
+   "IS": 34.4,
+   "HO": 21.7,
+   "dd": 19.0,
+   "installed": 4091
+  },
+  {
+   "file": "NULL_V3q19_s17_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 17
+   },
+   "n": 889,
+   "ALL": 49.8,
+   "IS": 34.7,
+   "HO": 15.1,
+   "dd": 17.7,
+   "installed": 4118
+  },
+  {
+   "file": "NULL_V3q19_s18_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 18
+   },
+   "n": 911,
+   "ALL": 26.6,
+   "IS": 14.2,
+   "HO": 12.4,
+   "dd": 26.6,
+   "installed": 4087
+  },
+  {
+   "file": "NULL_V3q19_s19_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 19
+   },
+   "n": 893,
+   "ALL": 48.3,
+   "IS": 19.5,
+   "HO": 28.8,
+   "dd": 20.3,
+   "installed": 4057
+  },
+  {
+   "file": "NULL_V3q19_s1_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 1
+   },
+   "n": 887,
+   "ALL": 62.7,
+   "IS": 33.6,
+   "HO": 29.1,
+   "dd": 17.7,
+   "installed": 4067
+  },
+  {
+   "file": "NULL_V3q19_s20_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 20
+   },
+   "n": 880,
+   "ALL": 39.5,
+   "IS": 23.9,
+   "HO": 15.6,
+   "dd": 17.8,
+   "installed": 4048
+  },
+  {
+   "file": "NULL_V3q19_s21_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 21
+   },
+   "n": 885,
+   "ALL": 51.8,
+   "IS": 16.5,
+   "HO": 35.3,
+   "dd": 24.2,
+   "installed": 4055
+  },
+  {
+   "file": "NULL_V3q19_s22_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 22
+   },
+   "n": 889,
+   "ALL": 19.0,
+   "IS": 26.0,
+   "HO": -6.9,
+   "dd": 25.6,
+   "installed": 4062
+  },
+  {
+   "file": "NULL_V3q19_s23_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 23
+   },
+   "n": 866,
+   "ALL": 22.5,
+   "IS": 13.4,
+   "HO": 9.1,
+   "dd": 23.0,
+   "installed": 4045
+  },
+  {
+   "file": "NULL_V3q19_s24_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 24
+   },
+   "n": 895,
+   "ALL": 45.1,
+   "IS": 15.5,
+   "HO": 29.5,
+   "dd": 24.0,
+   "installed": 4105
+  },
+  {
+   "file": "NULL_V3q19_s25_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 25
+   },
+   "n": 892,
+   "ALL": 40.6,
+   "IS": 23.7,
+   "HO": 16.9,
+   "dd": 18.3,
+   "installed": 4083
+  },
+  {
+   "file": "NULL_V3q19_s2_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 2
+   },
+   "n": 893,
+   "ALL": 51.7,
+   "IS": 22.5,
+   "HO": 29.2,
+   "dd": 17.9,
+   "installed": 4103
+  },
+  {
+   "file": "NULL_V3q19_s3_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 3
+   },
+   "n": 907,
+   "ALL": 26.2,
+   "IS": 9.0,
+   "HO": 17.2,
+   "dd": 21.4,
+   "installed": 4103
+  },
+  {
+   "file": "NULL_V3q19_s4_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 4
+   },
+   "n": 892,
+   "ALL": 33.7,
+   "IS": 17.8,
+   "HO": 16.0,
+   "dd": 20.5,
+   "installed": 4063
+  },
+  {
+   "file": "NULL_V3q19_s5_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 5
+   },
+   "n": 903,
+   "ALL": 68.7,
+   "IS": 22.2,
+   "HO": 46.5,
+   "dd": 17.6,
+   "installed": 4079
+  },
+  {
+   "file": "NULL_V3q19_s6_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 6
+   },
+   "n": 878,
+   "ALL": 50.8,
+   "IS": 26.7,
+   "HO": 24.0,
+   "dd": 21.0,
+   "installed": 4058
+  },
+  {
+   "file": "NULL_V3q19_s7_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 7
+   },
+   "n": 882,
+   "ALL": 20.0,
+   "IS": 14.2,
+   "HO": 5.8,
+   "dd": 22.3,
+   "installed": 4027
+  },
+  {
+   "file": "NULL_V3q19_s8_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 8
+   },
+   "n": 891,
+   "ALL": 52.8,
+   "IS": 37.2,
+   "HO": 15.6,
+   "dd": 18.5,
+   "installed": 4045
+  },
+  {
+   "file": "NULL_V3q19_s9_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.19,
+    "skip_seed": 9
+   },
+   "n": 898,
+   "ALL": 20.9,
+   "IS": 18.9,
+   "HO": 2.0,
+   "dd": 24.1,
+   "installed": 4015
+  }
+ ],
+ "NULL_V3q30": [
+  {
+   "file": "NULL_V3q30_s10_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 10
+   },
+   "n": 830,
+   "ALL": 27.6,
+   "IS": 16.5,
+   "HO": 11.1,
+   "dd": 25.0,
+   "installed": 3572
+  },
+  {
+   "file": "NULL_V3q30_s11_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 11
+   },
+   "n": 797,
+   "ALL": 22.7,
+   "IS": 6.3,
+   "HO": 16.4,
+   "dd": 20.5,
+   "installed": 3506
+  },
+  {
+   "file": "NULL_V3q30_s12_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 12
+   },
+   "n": 795,
+   "ALL": 16.9,
+   "IS": 19.8,
+   "HO": -2.9,
+   "dd": 22.0,
+   "installed": 3553
+  },
+  {
+   "file": "NULL_V3q30_s13_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 13
+   },
+   "n": 792,
+   "ALL": 9.4,
+   "IS": 8.8,
+   "HO": 0.6,
+   "dd": 19.6,
+   "installed": 3493
+  },
+  {
+   "file": "NULL_V3q30_s14_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 14
+   },
+   "n": 777,
+   "ALL": 30.3,
+   "IS": 4.9,
+   "HO": 25.4,
+   "dd": 19.0,
+   "installed": 3516
+  },
+  {
+   "file": "NULL_V3q30_s15_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 15
+   },
+   "n": 794,
+   "ALL": 24.9,
+   "IS": 24.8,
+   "HO": 0.1,
+   "dd": 22.9,
+   "installed": 3549
+  },
+  {
+   "file": "NULL_V3q30_s16_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 16
+   },
+   "n": 815,
+   "ALL": 48.3,
+   "IS": 29.3,
+   "HO": 19.1,
+   "dd": 14.4,
+   "installed": 3522
+  },
+  {
+   "file": "NULL_V3q30_s17_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 17
+   },
+   "n": 800,
+   "ALL": 51.6,
+   "IS": 14.3,
+   "HO": 37.3,
+   "dd": 24.3,
+   "installed": 3548
+  },
+  {
+   "file": "NULL_V3q30_s18_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 18
+   },
+   "n": 785,
+   "ALL": 38.2,
+   "IS": 19.4,
+   "HO": 18.8,
+   "dd": 28.9,
+   "installed": 3526
+  },
+  {
+   "file": "NULL_V3q30_s19_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 19
+   },
+   "n": 794,
+   "ALL": 33.1,
+   "IS": 9.5,
+   "HO": 23.7,
+   "dd": 21.5,
+   "installed": 3512
+  },
+  {
+   "file": "NULL_V3q30_s1_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 1
+   },
+   "n": 792,
+   "ALL": 38.6,
+   "IS": 22.1,
+   "HO": 16.4,
+   "dd": 13.4,
+   "installed": 3522
+  },
+  {
+   "file": "NULL_V3q30_s20_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 20
+   },
+   "n": 791,
+   "ALL": 16.8,
+   "IS": -3.9,
+   "HO": 20.8,
+   "dd": 19.9,
+   "installed": 3514
+  },
+  {
+   "file": "NULL_V3q30_s21_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 21
+   },
+   "n": 794,
+   "ALL": 33.8,
+   "IS": 14.0,
+   "HO": 19.7,
+   "dd": 17.6,
+   "installed": 3500
+  },
+  {
+   "file": "NULL_V3q30_s22_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 22
+   },
+   "n": 792,
+   "ALL": 3.7,
+   "IS": 18.4,
+   "HO": -14.7,
+   "dd": 22.9,
+   "installed": 3495
+  },
+  {
+   "file": "NULL_V3q30_s23_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 23
+   },
+   "n": 784,
+   "ALL": 50.1,
+   "IS": 20.1,
+   "HO": 30.0,
+   "dd": 17.0,
+   "installed": 3523
+  },
+  {
+   "file": "NULL_V3q30_s24_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 24
+   },
+   "n": 815,
+   "ALL": 26.0,
+   "IS": 13.2,
+   "HO": 12.8,
+   "dd": 19.7,
+   "installed": 3593
+  },
+  {
+   "file": "NULL_V3q30_s25_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 25
+   },
+   "n": 786,
+   "ALL": 17.0,
+   "IS": 5.1,
+   "HO": 11.9,
+   "dd": 23.5,
+   "installed": 3540
+  },
+  {
+   "file": "NULL_V3q30_s2_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 2
+   },
+   "n": 789,
+   "ALL": 40.4,
+   "IS": 15.5,
+   "HO": 24.9,
+   "dd": 14.4,
+   "installed": 3522
+  },
+  {
+   "file": "NULL_V3q30_s3_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 3
+   },
+   "n": 793,
+   "ALL": 18.7,
+   "IS": 7.3,
+   "HO": 11.4,
+   "dd": 19.6,
+   "installed": 3518
+  },
+  {
+   "file": "NULL_V3q30_s4_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 4
+   },
+   "n": 794,
+   "ALL": 9.4,
+   "IS": 9.4,
+   "HO": 0.0,
+   "dd": 24.9,
+   "installed": 3544
+  },
+  {
+   "file": "NULL_V3q30_s5_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 5
+   },
+   "n": 817,
+   "ALL": 47.7,
+   "IS": 34.5,
+   "HO": 13.3,
+   "dd": 22.4,
+   "installed": 3521
+  },
+  {
+   "file": "NULL_V3q30_s6_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 6
+   },
+   "n": 792,
+   "ALL": 42.0,
+   "IS": 31.5,
+   "HO": 10.4,
+   "dd": 17.5,
+   "installed": 3546
+  },
+  {
+   "file": "NULL_V3q30_s7_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 7
+   },
+   "n": 801,
+   "ALL": 14.7,
+   "IS": 8.6,
+   "HO": 6.1,
+   "dd": 21.0,
+   "installed": 3452
+  },
+  {
+   "file": "NULL_V3q30_s8_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 8
+   },
+   "n": 810,
+   "ALL": 47.1,
+   "IS": 33.4,
+   "HO": 13.7,
+   "dd": 15.3,
+   "installed": 3520
+  },
+  {
+   "file": "NULL_V3q30_s9_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 9
+   },
+   "n": 824,
+   "ALL": 53.8,
+   "IS": 23.5,
+   "HO": 30.2,
+   "dd": 20.5,
+   "installed": 3519
+  }
+ ],
+ "PROBE_q0.30": [
+  {
+   "file": "PROBE_q0.30_s1_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 1
+   },
+   "n": 792,
+   "ALL": 38.6,
+   "IS": 22.1,
+   "HO": 16.4,
+   "dd": 13.4,
+   "installed": 3522
+  },
+  {
+   "file": "PROBE_q0.30_s2_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 2
+   },
+   "n": 789,
+   "ALL": 40.4,
+   "IS": 15.5,
+   "HO": 24.9,
+   "dd": 14.4,
+   "installed": 3522
+  },
+  {
+   "file": "PROBE_q0.30_s3_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.3,
+    "skip_seed": 3
+   },
+   "n": 793,
+   "ALL": 18.7,
+   "IS": 7.3,
+   "HO": 11.4,
+   "dd": 19.6,
+   "installed": 3518
+  }
+ ],
+ "PROBE_q0.40": [
+  {
+   "file": "PROBE_q0.40_s1_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.4,
+    "skip_seed": 1
+   },
+   "n": 689,
+   "ALL": 29.1,
+   "IS": 14.5,
+   "HO": 14.6,
+   "dd": 19.4,
+   "installed": 3005
+  },
+  {
+   "file": "PROBE_q0.40_s2_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.4,
+    "skip_seed": 2
+   },
+   "n": 704,
+   "ALL": 51.8,
+   "IS": 29.1,
+   "HO": 22.7,
+   "dd": 10.7,
+   "installed": 3053
+  },
+  {
+   "file": "PROBE_q0.40_s3_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.4,
+    "skip_seed": 3
+   },
+   "n": 698,
+   "ALL": 8.3,
+   "IS": -4.2,
+   "HO": 12.5,
+   "dd": 22.3,
+   "installed": 2979
+  }
+ ],
+ "PROBE_q0.50": [
+  {
+   "file": "PROBE_q0.50_s1_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.5,
+    "skip_seed": 1
+   },
+   "n": 620,
+   "ALL": 26.6,
+   "IS": 9.8,
+   "HO": 16.8,
+   "dd": 20.1,
+   "installed": 2529
+  },
+  {
+   "file": "PROBE_q0.50_s2_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.5,
+    "skip_seed": 2
+   },
+   "n": 583,
+   "ALL": 1.1,
+   "IS": 20.0,
+   "HO": -19.0,
+   "dd": 32.2,
+   "installed": 2529
+  },
+  {
+   "file": "PROBE_q0.50_s3_london.json",
+   "code_version": "v0.43.0+af535fd",
+   "override": {
+    "skip_prob": 0.5,
+    "skip_seed": 3
+   },
+   "n": 590,
+   "ALL": 13.2,
+   "IS": 13.5,
+   "HO": -0.3,
+   "dd": 17.9,
+   "installed": 2478
+  }
+ ]
+}

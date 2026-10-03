@@ -2245,3 +2245,11 @@ structure itself. The three near-misses are leads only, each failing a pre-regis
 Also discovered: `max_hold_bars` 480 is a live strategy parameter (now in config); the full IC-CISD sequence
 (`strategy_mode iccisd`) loses in all three markets on 1m NQ; London's C2 edge is tied to the clock-hour candle
 (phase probe :00 +51 → :30 -17 → :45 -80). Fresh reserve from 2026-10-02 untouched.
+
+## T32 — Sweep 3 OUTCOME (2026-10-03) → full write-up `research/T32_sweep3.md`
+
+| sweep | scope | outcome |
+|---|---|---|
+| **T32** | 9 pre-registered tests x 3 markets on B2 (code v0.43.0): vol-relative floor (replace / stacked), vol-relative TP, vol-relative setup wick, K1 on 5m structure (1R and no target), C2 on 15m / 30m (+ phase probes), A3 key-level setup reference, SMT on the hourly candle vs ES | **0 passes. V3 (London wick ≤ 0.53×vol24: +67.9 vs +51.4, dd 12.5) passed stage 1, failed stage 2 in IS (trade-matched null p .192; ALL/HO .038) — it is N2c plus extra 2025-26 trades, held beside N2c. Leads: TP = 1.5×vol24 in London (cousin: +60.9, WR 61%); SMT-1h in NY (+20.0, IS −5.2 / HO +25.2). Vol-scaled floors fail everywhere (the 12pt floor is a friction lever). Everything else DID NOT PASS on this base.** |
+Also found: `backtest_hybrid.py` could not build an engine since v0.35 (fixed v0.43.0); `pytest -q` at the repo root
+fails at collection (use `pytest -q tests`). Fresh reserve from 2026-10-02 untouched.

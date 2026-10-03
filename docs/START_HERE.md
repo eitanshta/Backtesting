@@ -15,7 +15,7 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
 | **Status** | Research config, **not deployed**. The next step is a forward test (`scripts/paper_sim.py` on B2 — needs the user's go). The real-order bot `scripts/paper_bot.py` is stale (see Known bugs) and must not be used. |
 | **Adopt-candidate** | **S6c**: B2's London cell + `setup_wick_max_pts: 3.0` (only setup candles with a rejection wick ≤ 3 points). +62.9R vs +51.4R in London, drawdown 12.8 vs 22.8, beat a trade-matched random-thinning null 0/25 in every split. **Forward-test only** — small (+1.7R/yr), third wording of one idea, hurts Asia (needs a London-only scope before it can live inside B2). |
 | **Held leads** (not adopted; forward-sample material) | Asia **no-target hold** (exit only at stop / 09:30 / 8h) doubles backtest profit with 4× drawdown from a few trend nights; **K1 (TTrades sequence) in New York with no target** is the first NY cell positive in both halves (two years and the short side carry it); Asia trigger-body ≥ 0.6 and London next-candle re-touch cancel keep the profit on fewer trades. Details: `research/T31_sweep2.md`. |
-| **Last sweeps** | T27 (ICT battery on the old base), T28-T30 (new base found), **T31 Sweep 2** (the IC-CISD sheet + every earlier idea re-opened, per market). 0 adoptions from backtests alone, by design. |
+| **Last sweeps** | T27 (ICT battery on the old base), T28-T30 (new base found), T31 Sweep 2 (the IC-CISD sheet + every earlier idea re-opened, per market), **T32 Sweep 3** (vol-relative floor/target/wick, K1 on 5m, C2 15m/30m, key-level setups, hourly SMT — 0 passes; leads: London TP 1.5×vol24, NY hourly SMT; `research/T32_sweep3.md`). 0 adoptions from backtests alone, by design. |
 | **Fresh-data reserve** | Bars from **2026-10-02** onward are never loaded by research runs (`t27_c1.py` asserts it). They are the one-shot sign-check for any candidate before adoption. |
 | **Yardstick** | Every number in this doc and in VERSIONS.md: bars 2020-01-01 → 2026-10-01, `same_bar_tp: defer`, NQ $20/pt, $2.86 round trip, 1 tick slippage on non-TP exits, IS < 2023-06-01 ≤ HO, three markets. Numbers quoted elsewhere (IDEAS.md before 2026-10-02, CONFIG.md's legacy section) were measured on other windows/conventions and are **not comparable**. |
 
@@ -62,7 +62,7 @@ The edge is small and lives in the setup selection (gap + session + hourly sweep
 **Engine (one copy of the logic — RULE 2)**
 - `src/state_machine.py` — setup → trigger → entry → stop; every strategy option lives here.
 - `src/sim_engine.py` — fills, exits, position, flatten rules, `max_hold_bars`, trailing bounds.
-- `src/hybrid_engine.py` — tick-exact replay (needs tick data; the three bought months are LOST — see bugs).
+- `src/hybrid_engine.py` — tick-exact replay (needs tick data; the three bought months are LOST — see bugs). `backtest_hybrid.build_engine` crashed for every config from v0.35 to v0.42 (options not accepted); fixed v0.43.0.
 - `src/sessions.py` — the three market labels (ASIA 16:00-02:00, LONDON 02:00-09:30, NEWYORK 09:30-16:00) and the window predicate.
 - `src/liquidity.py` — HTF pivot/liquidity trackers (used by the `liq_*` options).
 - `src/version.py` — `STRATEGY_VERSION` + CHANGELOG (code versions). Stamped into every report.
@@ -101,8 +101,8 @@ The edge is small and lives in the setup selection (gap + session + hourly sweep
 ## 4. Standard checks — how to run them
 
 ```bash
-# the engine still pins to its anchor (208 tests)
-.venv/bin/python -m pytest -q
+# the engine still pins to its anchor (213 tests; run on tests/ — `pytest -q` at the root trips on scripts/ib_smoke_test.py)
+.venv/bin/python -m pytest -q tests
 
 # current best on the yardstick, three markets, per year (same numbers as VERSIONS.md S6)
 .venv/bin/python scripts/t27_c1.py --config config/trader_ict_asia_london.yaml --keep-session \
