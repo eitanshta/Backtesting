@@ -84,6 +84,13 @@ class Bar:
 
 class PaperBot:
     def __init__(self, cfg: dict):
+        st = cfg["strategy"]
+        if (st.get("filter_action", "skip") != "skip" or st.get("ext_flags_file")
+                or st.get("tp_fraction", 1.0) != 1.0):
+            # T37 (v0.47.0): this legacy order-sending bot does not implement phantoms, the
+            # external-flag gate or the partial-target runner — refuse rather than diverge.
+            raise NotImplementedError("filter_action / ext_flags_file / tp_fraction are honoured by "
+                                      "PaperSimEngine (backtest_sim, paper_sim) only, not paper_bot")
         self.cfg = cfg
         self.ib = IB()
         self.sm = SweepStateMachine(

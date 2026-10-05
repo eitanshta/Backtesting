@@ -7,6 +7,25 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.47.0 T37 build, all default OFF (S6 and the anchor unchanged; OFF t31_asia / t31_london reproduce
+         S6 to the trade: 1044t +72.3R / 1053t +51.4R). filter_action skip | phantom (applies to the new
+         external-flag gate and to the max_r_vol_mult cap): a phantom setup lives on exactly like a real
+         one (replaces / is replaced, triggers, fills, holds the one slot to its virtual exit) but the
+         engine books no P&L — PaperSimEngine.phantoms / event "PHANTOM" (open = "phantom_open"),
+         never trades / realized_r / on_trade, so trades.csv is unchanged (RULE 2); backtest_sim writes
+         phantoms.csv, paper_sim logs PHANTOM and appends phantoms.csv. Identity: phantom on all shorts
+         = S6 longs (Asia +63.5R, London +28.0R); Asia shorts flagged VIX9D/VIX >= 1 at the prior close
+         = 176 phantoms -27.0R. ext_flags_file (+ ext_flags_labels): CSV start_et,end_et,side,label, naive
+         ET, half-open, matched on the setup-candle time (src/ext_flags.py, one implementation); paper_sim
+         reads the file once at start-up (prepare it in advance). tp_fraction (default 1.0): f closes at
+         the target, the runner keeps the original stop (no breakeven) to stop / window flatten / gap /
+         hold cap; one trade row, rr blended, exit_kind "TP+<runner exit>", slip_frac = 1-f read by
+         src/perf.py; a bar holding both stop and target is stop-first (whole position -1R), fill-bar
+         target per same_bar_tp. Wired in backtest_sim, backtest_hybrid (phantoms honoured; tp_fraction
+         != 1 raises), paper_sim; paper_bot (legacy order bot) refuses all three. t27_c1: --phantoms-out,
+         PHANTOM block (per market x half x year), trades-out gains setup_dt + net_rr columns.
+         sweep_tools phantom-null: trade-matched phantom null (strata market x side x half, seedable).
+         research/T37/flags/build_vix_flags.py -> vix_flags.csv (VIX9D/VIX >= 1.00 / 0.95, VIX/VIX3M >= 0.95).
   0.46.0 T36: shadow setup ledger (src/shadow_ledger.py) + setup-flow gates, all default OFF (anchor
          green, 225 tests). setup_flow_source off | setups | sweeps: every qualifying setup (or every
          sweep candle) of either side is resolved by the strategy's own rules (trigger, retest fill,
@@ -822,7 +841,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.46.0"
+STRATEGY_VERSION = "0.47.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

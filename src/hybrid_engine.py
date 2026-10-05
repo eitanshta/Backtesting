@@ -93,6 +93,7 @@ class HybridTickEngine:
         sweep_mode: str = "close",
         entry_mode: str = "break_retest",
         setup_wick_rule: str = "off",
+        tp_fraction: float = 1.0,
         on_trade: Callable | None = None,
         on_event: Callable | None = None,
         **sm_opts,
@@ -101,6 +102,13 @@ class HybridTickEngine:
         # strategy_mode, tp_r_mult, the T32 options, skip_*, ...) is forwarded verbatim.
         # backtest_hybrid has passed them since v0.35 but this constructor never accepted
         # them (build_engine raised TypeError); an unknown key still raises in the machine.
+        if tp_fraction != 1.0:
+            # T37: the tick replay has no runner leg; refuse rather than silently book 1R exits.
+            raise NotImplementedError("tp_fraction < 1 (T37) is implemented in PaperSimEngine only; "
+                                      "HybridTickEngine has no partial-exit runner")
+        # T37 filter_action / ext_flags_file / ext_flags_labels reach the state machine via
+        # sm_opts; phantom positions are honoured below (self.phantoms, event "PHANTOM").
+        self.phantoms: list[dict] = []
         self.in_session = in_session          # when a trade may be OPENED
         self.in_day = in_day if in_day is not None else in_session   # when it is force-flattened
         self.tick = tick
@@ -278,6 +286,7 @@ class HybridTickEngine:
                     touch_index = None
                 else:
                     pending.update(plan)
+                    self.sm.mark_r_phantom(pending, why)
             elif pending["side"] == "long":
                 touch_index = self._first_true(prices <= pending["line"])
             else:
@@ -385,10 +394,11 @@ class HybridTickEngine:
             "fill_dt": candidate["fill_dt"],
             "touch_offset_ns": candidate["touch_offset_ns"],
             "vol24": round(self.vol24(), 2),
+            "phantom": candidate.get("phantom"),
             "span": 1,
         }
         self._emit(
-            "open", side=self.position["side"], entry=self.position["entry"],
+            "phantom_open" if self.position["phantom"] else "open", side=self.position["side"], entry=self.position["entry"],
             stop=self.position["stop"], tp=self.position["tp"], r=self.position["r"],
             setup_dt=self.position["setup_dt"], breakout_dt=self.position["breakout_dt"],
             stop_dt=self.position["stop_dt"], fill_dt=self.position["fill_dt"],
@@ -421,6 +431,11 @@ class HybridTickEngine:
             "bars_held": bars_held,
         }
         self.position = None
+        if position.get("phantom"):
+            # T37: same lifecycle, slot released, no P&L booked
+            self.phantoms.append(trade)
+            self._emit("PHANTOM", **trade)
+            return
         self.trades.append(trade)
         self.realized_r += rr
         if outcome == "win":

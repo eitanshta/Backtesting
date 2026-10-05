@@ -102,7 +102,7 @@ The edge is small and lives in the setup selection (gap + session + hourly sweep
 ## 4. Standard checks — how to run them
 
 ```bash
-# the engine still pins to its anchor (213 tests; run on tests/ — `pytest -q` at the root trips on scripts/ib_smoke_test.py)
+# the engine still pins to its anchor (241 tests; run on tests/ — `pytest -q` at the root trips on scripts/ib_smoke_test.py)
 .venv/bin/python -m pytest -q tests
 
 # current best on the yardstick, three markets, per year (same numbers as VERSIONS.md S6)
@@ -119,6 +119,19 @@ The edge is small and lives in the setup selection (gap + session + hourly sweep
 # in-engine random-thinning null for a filter (25 seeds): q = 1 - installed_ON / installed_OFF
 .venv/bin/python scripts/t27_c1.py --config config/t31_london.yaml --keep-session --cell null1 \
     --set skip_prob=0.51 --set skip_seed=1 --output reports/grid_sweep/null1.json
+
+# T37 (v0.47.0) phantom / external flags / partial target — all default OFF:
+#   filter_action=skip|phantom   applies to the ext-flag gate and the max_r_vol_mult cap; a phantom
+#                                trades its full lifecycle (holds the slot) but books no P&L
+#   ext_flags_file=<csv> [ext_flags_labels=a,b]   csv start_et,end_et,side(long|short|both),label,
+#                                naive ET, half-open, matched on the SETUP-candle time (src/ext_flags.py).
+#                                Live: paper_sim reads the same file once at start-up — write it in advance.
+#   tp_fraction=f                f out at the target, the rest runs to stop / flatten / hold cap
+.venv/bin/python scripts/t27_c1.py --config config/t31_asia.yaml --keep-session --cell PH \
+    --set filter_action=phantom --set ext_flags_file=research/T37/flags/vix_flags.csv \
+    --set ext_flags_labels=vix9d_vix_ge_1.00 --output X.json --trades-out X.csv --phantoms-out X_ph.csv
+# trade-matched phantom null (no engine run): base trades + the flagged set
+.venv/bin/python scripts/sweep_tools.py phantom-null --trades OFF.csv --flagged X_ph.csv --draws 5000 --seed 1
 
 # regenerate the version doc data (10-15 min)
 .venv/bin/python scripts/version_report.py --output research/results/versions.json

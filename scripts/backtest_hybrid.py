@@ -152,6 +152,10 @@ def build_engine(cfg, *, liq: bool | None = None):
         smt_es_filter=_no_live_es(st.get("smt_es_filter", False)),   # N3 needs an ES feed
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
         skip_seed=st.get("skip_seed", 0),
+        filter_action=st.get("filter_action", "skip"),   # T37 (v0.47.0): phantoms honoured
+        ext_flags_file=st.get("ext_flags_file", None),   # T37: CSV start_et,end_et,side,label
+        ext_flags_labels=st.get("ext_flags_labels", None),
+        tp_fraction=st.get("tp_fraction", 1.0),   # T37: != 1 raises (no tick runner leg)
     )
 
 

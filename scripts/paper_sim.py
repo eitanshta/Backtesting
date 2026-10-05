@@ -160,6 +160,14 @@ class PaperSim:
             smt_es_filter=_no_live_es(cfg["strategy"].get("smt_es_filter", False)),   # N3 needs an ES feed
             skip_prob=cfg["strategy"].get("skip_prob", 0.0),   # T27 in-engine random-skip null
             skip_seed=cfg["strategy"].get("skip_seed", 0),
+            # T37 (v0.47.0). ext_flags_file is read ONCE at start-up: prepare it BEFORE the
+            # session (e.g. the prior close's VIX9D/VIX row for tonight); a row added while the
+            # sim runs is not seen until restart. Phantoms are logged (PHANTOM) and written to
+            # phantoms.csv; trades.csv / session R exclude them, exactly as in backtest_sim.
+            filter_action=cfg["strategy"].get("filter_action", "skip"),
+            ext_flags_file=cfg["strategy"].get("ext_flags_file", None),
+            ext_flags_labels=cfg["strategy"].get("ext_flags_labels", None),
+            tp_fraction=cfg["strategy"].get("tp_fraction", 1.0),
             entry_embargo_bars=cfg["strategy"].get("entry_embargo_bars", 0),
             embargo_mode=cfg["strategy"].get("embargo_mode", "wait"),
             max_concurrent=cfg["strategy"].get("max_concurrent", 1),
@@ -225,6 +233,30 @@ class PaperSim:
         # 'skipped' (overlap) and 'reset'/'pending_replaced' are routine; JSONL only
         elif kind in ("skipped", "reset", "pending_replaced"):
             self.log(kind, data.get("reason", kind), **data)
+        elif kind == "phantom_open":     # T37: a phantom holds the slot, no P&L
+            self.log("PH-OPEN", f"{data['side']} @ {data['entry']} stop={data['stop']} "
+                     f"tp={data['tp']} ({data.get('phantom')})", **data)
+        elif kind == "partial_tp":
+            self.log("PARTIAL", f"{data['side']} {data['fraction']:.2f} out @ {data['tp']}", **data)
+        elif kind == "PHANTOM":
+            self.log("PHANTOM", f"{data['side']} {data['exit_kind']} @ {data['exit_px']} -> "
+                     f"{data['rr']:+.2f}R not booked ({data.get('phantom')})",
+                     **{k: data.get(k) for k in ("side", "entry", "stop", "tp", "r", "exit_px",
+                                                 "outcome", "exit_kind", "rr", "setup_dt",
+                                                 "fill_dt", "exit_dt", "phantom")})
+            path = self.trades_path.with_name("phantoms.csv")
+            new = not path.exists()
+            with path.open("a", newline="") as f:
+                w = csv.writer(f)
+                if new:
+                    w.writerow(["fill_ts_et", "side", "entry", "stop", "tp", "r", "exit_ts_et",
+                                "exit_px", "outcome", "exit_kind", "rr", "bars_held", "vol24",
+                                "setup_dt", "breakout_dt", "stop_dt", "phantom"])
+                w.writerow([data.get("fill_dt"), data["side"], data["entry"], data["stop"],
+                            data["tp"], data["r"], data.get("exit_dt"), data["exit_px"],
+                            data["outcome"], data["exit_kind"], round(data["rr"], 3),
+                            data.get("bars_held"), data.get("vol24"), data.get("setup_dt"),
+                            data.get("breakout_dt"), data.get("stop_dt"), data.get("phantom")])
 
     def _on_trade(self, t: dict) -> None:
         e = self.engine

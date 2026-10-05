@@ -98,6 +98,8 @@ class PaperSimEngine:
                  setup_flow_source: str = "off", setup_flow_gate: str = "off",
                  setup_flow_window_min: int = 0, setup_flow_min: int = 1,
                  skip_prob: float = 0.0, skip_seed: int = 0,
+                 filter_action: str = "skip", ext_flags_file=None, ext_flags_labels=None,
+                 tp_fraction: float = 1.0,
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
                  liq_filter: bool = False,
@@ -213,6 +215,23 @@ class PaperSimEngine:
         self.cooldown_until = None
         self.on_trade = on_trade
         self.on_event = on_event
+        # T37 (v0.47.0) tp_fraction (default 1.0 = the whole position exits at the target).
+        # f < 1: at the target only the fraction f closes (booked at the target's R); the
+        # remaining (1-f) runs with the stop UNCHANGED (no breakeven move) to the stop, the
+        # window/day flatten, a session gap, the hold cap or data end. ONE trade row, rr =
+        # f * target_R + (1-f) * runner_R; exit_kind "TP+<runner exit>". Intrabar bound: a
+        # bar whose range holds both the stop and the target is resolved stop-first (the
+        # engine's pessimistic convention on every walked bar, so such a bar books -1R for the
+        # whole position); on the FILL bar the target is credited only per same_bar_tp
+        # (allow / guard / frac / defer), so the optimistic and pessimistic fill-bar bounds
+        # are both evaluable via same_bar_tp=allow vs defer.
+        assert 0.0 < tp_fraction <= 1.0, tp_fraction
+        self.tp_fraction = float(tp_fraction)
+        # T37 phantoms: positions whose setup the state machine tagged phantom=<why> (ext flag
+        # or vol cap under filter_action="phantom"). They run the full lifecycle and hold the
+        # slot, but are recorded in self.phantoms (event kind "PHANTOM") — never in self.trades,
+        # realized_r, the win/loss counters or on_trade.
+        self.phantoms: list[dict] = []
         self.sm = SweepStateMachine(tick=tick, min_successive=min_successive,
                                     min_r_pts=min_r_pts, max_r_pts=max_r_pts,
                                     max_r_vol_mult=max_r_vol_mult, vol_fn=self.vol24,
@@ -260,7 +279,9 @@ class PaperSimEngine:
                                     setup_flow_source=setup_flow_source, setup_flow_gate=setup_flow_gate,
                                     setup_flow_window_min=setup_flow_window_min, setup_flow_min=setup_flow_min,
                                     max_hold_bars=max_hold_bars, same_bar_tp=same_bar_tp,
-                                    skip_prob=skip_prob, skip_seed=skip_seed)
+                                    skip_prob=skip_prob, skip_seed=skip_seed,
+                                    filter_action=filter_action, ext_flags_file=ext_flags_file,
+                                    ext_flags_labels=ext_flags_labels)
         self.tr_window: deque[float] = deque(maxlen=VOL_WIN)
         self.prev_close: float | None = None
         self.last_bar = None
@@ -359,7 +380,7 @@ class PaperSimEngine:
             be_trig = self.be_r > 0 and not p["be_armed"] and bar.l <= p["entry"] - self.be_r * p["r"]
         # once the trail is armed the fixed 1R TP is gone — the runner exits only
         # via the trailing stop (booked as a marked-to-market "flatten"/"trail").
-        if p["trail_armed"]:
+        if p["trail_armed"] or p["tp_done"]:
             tp_hit = False
         if sl_hit:
             # which kind of exit depends on what moved the stop to this level:
@@ -371,8 +392,10 @@ class PaperSimEngine:
                 self._close(p, p["stop"], "loss", "SL", bar.dt)
             return True
         if tp_hit:
-            self._close(p, p["tp"], "win", "TP", bar.dt)
-            return True
+            if self.tp_fraction >= 1.0:
+                self._close(p, p["tp"], "win", "TP", bar.dt)
+                return True
+            self._partial_tp(p, bar)      # T37: the runner carries on (hold cap still checked)
         if be_trig:                       # arm breakeven AFTER this bar's checks
             p["stop"], p["be_armed"] = p["entry"], True
         if self.trail_mode == "lagged":   # optimistic: ratchet only after checks
@@ -441,11 +464,13 @@ class PaperSimEngine:
              **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line", "tspot_depth", "c3_htf", "flow_n_same", "flow_n_opp", "flow_w_same", "flow_l_same", "flow_w_opp", "flow_l_opp")},
              "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
+             "tp_done": False, "phantom": ev.get("phantom"),
              "span": 1}   # the fill bar is bar #1 (walk's k == fill_idx)
         self.positions.append(p)
-        self._emit("open", **{k: p[k] for k in
-                              ("side", "entry", "stop", "tp", "r",
-                               "setup_dt", "breakout_dt", "stop_dt")}, fill_dt=bar.dt)
+        self._emit("phantom_open" if p["phantom"] else "open",
+                   **{k: p[k] for k in ("side", "entry", "stop", "tp", "r",
+                                        "setup_dt", "breakout_dt", "stop_dt")}, fill_dt=bar.dt,
+                   **({"phantom": p["phantom"]} if p["phantom"] else {}))
         # fill-bar check: SL before TP, NO gap/session check (walk's k==fill_idx).
         if self.trail_mode == "adverse":   # ratchet on this bar's high before testing low
             self._update_trail(p, bar)
@@ -487,11 +512,40 @@ class PaperSimEngine:
             self._close(p, p["stop"], "flatten" if p["trail_armed"] else "loss",
                         "trail" if p["trail_armed"] else "SL", bar.dt)
         elif tp_hit:
-            self._close(p, p["tp"], "win", "TP", bar.dt)
+            if self.tp_fraction >= 1.0:
+                self._close(p, p["tp"], "win", "TP", bar.dt)
+            else:
+                self._partial_tp(p, bar)
         elif self.trail_mode == "lagged":
             self._update_trail(p, bar)   # optimistic: ratchet for FUTURE bars only
 
+    def _tp_rr(self, p) -> float:
+        # TP at tp_r_mult * R (v0.42.0); exactly 1.0 for the default 1R target
+        rr = abs(p["tp"] - p["entry"]) / p["r"]
+        return 1.0 if abs(rr - 1.0) < 1e-9 else rr
+
+    def _partial_tp(self, p, bar) -> None:
+        """T37 tp_fraction < 1: book the fraction at the target; the runner keeps the stop."""
+        p["tp_done"] = True
+        p["tp_part_rr"] = self.tp_fraction * self._tp_rr(p)
+        p["tp_dt"] = bar.dt
+        self._emit("partial_tp", side=p["side"], entry=p["entry"], tp=p["tp"],
+                   fraction=self.tp_fraction, fill_dt=p["fill_dt"], dt=bar.dt,
+                   **({"phantom": p["phantom"]} if p.get("phantom") else {}))
+
     def _close(self, p, px, outcome: str, kind: str, exit_dt) -> None:
+        if p.get("tp_done"):
+            # T37 runner exit: blend the booked fraction with the runner's own exit
+            if outcome == "loss":
+                runner = -1.0
+            else:
+                runner = ((px - p["entry"]) if p["side"] == "long" else (p["entry"] - px)) / p["r"]
+            rr = p["tp_part_rr"] + (1.0 - self.tp_fraction) * runner
+            outcome = "win" if rr > 1e-12 else ("loss" if rr < -1e-12 else "flatten")
+            kind = f"TP+{kind}"
+            p["slip_frac"] = 1.0 - self.tp_fraction   # src/perf.py: only the runner slips
+            self._finish(p, px, outcome, kind, rr, exit_dt)
+            return
         if outcome == "loss":
             rr = -1.0
         elif outcome == "win":
@@ -502,8 +556,21 @@ class PaperSimEngine:
         else:
             rr = ((px - p["entry"]) if p["side"] == "long"
                   else (p["entry"] - px)) / p["r"]
+        self._finish(p, px, outcome, kind, rr, exit_dt)
+
+    def _finish(self, p, px, outcome: str, kind: str, rr: float, exit_dt) -> None:
         trade = {**p, "exit_px": px, "exit_kind": kind, "outcome": outcome,
                  "rr": rr, "exit_dt": exit_dt, "bars_held": p["span"]}
+        if p.get("phantom"):
+            # T37: the slot is released and the lifecycle is identical, but NO P&L is booked.
+            # (The loss-rate cooldown, default off, still sees it so the sequence equals the
+            # unfiltered run — it is a virtual outcome observable live.)
+            self.phantoms.append(trade)
+            if p in self.positions:
+                self.positions.remove(p)
+            self._cooldown_note(exit_dt, rr)
+            self._emit("PHANTOM", **{k: v for k, v in trade.items() if k != "bar"})
+            return
         self.realized_r += rr
         if outcome == "win":
             self.n_win += 1
@@ -514,6 +581,11 @@ class PaperSimEngine:
         self.trades.append(trade)
         if p in self.positions:
             self.positions.remove(p)
+        self._cooldown_note(exit_dt, rr)
+        if self.on_trade:
+            self.on_trade(trade)
+
+    def _cooldown_note(self, exit_dt, rr) -> None:
         # Loss-rate cooldown bookkeeping: record this closed trade, prune the
         # window to cooldown_window_h, and (if enough trades) trigger a pause when
         # the trailing loss rate crosses the threshold. Cleared on trigger so the
@@ -528,8 +600,6 @@ class PaperSimEngine:
                 if lr >= self.cooldown_loss_rate:
                     self.cooldown_until = exit_dt + timedelta(hours=self.cooldown_pause_h)
                     self._cd_window.clear()
-        if self.on_trade:
-            self.on_trade(trade)
 
     # ------------------------------------------------------------- finalize
     def finalize(self) -> None:

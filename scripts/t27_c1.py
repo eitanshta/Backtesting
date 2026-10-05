@@ -21,12 +21,23 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from scripts.bar_window import load_window, stats, SOURCES   # noqa: E402
-from scripts.backtest_sim import run                         # noqa: E402
+from scripts.backtest_sim import run, phantoms_of            # noqa: E402
 from scripts.sweep_param import parse_val                    # noqa: E402
 from src.sessions import coarse_of                           # noqa: E402
 from src.version import code_version                         # noqa: E402
 
 SPLIT = datetime(2023, 6, 1)
+
+
+def net_rr(t):
+    """Per-trade net R with the bar_window FR friction — the same formula as src/perf.py."""
+    from scripts.bar_window import FR
+    r_usd = t["r"] * FR["point_value"]
+    sf = t.get("slip_frac")
+    if sf is None:
+        sf = 1.0 if t["outcome"] in ("loss", "flatten") else 0.0
+    fr = FR["commission_rt"] + FR["slippage_ticks"] * FR["tick"] * FR["point_value"] * sf
+    return t["rr"] - (fr / r_usd if r_usd else 0.0)
 
 
 def main():
@@ -40,6 +51,8 @@ def main():
     ap.add_argument("--window", action="append", default=[], metavar="HH:MM-HH:MM",
                     help="trade only these window(s) (session.mode windows, flatten at the window close)")
     ap.add_argument("--trades-out", type=Path, help="also write the trade list (csv) here")
+    ap.add_argument("--phantoms-out", type=Path,
+                    help="T37: also write the phantom trades (filter_action=phantom) as csv here")
     ap.add_argument("--allow-reserve", action="store_true", help="only for an adoption check")
     ap.add_argument("--flatten", choices=["window", "day"], help="override session.flatten")
     ap.add_argument("--keep-session", action="store_true",
@@ -106,20 +119,52 @@ def main():
     srt = sorted((t["rr"] for t in trades), reverse=True)
     k5 = max(1, len(srt) // 20) if srt else 0
     out["top5pct"] = {"n": k5, "sum_rr": round(sum(srt[:k5]), 2), "gross_rr": round(sum(srt), 2)}
+    # T37: phantoms (filter_action=phantom) — the flagged trades that ran but were not booked.
+    # gain of phantoming = -(their net R); the same per-market / per-half split as the trades.
+    ph = [{**p, "fill_dt": p["fill_dt"]} for p in phantoms_of(events)]
+    if ph or over.get("filter_action") == "phantom" or cfg["strategy"].get("filter_action") == "phantom":
+        P = {"ALL": stats(ph)}
+        for k in ("IS", "HO"):
+            P[k] = stats([t for t in ph if (t["fill_dt"] < SPLIT) == (k == "IS")])
+        for m in ("ASIA", "LONDON", "NEWYORK"):
+            P[m] = stats([t for t in ph if coarse_of(t["fill_dt"]) == m])
+            for k in ("IS", "HO"):
+                P[f"{m}_{k}"] = stats([t for t in ph if coarse_of(t["fill_dt"]) == m
+                                       and (t["fill_dt"] < SPLIT) == (k == "IS")])
+        for sd in ("long", "short"):
+            P[sd] = stats([t for t in ph if t["side"] == sd])
+        P["by_reason"] = dict(Counter(str(t.get("phantom")) for t in ph))
+        P["market_year"] = {f"{m}_{y}": stats([t for t in ph if coarse_of(t["fill_dt"]) == m
+                                               and t["fill_dt"].year == y])
+                            for m in ("ASIA", "LONDON", "NEWYORK") for y in sorted({t["fill_dt"].year for t in ph})}
+        out["PHANTOM"] = P
+    if a.phantoms_out:
+        import csv as _csv
+        with a.phantoms_out.open("w", newline="") as f:
+            w = _csv.writer(f)
+            w.writerow(["fill_dt", "exit_dt", "side", "market", "entry", "stop", "tp", "r", "rr",
+                        "outcome", "exit_kind", "bars_held", "vol24", "setup_dt", "phantom", "net_rr"])
+            for t in ph:
+                w.writerow([t["fill_dt"], t.get("exit_dt"), t["side"], coarse_of(t["fill_dt"]), t["entry"],
+                            t["stop"], t["tp"], t["r"], round(t["rr"], 4), t["outcome"], t["exit_kind"],
+                            t.get("bars_held"), t.get("vol24"), t.get("setup_dt"), t.get("phantom"),
+                            round(net_rr(t), 4)])
     if a.trades_out:
         import csv as _csv
         with a.trades_out.open("w", newline="") as f:
             w = _csv.writer(f)
             w.writerow(["fill_dt", "exit_dt", "side", "market", "entry", "stop", "tp", "r", "rr",
-                        "outcome", "exit_kind", "bars_held", "vol24"])
+                        "outcome", "exit_kind", "bars_held", "vol24", "setup_dt", "net_rr"])
             for t in trades:
                 w.writerow([t["fill_dt"], t.get("exit_dt"), t["side"], coarse_of(t["fill_dt"]), t["entry"],
                             t["stop"], t["tp"], t["r"], round(t["rr"], 4), t["outcome"], t["exit_kind"],
-                            t.get("bars_held"), t.get("vol24")])
+                            t.get("bars_held"), t.get("vol24"), t.get("setup_dt"), round(net_rr(t), 4)])
     a.output.write_text(json.dumps(out, indent=2, default=str) + "\n")
     s = out["ALL"]
     print(f"[{out['code_version']}] cell {a.cell} {over}: {s['n']}t WR {s['wr']} net {s['net']:+.1f} "
-          f"IS {out['IS']['net']:+.1f} HO {out['HO']['net']:+.1f} gates {dict(gates)}")
+          f"IS {out['IS']['net']:+.1f} HO {out['HO']['net']:+.1f} gates {dict(gates)}"
+          + (f" | phantoms {out['PHANTOM']['ALL']['n']}t net {out['PHANTOM']['ALL']['net']:+.1f}"
+             if "PHANTOM" in out else ""))
 
 
 if __name__ == "__main__":

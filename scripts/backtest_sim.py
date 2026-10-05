@@ -157,6 +157,10 @@ def run(bars, cfg, **override):
         smt_fn=_smt_fn(st) if (st.get("smt_es_filter", False) or st.get("smt_htf_filter", False)) else None,
         skip_prob=st.get("skip_prob", 0.0),   # T27 in-engine random-skip null
         skip_seed=st.get("skip_seed", 0),
+        filter_action=st.get("filter_action", "skip"),   # T37 (v0.47.0): skip | phantom
+        ext_flags_file=st.get("ext_flags_file", None),   # T37: CSV start_et,end_et,side,label
+        ext_flags_labels=st.get("ext_flags_labels", None),
+        tp_fraction=st.get("tp_fraction", 1.0),   # T37: fraction closed at the target
         entry_embargo_bars=st.get("entry_embargo_bars", 0),
         embargo_mode=st.get("embargo_mode", "wait"),
         max_concurrent=st.get("max_concurrent", 1),
@@ -168,6 +172,16 @@ def run(bars, cfg, **override):
         eng.on_bar(b)
     eng.finalize()
     return trades, events, st
+
+
+PHANTOM_COLS = ("side", "entry", "stop", "tp", "r", "exit_px", "outcome", "exit_kind", "rr",
+                "fill_dt", "exit_dt", "setup_dt", "breakout_dt", "stop_dt", "bars_held", "vol24", "phantom")
+
+
+def phantoms_of(events):
+    """T37: the phantom trades of a run (events of kind PHANTOM), in exit order — the same
+    fields as a trade dict. Phantoms never enter `trades` (RULE 2: trades.csv is unchanged)."""
+    return [e for e in events if e.get("kind") == "PHANTOM"]
 
 
 def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, events, trades):
@@ -201,6 +215,13 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
                         round(t["rr"], 3), t.get("cum_r"), t.get("bars_held"),
                         t.get("vol24"), t.get("setup_dt"), t.get("breakout_dt"),
                         t.get("stop_dt")])
+    ph = phantoms_of(events)
+    if ph:          # T37: phantoms get their own file; trades.csv keeps its schema
+        with (d / "phantoms.csv").open("w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(PHANTOM_COLS)
+            for t in ph:
+                w.writerow([round(t["rr"], 3) if k == "rr" else t.get(k) for k in PHANTOM_COLS])
     (d / "config.json").write_text(json.dumps(
         {"version": version, "data": data_file, "strategy": st, "friction": fr},
         indent=2, default=str))

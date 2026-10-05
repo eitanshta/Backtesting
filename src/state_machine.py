@@ -312,8 +312,28 @@ class SweepStateMachine:
                  setup_flow_source: str = "off", setup_flow_gate: str = "off",
                  setup_flow_window_min: int = 0, setup_flow_min: int = 1,
                  max_hold_bars: int = 480, same_bar_tp: str = "defer",
-                 skip_prob: float = 0.0, skip_seed: int = 0):
+                 skip_prob: float = 0.0, skip_seed: int = 0,
+                 filter_action: str = "skip", ext_flags_file=None, ext_flags_labels=None):
         assert sweep_mode in SWEEP_MODES, sweep_mode
+        # T37 (v0.47.0), all default OFF:
+        #   filter_action  "skip" (default) | "phantom" — what the EXTERNAL-FLAG gate and the
+        #                  max_r_vol_mult cap do with a setup they catch. "skip" = the existing
+        #                  behaviour (the setup is dropped; a later setup may take the slot).
+        #                  "phantom" = the setup lives on exactly as a real one — it replaces /
+        #                  is replaced like any setup, triggers, fills, holds the one position
+        #                  slot and exits on the normal rules — but its st carries
+        #                  phantom=<why> so the engine books NO P&L for it (the engine records
+        #                  it in a separate phantom list). With phantom the trade sequence
+        #                  equals the unfiltered run, so the gain = -(net R of the flagged set).
+        #   ext_flags_file  CSV start_et,end_et,side,label (src/ext_flags.py): a setup whose
+        #                  SETUP-CANDLE time falls in a matching interval is caught (gate
+        #                  "ext_flag"). ext_flags_labels: None = every row, or "a,b" / [..].
+        assert filter_action in ("skip", "phantom"), filter_action
+        self.filter_action = filter_action
+        self.ext_flags = None
+        if ext_flags_file:
+            from src.ext_flags import load_ext_flags
+            self.ext_flags = load_ext_flags(ext_flags_file, ext_flags_labels)
         # T36 (v0.46.0): the shadow setup ledger + setup-flow gates, all default OFF.
         #   setup_flow_source  "off" | "setups" (every sweep that passed every setup gate, i.e. the
         #                      engine's install candidates — before skip_prob and before this gate) |
@@ -727,6 +747,7 @@ class SweepStateMachine:
                                        "r": plan["r"], "side": st["side"], "line": bar.o})
                     else:
                         st.update(line=bar.o, fill_at_open=False, **plan)
+                        self.mark_r_phantom(st, why)
                         events.append({"type": "touch", "dt": bar.dt, "bar": bar, **st})
                 self.state = None
                 touched = False
@@ -846,10 +867,14 @@ class SweepStateMachine:
                 reason = None if ok else "below_floor"
                 if ok and self.max_r_pts > 0 and r > self.max_r_pts:
                     ok, reason = False, "above_cap"
+                vol_phantom = False
                 if ok and self.max_r_vol_mult > 0 and self.vol_fn is not None:
                     v = self.vol_fn()
                     if v > 0 and r > self.max_r_vol_mult * v:   # v<=0 => can't judge, allow
-                        ok, reason = False, "above_vol_cap"
+                        if self.filter_action == "phantom":
+                            vol_phantom = True      # T37: arm it, but as a phantom
+                        else:
+                            ok, reason = False, "above_vol_cap"
                 if ok and self.extra_arm_filter is not None:
                     st_probe = dict(st, stop=stop, r=r, tp=tp)
                     if not self.extra_arm_filter(st_probe, bar):
@@ -865,6 +890,8 @@ class SweepStateMachine:
                 if ok:
                     st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt,
                               stop_dt=stop_dt, armed_idx=self._bar_i)
+                    if vol_phantom and not st.get("phantom"):
+                        st["phantom"] = "vol_cap"
                     self.state = ("PENDING", st)
                     events.append({"type": "armed", "dt": bar.dt, **st})
                 else:
@@ -1074,6 +1101,18 @@ class SweepStateMachine:
                                "line": bar.h if side == "long" else bar.l,
                                "gate": "setup_flow", "why": why, **self._flow_rec(flow_feat)})
                 blocked = True
+        ext_phantom = None
+        if not consumed and side is not None and self.run_len >= self.min_successive \
+                and not blocked and self.ext_flags is not None:
+            lab = self.ext_flags.match(side, bar.dt)
+            if lab is not None:
+                if self.filter_action == "phantom":
+                    ext_phantom = f"ext_flag:{lab}"
+                else:
+                    events.append({"type": "setup_filtered", "dt": bar.dt, "side": side,
+                                   "line": bar.h if side == "long" else bar.l,
+                                   "gate": "ext_flag", "why": lab})
+                    blocked = True
         if not consumed and side is not None and self.run_len >= self.min_successive \
                 and not blocked and self.skip_prob > 0:
             if self._skip_rng.random() < self.skip_prob:
@@ -1102,6 +1141,8 @@ class SweepStateMachine:
                   "tspot_depth": tspot_depth, "c3_htf": True if self.strategy_mode == "iccisd" else None,
                   **self._flow_rec(flow_feat),
                   "setup_dt": bar.dt, "breakout_dt": None}
+            if ext_phantom is not None:
+                st["phantom"] = ext_phantom
             if self.strategy_mode == "iccisd" and st.get("cisd_level") is not None:
                 st["line"] = st["cisd_level"]          # IC-CISD trigger + retest entry level
             if self.entry_mode in ("break_retest", "trigger_close", "fvg_edge", "trigger_mid"):
@@ -1140,6 +1181,7 @@ class SweepStateMachine:
                         ok, why = (False, "no_swing") if plan is None else self._r_gates(plan["r"])
                         if ok:
                             st.update(line=mid, armed_idx=self._bar_i, **plan)
+                            self.mark_r_phantom(st, why)
                             self.state = ("PENDING", st)
                             events.append({"type": "armed", "dt": bar.dt, **st})
                         else:
@@ -1160,8 +1202,16 @@ class SweepStateMachine:
         if self.max_r_vol_mult > 0 and self.vol_fn is not None:
             v = self.vol_fn()
             if v > 0 and r > self.max_r_vol_mult * v:
+                if self.filter_action == "phantom":
+                    return True, "phantom_vol_cap"      # T37: caller marks st phantom
                 return False, "above_vol_cap"
         return True, None
+
+    @staticmethod
+    def mark_r_phantom(st, why) -> None:
+        """T37: after an ok _r_gates verdict, tag the setup a phantom when the vol cap caught it."""
+        if why == "phantom_vol_cap" and not st.get("phantom"):
+            st["phantom"] = "vol_cap"
 
     def _entry_plan(self, st, line, bars):
         """stop/R/TP for an entry taken AT the rejection candle (entry_mode
@@ -1665,6 +1715,13 @@ class SweepStateMachine:
             return filt("iccisd", "prev_htf_not_reversal")
         if not ((C.c > ho) if side == "short" else (C.c < ho)):
             return filt("iccisd", "not_in_tspot")
+        ext_phantom = None
+        if self.ext_flags is not None:
+            lab = self.ext_flags.match(side, bar.dt)
+            if lab is not None:
+                if self.filter_action != "phantom":
+                    return filt("ext_flag", lab)
+                ext_phantom = f"ext_flag:{lab}"
         if self.skip_prob > 0 and self._skip_rng.random() < self.skip_prob:
             return filt("random", "random_skip")
         rng = self._htf["h"] - self._htf["l"]
@@ -1682,6 +1739,8 @@ class SweepStateMachine:
               "liq_swept": None, "liq_level": None, "liq_sweep_age": None,
               "c2_htf": c2_htf, **ps, "tspot_depth": tspot_depth, "c3_htf": True,
               "ltf_dt": C.dt, "setup_dt": bar.dt, "breakout_dt": None}
+        if ext_phantom is not None:
+            st["phantom"] = ext_phantom
         self.state = ("SETUP", st)
         out.append({"type": "setup", "dt": bar.dt, "side": side, "line": st["line"]})
         return out

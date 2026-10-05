@@ -47,6 +47,10 @@ def summarize(trades, *, point_value=2.0, tick=0.25, commission_rt=1.04,
     win_rate = w / (w + l) * 100 if (w + l) else 0.0
 
     def slip_usd(t):
+        # T37: a tp_fraction trade carries slip_frac = the runner's share (it exits on a stop /
+        # market flatten; the target leg is a limit, no slippage) whatever its blended outcome.
+        if t.get("slip_frac") is not None:
+            return slippage_ticks * tick * point_value * t["slip_frac"]
         return slippage_ticks * tick * point_value if t["outcome"] in ("loss", "flatten") else 0.0
 
     gross_rr, comm_rr, full_rr = [], [], []
