@@ -1,0 +1,2 @@
+last bar loaded: 2019-12-31 16:59:00
+[v0.47.0+0c4579e] cell PH_r9_100_london {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/B_vix/confirm_2016_19/flags/flags_2016_19.csv', 'ext_flags_labels': 'r9_100'}: 18t WR 61.5 net +1.8 IS +1.8 HO +0.0 gates {'fvg': 73217, 'htf_c2': 11710} | phantoms 12t net -0.2

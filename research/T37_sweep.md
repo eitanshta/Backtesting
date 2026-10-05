@@ -369,3 +369,8 @@ runner capped at 2-3R, trailing runner on ticks, R6 conditional cousin.
 per-trade files for the bootstrap, nulls, scripts, data pulls. `research/T37/flags/` (VIX flags),
 `research/T37/family_wise.{py,json}` (this synthesis' bootstrap). `research/T37/C_tilts/out/*.pkl` (bar caches,
 ~110 MB each) are git-ignored and not committed.
+
+
+## Addendum 2026-10-05 — 2016-19 confirmation (one-time RULE 4 exception)
+
+**INCONCLUSIVE, exception spent.** Only 5 flagged Asia shorts in 2016-05 → 2019-12 (pre-registered minimum 20); S6's Asia cell took 28 trades in the whole window because the 12-pt floor removes almost every setup at 2016-19 prices. The 5 netted +0.9R (wrong sign, no information at n = 5). T37.B remains a moderate, unconfirmed candidate; only the fresh reserve can confirm it. Details: `research/T37/B_vix/confirm_2016_19/RESULTS.md`.

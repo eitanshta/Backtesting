@@ -1,0 +1,2 @@
+last bar loaded: 2019-12-31 16:59:00
+[v0.47.0+0c4579e] cell PH_r9_095_asia {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/B_vix/confirm_2016_19/flags/flags_2016_19.csv', 'ext_flags_labels': 'r9_095'}: 20t WR 13.3 net -11.5 IS -11.5 HO +0.0 gates {'fvg': 30484} | phantoms 8t net +1.7
