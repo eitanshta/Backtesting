@@ -87,6 +87,14 @@ tr.total td{font-weight:600;background:var(--panel2)}
 @media (max-width:900px){.res-grid{grid-template-columns:minmax(0,1fr)}}
 .res-grid .panel{padding:14px 16px;min-width:0}
 canvas.eq{width:100%;height:260px;display:block}
+.sim-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sim-form label{display:grid;gap:3px;font-size:.78rem;color:var(--muted)}
+.sim-form input,.sim-form select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:500 .9rem var(--f-mono);width:110px}
+.sim-form select{width:auto;font-family:var(--f-body)}
+.sim-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:14px 16px}
+@media (max-width:900px){.sim-body{grid-template-columns:minmax(0,1fr)}}
+.sim-warn{font-size:.82rem;color:var(--down);margin-top:8px}
+.months td{padding:5px 6px;font-size:.8rem}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin-top:6px}
 .years td{padding:6px 8px}
 .cell{border-radius:4px;padding:2px 6px;display:inline-block;min-width:64px}
@@ -294,6 +302,7 @@ async function selectVersion(id) {
   S.trades = await loadTrades(id);
   if (S.v !== vById(id)) return;
   renderSplitTable();
+  renderSim();
   S.sel = 0; applyFilters();
 }
 
@@ -331,6 +340,23 @@ function renderVersion() {
     </div>
     <div class="panel tbl-wrap" style="margin-top:20px">${yearTable(v)}</div>
     <div class="panel tbl-wrap" style="margin-top:20px">${breakdownTable(v)}</div>
+  </section>
+
+  <section id="sim">
+    <div class="sec-head"><h2>Account simulator</h2><span class="muted">What this version's backtest trades would have done to a real account</span></div>
+    <div class="panel">
+      <form class="sim-form" id="simform">
+        <label for="sim-start">Starting balance ($)<input id="sim-start" type="number" min="100" step="500" value="10000"></label>
+        <label for="sim-inst">Contract<select id="sim-inst"><option value="MNQ">MNQ micro ($2/pt)</option><option value="NQ">NQ ($20/pt)</option></select></label>
+        <label for="sim-size">Sizing<select id="sim-size"><option value="risk">Risk % of account</option><option value="fixed">Fixed contracts</option></select></label>
+        <label for="sim-amt" id="sim-amt-lab">Risk per trade (%)<input id="sim-amt" type="number" min="0.1" step="0.5" value="1"></label>
+        <label for="sim-period">Period<select id="sim-period"></select></label>
+        <label for="sim-mkt">Markets<select id="sim-mkt"><option value="all">All traded</option><option value="ASIA">Asia only</option><option value="LONDON">London only</option><option value="NEWYORK">New York only</option></select></label>
+        <label for="sim-comm">Commission, round trip ($)<input id="sim-comm" type="number" min="0" step="0.01" value="1.24"></label>
+      </form>
+      <div class="sim-body"><div id="simstats"></div><div style="min-width:0"><canvas class="eq" id="simeq"></canvas></div></div>
+      <div class="tbl-wrap" id="simmonths" style="padding:0 16px 14px"></div>
+    </div>
   </section>
 
   <section id="trades">
@@ -373,6 +399,7 @@ function renderVersion() {
     <dl class="gloss">${(D.glossary || []).map(g => `<div class="panel"><dt>${esc(g.term)}</dt><dd>${esc(g.text)}</dd></div>`).join("")}</dl>
   </section>`;
   bindTradeUI();
+  bindSim();
   drawEquity();
   renderAllNotes();
 }
@@ -712,10 +739,103 @@ async function openNote(key, vid) {
   $("#trades").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
+
+/* ---------- account simulator ----------
+   Replays this version's trades on an account: contracts per trade from the sizing rule,
+   P&L = contracts x (gross R x stop points x $/pt - commission - 1 tick slippage on every
+   exit that is not the target). Same cost model as the backtest stats, per contract. */
+const INST = {NQ: {pv: 20, tick: 5, comm: 2.86}, MNQ: {pv: 2, tick: .5, comm: 1.24}};
+const SIM_KEYS = ["start","inst","size","amt","period","mkt","comm"];
+let SIMRES = null;
+function bindSim() {
+  const per = $("#sim-period");
+  per.innerHTML = `<option value="all">2020 → Oct 2026</option>` + [2026,2025,2024,2023,2022,2021,2020].map(y => `<option value="${y}">${y}${y === 2026 ? " (to Oct 1)" : ""}</option>`).join("");
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem("nq-sim") || "{}"); } catch {}
+  per.value = "2026";
+  SIM_KEYS.forEach(k => { if (saved[k] != null) $("#sim-" + k).value = saved[k]; });
+  $("#sim-inst").addEventListener("change", () => { $("#sim-comm").value = INST[$("#sim-inst").value].comm; renderSim(); });
+  $("#sim-size").addEventListener("change", () => { $("#sim-amt").value = $("#sim-size").value === "risk" ? 1 : 1; renderSim(); });
+  ["start","amt","period","mkt","comm"].forEach(k => $("#sim-" + k).addEventListener("input", renderSim));
+  $("#simform").addEventListener("submit", e => e.preventDefault());
+}
+function simulate(o) {
+  const I = INST[o.inst], slip = I.tick;
+  let eq = o.start, peak = o.start, mdd = 0, mddPct = 0, n = 0, w = 0, l = 0, skipped = 0, maxC = 0, busted = false, fees = 0;
+  const curve = [], months = {};
+  for (const t of S.trades) {
+    if (o.period !== "all" && String(t.year) !== o.period) continue;
+    if (o.mkt !== "all" && D.markets[t.market] !== o.mkt) continue;
+    const c = o.size === "fixed" ? Math.floor(o.amt) : Math.floor((o.amt / 100) * eq / (t.r_pts * I.pv));
+    if (c < 1) { skipped++; continue; }
+    const oc = D.outcomes[t.outcome], cost = o.comm + (oc === "win" ? 0 : slip);
+    const pnl = c * (t.rr * t.r_pts * I.pv - cost);
+    eq += pnl; fees += c * cost; n++; if (oc === "win") w++; else if (oc === "loss") l++; maxC = Math.max(maxC, c);
+    peak = Math.max(peak, eq); const dd = peak - eq; if (dd > mdd) { mdd = dd; mddPct = 100 * dd / peak; }
+    const d = mdate(t.fill), mk = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1);
+    months[mk] = (months[mk] || 0) + pnl;
+    curve.push([t.fill, eq]);
+    if (eq <= 0) { busted = true; break; }
+  }
+  return {o, eq, mdd, mddPct, n, w, l, skipped, maxC, busted, fees, curve, months};
+}
+function renderSim() {
+  if (!$("#simstats") || !S.trades.length) return;
+  const isRisk = $("#sim-size").value === "risk";
+  $("#sim-amt-lab").firstChild.textContent = isRisk ? "Risk per trade (%)" : "Contracts per trade";
+  const o = {start: Math.max(1, +$("#sim-start").value || 10000), inst: $("#sim-inst").value, size: $("#sim-size").value,
+    amt: Math.max(0, +$("#sim-amt").value || 0), period: $("#sim-period").value, mkt: $("#sim-mkt").value, comm: Math.max(0, +$("#sim-comm").value || 0)};
+  try { const sv = {}; SIM_KEYS.forEach(k => sv[k] = $("#sim-" + k).value); localStorage.setItem("nq-sim", JSON.stringify(sv)); } catch {}
+  const r = SIMRES = simulate(o), ret = 100 * (r.eq / o.start - 1);
+  const mv = Object.values(r.months);
+  const facts = [["End balance", "$" + Math.round(r.eq).toLocaleString(), ret >= 0 ? "pos" : "neg"], ["Return", sgn(ret) + "%", ret >= 0 ? "pos" : "neg"],
+    ["Worst drawdown", "−$" + Math.round(r.mdd).toLocaleString() + " (" + r.mddPct.toFixed(1) + "%)", ""], ["Trades taken", r.n.toLocaleString(), ""],
+    ["Win rate", (r.w + r.l ? (100 * r.w / (r.w + r.l)).toFixed(1) : "–") + "%", ""], ["Most contracts", String(r.maxC), ""],
+    ["Costs paid", "$" + Math.round(r.fees).toLocaleString(), ""], ["Best / worst month", mv.length ? `${sgn(Math.max(...mv), 0)} / ${sgn(Math.min(...mv), 0)}` : "–", ""]];
+  const warns = [];
+  if (r.busted) warns.push("The account went to zero. The simulation stops there.");
+  if (r.skipped) warns.push(`${r.skipped.toLocaleString()} trades skipped: the risk amount was smaller than one contract's stop.`);
+  if (o.inst === "NQ" && o.start < 40000) warns.push("Holding a full NQ overnight needs far more margin than this balance at most brokers. Check your broker's overnight margin.");
+  if (isRisk && o.amt > 3) warns.push("More than 3% risk per trade: a 10-trade losing streak (seen in 2026) costs over a quarter of the account.");
+  $("#simstats").innerHTML = `<div class="facts" style="border:0;margin:0;padding:0">${facts.map(([k, v, c]) => `<div><span class="eyebrow">${k}</span><b class="${c}">${esc(v)}</b></div>`).join("")}</div>
+    ${warns.map(x => `<p class="sim-warn">${esc(x)}</p>`).join("")}
+    <p class="note-cmp muted">Costs per contract: $${o.comm.toFixed(2)} commission per round trip, plus 1 tick ($${INST[o.inst].tick.toFixed(2)}) slippage on every exit that is not the target. Backtest fills are assumed; live fills may differ.</p>`;
+  const years = [...new Set(Object.keys(r.months).map(k => k.slice(0, 4)))].sort().reverse();
+  const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const maxAbs = Math.max(1, ...mv.map(Math.abs));
+  const cell = v => { if (v == null) return `<td class="muted">–</td>`; const a = Math.round((Math.min(1, Math.abs(v) / maxAbs) * .38 + .06) * 100);
+    return `<td><span class="cell" style="min-width:56px;background:color-mix(in srgb, ${v >= 0 ? css("--up") : css("--down")} ${a}%, transparent)">${sgn(v, 0)}</span></td>`; };
+  $("#simmonths").innerHTML = years.length ? `<table class="months"><thead><tr><th>Monthly P&amp;L ($)</th>${MN.map(m => `<th>${m}</th>`).join("")}<th>Year</th></tr></thead><tbody>${years.map(y => {
+    const tot = MN.reduce((s, _, i) => s + (r.months[y + "-" + pad(i + 1)] || 0), 0);
+    return `<tr><td class="lab">${y}</td>${MN.map((_, i) => cell(r.months[y + "-" + pad(i + 1)])).join("")}<td class="${tot >= 0 ? "pos" : "neg"}">${sgn(tot, 0)}</td></tr>`; }).join("")}</tbody></table>` : `<div class="empty">No trades in this selection.</div>`;
+  drawSim();
+}
+function drawSim() {
+  const cv = $("#simeq"); if (!cv || !SIMRES) return;
+  const [g, W, H] = fitCanvas(cv), r = SIMRES, P = r.curve; g.clearRect(0, 0, W, H);
+  if (!P.length) return;
+  const L = 64, R = 10, T = 10, B = 24, x0 = P[0][0], x1 = P[P.length - 1][0];
+  let lo = r.o.start, hi = r.o.start; for (const p of P) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+  const pr = (hi - lo) * .08 || 100; lo -= pr; hi += pr;
+  const X = m => L + (m - x0) / (x1 - x0 || 1) * (W - L - R), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  g.font = "11px " + css("--f-mono"); g.strokeStyle = css("--line"); g.fillStyle = css("--muted"); g.lineWidth = 1; g.textAlign = "right";
+  const st = niceStep(hi - lo, 5);
+  for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillText("$" + Math.round(v).toLocaleString(), L - 6, Y(v) + 4); }
+  g.textAlign = "center";
+  const span = x1 - x0, months = span < 60 * 24 * 500;
+  for (let m = x0; m <= x1;) { const d = mdate(m); const nx = months ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) : Date.UTC(d.getUTCFullYear() + 1, 0, 1);
+    const mm = (nx - EPOCH_MS) / 60000; if (mm > x1) break; const nd = mdate(mm);
+    g.fillText(months ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][nd.getUTCMonth()] : String(nd.getUTCFullYear()), X(mm), H - 6); m = mm; }
+  g.setLineDash([4, 4]); g.strokeStyle = css("--muted"); g.beginPath(); g.moveTo(L, Y(r.o.start)); g.lineTo(W - R, Y(r.o.start)); g.stroke(); g.setLineDash([]);
+  const up = r.eq >= r.o.start ? css("--up") : css("--down");
+  g.beginPath(); P.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.strokeStyle = up; g.lineWidth = 2; g.stroke();
+  g.lineTo(X(x1), Y(lo)); g.lineTo(X(x0), Y(lo)); g.closePath(); g.fillStyle = `color-mix(in srgb, ${up} 12%, transparent)`; g.fill();
+  g.fillStyle = up; g.beginPath(); g.arc(X(x1), Y(r.eq), 3.5, 0, 7); g.fill();
+}
+
 /* ---------- theme + resize ---------- */
-const redraw = () => { drawEquity(); drawChart(); };
+const redraw = () => { drawEquity(); drawChart(); drawSim(); };
 new ResizeObserver(() => redraw()).observe(document.body);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(() => { redraw(); if (S.v) { renderVersion(); renderSplitTable(); applyFilters(); } }, 30));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(() => { redraw(); if (S.v) { renderVersion(); renderSplitTable(); renderSim(); applyFilters(); } }, 30));
 new MutationObserver(() => setTimeout(() => { redraw(); }, 30)).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 
 boot().catch(err => { $("#main").innerHTML = `<div class="panel empty">Could not load the backtest data (${esc(err.message)}). Rebuild it with <span class="mono">scripts/build_dashboard.py</span>.</div>`; });
