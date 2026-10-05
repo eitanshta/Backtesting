@@ -1,0 +1,26 @@
+25 jobs, P=2
+NULL_sk_q1065_s2_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s2_asia {'skip_prob': 0.1065, 'skip_seed': 2}: 974t WR 55.1 net +77.3 IS +27.1 HO +50.1 gates {'fvg': 121718, 'random': 1619}
+NULL_sk_q1065_s1_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s1_asia {'skip_prob': 0.1065, 'skip_seed': 1}: 981t WR 54.4 net +62.6 IS +16.6 HO +46.0 gates {'fvg': 121710, 'random': 1657}
+NULL_sk_q1065_s4_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s4_asia {'skip_prob': 0.1065, 'skip_seed': 4}: 967t WR 55.2 net +77.6 IS +36.5 HO +41.1 gates {'fvg': 121721, 'random': 1588}
+NULL_sk_q1065_s3_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s3_asia {'skip_prob': 0.1065, 'skip_seed': 3}: 980t WR 53.6 net +51.2 IS +25.6 HO +25.5 gates {'fvg': 121716, 'random': 1579}
+NULL_sk_q1065_s5_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s5_asia {'skip_prob': 0.1065, 'skip_seed': 5}: 969t WR 55.8 net +88.0 IS +46.5 HO +41.5 gates {'fvg': 121708, 'random': 1580}
+NULL_sk_q1065_s6_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s6_asia {'skip_prob': 0.1065, 'skip_seed': 6}: 981t WR 54.2 net +60.5 IS +10.4 HO +50.1 gates {'fvg': 121718, 'random': 1647}
+NULL_sk_q1065_s8_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s8_asia {'skip_prob': 0.1065, 'skip_seed': 8}: 982t WR 54.8 net +71.0 IS +24.5 HO +46.5 gates {'fvg': 121721, 'random': 1615}
+NULL_sk_q1065_s7_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s7_asia {'skip_prob': 0.1065, 'skip_seed': 7}: 972t WR 54.3 net +66.0 IS +27.1 HO +38.8 gates {'fvg': 121708, 'random': 1588}
+NULL_sk_q1065_s9_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s9_asia {'skip_prob': 0.1065, 'skip_seed': 9}: 969t WR 54.5 net +67.1 IS +34.4 HO +32.7 gates {'fvg': 121715, 'random': 1707}
+NULL_sk_q1065_s10_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s10_asia {'skip_prob': 0.1065, 'skip_seed': 10}: 983t WR 54.6 net +70.3 IS +34.8 HO +35.5 gates {'fvg': 121731, 'random': 1616}
+NULL_sk_q1065_s11_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s11_asia {'skip_prob': 0.1065, 'skip_seed': 11}: 989t WR 54.5 net +66.2 IS +14.8 HO +51.4 gates {'fvg': 121716, 'random': 1649}
+NULL_sk_q1065_s12_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s12_asia {'skip_prob': 0.1065, 'skip_seed': 12}: 972t WR 55.2 net +78.5 IS +30.6 HO +47.9 gates {'fvg': 121719, 'random': 1578}
+NULL_sk_q1065_s13_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s13_asia {'skip_prob': 0.1065, 'skip_seed': 13}: 964t WR 54.6 net +68.0 IS +29.1 HO +38.9 gates {'fvg': 121705, 'random': 1601}
+NULL_sk_q1065_s14_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s14_asia {'skip_prob': 0.1065, 'skip_seed': 14}: 986t WR 54.7 net +71.3 IS +32.9 HO +38.4 gates {'fvg': 121720, 'random': 1538}
+NULL_sk_q1065_s16_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s16_asia {'skip_prob': 0.1065, 'skip_seed': 16}: 996t WR 53.9 net +55.7 IS +26.1 HO +29.6 gates {'fvg': 121723, 'random': 1590}
+NULL_sk_q1065_s15_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s15_asia {'skip_prob': 0.1065, 'skip_seed': 15}: 965t WR 53.6 net +50.8 IS +26.6 HO +24.2 gates {'fvg': 121736, 'random': 1660}
+NULL_sk_q1065_s17_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s17_asia {'skip_prob': 0.1065, 'skip_seed': 17}: 986t WR 53.9 net +56.8 IS +33.0 HO +23.9 gates {'fvg': 121724, 'random': 1536}
+NULL_sk_q1065_s18_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s18_asia {'skip_prob': 0.1065, 'skip_seed': 18}: 972t WR 54.3 net +57.8 IS +23.5 HO +34.3 gates {'fvg': 121716, 'random': 1624}
+NULL_sk_q1065_s20_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s20_asia {'skip_prob': 0.1065, 'skip_seed': 20}: 982t WR 54.4 net +66.1 IS +34.0 HO +32.0 gates {'fvg': 121714, 'random': 1647}
+NULL_sk_q1065_s19_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s19_asia {'skip_prob': 0.1065, 'skip_seed': 19}: 981t WR 55.2 net +81.3 IS +37.8 HO +43.5 gates {'fvg': 121725, 'random': 1613}
+NULL_sk_q1065_s21_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s21_asia {'skip_prob': 0.1065, 'skip_seed': 21}: 970t WR 53.9 net +51.8 IS +29.1 HO +22.8 gates {'fvg': 121728, 'random': 1623}
+NULL_sk_q1065_s22_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s22_asia {'skip_prob': 0.1065, 'skip_seed': 22}: 979t WR 53.9 net +56.1 IS +22.3 HO +33.8 gates {'fvg': 121704, 'random': 1592}
+NULL_sk_q1065_s24_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s24_asia {'skip_prob': 0.1065, 'skip_seed': 24}: 979t WR 54.9 net +70.0 IS +33.2 HO +36.8 gates {'fvg': 121715, 'random': 1651}
+NULL_sk_q1065_s23_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s23_asia {'skip_prob': 0.1065, 'skip_seed': 23}: 993t WR 53.1 net +42.9 IS +15.4 HO +27.5 gates {'fvg': 121718, 'random': 1618}
+NULL_sk_q1065_s25_asia: [v0.47.0+06ff4b3] cell NULL_sk_q1065_s25_asia {'skip_prob': 0.1065, 'skip_seed': 25}: 990t WR 54.6 net +70.6 IS +22.3 HO +48.2 gates {'fvg': 121724, 'random': 1571}

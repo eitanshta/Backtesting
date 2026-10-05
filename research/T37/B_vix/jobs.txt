@@ -1,0 +1,23 @@
+OFF_asia --config config/t31_asia.yaml
+OFF_london --config config/t31_london.yaml
+OFF_ny --config config/t31_ny_c2.yaml
+PH_r9_100_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100 --phantoms-out research/T37/B_vix/runs/PH_r9_100_asia_ph.csv
+SK_r9_100_asia --config config/t31_asia.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100
+PH_r9_095_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_095 --phantoms-out research/T37/B_vix/runs/PH_r9_095_asia_ph.csv
+SK_r9_095_asia --config config/t31_asia.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_095
+PH_r3m_095_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r3m_095 --phantoms-out research/T37/B_vix/runs/PH_r3m_095_asia_ph.csv
+SK_r3m_095_asia --config config/t31_asia.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r3m_095
+PH_r9_100_london --config config/t31_london.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100 --phantoms-out research/T37/B_vix/runs/PH_r9_100_london_ph.csv
+SK_r9_100_london --config config/t31_london.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100
+PH_r9_095_london --config config/t31_london.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_095 --phantoms-out research/T37/B_vix/runs/PH_r9_095_london_ph.csv
+SK_r9_095_london --config config/t31_london.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_095
+PH_r3m_095_london --config config/t31_london.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r3m_095 --phantoms-out research/T37/B_vix/runs/PH_r3m_095_london_ph.csv
+SK_r3m_095_london --config config/t31_london.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r3m_095
+PH_r9_100_ny --config config/t31_ny_c2.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100 --phantoms-out research/T37/B_vix/runs/PH_r9_100_ny_ph.csv
+SK_r9_100_ny --config config/t31_ny_c2.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100
+PH_r9_095_ny --config config/t31_ny_c2.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_095 --phantoms-out research/T37/B_vix/runs/PH_r9_095_ny_ph.csv
+SK_r9_095_ny --config config/t31_ny_c2.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_095
+PH_r3m_095_ny --config config/t31_ny_c2.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r3m_095 --phantoms-out research/T37/B_vix/runs/PH_r3m_095_ny_ph.csv
+SK_r3m_095_ny --config config/t31_ny_c2.yaml --set filter_action=skip --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r3m_095
+PH_r9_100L_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100_long --phantoms-out research/T37/B_vix/runs/PH_r9_100L_asia_ph.csv
+PH_r9_100L_london --config config/t31_london.yaml --set filter_action=phantom --set ext_flags_file=research/T37/B_vix/flags/b_vix_flags.csv --set ext_flags_labels=r9_100_long --phantoms-out research/T37/B_vix/runs/PH_r9_100L_london_ph.csv

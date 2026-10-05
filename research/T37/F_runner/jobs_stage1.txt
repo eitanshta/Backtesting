@@ -1,0 +1,11 @@
+OFF_asia --config config/t31_asia.yaml
+F1_asia --config config/t31_asia.yaml --set tp_fraction=0.6667
+F1c_asia --config config/t31_asia.yaml --set tp_fraction=0.5
+OFF_london --config config/t31_london.yaml
+F1L_london --config config/t31_london.yaml --set tp_fraction=0.6667
+F1cL_london --config config/t31_london.yaml --set tp_fraction=0.5
+OFF_ny --config config/t31_ny_noc2.yaml
+F1N_ny --config config/t31_ny_noc2.yaml --set tp_fraction=0.6667
+OFFday_asia --config config/t31_asia.yaml --flatten day
+F2_asia --config config/t31_asia.yaml --flatten day --set tp_fraction=0.6667
+F2c_asia --config config/t31_asia.yaml --flatten day --set tp_fraction=0.5

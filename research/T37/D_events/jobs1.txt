@@ -1,0 +1,14 @@
+OFF_asia --config config/t31_asia.yaml
+OFF_london --config config/t31_london.yaml
+OFF_nynoc2 --config config/t31_ny_noc2.yaml
+OFF_nyc2 --config config/t31_ny_c2.yaml
+Aph_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/D_events/flags/pooled.csv --phantoms-out research/T37/D_events/out/Aph_asia_ph.csv
+Aph_london --config config/t31_london.yaml --set filter_action=phantom --set ext_flags_file=research/T37/D_events/flags/pooled.csv --phantoms-out research/T37/D_events/out/Aph_london_ph.csv
+Aph_nynoc2 --config config/t31_ny_noc2.yaml --set filter_action=phantom --set ext_flags_file=research/T37/D_events/flags/pooled.csv --phantoms-out research/T37/D_events/out/Aph_nynoc2_ph.csv
+Aph_nyc2 --config config/t31_ny_c2.yaml --set filter_action=phantom --set ext_flags_file=research/T37/D_events/flags/pooled.csv --phantoms-out research/T37/D_events/out/Aph_nyc2_ph.csv
+Ask_asia --config config/t31_asia.yaml --set filter_action=skip --set ext_flags_file=research/T37/D_events/flags/pooled.csv
+Ask_london --config config/t31_london.yaml --set filter_action=skip --set ext_flags_file=research/T37/D_events/flags/pooled.csv
+Ask_nynoc2 --config config/t31_ny_noc2.yaml --set filter_action=skip --set ext_flags_file=research/T37/D_events/flags/pooled.csv
+Ask_nyc2 --config config/t31_ny_c2.yaml --set filter_action=skip --set ext_flags_file=research/T37/D_events/flags/pooled.csv
+Bph_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/D_events/flags/armB_1.00.csv --phantoms-out research/T37/D_events/out/Bph_asia_ph.csv
+B075_asia --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/D_events/flags/armB_0.75.csv --phantoms-out research/T37/D_events/out/B075_asia_ph.csv

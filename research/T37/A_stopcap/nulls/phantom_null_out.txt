@@ -1,0 +1,18 @@
+== PH_k175_asia
+ASIA     pooled: n 469/1044 flagged +26.1 gain -26.1 (null -35.6±15.6) p 0.2707 | IS: n 188/357 flagged +14.4 gain -14.4 (null -18.4±9.1) p 0.3327 | HO: n 281/687 flagged +11.6 gain -11.6 (null -17.2±12.5) p 0.3295
+== PH_k200_asia
+ASIA     pooled: n 340/1044 flagged +5.9 gain -5.9 (null -26.7±14.5) p 0.0758 | IS: n 150/357 flagged +3.8 gain -3.8 (null -14.5±9.0) p 0.1196 | HO: n 190/687 flagged +2.1 gain -2.1 (null -12.1±11.2) p 0.1856
+== PH_k250_asia
+ASIA     pooled: n 177/1044 flagged +14.4 gain -14.4 (null -14.3±11.6) p 0.5035 | IS: n 74/357 flagged -0.8 gain +0.8 (null -7.6±7.5) p 0.1272 | HO: n 103/687 flagged +15.2 gain -15.2 (null -6.7±8.9) p 0.8338
+== PH_k175_london
+LONDON   pooled: n 664/1053 flagged +32.5 gain -32.5 (null -33.5±15.5) p 0.4805 | IS: n 315/456 flagged +15.9 gain -15.9 (null -18.1±9.6) p 0.4095 | HO: n 349/597 flagged +16.6 gain -16.6 (null -15.3±12.1) p 0.5407
+== PH_k200_london
+LONDON   pooled: n 562/1053 flagged +9.0 gain -9.0 (null -28.3±16.1) p 0.1170 | IS: n 265/456 flagged +5.7 gain -5.7 (null -15.2±10.3) p 0.1766 | HO: n 297/597 flagged +3.3 gain -3.3 (null -13.2±12.3) p 0.2122
+== PH_k250_london
+LONDON   pooled: n 367/1053 flagged -3.7 gain +3.7 (null -18.5±15.3) p 0.0726 | IS: n 165/456 flagged -3.5 gain +3.5 (null -9.6±9.9) p 0.0920 | HO: n 202/597 flagged -0.2 gain +0.2 (null -8.9±11.4) p 0.2084
+== PH_k175_ny
+NEWYORK  pooled: n 1498/1772 flagged -44.6 gain +44.6 (null +32.6±15.0) p 0.2176 | IS: n 741/853 flagged -40.8 gain +40.8 (null +21.4±9.8) p 0.0242 | HO: n 757/919 flagged -3.8 gain +3.8 (null +11.2±11.6) p 0.7393
+== PH_k200_ny
+NEWYORK  pooled: n 1364/1772 flagged -43.7 gain +43.7 (null +29.8±17.4) p 0.2102 | IS: n 682/853 flagged -32.0 gain +32.0 (null +19.7±11.7) p 0.1520 | HO: n 682/919 flagged -11.7 gain +11.7 (null +10.1±13.1) p 0.4527
+== PH_k250_ny
+NEWYORK  pooled: n 1058/1772 flagged -30.0 gain +30.0 (null +23.3±20.6) p 0.3689 | IS: n 538/853 flagged -13.2 gain +13.2 (null +15.4±14.2) p 0.5643 | HO: n 520/919 flagged -16.8 gain +16.8 (null +7.9±15.0) p 0.2741

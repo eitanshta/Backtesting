@@ -1,0 +1,617 @@
+{
+  "last_bar": "2024-08-30 16:59:00",
+  "cell": "smoke",
+  "code_version": "v0.47.0+06ff4b3",
+  "config": "config/t31_asia.yaml",
+  "keep_session": true,
+  "session": {
+    "mode": "windows",
+    "windows": [
+      [
+        "20:00",
+        "00:00"
+      ]
+    ],
+    "start_et": "16:00",
+    "end_et": "09:30",
+    "flatten": "window"
+  },
+  "override": {
+    "filter_action": "phantom",
+    "ext_flags_file": "research/T37/E_yen/flags/yen_flags.csv",
+    "ext_flags_labels": "yen_dn2_5d,boj_night"
+  },
+  "bars": 88964,
+  "setups_installed": 513,
+  "setup_filtered_by_gate": {
+    "fvg": 4156
+  },
+  "ALL": {
+    "n": 19,
+    "wr": 53.3,
+    "gross": 1.2,
+    "net": 0.8,
+    "dd": 4.2,
+    "per": 0.042,
+    "gper": 0.0607,
+    "r": 16.42,
+    "cut": 4
+  },
+  "IS": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "HO": {
+    "n": 19,
+    "wr": 53.3,
+    "gross": 1.2,
+    "net": 0.8,
+    "dd": 4.2,
+    "per": 0.042,
+    "gper": 0.0607,
+    "r": 16.42,
+    "cut": 4
+  },
+  "ASIA": {
+    "n": 19,
+    "wr": 53.3,
+    "gross": 1.2,
+    "net": 0.8,
+    "dd": 4.2,
+    "per": 0.042,
+    "gper": 0.0607,
+    "r": 16.42,
+    "cut": 4
+  },
+  "ASIA_IS": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "ASIA_HO": {
+    "n": 19,
+    "wr": 53.3,
+    "gross": 1.2,
+    "net": 0.8,
+    "dd": 4.2,
+    "per": 0.042,
+    "gper": 0.0607,
+    "r": 16.42,
+    "cut": 4
+  },
+  "LONDON": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "LONDON_IS": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "LONDON_HO": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "NEWYORK": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "NEWYORK_IS": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "NEWYORK_HO": {
+    "n": 0,
+    "wr": 0.0,
+    "gross": 0.0,
+    "net": 0.0,
+    "dd": 0.0,
+    "per": 0.0,
+    "gper": 0.0,
+    "r": 0.0,
+    "cut": 0
+  },
+  "long": {
+    "n": 8,
+    "wr": 50.0,
+    "gross": 0.7,
+    "net": 0.6,
+    "dd": 2.1,
+    "per": 0.0726,
+    "gper": 0.0923,
+    "r": 17.59,
+    "cut": 2
+  },
+  "short": {
+    "n": 11,
+    "wr": 55.6,
+    "gross": 0.4,
+    "net": 0.2,
+    "dd": 3.2,
+    "per": 0.0197,
+    "gper": 0.0378,
+    "r": 15.57,
+    "cut": 2
+  },
+  "side_split": {
+    "ASIA_IS_long": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "ASIA_IS_short": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "ASIA_HO_long": {
+      "n": 8,
+      "wr": 50.0,
+      "gross": 0.7,
+      "net": 0.6,
+      "dd": 2.1,
+      "per": 0.0726,
+      "gper": 0.0923,
+      "r": 17.59,
+      "cut": 2
+    },
+    "ASIA_HO_short": {
+      "n": 11,
+      "wr": 55.6,
+      "gross": 0.4,
+      "net": 0.2,
+      "dd": 3.2,
+      "per": 0.0197,
+      "gper": 0.0378,
+      "r": 15.57,
+      "cut": 2
+    },
+    "LONDON_IS_long": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "LONDON_IS_short": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "LONDON_HO_long": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "LONDON_HO_short": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_IS_long": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_IS_short": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_HO_long": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_HO_short": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    }
+  },
+  "2024": {
+    "n": 19,
+    "wr": 53.3,
+    "gross": 1.2,
+    "net": 0.8,
+    "dd": 4.2,
+    "per": 0.042,
+    "gper": 0.0607,
+    "r": 16.42,
+    "cut": 4
+  },
+  "event_counts": {
+    "setup_filtered": 4156,
+    "setup": 513,
+    "rejected": 318,
+    "reset": 17,
+    "armed": 31,
+    "open": 19,
+    "TRADE": 19,
+    "pending_replaced": 3,
+    "phantom_open": 7,
+    "PHANTOM": 7,
+    "skipped": 2
+  },
+  "rejected_by_reason": {
+    "below_floor": 318
+  },
+  "skipped_by_reason": {
+    "at_capacity": 2
+  },
+  "armed_not_filled": 12,
+  "r_quartiles": {
+    "p25": 12.0,
+    "median": 16.0,
+    "p75": 19.5
+  },
+  "entry_bar_ambiguous": {
+    "n": 0,
+    "R_swing_if_won": 0.0
+  },
+  "fill_bar_wins": 0,
+  "fill_bar_losses": 0,
+  "by_month": {
+    "2024-07": {
+      "n": 5,
+      "wr": 33.3,
+      "gross": -1.2,
+      "net": -1.4,
+      "dd": 2.6,
+      "per": -0.2705,
+      "gper": -0.2466,
+      "r": 14.7,
+      "cut": 2
+    },
+    "2024-08": {
+      "n": 14,
+      "wr": 58.3,
+      "gross": 2.4,
+      "net": 2.2,
+      "dd": 4.2,
+      "per": 0.1536,
+      "gper": 0.1705,
+      "r": 17.04,
+      "cut": 2
+    }
+  },
+  "market_year": {
+    "ASIA_2024": {
+      "n": 19,
+      "wr": 53.3,
+      "gross": 1.2,
+      "net": 0.8,
+      "dd": 4.2,
+      "per": 0.042,
+      "gper": 0.0607,
+      "r": 16.42,
+      "cut": 4
+    },
+    "LONDON_2024": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_2024": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    }
+  },
+  "top5pct": {
+    "n": 1,
+    "sum_rr": 1.0,
+    "gross_rr": 1.15
+  },
+  "PHANTOM": {
+    "ALL": {
+      "n": 7,
+      "wr": 83.3,
+      "gross": 3.8,
+      "net": 3.7,
+      "dd": 1.0,
+      "per": 0.5346,
+      "gper": 0.5476,
+      "r": 18.5,
+      "cut": 1
+    },
+    "IS": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "HO": {
+      "n": 7,
+      "wr": 83.3,
+      "gross": 3.8,
+      "net": 3.7,
+      "dd": 1.0,
+      "per": 0.5346,
+      "gper": 0.5476,
+      "r": 18.5,
+      "cut": 1
+    },
+    "ASIA": {
+      "n": 7,
+      "wr": 83.3,
+      "gross": 3.8,
+      "net": 3.7,
+      "dd": 1.0,
+      "per": 0.5346,
+      "gper": 0.5476,
+      "r": 18.5,
+      "cut": 1
+    },
+    "ASIA_IS": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "ASIA_HO": {
+      "n": 7,
+      "wr": 83.3,
+      "gross": 3.8,
+      "net": 3.7,
+      "dd": 1.0,
+      "per": 0.5346,
+      "gper": 0.5476,
+      "r": 18.5,
+      "cut": 1
+    },
+    "LONDON": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "LONDON_IS": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "LONDON_HO": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_IS": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "NEWYORK_HO": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "long": {
+      "n": 7,
+      "wr": 83.3,
+      "gross": 3.8,
+      "net": 3.7,
+      "dd": 1.0,
+      "per": 0.5346,
+      "gper": 0.5476,
+      "r": 18.5,
+      "cut": 1
+    },
+    "short": {
+      "n": 0,
+      "wr": 0.0,
+      "gross": 0.0,
+      "net": 0.0,
+      "dd": 0.0,
+      "per": 0.0,
+      "gper": 0.0,
+      "r": 0.0,
+      "cut": 0
+    },
+    "by_reason": {
+      "ext_flag:yen_dn2_5d": 7
+    },
+    "market_year": {
+      "ASIA_2024": {
+        "n": 7,
+        "wr": 83.3,
+        "gross": 3.8,
+        "net": 3.7,
+        "dd": 1.0,
+        "per": 0.5346,
+        "gper": 0.5476,
+        "r": 18.5,
+        "cut": 1
+      },
+      "LONDON_2024": {
+        "n": 0,
+        "wr": 0.0,
+        "gross": 0.0,
+        "net": 0.0,
+        "dd": 0.0,
+        "per": 0.0,
+        "gper": 0.0,
+        "r": 0.0,
+        "cut": 0
+      },
+      "NEWYORK_2024": {
+        "n": 0,
+        "wr": 0.0,
+        "gross": 0.0,
+        "net": 0.0,
+        "dd": 0.0,
+        "per": 0.0,
+        "gper": 0.0,
+        "r": 0.0,
+        "cut": 0
+      }
+    }
+  }
+}

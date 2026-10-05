@@ -1,0 +1,7 @@
+OFF_asia --config config/t31_asia.yaml
+OFF_london --config config/t31_london.yaml
+OFF_ny --config config/t31_ny_noc2.yaml
+P_phantom --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/E_yen/flags/yen_flags.csv --set ext_flags_labels=yen_dn2_5d,boj_night --phantoms-out research/T37/E_yen/runs/P_phantom_ph.csv
+P_skip --config config/t31_asia.yaml --set filter_action=skip --set ext_flags_file=research/T37/E_yen/flags/yen_flags.csv --set ext_flags_labels=yen_dn2_5d,boj_night
+C3_phantom --config config/t31_asia.yaml --set filter_action=phantom --set ext_flags_file=research/T37/E_yen/flags/yen_flags.csv --set ext_flags_labels=yen_dn3_5d,boj_night --phantoms-out research/T37/E_yen/runs/C3_phantom_ph.csv
+C3_skip --config config/t31_asia.yaml --set filter_action=skip --set ext_flags_file=research/T37/E_yen/flags/yen_flags.csv --set ext_flags_labels=yen_dn3_5d,boj_night

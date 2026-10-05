@@ -1,0 +1,8 @@
+7 jobs, P=2
+OFF_asia: [v0.47.0+06ff4b3] cell OFF_asia {}: 1044t WR 54.6 net +72.3 IS +32.8 HO +39.4 gates {'fvg': 121677}
+OFF_london: [v0.47.0+06ff4b3] cell OFF_london {}: 1053t WR 53.6 net +51.4 IS +25.9 HO +25.5 gates {'fvg': 254276, 'htf_c2': 21714}
+P_phantom: [v0.47.0+06ff4b3] cell P_phantom {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/E_yen/flags/yen_flags.csv', 'ext_flags_labels': 'yen_dn2_5d,boj_night'}: 965t WR 53.7 net +51.2 IS +24.7 HO +26.4 gates {'fvg': 121677} | phantoms 79t net +21.1
+OFF_ny: [v0.47.0+06ff4b3] cell OFF_ny {}: 6450t WR 48.6 net -261.0 IS -133.4 HO -127.7 gates {'fvg': 249668}
+P_skip: [v0.47.0+06ff4b3] cell P_skip {'filter_action': 'skip', 'ext_flags_file': 'research/T37/E_yen/flags/yen_flags.csv', 'ext_flags_labels': 'yen_dn2_5d,boj_night'}: 988t WR 53.3 net +45.7 IS +24.6 HO +21.1 gates {'fvg': 121702, 'ext_flag': 734}
+C3_phantom: [v0.47.0+06ff4b3] cell C3_phantom {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/E_yen/flags/yen_flags.csv', 'ext_flags_labels': 'yen_dn3_5d,boj_night'}: 1005t WR 53.6 net +51.8 IS +25.0 HO +26.8 gates {'fvg': 121677} | phantoms 39t net +20.5
+C3_skip: [v0.47.0+06ff4b3] cell C3_skip {'filter_action': 'skip', 'ext_flags_file': 'research/T37/E_yen/flags/yen_flags.csv', 'ext_flags_labels': 'yen_dn3_5d,boj_night'}: 1018t WR 53.5 net +50.6 IS +23.9 HO +26.7 gates {'fvg': 121692, 'ext_flag': 434}

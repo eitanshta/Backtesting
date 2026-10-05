@@ -1,0 +1,15 @@
+14 jobs, P=2
+OFF_asia: [v0.47.0+06ff4b3] cell OFF_asia {}: 1044t WR 54.6 net +72.3 IS +32.8 HO +39.4 gates {'fvg': 121677}
+OFF_london: [v0.47.0+06ff4b3] cell OFF_london {}: 1053t WR 53.6 net +51.4 IS +25.9 HO +25.5 gates {'fvg': 254276, 'htf_c2': 21714}
+OFF_nyc2: [v0.47.0+06ff4b3] cell OFF_nyc2 {}: 1772t WR 49.7 net -38.4 IS -24.6 HO -13.8 gates {'fvg': 250543, 'htf_c2': 16356}
+OFF_nynoc2: [v0.47.0+06ff4b3] cell OFF_nynoc2 {}: 6450t WR 48.6 net -261.0 IS -133.4 HO -127.7 gates {'fvg': 249668}
+Aph_asia: [v0.47.0+06ff4b3] cell Aph_asia {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 833t WR 54.6 net +56.9 IS +33.0 HO +23.9 gates {'fvg': 121677} | phantoms 211t net +15.4
+Aph_london: [v0.47.0+06ff4b3] cell Aph_london {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 830t WR 54.6 net +56.6 IS +21.6 HO +35.0 gates {'fvg': 254276, 'htf_c2': 21714} | phantoms 223t net -5.2
+Aph_nyc2: [v0.47.0+06ff4b3] cell Aph_nyc2 {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 1574t WR 49.7 net -35.2 IS -18.6 HO -16.6 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 198t net -3.2
+Aph_nynoc2: [v0.47.0+06ff4b3] cell Aph_nynoc2 {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 5728t WR 48.6 net -237.7 IS -102.8 HO -134.9 gates {'fvg': 249668} | phantoms 722t net -23.3
+Ask_asia: [v0.47.0+06ff4b3] cell Ask_asia {'filter_action': 'skip', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 880t WR 54.2 net +53.5 IS +36.6 HO +16.9 gates {'fvg': 121803, 'ext_flag': 3170}
+Ask_london: [v0.47.0+06ff4b3] cell Ask_london {'filter_action': 'skip', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 839t WR 54.4 net +53.2 IS +17.8 HO +35.3 gates {'fvg': 254349, 'htf_c2': 21719, 'ext_flag': 1009}
+Ask_nyc2: [v0.47.0+06ff4b3] cell Ask_nyc2 {'filter_action': 'skip', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 1585t WR 49.7 net -34.3 IS -13.6 HO -20.7 gates {'fvg': 250585, 'htf_c2': 16358, 'ext_flag': 476}
+Ask_nynoc2: [v0.47.0+06ff4b3] cell Ask_nynoc2 {'filter_action': 'skip', 'ext_flags_file': 'research/T37/D_events/flags/pooled.csv'}: 5928t WR 48.6 net -245.0 IS -101.5 HO -143.6 gates {'fvg': 249765, 'ext_flag': 2340}
+Bph_asia: [v0.47.0+06ff4b3] cell Bph_asia {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/D_events/flags/armB_1.00.csv'}: 1033t WR 54.7 net +74.3 IS +34.9 HO +39.4 gates {'fvg': 121677} | phantoms 11t net -2.1
+B075_asia: [v0.47.0+06ff4b3] cell B075_asia {'filter_action': 'phantom', 'ext_flags_file': 'research/T37/D_events/flags/armB_0.75.csv'}: 1022t WR 54.8 net +74.7 IS +35.9 HO +38.8 gates {'fvg': 121677} | phantoms 22t net -2.5

@@ -1,0 +1,6 @@
+[v0.47.0+06ff4b3] cell A_F1_asia {'tp_fraction': 0.6667}: 848t WR 55.0 net +65.7 IS +44.5 HO +21.2 gates {'fvg': 121677}
+[v0.47.0+06ff4b3] cell A_OFF_asia {}: 1044t WR 55.6 net +92.4 IS +34.8 HO +57.6 gates {'fvg': 121677}
+[v0.47.0+06ff4b3] cell A_F1c_asia {'tp_fraction': 0.5}: 848t WR 40.4 net +64.8 IS +53.7 HO +11.1 gates {'fvg': 121677}
+[v0.47.0+06ff4b3] cell A_OFFday_asia {}: 1044t WR 55.1 net +90.6 IS +37.0 HO +53.6 gates {'fvg': 121677}
+[v0.47.0+06ff4b3] cell A_F2_asia {'tp_fraction': 0.6667}: 848t WR 55.0 net +95.5 IS +47.7 HO +47.8 gates {'fvg': 121677}
+[v0.47.0+06ff4b3] cell A_F2c_asia {'tp_fraction': 0.5}: 848t WR 27.3 net +107.5 IS +57.1 HO +50.4 gates {'fvg': 121677}

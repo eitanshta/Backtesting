@@ -1,0 +1,22 @@
+# T37.A stage 1 — run from repo root via sweep_tools run --dir research/T37/A_stopcap/runs --trades -P 2
+OFF_asia --config config/t31_asia.yaml
+OFF_london --config config/t31_london.yaml
+OFF_ny --config config/t31_ny_c2.yaml
+SK_k200_asia --config config/t31_asia.yaml --set max_r_vol_mult=2.0 --set filter_action=skip
+PH_k200_asia --config config/t31_asia.yaml --set max_r_vol_mult=2.0 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k200_asia_ph.csv
+SK_k200_london --config config/t31_london.yaml --set max_r_vol_mult=2.0 --set filter_action=skip
+PH_k200_london --config config/t31_london.yaml --set max_r_vol_mult=2.0 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k200_london_ph.csv
+SK_k200_ny --config config/t31_ny_c2.yaml --set max_r_vol_mult=2.0 --set filter_action=skip
+PH_k200_ny --config config/t31_ny_c2.yaml --set max_r_vol_mult=2.0 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k200_ny_ph.csv
+SK_k175_asia --config config/t31_asia.yaml --set max_r_vol_mult=1.75 --set filter_action=skip
+PH_k175_asia --config config/t31_asia.yaml --set max_r_vol_mult=1.75 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k175_asia_ph.csv
+SK_k175_london --config config/t31_london.yaml --set max_r_vol_mult=1.75 --set filter_action=skip
+PH_k175_london --config config/t31_london.yaml --set max_r_vol_mult=1.75 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k175_london_ph.csv
+SK_k175_ny --config config/t31_ny_c2.yaml --set max_r_vol_mult=1.75 --set filter_action=skip
+PH_k175_ny --config config/t31_ny_c2.yaml --set max_r_vol_mult=1.75 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k175_ny_ph.csv
+SK_k250_asia --config config/t31_asia.yaml --set max_r_vol_mult=2.5 --set filter_action=skip
+PH_k250_asia --config config/t31_asia.yaml --set max_r_vol_mult=2.5 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k250_asia_ph.csv
+SK_k250_london --config config/t31_london.yaml --set max_r_vol_mult=2.5 --set filter_action=skip
+PH_k250_london --config config/t31_london.yaml --set max_r_vol_mult=2.5 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k250_london_ph.csv
+SK_k250_ny --config config/t31_ny_c2.yaml --set max_r_vol_mult=2.5 --set filter_action=skip
+PH_k250_ny --config config/t31_ny_c2.yaml --set max_r_vol_mult=2.5 --set filter_action=phantom --phantoms-out research/T37/A_stopcap/runs/PH_k250_ny_ph.csv

@@ -1,0 +1,90 @@
+{
+ "trades": "/Users/eitanshtainkort/Documents/Backtesting/research/T37/D_events/out/OFF_asia.csv",
+ "flagged_from": "/Users/eitanshtainkort/Documents/Backtesting/research/T37/D_events/out/Aft_asia_flagged.csv",
+ "metric": "net",
+ "draws": 5000,
+ "seed": 1,
+ "strata": [
+  "market",
+  "side",
+  "half"
+ ],
+ "rows": {
+  "ASIA": {
+   "pooled": {
+    "n_flagged": 211,
+    "n_base": 1044,
+    "flagged_R": 15.37,
+    "base_R": 72.25,
+    "phantom_R": 56.89,
+    "gain": -15.37,
+    "null_mean_gain": -8.13,
+    "null_sd_gain": 12.11,
+    "null_p95_gain": 11.82,
+    "p": 0.7257
+   },
+   "IS": {
+    "n_flagged": 63,
+    "n_base": 357,
+    "flagged_R": -0.15,
+    "base_R": 32.81,
+    "phantom_R": 32.96,
+    "gain": 0.15,
+    "null_mean_gain": -3.46,
+    "null_sd_gain": 6.74,
+    "null_p95_gain": 7.42,
+    "p": 0.3001
+   },
+   "HO": {
+    "n_flagged": 148,
+    "n_base": 687,
+    "flagged_R": 15.52,
+    "base_R": 39.45,
+    "phantom_R": 23.93,
+    "gain": -15.52,
+    "null_mean_gain": -4.67,
+    "null_sd_gain": 9.9,
+    "null_p95_gain": 11.78,
+    "p": 0.8588
+   }
+  },
+  "ALL": {
+   "pooled": {
+    "n_flagged": 211,
+    "n_base": 1044,
+    "flagged_R": 15.37,
+    "base_R": 72.25,
+    "phantom_R": 56.89,
+    "gain": -15.37,
+    "null_mean_gain": -8.13,
+    "null_sd_gain": 12.11,
+    "null_p95_gain": 11.82,
+    "p": 0.7257
+   },
+   "IS": {
+    "n_flagged": 63,
+    "n_base": 357,
+    "flagged_R": -0.15,
+    "base_R": 32.81,
+    "phantom_R": 32.96,
+    "gain": 0.15,
+    "null_mean_gain": -3.46,
+    "null_sd_gain": 6.74,
+    "null_p95_gain": 7.42,
+    "p": 0.3001
+   },
+   "HO": {
+    "n_flagged": 148,
+    "n_base": 687,
+    "flagged_R": 15.52,
+    "base_R": 39.45,
+    "phantom_R": 23.93,
+    "gain": -15.52,
+    "null_mean_gain": -4.67,
+    "null_sd_gain": 9.9,
+    "null_p95_gain": 11.78,
+    "p": 0.8588
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+== asia OFF 1044t net 72.25 IS 32.81 HO 39.45
+  Aph: 833t net 56.89 IS 32.96 HO 23.93 dIS 0.15 dHO -15.52 yrs 2/7 S1 False id True vk True
+  Ask: 880t net 53.5 IS 36.6 HO 16.9 dIS 3.79 dHO -22.55 yrs 2/7 S1 False id None vk None
+  Aft: 833t net 56.89 IS 32.96 HO 23.93 dIS 0.15 dHO -15.52 yrs 2/7 S1 False id None vk True
+  Bph: 1033t net 74.31 IS 34.9 HO 39.41 dIS 2.09 dHO -0.04 yrs 4/7 S1 True id True vk False
+  B075: 1022t net 74.75 IS 35.92 HO 38.83 dIS 3.11 dHO -0.62 yrs 4/7 S1 True id True vk True
+== london OFF 1053t net 51.43 IS 25.93 HO 25.5
+  Aph: 830t net 56.63 IS 21.63 HO 35.0 dIS -4.3 dHO 9.5 yrs 4/7 S1 False id True vk False
+  Ask: 839t net 53.18 IS 17.83 HO 35.35 dIS -8.1 dHO 9.85 yrs 4/7 S1 False id None vk None
+  Aft: 814t net 55.98 IS 24.82 HO 31.16 dIS -1.11 dHO 5.66 yrs 4/7 S1 True id None vk False
+== nynoc2 OFF 6450t net -261.02 IS -133.37 HO -127.65
+  Aph: 5728t net -237.73 IS -102.81 HO -134.92 dIS 30.56 dHO -7.27 yrs 5/7 S1 False id True vk False
+  Ask: 5928t net -245.03 IS -101.46 HO -143.58 dIS 31.91 dHO -15.93 yrs 4/7 S1 False id None vk None
+  Aft: 5728t net -237.73 IS -102.81 HO -134.92 dIS 30.56 dHO -7.27 yrs 5/7 S1 False id None vk False
+== nyc2 OFF 1772t net -38.42 IS -24.58 HO -13.83
+  Aph: 1574t net -35.24 IS -18.61 HO -16.63 dIS 5.97 dHO -2.8 yrs 4/7 S1 False id True vk False
+  Ask: 1585t net -34.35 IS -13.61 HO -20.74 dIS 10.97 dHO -6.91 yrs 5/7 S1 False id None vk None
+  Aft: 1574t net -35.24 IS -18.61 HO -16.63 dIS 5.97 dHO -2.8 yrs 4/7 S1 False id None vk False

@@ -1,0 +1,12 @@
+11 jobs, P=2
+OFF_asia: [v0.47.0+06ff4b3] cell OFF_asia {}: 1044t WR 54.6 net +72.3 IS +32.8 HO +39.4 gates {'fvg': 121677}
+F1_asia: [v0.47.0+06ff4b3] cell F1_asia {'tp_fraction': 0.6667}: 848t WR 54.0 net +55.0 IS +44.5 HO +10.5 gates {'fvg': 121677}
+F1c_asia: [v0.47.0+06ff4b3] cell F1c_asia {'tp_fraction': 0.5}: 848t WR 39.8 net +56.7 IS +53.7 HO +3.0 gates {'fvg': 121677}
+OFF_london: [v0.47.0+06ff4b3] cell OFF_london {}: 1053t WR 53.6 net +51.4 IS +25.9 HO +25.5 gates {'fvg': 254276, 'htf_c2': 21714}
+F1L_london: [v0.47.0+06ff4b3] cell F1L_london {'tp_fraction': 0.6667}: 967t WR 54.1 net +60.9 IS +23.9 HO +37.0 gates {'fvg': 254276, 'htf_c2': 21714}
+F1cL_london: [v0.47.0+06ff4b3] cell F1cL_london {'tp_fraction': 0.5}: 967t WR 34.4 net +63.3 IS +22.9 HO +40.4 gates {'fvg': 254276, 'htf_c2': 21714}
+OFF_ny: [v0.47.0+06ff4b3] cell OFF_ny {}: 6450t WR 48.6 net -261.0 IS -133.4 HO -127.7 gates {'fvg': 249668}
+F1N_ny: [v0.47.0+06ff4b3] cell F1N_ny {'tp_fraction': 0.6667}: 4390t WR 48.2 net -153.2 IS -78.8 HO -74.5 gates {'fvg': 249668}
+OFFday_asia: [v0.47.0+06ff4b3] cell OFFday_asia {}: 1044t WR 54.2 net +70.5 IS +35.0 HO +35.5 gates {'fvg': 121677}
+F2_asia: [v0.47.0+06ff4b3] cell F2_asia {'tp_fraction': 0.6667}: 848t WR 54.1 net +84.7 IS +47.7 HO +37.0 gates {'fvg': 121677}
+F2c_asia: [v0.47.0+06ff4b3] cell F2c_asia {'tp_fraction': 0.5}: 848t WR 26.9 net +99.4 IS +57.1 HO +42.3 gates {'fvg': 121677}

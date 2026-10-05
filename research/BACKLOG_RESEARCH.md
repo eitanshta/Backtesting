@@ -38,6 +38,18 @@ working carry their reason, written before their result was seen.
 | B20 | Stacks of passed/held London items (N2c + V2b target) | new idea, reason: two independent London levers (selection and exit) | conditional on B01 passing; otherwise deferred || DROPPED (anti-churn: V2b failed) |
 | B22 | **Setup-flow gates on a shadow setup ledger** (user idea 2026-10-03: rate of long/short setups + their shadow success rate) | user | T36 — built `src/shadow_ledger.py` + 4 gates; see `research/T36_setup_flow.md` || T36: DID NOT PASS (2 stage-1 passes, 0 full); not tried: stacks, fill-time cancel, continuous score, > 240 min windows, first-setup-of-night |
 | B21 | London 02:00-05:00 only (the trader's own killzone, Q15) | START_HERE §7 Q15, T29 caveat | T34 probe (descriptive; the trader's answer decides, not the backtest) || T34 probe: +8.1R (05:00-09:30 carries London) |
+| B23 | **Stop-width cap** `max_r_vol_mult` 2.0 (cousins 1.75 / 2.5), skip and phantom | brainstorm 2026-10-05 idea 1 | T37.A || T37: DID NOT PASS (all markets, arms, k); removed trades net positive; dd halves. Not tried: floor-relative cap max(12, k × vol24), touch-time R, tr120 / pdr, cap as 0.5× size |
+| B24 | **Asia short veto on VIX9D/VIX ≥ 1.00** at the prior close (cousins 0.95, VIX/VIX3M ≥ 0.95), phantom and skip | brainstorm idea 2 (R1) | T37.B — `ext_flags_file` + `filter_action phantom` (v0.47.0) || **T37: phantom PASS stage 1 + 2 + RW family (adj .049); research candidate, UNCONFIRMED (400-cell screen, RW .46)** → X12. Skip form fails stage 2. Not tried: shorts-only thinning null, lag-2 robustness, half-size, 2×2 with B25 as a judged cell |
+| B25 | **Asia long size tilt** 1.5× on low-GEX (lag 2) OR prior-week-low sweep (cousin ES-20d) | brainstorm idea 3 | T37.C3P re-score || T37: stage 1 pass (7/7 yrs), DID NOT PASS stage 2 (HO p .190). Not tried: other GEX thresholds, 1.25×, London / NY long side as primaries |
+| B26 | **London 20-day drift size tilt** 1.5× with / 0.5× against (cousin BOCPD) | brainstorm idea 4 | T37.C4P re-score || T37: stage 1 pass (6/7), DID NOT PASS stage 2 (IS p .257, cousin IS −1.5). Not tried: 10d / 40d, 1.25×, ES London OOS |
+| B27 | **NY with-drift tilt or side filter** (20-day drift), London + NY | T37.C4P post-hoc NY row (+18.4 / +33.1, p .010 / .104 / .014, cousin agrees; NY still −6.1 IS) — a POST-HOC lead → exactly one pre-registered test, charged to the family | next sweep (re-score; NY rule: net-positive both halves) || untested |
+| B28 | **Pooled event calendar** (macro mornings in London, mega-cap earnings nights in Asia, opex-week shorts) + direction-aware earnings fade | brainstorm idea 8 | T37.D — calendar built (`research/T37/D_events/data/calendar_days.csv`) || T37: DID NOT PASS (Asia flagged trades won; London IS −4.3). Not tried: macro flag in the NY window (08:30 releases, 14:00 FOMC), window from 08:30, pre-market reporters, weekly opex |
+| B29 | **London opex-week shorts** veto, stand-alone | T37.D post-hoc component (124t −9.1R, −5.0 / −4.1, p .062 / .081 / .195) → one pre-registered test | next sweep (phantom; reserve for confirmation) || untested |
+| B30 | **Asia long veto on yen-surge (≥ 2 % 5-day) / BoJ nights** (cousin 3 %) | brainstorm idea 9 | T37.E || T37: DID NOT PASS, sign reversed (flagged longs +21.1R, +0.27 R/t). Not tried: Asia shorts on those nights, yen weakness, D-day noon rate, BoJ change vs hold |
+| B31 | **Asia 1/3 runner** `tp_fraction 0.6667` (cousin 0.5), to 00:00 (F1) and held to 09:30 (F2) | brainstorm idea 5 | T37.F || T37: F1 DID NOT PASS (HO −28.9); F2 stage-1 pass, DID NOT PASS P2-X (tail, dd, 2020-driven). Runner adds R on kept trades, loses more to slot occupancy (196 blocked setups). Not tried: f = 1/3, runner capped 2-3R, R6 conditional cousin |
+| B32 | **Non-blocking runner** — the runner leg rides as a second position while new setups are still taken | T37.F lead (occupancy cost HO −14.1R is the whole failure) | needs code: a second concurrent position slot in `sim_engine` + RULE 2 wiring (MINOR version) || BLOCKED on the build decision (X13) |
+| B33 | **Floor-relative stop cap** max(12, k × vol24) — separates "wide stop" from "quiet night" | T37.A lead (109/340 Asia, 227/562 London phantoms at 2.0 were nights where k × vol24 < 12) | needs an option (`max_r_vol_floor`) or an emulation; one pre-registered test || untested |
+| B34 | **Composite Asia long tilt** incl. yen-surge / BoJ nights (P28) beside low-GEX / PWL (P24) | T37.E + T37.C3P post hoc — same "post-stress dip-buy" family; charged with both looks | one pre-registered re-score, after B24's confirmation data exists || untested |
 
 ## BLOCKED
 
@@ -54,6 +66,10 @@ working carry their reason, written before their result was seen.
 | X09 | ES + NQ static blend | out of scope (NQ only) and falsified on honest labels |
 | X10 | paper_bot rewiring (Q19) / live forward test | user consent + live trading |
 | X11 | Small-stop configs judged on ticks | tick data |
+| X12 | **Confirmation of T37.B (Asia short veto on VIX9D/VIX ≥ 1.00)** on unseen data | the reserve (≥ 40 flagged Asia shorts from 2026-10-02, ≈ 1.5 yrs) or a user-granted RULE 4 exception for one confirm-only look at 2016-19 Asia shorts |
+| X13 | Second concurrent position slot (non-blocking runner, B32) | build decision (MINOR version; `sim_engine`, `backtest_sim`, `paper_sim`) |
+| X14 | Order-flow grab-vs-breakout at HTF sweeps (brainstorm idea 10) and the runner's intrabar ordering (T37.F) | Databento purchase (NQ trades/tbbo 2020-26, ~$50-400; also restores the lost tick months) |
+| X15 | Live VIX flag path: CBOE 16:15 ET close read before 18:00 ET into `ext_flags_file` (paper_sim reads it once at start-up); FRED republishes next day | forward-test start (user) |
 
 ## Ledger (filled as sweeps run)
 
@@ -63,7 +79,8 @@ working carry their reason, written before their result was seen.
 | T34 | 12 (+1 vacuous, not counted) | 2 (WT-L, D4-L) | 0 |
 | T35 | 1 (D4 tercile re-test on N2c) | 1 | 0 |
 | T36 | 8 (setup-flow gates on the shadow ledger, D1-D4 × Asia/London; + NY rows, cousins, 1 re-test) | 2 (D3-A, D2-L) + 1 cousin (D4c-L) | 0 |
-| **total** | **37** | **8** | **0** |
+| T37 | 19 (brainstorm ideas 1-5, 8, 9 in six lanes; + 25 cousins, 33 report rows) | 6 (B-ph, B-sk, C3P, C4P, D-ArmB, F2) | **1 (B phantom — unconfirmed; RW adj .049 over T37, but .46 over the 400-cell screen it came from)** |
+| **total** | **56** | **14** | **1 (unconfirmed)** |
 
 Chance expectation: ~1 false stage-1 pass per 15-20 cells (≈ 1.5-2 here). **Status: every TESTABLE-NOW item is tested
 or deferred with its reason (B10, B16: pre-set conditions not met; B05, B20: dropped under anti-churn). Program stopped

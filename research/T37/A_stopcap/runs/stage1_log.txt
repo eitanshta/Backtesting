@@ -1,0 +1,22 @@
+21 jobs, P=2
+OFF_asia: [v0.47.0+06ff4b3] cell OFF_asia {}: 1044t WR 54.6 net +72.3 IS +32.8 HO +39.4 gates {'fvg': 121677}
+OFF_london: [v0.47.0+06ff4b3] cell OFF_london {}: 1053t WR 53.6 net +51.4 IS +25.9 HO +25.5 gates {'fvg': 254276, 'htf_c2': 21714}
+SK_k200_asia: [v0.47.0+06ff4b3] cell SK_k200_asia {'max_r_vol_mult': 2.0, 'filter_action': 'skip'}: 734t WR 55.7 net +66.7 IS +27.9 HO +38.7 gates {'fvg': 121677}
+OFF_ny: [v0.47.0+06ff4b3] cell OFF_ny {}: 1772t WR 49.7 net -38.4 IS -24.6 HO -13.8 gates {'fvg': 250543, 'htf_c2': 16356}
+PH_k200_asia: [v0.47.0+06ff4b3] cell PH_k200_asia {'max_r_vol_mult': 2.0, 'filter_action': 'phantom'}: 704t WR 55.9 net +66.3 IS +29.0 HO +37.3 gates {'fvg': 121677} | phantoms 340t net +5.9
+SK_k200_london: [v0.47.0+06ff4b3] cell SK_k200_london {'max_r_vol_mult': 2.0, 'filter_action': 'skip'}: 505t WR 55.4 net +44.2 IS +18.2 HO +26.1 gates {'fvg': 254276, 'htf_c2': 21714}
+PH_k200_london: [v0.47.0+06ff4b3] cell PH_k200_london {'max_r_vol_mult': 2.0, 'filter_action': 'phantom'}: 491t WR 55.4 net +42.5 IS +20.3 HO +22.2 gates {'fvg': 254276, 'htf_c2': 21714} | phantoms 562t net +9.0
+SK_k200_ny: [v0.47.0+06ff4b3] cell SK_k200_ny {'max_r_vol_mult': 2.0, 'filter_action': 'skip'}: 429t WR 50.4 net -4.1 IS +6.4 HO -10.5 gates {'fvg': 250543, 'htf_c2': 16356}
+SK_k175_asia: [v0.47.0+06ff4b3] cell SK_k175_asia {'max_r_vol_mult': 1.75, 'filter_action': 'skip'}: 605t WR 55.0 net +46.9 IS +17.3 HO +29.6 gates {'fvg': 121677}
+PH_k200_ny: [v0.47.0+06ff4b3] cell PH_k200_ny {'max_r_vol_mult': 2.0, 'filter_action': 'phantom'}: 408t WR 51.5 net +5.3 IS +7.4 HO -2.1 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 1364t net -43.7
+PH_k175_asia: [v0.47.0+06ff4b3] cell PH_k175_asia {'max_r_vol_mult': 1.75, 'filter_action': 'phantom'}: 575t WR 55.2 net +46.2 IS +18.4 HO +27.8 gates {'fvg': 121677} | phantoms 469t net +26.1
+SK_k175_london: [v0.47.0+06ff4b3] cell SK_k175_london {'max_r_vol_mult': 1.75, 'filter_action': 'skip'}: 404t WR 54.0 net +23.8 IS +10.0 HO +13.8 gates {'fvg': 254276, 'htf_c2': 21714}
+SK_k175_ny: [v0.47.0+06ff4b3] cell SK_k175_ny {'max_r_vol_mult': 1.75, 'filter_action': 'skip'}: 290t WR 51.2 net +1.9 IS +16.1 HO -14.3 gates {'fvg': 250543, 'htf_c2': 16356}
+PH_k175_london: [v0.47.0+06ff4b3] cell PH_k175_london {'max_r_vol_mult': 1.75, 'filter_action': 'phantom'}: 389t WR 53.5 net +19.0 IS +10.0 HO +8.9 gates {'fvg': 254276, 'htf_c2': 21714} | phantoms 664t net +32.4
+SK_k250_asia: [v0.47.0+06ff4b3] cell SK_k250_asia {'max_r_vol_mult': 2.5, 'filter_action': 'skip'}: 885t WR 54.5 net +58.3 IS +32.6 HO +25.7 gates {'fvg': 121677}
+PH_k175_ny: [v0.47.0+06ff4b3] cell PH_k175_ny {'max_r_vol_mult': 1.75, 'filter_action': 'phantom'}: 274t WR 52.0 net +6.2 IS +16.2 HO -10.0 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 1498t net -44.6
+PH_k250_asia: [v0.47.0+06ff4b3] cell PH_k250_asia {'max_r_vol_mult': 2.5, 'filter_action': 'phantom'}: 867t WR 54.5 net +57.9 IS +33.6 HO +24.3 gates {'fvg': 121677} | phantoms 177t net +14.4
+SK_k250_london: [v0.47.0+06ff4b3] cell SK_k250_london {'max_r_vol_mult': 2.5, 'filter_action': 'skip'}: 697t WR 55.1 net +56.0 IS +26.4 HO +29.6 gates {'fvg': 254276, 'htf_c2': 21714}
+PH_k250_london: [v0.47.0+06ff4b3] cell PH_k250_london {'max_r_vol_mult': 2.5, 'filter_action': 'phantom'}: 686t WR 55.1 net +55.2 IS +29.4 HO +25.7 gates {'fvg': 254276, 'htf_c2': 21714} | phantoms 367t net -3.7
+SK_k250_ny: [v0.47.0+06ff4b3] cell SK_k250_ny {'max_r_vol_mult': 2.5, 'filter_action': 'skip'}: 740t WR 49.5 net -18.9 IS -13.5 HO -5.4 gates {'fvg': 250543, 'htf_c2': 16356}
+PH_k250_ny: [v0.47.0+06ff4b3] cell PH_k250_ny {'max_r_vol_mult': 2.5, 'filter_action': 'phantom'}: 714t WR 50.2 net -8.4 IS -11.4 HO +3.0 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 1058t net -30.0

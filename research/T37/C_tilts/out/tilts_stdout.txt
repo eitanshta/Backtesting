@@ -1,0 +1,19 @@
+BASE ASIA     n 1044 WR 54.6 net +72.3 IS +32.8 HO +39.4 dd IS 9.4 HO 15.2 | long +63.5 short +8.7
+BASE LONDON   n 1053 WR 53.6 net +51.4 IS +25.9 HO +25.5 dd IS 22.8 HO 14.9 | long +28.0 short +23.4
+BASE NEWYORK  n 1772 WR 49.7 net -38.4 IS -24.6 HO -13.8 dd IS 50.7 HO 39.1 | long -14.9 short -23.5
+C3P       primary    ASIA     pool 520 flagged 217 | base IS +32.8 HO +39.4 | raw IS +45.7 HO +50.0 | norm IS +38.6 HO +42.0 | gainN IS +5.79 HO +2.58 yrs 7/7 S1 PASS | block p 0.043/0.042/0.190 | circ p 0.021/0.030/0.127
+C3C       cousin     ASIA     pool 520 flagged 282 | base IS +32.8 HO +39.4 | raw IS +42.7 HO +56.3 | norm IS +34.6 HO +45.1 | gainN IS +1.79 HO +5.67 yrs 5/7 S1 PASS | block p 0.058/0.283/0.074 | circ p 0.032/0.259/0.040
+C3G       report-row ASIA     pool 520 flagged 177 | base IS +32.8 HO +39.4 | raw IS +46.3 HO +45.8 | norm IS +40.3 HO +39.7 | gainN IS +7.47 HO +0.28 yrs 6/7 S1 PASS | block p 0.047/0.013/0.355 | circ p 0.032/0.031/0.357
+C3W       report-row ASIA     pool 520 flagged 115 | base IS +32.8 HO +39.4 | raw IS +37.7 HO +48.4 | norm IS +34.5 HO +44.0 | gainN IS +1.64 HO +4.52 yrs 7/7 S1 PASS | block p 0.073/0.405/0.056 | circ p 0.058/0.352/0.042
+C3E       report-row ASIA     pool 520 flagged 253 | base IS +32.8 HO +39.4 | raw IS +39.9 HO +55.0 | norm IS +33.0 HO +45.0 | gainN IS +0.18 HO +5.58 yrs 5/7 S1 PASS | block p 0.113/0.459/0.086 | circ p 0.080/0.515/0.042
+C3P_lon   report-row LONDON   pool 534 flagged 220 | base IS +25.9 HO +25.5 | raw IS +29.3 HO +29.7 | norm IS +26.9 HO +26.0 | gainN IS +0.99 HO +0.48 yrs 6/7 S1 PASS | block p 0.353/0.413/0.378 | circ p 0.371/0.368/0.374
+C3P_ny    report-row NEWYORK  pool 909 flagged 310 | base IS -24.6 HO -13.8 | raw IS -26.1 HO -21.2 | norm IS -24.0 HO -19.9 | gainN IS +0.60 HO -6.02 yrs 3/7 S1 no
+C3C_lon   report-row LONDON   pool 534 flagged 301 | base IS +25.9 HO +25.5 | raw IS +28.3 HO +30.4 | norm IS +25.4 HO +25.5 | gainN IS -0.48 HO +0.01 yrs 5/7 S1 PASS
+C3C_ny    report-row NEWYORK  pool 909 flagged 435 | base IS -24.6 HO -13.8 | raw IS -35.9 HO -26.1 | norm IS -31.2 HO -23.3 | gainN IS -6.62 HO -9.50 yrs 1/7 S1 no
+C4P       primary    LONDON   pool 1053 flagged 1052 | base IS +25.9 HO +25.5 | raw IS +32.0 HO +45.6 | norm IS +32.0 HO +45.5 | gainN IS +6.06 HO +20.00 yrs 6/7 S1 PASS | block p 0.041/0.257/0.040 | circ p 0.046/0.255/0.058
+C4C       cousin     LONDON   pool 1053 flagged 1003 | base IS +25.9 HO +25.5 | raw IS +24.2 HO +32.8 | norm IS +24.5 HO +33.2 | gainN IS -1.47 HO +7.69 yrs 5/7 S1 PASS | block p 0.304/0.567/0.224 | circ p 0.350/0.562/0.259
+C4P_asia  report-row ASIA     pool 1044 flagged 1044 | base IS +32.8 HO +39.4 | raw IS +28.6 HO +35.4 | norm IS +27.7 HO +34.3 | gainN IS -5.08 HO -5.13 yrs 2/7 S1 no | block p 0.730/0.752/0.613 | circ p 0.744/0.730/0.645
+C4P_ny    report-row NEWYORK  pool 1772 flagged 1772 | base IS -24.6 HO -13.8 | raw IS -6.3 HO +19.7 | norm IS -6.1 HO +19.3 | gainN IS +18.44 HO +33.14 yrs 6/7 S1 PASS | block p 0.010/0.104/0.014 | circ p 0.007/0.093/0.007
+C4C_asia  report-row ASIA     pool 1044 flagged 997 | base IS +32.8 HO +39.4 | raw IS +23.0 HO +22.2 | norm IS +22.3 HO +21.6 | gainN IS -10.49 HO -17.89 yrs 0/7 S1 no
+C4C_ny    report-row NEWYORK  pool 1772 flagged 1701 | base IS -24.6 HO -13.8 | raw IS -0.6 HO -0.6 | norm IS -0.6 HO -0.6 | gainN IS +23.97 HO +13.20 yrs 7/7 S1 PASS | block p 0.036/0.050/0.162 | circ p 0.035/0.049/0.165
+C3P_R1    report-row ASIA     pool 0 flagged 0 | base IS +32.8 HO +39.4 | raw IS +46.8 HO +60.8 | norm IS +46.8 HO +60.8

@@ -1,0 +1,6 @@
+A_OFF_asia --config config/t31_asia.yaml
+A_F1_asia --config config/t31_asia.yaml --set tp_fraction=0.6667
+A_F1c_asia --config config/t31_asia.yaml --set tp_fraction=0.5
+A_OFFday_asia --config config/t31_asia.yaml --flatten day
+A_F2_asia --config config/t31_asia.yaml --flatten day --set tp_fraction=0.6667
+A_F2c_asia --config config/t31_asia.yaml --flatten day --set tp_fraction=0.5

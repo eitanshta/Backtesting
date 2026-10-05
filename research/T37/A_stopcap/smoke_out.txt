@@ -1,0 +1,15 @@
+
+=== skip: trades 0  event kinds {'setup_filtered': 3608, 'setup': 537, 'rejected': 349, 'reset': 14}
+above_vol_cap rejections: 4
+
+=== phantom: trades 0  event kinds {'setup_filtered': 3608, 'setup': 537, 'rejected': 345, 'armed': 4, 'phantom_open': 3, 'PHANTOM': 3, 'reset': 14, 'pending_replaced': 1}
+above_vol_cap rejections: 0
+phantoms: 3 Counter({'vol_cap': 3})
+fill_dt             side   entry    stop     r      bo_dt               vol24@bo(indep) k*vol  r>k*vol  rr
+2024-01-03 21:30:00 long  16553.50 16539.75  13.75 2024-01-03 21:29:00   4.870    9.74  True   -0.33
+2024-01-18 22:09:00 long  17174.00 17148.25  25.75 2024-01-18 22:08:00   5.526   11.05  True   -0.18
+2024-01-28 21:11:00 short 17531.75 17543.75  12.00 2024-01-28 21:10:00   5.391   10.78  True   -1.00
+phantoms where independent r <= k*vol24 at breakout: 0 of 3 (non-zero is possible when the final R at the touch differs from the provisional R)
+
+OFF slice 3t; phantom booked 0 + phantoms 3; identity booked+phantoms == OFF: True
+skip slice 0t; of which not in OFF (substitutes): 0

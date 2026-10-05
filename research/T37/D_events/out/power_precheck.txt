@@ -1,0 +1,13 @@
+POWER PRE-CHECK (q, null SD, required flagged R/trade for a 2-SD gain) — computed from OFF trades only, no ON number read
+asia    pooled    ALL N  1044 flagged  211 q 0.202 nullSD  12.7R null-mean-gain -14.6 need gain>= +10.8R => flagged R/trade <= -0.051 (base +0.069/t; diff needed -0.121)
+asia    pooled    IS  N   357 flagged   63 q 0.176 nullSD   7.1R null-mean-gain  -5.8 need gain>=  +8.3R => flagged R/trade <= -0.132 (base +0.092/t; diff needed -0.224)
+asia    pooled    HO  N   687 flagged  148 q 0.215 nullSD  10.6R null-mean-gain  -8.5 need gain>= +12.6R => flagged R/trade <= -0.085 (base +0.057/t; diff needed -0.143)
+asia    armB1.00  ALL N  1044 flagged   11 q 0.011 nullSD   3.2R null-mean-gain  -0.8 need gain>=  +5.7R => flagged R/trade <= -0.519 (base +0.069/t; diff needed -0.588)
+asia    armB1.00  IS  N   357 flagged    4 q 0.011 nullSD   1.9R null-mean-gain  -0.4 need gain>=  +3.5R => flagged R/trade <= -0.883 (base +0.092/t; diff needed -0.974)
+asia    armB1.00  HO  N   687 flagged    7 q 0.010 nullSD   2.6R null-mean-gain  -0.4 need gain>=  +4.8R => flagged R/trade <= -0.680 (base +0.057/t; diff needed -0.737)
+asia    armB0.75  ALL N  1044 flagged   22 q 0.021 nullSD   4.5R null-mean-gain  -1.5 need gain>=  +7.6R => flagged R/trade <= -0.344 (base +0.069/t; diff needed -0.413)
+asia    armB0.75  IS  N   357 flagged    5 q 0.014 nullSD   2.2R null-mean-gain  -0.5 need gain>=  +3.9R => flagged R/trade <= -0.778 (base +0.092/t; diff needed -0.870)
+asia    armB0.75  HO  N   687 flagged   17 q 0.025 nullSD   4.0R null-mean-gain  -1.0 need gain>=  +7.0R => flagged R/trade <= -0.412 (base +0.057/t; diff needed -0.469)
+london  pooled    ALL N  1053 flagged  223 q 0.212 nullSD  13.0R null-mean-gain -10.9 need gain>= +15.1R => flagged R/trade <= -0.068 (base +0.049/t; diff needed -0.117)
+london  pooled    IS  N   456 flagged  104 q 0.228 nullSD   8.8R null-mean-gain  -5.9 need gain>= +11.6R => flagged R/trade <= -0.112 (base +0.057/t; diff needed -0.169)
+london  pooled    HO  N   597 flagged  119 q 0.199 nullSD   9.6R null-mean-gain  -5.1 need gain>= +14.0R => flagged R/trade <= -0.118 (base +0.043/t; diff needed -0.161)
