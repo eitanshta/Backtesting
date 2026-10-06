@@ -417,7 +417,8 @@ function renderVersion() {
       </div>
       <div class="chart-legend" style="padding:6px 16px 0">
         <span style="--sw:var(--up)">▲ long / ▼ short, win</span><span style="--sw:var(--down)">loss</span><span style="--sw:var(--muted)">closed on time</span>
-        <span style="--sw:var(--asia)">Fast MA · longs</span><span style="--sw:var(--london)">Slow MA · shorts</span>
+        <span style="--sw:var(--asia)">Fast MA line</span><span style="--sw:var(--london)">Slow MA line</span>
+        <span style="--sw:var(--accent)">Longs line (win rate, cumulative R)</span><span style="--sw:var(--ny)">Shorts line</span>
       </div>
       <div class="sec-head" style="margin:10px 16px 0;border:0"><h3>Results for the range on screen, by market condition</h3><span class="muted" id="pxrange"></span></div>
       <div class="tbl-wrap px-stats" id="pxstats" style="padding:0 16px 10px"></div>
@@ -998,7 +999,7 @@ async function renderExplorerInner(keepRange) {
   const trades = allTrades.filter(t => candleTs.has(t.ts));   // what is drawn (5m holds only the loaded years)
   // build chart
   if (PXC) { PXC.remove(); PXC = null; }
-  const C = {ink: css("--ink"), muted: css("--muted"), line: css("--line"), up: css("--up"), down: css("--down"), fastc: css("--asia"), slowc: css("--london"), panel: css("--panel")};
+  const C = {ink: css("--ink"), muted: css("--muted"), line: css("--line"), up: css("--up"), down: css("--down"), fastc: css("--asia"), slowc: css("--london"), longc: css("--accent"), shortc: css("--ny"), panel: css("--panel")};
   const chart = PXC = LW.createChart(box, {autoSize: true, layout: {background: {color: C.panel}, textColor: C.muted, fontFamily: css("--f-mono"), panes: {separatorColor: C.line}},
     grid: {vertLines: {color: C.line}, horzLines: {color: C.line}}, rightPriceScale: {borderColor: C.line}, crosshair: {mode: 0},
     timeScale: {borderColor: C.line, timeVisible: tf !== "D", secondsVisible: false, rightOffset: 4},
@@ -1032,7 +1033,7 @@ async function renderExplorerInner(keepRange) {
   // rolling win rate pane
   let pane = 1;
   if (o["t-wr"]) {
-    for (const [sd, col] of [["L", C.fastc], ["S", C.slowc]]) {
+    for (const [sd, col] of [["L", C.longc], ["S", C.shortc]]) {
       if (sd === "L" ? !o["t-long"] : !o["t-short"]) continue;
       const q = [], pts = new Map();
       for (const t of allTrades) { if ((t.side > 0) !== (sd === "S")) continue; const oc = D.outcomes[t.outcome]; if (oc === "flatten") continue;
@@ -1046,7 +1047,7 @@ async function renderExplorerInner(keepRange) {
   // bottom pane: cumulative R by side, or net R per candle
   if (o.low !== "none") {
     if (o.low === "cum") {
-      for (const [sd, col] of [[-1, C.fastc], [1, C.slowc]]) { if (sd > 0 ? !o["t-short"] : !o["t-long"]) continue;
+      for (const [sd, col] of [[-1, C.longc], [1, C.shortc]]) { if (sd > 0 ? !o["t-short"] : !o["t-long"]) continue;
         let cum = 0; const pts = new Map(); for (const t of allTrades) if (t.side === sd) { cum += t.net; if (candleTs.has(t.ts)) pts.set(t.ts, cum); }
         const ser = chart.addSeries(LW.LineSeries, {color: col, lineWidth: 2, priceLineVisible: false, title: sd < 0 ? "long cum R" : "short cum R"}, pane);
         ser.setData([...pts].sort((a, b) => a[0] - b[0]).map(([time, value]) => ({time, value}))); }
