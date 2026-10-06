@@ -100,8 +100,15 @@ canvas.eq{width:100%;height:260px;display:block}
 .px-ctl select{width:auto;font-family:var(--f-body)}
 .px-tog{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:.86rem}
 .px-tog label{display:flex;gap:6px;align-items:center;cursor:pointer}
-canvas.px{width:100%;height:620px;display:block}
-@media (max-width:600px){canvas.px{height:520px}}
+.px-wrap{background:var(--panel);display:flex;flex-direction:column}
+.px-wrap:fullscreen,.px-wrap.px-max{position:fixed;inset:0;z-index:1000;background:var(--bg);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.px-chart{height:640px;min-height:320px;position:relative}
+.px-wrap:fullscreen .px-chart,.px-wrap.px-max .px-chart{flex:1;height:auto}
+.px-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.px-bar .btn{padding:4px 10px;font-size:.84rem}
+.px-bar .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.px-bar .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.px-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}
 .px-info{padding:10px 16px;border-top:1px solid var(--line);font-size:.85rem;min-height:64px}
 .px-info .tk{font-family:var(--f-mono);background:var(--panel2);border-radius:5px;padding:1px 6px;margin-right:4px;display:inline-block;margin-bottom:3px}
 .px-stats td.hi-good{background:color-mix(in srgb,var(--up) 14%,transparent)}
@@ -175,6 +182,7 @@ textarea{width:100%;min-height:70px;resize:vertical;background:var(--panel);bord
   <main id="main"><div class="loading">Loading versions…</div></main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 "use strict";
 /* ---------- formatting ---------- */
@@ -374,34 +382,46 @@ function renderVersion() {
   </section>
 
   <section id="explorer">
-    <div class="sec-head"><h2>Pattern explorer</h2><span class="muted">Daily NQ with moving averages, every trade, and rolling win rate by side</span></div>
+    <div class="sec-head"><h2>Pattern explorer</h2><span class="muted">Scroll to zoom · drag to move · click a marked candle to open its trade</span></div>
     <div class="panel">
-      <div class="px-ctl">
-        <label for="px-year">Period<select id="px-year"></select></label>
-        <label for="px-mkt">Markets<select id="px-mkt"><option value="all">All traded</option><option value="ASIA">Asia</option><option value="LONDON">London</option><option value="NEWYORK">New York</option></select></label>
-        <label for="px-fast">Fast MA (days)<input id="px-fast" type="number" min="2" max="400" value="20"></label>
-        <label for="px-slow">Slow MA (days)<input id="px-slow" type="number" min="2" max="400" value="150"></label>
-        <label for="px-slowtype">Slow MA type<select id="px-slowtype"><option value="sma">Simple (SMA)</option><option value="ema">Exponential (EMA)</option></select></label>
-        <label for="px-win">Win-rate window (trades)<select id="px-win"><option value="20">20</option><option value="30" selected>30</option><option value="50">50</option><option value="100">100</option></select></label>
-        <label for="px-bg">Background<select id="px-bg"><option value="none">None</option><option value="slow">Price above / below slow MA</option><option value="fastslope">Fast MA rising / falling</option><option value="fastpos">Price above / below fast MA</option><option value="vix">VIX fear inverted (9D ≥ 30D)</option></select></label>
+      <div class="px-wrap" id="pxwrap">
+        <div class="px-bar">
+          <span class="eyebrow">Candles</span>
+          <button class="btn" data-tf="D" aria-pressed="true">1D</button><button class="btn" data-tf="60">1h</button><button class="btn" data-tf="15">15m</button><button class="btn" data-tf="5">5m</button>
+          <span class="sep"></span>
+          <span class="eyebrow">Jump</span>
+          <button class="btn" data-jump="1m">1M</button><button class="btn" data-jump="3m">3M</button><button class="btn" data-jump="ytd">2026</button><button class="btn" data-jump="all">All</button>
+          <span class="sep"></span>
+          <button class="btn" id="px-fs">⤢ Full screen</button>
+        </div>
+        <div class="px-ctl">
+          <label for="px-mkt">Markets<select id="px-mkt"><option value="all">All traded</option><option value="ASIA">Asia</option><option value="LONDON">London</option><option value="NEWYORK">New York</option></select></label>
+          <label for="px-fast">Fast MA<input id="px-fast" type="number" min="2" max="400" value="20"></label>
+          <label for="px-slow">Slow MA<input id="px-slow" type="number" min="2" max="400" value="150"></label>
+          <label for="px-slowtype">Slow MA type<select id="px-slowtype"><option value="sma">SMA</option><option value="ema">EMA</option></select></label>
+          <label for="px-mabasis">MA on intraday<select id="px-mabasis"><option value="daily">Daily MAs (prior close)</option><option value="chart">Chart candles</option></select></label>
+          <label for="px-win">Win-rate window<select id="px-win"><option value="20">20 trades</option><option value="30" selected>30 trades</option><option value="50">50 trades</option><option value="100">100 trades</option></select></label>
+          <label for="px-bg">Background<select id="px-bg"><option value="none">None</option><option value="slow">Above / below slow MA</option><option value="fastslope">Fast MA rising / falling</option><option value="fastpos">Above / below fast MA</option><option value="vix">VIX fear inverted</option></select></label>
+          <label for="px-low">Bottom pane<select id="px-low"><option value="cum">Cumulative R by side</option><option value="net">Net R per candle</option><option value="none">None</option></select></label>
+        </div>
+        <div class="px-tog">
+          <label><input type="checkbox" id="px-t-fast" checked> Fast MA</label>
+          <label><input type="checkbox" id="px-t-slow" checked> Slow MA</label>
+          <label><input type="checkbox" id="px-t-long" checked> Longs</label>
+          <label><input type="checkbox" id="px-t-short" checked> Shorts</label>
+          <label><input type="checkbox" id="px-t-lab"> R labels on markers</label>
+          <label><input type="checkbox" id="px-t-wr" checked> Rolling win rate pane</label>
+        </div>
+        <div class="px-chart" id="pxc"><div class="px-loading" id="pxload">Loading chart…</div></div>
+        <div class="px-info" id="pxinfo"><span class="muted">Move over the chart to read a candle, its moving averages, the market condition and its trades.</span></div>
       </div>
-      <div class="px-tog">
-        <label><input type="checkbox" id="px-t-fast" checked> Fast MA</label>
-        <label><input type="checkbox" id="px-t-slow" checked> Slow MA</label>
-        <label><input type="checkbox" id="px-t-long" checked> Long trades</label>
-        <label><input type="checkbox" id="px-t-short" checked> Short trades</label>
-        <label><input type="checkbox" id="px-t-wr" checked> Rolling win rate</label>
-        <label><input type="checkbox" id="px-t-netr" checked> Daily net R</label>
+      <div class="chart-legend" style="padding:6px 16px 0">
+        <span style="--sw:var(--up)">▲ long / ▼ short, win</span><span style="--sw:var(--down)">loss</span><span style="--sw:var(--muted)">closed on time</span>
+        <span style="--sw:var(--asia)">Fast MA · longs</span><span style="--sw:var(--london)">Slow MA · shorts</span>
       </div>
-      <div class="chart-box"><canvas class="px" id="pxc"></canvas></div>
-      <div class="chart-legend" style="padding:0 16px">
-        <span style="--sw:var(--up)">▲ long win / ▼ short win</span><span style="--sw:var(--down)">long / short loss</span><span style="--sw:var(--muted)">closed on time</span>
-        <span style="--sw:var(--asia)">Fast MA · long win rate</span><span style="--sw:var(--london)">Slow MA · short win rate</span>
-      </div>
-      <div class="px-info" id="pxinfo"><span class="muted">Hover a day to see its candle, moving averages and trades. Click a day to open its first trade's chart.</span></div>
-      <div class="sec-head" style="margin:6px 16px 0;border:0"><h3>Does the pattern hold? Results by market condition</h3><span class="muted">Visible period and markets · each trade judged by the PRIOR day's close</span></div>
+      <div class="sec-head" style="margin:10px 16px 0;border:0"><h3>Results for the range on screen, by market condition</h3><span class="muted" id="pxrange"></span></div>
       <div class="tbl-wrap px-stats" id="pxstats" style="padding:0 16px 10px"></div>
-      <p class="px-note">How to read this: spot something on the chart, then check it here. A condition is only worth testing if the gap holds in both halves of the data (switch Period to years before and after mid-2023) and in more than one market. Conditions use the previous day's close, which is what you would know before the session starts — the chart's own candle for that day would be looking into the future. Earlier tests of 20-day trend filters on this strategy did not pass; a trend <i>size tilt</i> in London and New York is an open lead.</p>
+      <p class="px-note">Zoom into a stretch you find interesting and this table recomputes for exactly that range. A condition is worth a real test only if its gap also holds in-sample (before June 2023) and in the holdout, and in more than one market. Every trade is judged by the previous session's close — what you would have known before trading.</p>
     </div>
   </section>
 
@@ -880,63 +900,202 @@ function drawSim() {
 }
 
 
-/* ---------- pattern explorer ----------
-   Daily CME-session candles (18:00 ET starts the next trading day), two moving averages, every trade
-   of this version as a marker on its session day, rolling win rate per side, and a condition table that
-   judges each trade by the PRIOR session's close (no lookahead). */
-let DAILY = null, PX = null;
-const PX_KEYS = ["year","mkt","fast","slow","slowtype","win","bg","t-fast","t-slow","t-long","t-short","t-wr","t-netr"];
+/* ---------- pattern explorer (zoomable) ----------
+   TradingView lightweight-charts: candles at 1D (CME session days) or full-coverage 1h / 15m / 5m,
+   moving averages, every trade of this version as a marker, rolling win rate per side, cumulative or
+   per-candle net R, and a condition table that recomputes for the visible range. Trades are judged by
+   the PRIOR session close (no lookahead). Times are ET wall-clock shown as UTC so the axis reads ET. */
+let DAILY = null, PX = null, PXC = null;
+const TFCACHE = {};
+const PX_KEYS = ["mkt","fast","slow","slowtype","mabasis","win","bg","low","t-fast","t-slow","t-long","t-short","t-lab","t-wr"];
+const pxState = {tf: "D"};
 async function loadDaily() {
   if (!DAILY) { const d = await getJSON("data/daily.json"); DAILY = d.rows.map(r => ({day: r[0], o: r[1], h: r[2], l: r[3], c: r[4], vix: r[5]})); }
   return DAILY;
 }
+async function decodeTxt(path) {
+  const r = await fetch(path); if (!r.ok) return [];
+  const raw = Uint8Array.from(atob((await r.text()).trim()), ch => ch.charCodeAt(0));
+  const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+  const v = new DataView(buf), n = buf.byteLength / 14, out = new Array(n);
+  for (let i = 0; i < n; i++) { const b = i * 14, o = v.getInt32(b + 4, true);
+    out[i] = {m: v.getUint32(b, true), o: o / 4, h: (o + v.getInt16(b + 8, true)) / 4, l: (o + v.getInt16(b + 10, true)) / 4, c: (o + v.getInt16(b + 12, true)) / 4}; }
+  return out;
+}
+async function loadTf(tf, years) {
+  if (tf === 60 || tf === 15) return TFCACHE[tf] || (TFCACHE[tf] = await decodeTxt(`data/tf/${tf}m.txt`));
+  const parts = await Promise.all(years.map(y => TFCACHE["5_" + y] || (TFCACHE["5_" + y] = decodeTxt(`data/tf/5m_${y}.txt`))));
+  return parts.flat();
+}
+function rgba(c, a) {   // lightweight-charts parses colours itself: give it rgba, not color-mix
+  const h = c.trim().replace("#", ""); if (h.length !== 6) return c;
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+}
 const sessionDay = m => { const d = mdate(m + 360); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); };
+const tsOfM = m => EPOCH_MS / 1000 + m * 60;
+const tsOfDay = day => Date.parse(day + "T00:00:00Z") / 1000;
 function sma(vals, n) { const out = new Array(vals.length).fill(null); let s = 0; for (let i = 0; i < vals.length; i++) { s += vals[i]; if (i >= n) s -= vals[i - n]; if (i >= n - 1) out[i] = s / n; } return out; }
 function ema(vals, n) { const out = new Array(vals.length).fill(null), k = 2 / (n + 1); let e = null; for (let i = 0; i < vals.length; i++) { if (i === n - 1) e = vals.slice(0, n).reduce((a, b) => a + b, 0) / n; else if (i >= n) e = vals[i] * k + e * (1 - k); if (e != null) out[i] = e; } return out; }
 function bindExplorer() {
-  const y = $("#px-year"); if (!y) return;
-  y.innerHTML = [2026,2025,2024,2023,2022,2021,2020].map(v => `<option value="${v}">${v}${v === 2026 ? " (to Oct 1)" : ""}</option>`).join("") + `<option value="is">In-sample (2020 → May 2023)</option><option value="ho">Holdout (Jun 2023 → Oct 2026)</option><option value="all">All 2020 → 2026</option>`;
-  let saved = {}; try { saved = JSON.parse(localStorage.getItem("nq-px") || "{}"); } catch {}
+  if (!$("#pxc")) return;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem("nq-px2") || "{}"); } catch {}
   PX_KEYS.forEach(k => { const el = $("#px-" + k); if (!el || saved[k] == null) return; if (el.type === "checkbox") el.checked = saved[k]; else el.value = saved[k]; });
-  PX_KEYS.forEach(k => { const el = $("#px-" + k); if (el) el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", renderExplorer); });
-  const cv = $("#pxc");
-  cv.addEventListener("mousemove", pxHover); cv.addEventListener("mouseleave", () => { if (PX) { PX.hover = -1; drawExplorer(); } });
-  cv.addEventListener("click", pxClick);
+  if (saved.tf) pxState.tf = saved.tf;
+  PX_KEYS.forEach(k => { const el = $("#px-" + k); if (el) el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "change", () => renderExplorer(true)); });
+  document.querySelectorAll("#pxwrap [data-tf]").forEach(b => b.addEventListener("click", () => { pxState.tf = b.dataset.tf; renderExplorer(true); }));
+  document.querySelectorAll("#pxwrap [data-jump]").forEach(b => b.addEventListener("click", () => pxJump(b.dataset.jump)));
+  $("#px-fs").addEventListener("click", pxFullscreen);
+  document.addEventListener("fullscreenchange", () => { $("#px-fs").textContent = document.fullscreenElement ? "✕ Exit full screen" : "⤢ Full screen"; });
 }
+function pxFullscreen() {
+  const w = $("#pxwrap");
+  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  if (w.classList.contains("px-max")) { w.classList.remove("px-max"); $("#px-fs").textContent = "⤢ Full screen"; return; }
+  const fallback = () => { w.classList.add("px-max"); $("#px-fs").textContent = "✕ Exit full screen"; };
+  if (w.requestFullscreen) w.requestFullscreen().catch(fallback); else fallback();
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") { const w = $("#pxwrap"); if (w && w.classList.contains("px-max")) { w.classList.remove("px-max"); $("#px-fs").textContent = "⤢ Full screen"; } } });
 function pxOpts() {
-  const v = k => $("#px-" + k), o = {};
-  PX_KEYS.forEach(k => { const el = v(k); o[k] = el.type === "checkbox" ? el.checked : el.value; });
-  try { localStorage.setItem("nq-px", JSON.stringify(o)); } catch {}
+  const o = {}; PX_KEYS.forEach(k => { const el = $("#px-" + k); o[k] = el.type === "checkbox" ? el.checked : el.value; });
+  try { localStorage.setItem("nq-px2", JSON.stringify({...o, tf: pxState.tf})); } catch {}
   o.fast = Math.max(2, Math.min(400, +o.fast || 20)); o.slow = Math.max(2, Math.min(400, +o.slow || 150)); o.win = +o.win || 30;
   return o;
 }
-async function renderExplorer() {
-  if (!$("#pxc") || !S.trades.length) return;
-  const days = await loadDaily(), o = pxOpts();
-  const closes = days.map(d => d.c), fast = sma(closes, o.fast), slow = (o.slowtype === "ema" ? ema : sma)(closes, o.slow);
-  const idxOf = {}; days.forEach((d, i) => idxOf[d.day] = i);
-  // per-day state, judged on the PRIOR session close
-  const st = days.map((d, i) => {
-    const p = i - 1; if (p < 0) return {};
-    return {aboveSlow: slow[p] != null ? closes[p] > slow[p] : null, aboveFast: fast[p] != null ? closes[p] > fast[p] : null,
-      fastUp: p >= 5 && fast[p] != null && fast[p - 5] != null ? fast[p] > fast[p - 5] : null, vix: d.vix != null ? d.vix >= 1 : null};
-  });
-  const inRange = day => o.year === "all" || (o.year === "is" ? day < "2023-06-01" : o.year === "ho" ? day >= "2023-06-01" : day.startsWith(o.year));
-  const tr = S.trades.filter(t => o.mkt === "all" || D.markets[t.market] === o.mkt).map(t => ({...t, day: sessionDay(t.fill)})).filter(t => idxOf[t.day] != null);
-  // rolling win rate per side over ALL trades (so the line is warm at the start of the window), excl. time exits
-  const roll = {L: {}, S: {}};
-  for (const sd of ["L", "S"]) {
-    const q = [];
-    for (const t of tr) { if ((t.side > 0) !== (sd === "S")) continue; const oc = D.outcomes[t.outcome]; if (oc === "flatten") continue;
-      q.push(oc === "win" ? 1 : 0); if (q.length > o.win) q.shift(); if (q.length >= Math.min(o.win, 10)) roll[sd][t.day] = 100 * q.reduce((a, b) => a + b, 0) / q.length; }
-  }
-  const vis = days.map((d, i) => i).filter(i => inRange(days[i].day));
-  const byDay = {}; for (const t of tr) if (inRange(t.day)) (byDay[t.day] = byDay[t.day] || []).push(t);
-  PX = {o, days, fast, slow, st, vis, byDay, roll, hover: -1};
-  renderPxStats(tr.filter(t => inRange(t.day)), st, idxOf, o);
-  drawExplorer();
+async function renderExplorer(keepRange) {
+  const box = $("#pxc"); if (!box || !S.trades.length) return;
+  if (pxState.loading) { pxState.again = keepRange; return; }
+  pxState.loading = true;
+  try { await renderExplorerInner(keepRange); } finally { pxState.loading = false; }
+  if (pxState.again !== undefined) { const k = pxState.again; pxState.again = undefined; renderExplorer(k); }
 }
-function renderPxStats(tr, st, idxOf, o) {
+async function renderExplorerInner(keepRange) {
+  const box = $("#pxc");
+  if (!window.LightweightCharts) { $("#pxload").textContent = "The chart library could not load. Check your connection and reload."; return; }
+  const LW = window.LightweightCharts, o = pxOpts(), tf = pxState.tf;
+  document.querySelectorAll("#pxwrap [data-tf]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tf === tf)));
+  const prevRange = keepRange && PXC ? PXC.timeScale().getVisibleRange() : null;
+  $("#pxload").hidden = false; $("#pxload").textContent = "Loading candles…";
+  const days = await loadDaily();
+  // daily MAs + per-session states judged on the PRIOR close
+  const closes = days.map(d => d.c), dFast = sma(closes, o.fast), dSlow = (o.slowtype === "ema" ? ema : sma)(closes, o.slow);
+  const dayIdx = {}; days.forEach((d, i) => dayIdx[d.day] = i);
+  const state = days.map((d, i) => { const p = i - 1; if (p < 0) return {};
+    return {aboveSlow: dSlow[p] != null ? closes[p] > dSlow[p] : null, aboveFast: dFast[p] != null ? closes[p] > dFast[p] : null,
+      fastUp: p >= 5 && dFast[p] != null && dFast[p - 5] != null ? dFast[p] > dFast[p - 5] : null, vix: d.vix != null ? d.vix >= 1 : null,
+      pFast: dFast[p], pSlow: dSlow[p]}; });
+  // candles for this timeframe
+  let candles;
+  if (tf === "D") candles = days.map(d => ({time: tsOfDay(d.day), open: d.o, high: d.h, low: d.l, close: d.c, day: d.day}));
+  else {
+    const t = +tf, yrs = t === 5 ? pxYearsFor(prevRange) : null;
+    const raw = await loadTf(t, yrs);
+    candles = raw.map(b => ({time: tsOfM(b.m), open: b.o, high: b.h, low: b.l, close: b.c, m: b.m, day: sessionDay(b.m)}));
+    pxState.years5 = yrs;
+  }
+  const bucket = m => tf === "D" ? tsOfDay(sessionDay(m)) : tsOfM(m - m % +tf);
+  const candleTs = new Set(candles.map(c => c.time));
+  const allTrades = S.trades.filter(t => o.mkt === "all" || D.markets[t.market] === o.mkt).map(t => ({...t, day: sessionDay(t.fill), ts: bucket(t.fill)})).filter(t => dayIdx[t.day] != null);
+  const trades = allTrades.filter(t => candleTs.has(t.ts));   // what is drawn (5m holds only the loaded years)
+  // build chart
+  if (PXC) { PXC.remove(); PXC = null; }
+  const C = {ink: css("--ink"), muted: css("--muted"), line: css("--line"), up: css("--up"), down: css("--down"), fastc: css("--asia"), slowc: css("--london"), panel: css("--panel")};
+  const chart = PXC = LW.createChart(box, {autoSize: true, layout: {background: {color: C.panel}, textColor: C.muted, fontFamily: css("--f-mono"), panes: {separatorColor: C.line}},
+    grid: {vertLines: {color: C.line}, horzLines: {color: C.line}}, rightPriceScale: {borderColor: C.line}, crosshair: {mode: 0},
+    timeScale: {borderColor: C.line, timeVisible: tf !== "D", secondsVisible: false, rightOffset: 4},
+    localization: {timeFormatter: t => { const d = new Date(t * 1000); return tf === "D" ? d.toISOString().slice(0, 10) : d.toISOString().slice(0, 16).replace("T", " ") + " ET"; }}});
+  // background regime shading (histogram on its own invisible scale, drawn first)
+  if (o.bg !== "none") {
+    const sh = chart.addSeries(LW.HistogramSeries, {priceScaleId: "shade", lastValueVisible: false, priceLineVisible: false, base: 0});
+    chart.priceScale("shade").applyOptions({scaleMargins: {top: 0, bottom: 0}, visible: false});
+    const col = (c, a) => rgba(c, a / 100);
+    sh.setData(candles.map(c => { const s = state[dayIdx[c.day]] || {}, v = o.bg === "slow" ? s.aboveSlow : o.bg === "fastslope" ? s.fastUp : o.bg === "fastpos" ? s.aboveFast : s.vix;
+      return {time: c.time, value: 1, color: v == null ? "rgba(0,0,0,0)" : o.bg === "vix" ? (v ? col(C.down, 14) : "rgba(0,0,0,0)") : col(v ? C.up : C.down, 10)}; }));
+  }
+  const cs = chart.addSeries(LW.CandlestickSeries, {upColor: C.up, downColor: C.down, borderVisible: false, wickUpColor: C.up, wickDownColor: C.down, priceLineVisible: false});
+  cs.setData(candles.map(({time, open, high, low, close}) => ({time, open, high, low, close})));
+  // moving averages
+  let fastSer = null, slowSer = null;
+  const maLine = (vals, color, w) => { const ser = chart.addSeries(LW.LineSeries, {color, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false});
+    ser.setData(candles.map((c, i) => vals[i] == null ? {time: c.time} : {time: c.time, value: vals[i]})); return ser; };
+  let fastV, slowV;
+  if (tf === "D" || o.mabasis === "chart") { const cl = candles.map(c => c.close); fastV = sma(cl, o.fast); slowV = (o.slowtype === "ema" ? ema : sma)(cl, o.slow); }
+  else { fastV = candles.map(c => (state[dayIdx[c.day]] || {}).pFast ?? null); slowV = candles.map(c => (state[dayIdx[c.day]] || {}).pSlow ?? null); }
+  if (o["t-fast"]) fastSer = maLine(fastV, C.fastc, 1.5);
+  if (o["t-slow"]) slowSer = maLine(slowV, C.slowc, 2);
+  // trade markers
+  const marks = [];
+  for (const t of trades) { const short = t.side > 0; if (short ? !o["t-short"] : !o["t-long"]) continue;
+    const oc = D.outcomes[t.outcome];
+    marks.push({time: t.ts, position: short ? "aboveBar" : "belowBar", shape: short ? "arrowDown" : "arrowUp", color: oc === "win" ? C.up : oc === "loss" ? C.down : C.muted, text: o["t-lab"] ? sgn(t.net, 1) : "", size: tf === "D" ? 0.6 : 1}); }
+  marks.sort((a, b) => a.time - b.time);
+  LW.createSeriesMarkers(cs, marks);
+  // rolling win rate pane
+  let pane = 1;
+  if (o["t-wr"]) {
+    for (const [sd, col] of [["L", C.fastc], ["S", C.slowc]]) {
+      if (sd === "L" ? !o["t-long"] : !o["t-short"]) continue;
+      const q = [], pts = new Map();
+      for (const t of allTrades) { if ((t.side > 0) !== (sd === "S")) continue; const oc = D.outcomes[t.outcome]; if (oc === "flatten") continue;
+        q.push(oc === "win" ? 1 : 0); if (q.length > o.win) q.shift(); if (q.length >= Math.min(o.win, 10) && candleTs.has(t.ts)) pts.set(t.ts, 100 * q.reduce((a, b) => a + b, 0) / q.length); }
+      const ser = chart.addSeries(LW.LineSeries, {color: col, lineWidth: 2, priceLineVisible: false, lastValueVisible: true, title: sd === "L" ? "long WR" : "short WR"}, pane);
+      ser.setData([...pts].sort((a, b) => a[0] - b[0]).map(([time, value]) => ({time, value})));
+      ser.createPriceLine({price: 50, color: C.muted, lineStyle: 2, lineWidth: 1, axisLabelVisible: false});
+    }
+    pane++;
+  }
+  // bottom pane: cumulative R by side, or net R per candle
+  if (o.low !== "none") {
+    if (o.low === "cum") {
+      for (const [sd, col] of [[-1, C.fastc], [1, C.slowc]]) { if (sd > 0 ? !o["t-short"] : !o["t-long"]) continue;
+        let cum = 0; const pts = new Map(); for (const t of allTrades) if (t.side === sd) { cum += t.net; if (candleTs.has(t.ts)) pts.set(t.ts, cum); }
+        const ser = chart.addSeries(LW.LineSeries, {color: col, lineWidth: 2, priceLineVisible: false, title: sd < 0 ? "long cum R" : "short cum R"}, pane);
+        ser.setData([...pts].sort((a, b) => a[0] - b[0]).map(([time, value]) => ({time, value}))); }
+    } else {
+      const sums = new Map(); for (const t of trades) { if (t.side > 0 ? !o["t-short"] : !o["t-long"]) continue; sums.set(t.ts, (sums.get(t.ts) || 0) + t.net); }
+      const ser = chart.addSeries(LW.HistogramSeries, {priceLineVisible: false, title: "net R"}, pane);
+      ser.setData([...sums].sort((a, b) => a[0] - b[0]).map(([time, value]) => ({time, value, color: value >= 0 ? C.up : C.down})));
+    }
+    pane++;
+  }
+  const panes = chart.panes(); if (panes.length > 1) { panes[0].setStretchFactor(3); for (let i = 1; i < panes.length; i++) panes[i].setStretchFactor(1); }
+  // lookups for hover / click / stats
+  const byTs = new Map(); for (const t of trades) { if (!byTs.has(t.ts)) byTs.set(t.ts, []); byTs.get(t.ts).push(t); }
+  const cByTs = new Map(candles.map((c, i) => [c.time, i]));
+  PX = {o, tf, candles, trades, byTs, cByTs, state, dayIdx, fastV, slowV};
+  chart.subscribeCrosshairMove(pxHover);
+  chart.subscribeClick(pxClick);
+  // visible range
+  if (prevRange) chart.timeScale().setVisibleRange(prevRange); else pxJump(tf === "D" ? "3m" : "1m", true);
+  let deb = null;
+  chart.timeScale().subscribeVisibleTimeRangeChange(r => { clearTimeout(deb); deb = setTimeout(() => pxOnRange(r), 200); });
+  $("#pxload").hidden = true;
+  pxOnRange(chart.timeScale().getVisibleRange());
+}
+function pxYearsFor(range) {
+  const last = DAILY ? +DAILY[DAILY.length - 1].day.slice(0, 4) : 2026;
+  if (!range) return [last];
+  const y0 = new Date(range.from * 1000).getUTCFullYear(), y1 = new Date(range.to * 1000).getUTCFullYear(), out = [];
+  for (let y = Math.max(2020, y0); y <= Math.min(last, y1); y++) out.push(y);
+  return out.length ? out : [last];
+}
+function pxJump(kind, quiet) {
+  if (!PXC || !PX) return;
+  const last = PX.candles[PX.candles.length - 1].time, first = PX.candles[0].time, day = 86400;
+  if (kind === "all") { PXC.timeScale().fitContent(); return; }
+  if (PX.tf === "5" && (kind === "ytd" || kind === "3m") && !quiet) { /* 5m holds one year at a time; load 2026 */ }
+  const from = kind === "1m" ? last - 31 * day : kind === "3m" ? last - 92 * day : Date.UTC(new Date(last * 1000).getUTCFullYear(), 0, 1) / 1000;
+  PXC.timeScale().setVisibleRange({from: Math.max(first, from), to: last});
+}
+async function pxOnRange(r) {
+  if (!r || !PX) return;
+  // 5m: load the years now on screen when the user scrolls into one not yet loaded
+  if (PX.tf === "5") { const need = pxYearsFor(r); if (need.some(y => !(pxState.years5 || []).includes(y)) && need.length <= 2) { renderExplorer(true); return; } }
+  const inR = t => t.ts >= r.from && t.ts <= r.to;
+  const f = s => new Date(s * 1000).toISOString().slice(0, 10);
+  $("#pxrange").textContent = `${f(r.from)} → ${f(r.to)}`;
+  renderPxStats(PX.trades.filter(inR), PX.state, PX.dayIdx);
+}
+function renderPxStats(tr, st, idxOf) {
   const conds = [
     ["Price above slow MA", s => s.aboveSlow === true], ["Price below slow MA", s => s.aboveSlow === false],
     ["Price above fast MA", s => s.aboveFast === true], ["Price below fast MA", s => s.aboveFast === false],
@@ -950,106 +1109,26 @@ function renderPxStats(tr, st, idxOf, o) {
     return `<td class="${cls}">${a.n} · ${a.wr == null ? "–" : a.wr.toFixed(0) + "%"} · <span class="${a.net >= 0 ? "pos" : "neg"}">${sgn(a.net)}R</span><span class="d same">${sgn(a.per, 3)} R/trade</span></td>`;
   };
   $("#pxstats").innerHTML = `<table><thead><tr><th>Condition (prior close)</th><th>Longs: trades · WR · net</th><th>Shorts: trades · WR · net</th></tr></thead><tbody>
-    <tr class="total"><td class="lab">All trades in view</td>${cell(all.L, all.L)}${cell(all.S, all.S)}</tr>
+    <tr class="total"><td class="lab">All trades on screen</td>${cell(all.L, all.L)}${cell(all.S, all.S)}</tr>
     ${conds.map(([lab, f]) => { const sub = tr.filter(t => f(st[idxOf[t.day]] || {}));
       return `<tr><td class="lab">${lab}</td>${cell(agg(sub.filter(t => t.side < 0)), all.L)}${cell(agg(sub.filter(t => t.side > 0)), all.S)}</tr>`; }).join("")}
-  </tbody></table><p class="note-cmp muted">Shaded cells: at least 20 trades and R per trade at least 0.08 better (green) or worse (red) than all trades of that side in view. With a 1R target, 0.08 R/trade is about 4 points of win rate.</p>`;
+  </tbody></table><p class="note-cmp muted">Shaded: at least 20 trades and R per trade at least 0.08 better (green) or worse (red) than all trades of that side on screen. With a 1R target, 0.08 R/trade is about 4 points of win rate.</p>`;
 }
-function drawExplorer() {
-  const cv = $("#pxc"); if (!cv || !PX) return;
-  const [g, W, H] = fitCanvas(cv); g.clearRect(0, 0, W, H);
-  const {o, days, fast, slow, st, vis, byDay, roll} = PX; if (!vis.length) return;
-  const C = {ink: css("--ink"), muted: css("--muted"), line: css("--line"), up: css("--up"), down: css("--down"), fastc: css("--asia"), slowc: css("--london"), panel: css("--panel")};
-  const showWR = o["t-wr"], showNR = o["t-netr"];
-  const L = 8, R = 64, T = 10, gap = 14;
-  const hWR = showWR ? 0.2 : 0, hNR = showNR ? 0.16 : 0, hP = 1 - hWR - hNR;
-  const avail = H - T - 22 - gap * ((showWR ? 1 : 0) + (showNR ? 1 : 0));
-  const P0 = T, P1 = P0 + avail * hP, W0 = P1 + gap, W1 = W0 + avail * hWR, N0 = (showWR ? W1 : P1) + gap, N1 = N0 + avail * hNR;
-  const n = vis.length, cw = (W - L - R) / n, X = k => L + (k + .5) * cw;
-  let lo = Infinity, hi = -Infinity;
-  vis.forEach(i => { lo = Math.min(lo, days[i].l); hi = Math.max(hi, days[i].h); if (o["t-fast"] && fast[i]) { lo = Math.min(lo, fast[i]); hi = Math.max(hi, fast[i]); } if (o["t-slow"] && slow[i]) { lo = Math.min(lo, slow[i]); hi = Math.max(hi, slow[i]); } });
-  const padp = (hi - lo) * .1; lo -= padp; hi += padp;
-  const Y = p => P0 + (hi - p) / (hi - lo) * (P1 - P0);
-  // background regime shading (prior-close states)
-  if (o.bg !== "none") vis.forEach((i, k) => {
-    const s = st[i] || {}, v = o.bg === "slow" ? s.aboveSlow : o.bg === "fastslope" ? s.fastUp : o.bg === "fastpos" ? s.aboveFast : s.vix;
-    if (v == null) return;
-    g.fillStyle = `color-mix(in srgb, ${o.bg === "vix" ? (v ? C.down : "transparent") : (v ? C.up : C.down)} 9%, transparent)`;
-    g.fillRect(L + k * cw, P0, cw + .5, (showNR ? N1 : showWR ? W1 : P1) - P0);
-  });
-  // price grid
-  g.font = "11px " + css("--f-mono"); g.strokeStyle = C.line; g.fillStyle = C.muted; g.lineWidth = 1; g.textAlign = "left";
-  const stp = niceStep(hi - lo, 6);
-  for (let p = Math.ceil(lo / stp) * stp; p <= hi; p += stp) { g.beginPath(); g.moveTo(L, Y(p)); g.lineTo(W - R, Y(p)); g.stroke(); g.fillText(Math.round(p).toLocaleString(), W - R + 6, Y(p) + 4); }
-  // month labels
-  g.textAlign = "center"; let lastM = "";
-  vis.forEach((i, k) => { const m = days[i].day.slice(0, 7); if (m !== lastM) { lastM = m; const lab = n > 400 ? (m.endsWith("-01") ? m.slice(0, 4) : "") : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m.slice(5) - 1];
-    if (lab) { g.fillText(lab, X(k), H - 6); g.strokeStyle = C.line; g.beginPath(); g.moveTo(X(k), P0); g.lineTo(X(k), (showNR ? N1 : showWR ? W1 : P1)); g.stroke(); } } });
-  // candles
-  vis.forEach((i, k) => { const d = days[i], col = d.c >= d.o ? C.up : C.down, x = X(k); g.strokeStyle = col; g.beginPath(); g.moveTo(x, Y(d.h)); g.lineTo(x, Y(d.l)); g.stroke();
-    const bw = Math.max(1, cw * .62), y1 = Y(Math.max(d.o, d.c)), y2 = Y(Math.min(d.o, d.c)); g.fillStyle = col; g.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1)); });
-  // moving averages
-  const line = (arr, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); let on = false; vis.forEach((i, k) => { if (arr[i] == null) { on = false; return; } on ? g.lineTo(X(k), Y(arr[i])) : g.moveTo(X(k), Y(arr[i])); on = true; }); g.stroke(); };
-  if (o["t-fast"]) line(fast, C.fastc, 1.6);
-  if (o["t-slow"]) line(slow, C.slowc, 2);
-  // trade markers: longs under the candle, shorts above, stacked
-  const ms = Math.max(2.5, Math.min(5, cw * .45));
-  vis.forEach((i, k) => {
-    const list = byDay[days[i].day]; if (!list) return; const d = days[i], x = X(k); let nl = 0, ns = 0;
-    for (const t of list) {
-      const short = t.side > 0; if (short ? !o["t-short"] : !o["t-long"]) continue;
-      const oc = D.outcomes[t.outcome], col = oc === "win" ? C.up : oc === "loss" ? C.down : C.muted;
-      const j = short ? ns++ : nl++; if (j > 7) continue;
-      const y = short ? Y(d.h) - 6 - j * (ms * 2 + 1) : Y(d.l) + 6 + j * (ms * 2 + 1);
-      g.fillStyle = col; g.beginPath();
-      if (short) { g.moveTo(x - ms, y - ms); g.lineTo(x + ms, y - ms); g.lineTo(x, y + ms); } else { g.moveTo(x - ms, y + ms); g.lineTo(x + ms, y + ms); g.lineTo(x, y - ms); }
-      g.fill();
-    }
-  });
-  // rolling win rate panel
-  if (showWR) {
-    const YW = v => W0 + (100 - v) / 100 * (W1 - W0);
-    g.strokeStyle = C.line; g.strokeRect(L, W0, W - L - R, W1 - W0);
-    g.setLineDash([4, 4]); g.beginPath(); g.moveTo(L, YW(50)); g.lineTo(W - R, YW(50)); g.stroke(); g.setLineDash([]);
-    g.fillStyle = C.muted; g.textAlign = "left"; [25, 50, 75].forEach(v => g.fillText(v + "%", W - R + 6, YW(v) + 4));
-    g.fillText("win rate", W - R + 6, W0 + 10);
-    for (const [sd, col] of [["L", C.fastc], ["S", C.slowc]]) {
-      if (sd === "L" ? !o["t-long"] : !o["t-short"]) continue;
-      g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); let on = false, last = null;
-      // carry the last known value forward so the line spans days without trades on that side
-      const pre = Object.keys(roll[sd]).filter(dd => dd < days[vis[0]].day).sort(); last = pre.length ? roll[sd][pre[pre.length - 1]] : null;
-      vis.forEach((i, k) => { const v = roll[sd][days[i].day]; if (v != null) last = v; if (last == null) return; on ? g.lineTo(X(k), YW(last)) : g.moveTo(X(k), YW(last)); on = true; });
-      g.stroke();
-    }
-  }
-  // daily net R panel (longs left half, shorts right half of each day)
-  if (showNR) {
-    let mx = 1; vis.forEach(i => { const l = byDay[days[i].day] || []; for (const sd of [-1, 1]) mx = Math.max(mx, Math.abs(l.filter(t => t.side === sd).reduce((s, t) => s + t.net, 0))); });
-    const mid = (N0 + N1) / 2, YN = v => mid - v / mx * (N1 - N0) / 2;
-    g.strokeStyle = C.line; g.strokeRect(L, N0, W - L - R, N1 - N0); g.beginPath(); g.moveTo(L, mid); g.lineTo(W - R, mid); g.stroke();
-    g.fillStyle = C.muted; g.textAlign = "left"; g.fillText("net R", W - R + 6, N0 + 10); g.fillText("+" + mx.toFixed(1), W - R + 6, N0 + 22); g.fillText("−" + mx.toFixed(1), W - R + 6, N1 - 2);
-    vis.forEach((i, k) => { const l = byDay[days[i].day]; if (!l) return;
-      [[-1, 0, "t-long"], [1, 1, "t-short"]].forEach(([sd, half, key]) => { if (!o[key]) return; const v = l.filter(t => t.side === sd).reduce((s, t) => s + t.net, 0); if (!v) return;
-        g.fillStyle = v >= 0 ? C.up : C.down; const bw = Math.max(1, cw * .4); g.fillRect(L + k * cw + half * cw * .5 + cw * .05, Math.min(mid, YN(v)), bw, Math.abs(YN(v) - mid)); }); });
-  }
-  if (PX.hover >= 0) { const x = X(PX.hover); g.strokeStyle = C.muted; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, P0); g.lineTo(x, (showNR ? N1 : showWR ? W1 : P1)); g.stroke(); g.setLineDash([]); }
-  PX.geo = {L, cw, n};
+function pxHover(p) {
+  if (!PX || !p || p.time == null) return;
+  const i = PX.cByTs.get(p.time); if (i == null) return;
+  const c = PX.candles[i], s = PX.state[PX.dayIdx[c.day]] || {}, list = PX.byTs.get(p.time) || [];
+  const yn = v => v == null ? "–" : v ? "yes" : "no", f2 = v => v == null ? "–" : v.toFixed(2);
+  const when = PX.tf === "D" ? c.day : new Date(c.time * 1000).toISOString().slice(0, 16).replace("T", " ") + " ET";
+  $("#pxinfo").innerHTML = `<b>${when}</b> <span class="mono">O ${f2(c.open)} H ${f2(c.high)} L ${f2(c.low)} C ${f2(c.close)}</span> · fast MA <span class="mono">${PX.fastV[i] ? PX.fastV[i].toFixed(0) : "–"}</span> · slow MA <span class="mono">${PX.slowV[i] ? PX.slowV[i].toFixed(0) : "–"}</span><br>
+    <span class="muted">Session ${c.day}, prior close: above slow MA ${yn(s.aboveSlow)} · above fast MA ${yn(s.aboveFast)} · fast MA rising ${yn(s.fastUp)} · VIX inverted ${yn(s.vix)}</span><br>
+    ${list.length ? list.map(t => `<span class="tk">${hm(t.fill)} ${t.side > 0 ? "short" : "long"} <span class="${t.net >= 0 ? "pos" : "neg"}">${sgn(t.net, 2)}R</span></span>`).join("") : '<span class="muted">No trades on this candle.</span>'}`;
 }
-function pxHover(e) {
-  if (!PX || !PX.geo) return;
-  const r = e.currentTarget.getBoundingClientRect(), k = Math.floor((e.clientX - r.left - PX.geo.L) / PX.geo.cw);
-  if (k < 0 || k >= PX.geo.n) return;
-  PX.hover = k; drawExplorer();
-  const i = PX.vis[k], d = PX.days[i], s = PX.st[i] || {}, list = PX.byDay[d.day] || [];
-  const yn = v => v == null ? "–" : v ? "yes" : "no";
-  $("#pxinfo").innerHTML = `<b>${d.day}</b> <span class="mono">O ${d.o.toFixed(2)} H ${d.h.toFixed(2)} L ${d.l.toFixed(2)} C ${d.c.toFixed(2)}</span> ·
-    fast MA <span class="mono">${PX.fast[i] ? PX.fast[i].toFixed(0) : "–"}</span> · slow MA <span class="mono">${PX.slow[i] ? PX.slow[i].toFixed(0) : "–"}</span><br>
-    <span class="muted">Prior close: above slow MA ${yn(s.aboveSlow)} · above fast MA ${yn(s.aboveFast)} · fast MA rising ${yn(s.fastUp)} · VIX inverted ${yn(s.vix)}${d.vix != null ? " (" + d.vix.toFixed(2) + ")" : ""}</span><br>
-    ${list.length ? list.map(t => `<span class="tk">${hm(t.fill)} ${t.side > 0 ? "S" : "L"} <span class="${t.net >= 0 ? "pos" : "neg"}">${sgn(t.net, 2)}</span></span>`).join("") : '<span class="muted">No trades this session.</span>'}`;
-}
-async function pxClick(e) {
-  if (!PX || PX.hover < 0) return;
-  const list = PX.byDay[PX.days[PX.vis[PX.hover]].day]; if (!list || !list.length) return;
+async function pxClick(p) {
+  if (!PX || !p || p.time == null) return;
+  const list = PX.byTs.get(p.time); if (!list || !list.length) return;
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+  const w = $("#pxwrap"); if (w) w.classList.remove("px-max");
   const key = list[0].key;
   Object.assign(S.f, {market: "all", outcome: "all", side: "all", year: "all", notes: "all"});
   ["market","outcome","side","year","notes"].forEach(k => { const el = $("#f-" + k); if (el) el.value = "all"; });
@@ -1058,12 +1137,12 @@ async function pxClick(e) {
   S.sel = i; scrollToSel(); renderTradeList(); showTrade();
   $("#trades").scrollIntoView({behavior: "smooth", block: "start"});
 }
-
+function drawExplorer() { /* lightweight-charts sizes itself (autoSize) */ }
 /* ---------- theme + resize ---------- */
 const redraw = () => { drawEquity(); drawChart(); drawSim(); drawExplorer(); };
 new ResizeObserver(() => redraw()).observe(document.body);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(() => { redraw(); if (S.v) { renderVersion(); renderSplitTable(); renderSim(); renderExplorer(); applyFilters(); } }, 30));
-new MutationObserver(() => setTimeout(() => { redraw(); }, 30)).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+new MutationObserver(() => setTimeout(() => { redraw(); renderExplorer(true); }, 30)).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 
 boot().catch(err => { $("#main").innerHTML = `<div class="panel empty">Could not load the backtest data (${esc(err.message)}). Rebuild it with <span class="mono">scripts/build_dashboard.py</span>.</div>`; });
 </script>

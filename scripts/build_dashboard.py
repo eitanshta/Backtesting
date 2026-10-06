@@ -8,6 +8,7 @@ non-TP exits, IS < 2023-06-01 <= HO, three markets) and writes:
                                       + the plain-language content from dashboard/content.yaml
   dashboard/data/trades_<id>.json     one compact row per trade (see TRADE_FIELDS)
   dashboard/data/daily.json           daily session candles + prior-close VIX9D/VIX (pattern explorer)
+  dashboard/data/tf/60m.txt, 15m.txt, 5m_<YYYY>.txt   full-coverage candles for the zoomable explorer
   dashboard/data/bars/<YYYY-MM>.txt   the 1m bars any trade chart needs: BAR_FORMAT records,
                                       zlib-compressed, base64 (artifacts do not serve .bin)
 
@@ -180,6 +181,32 @@ def write_daily(bars):
     return len(rows)
 
 
+def write_timeframes(bars):
+    """Full-coverage aggregated candles for the zoomable explorer: 1h and 15m (one file each) and 5m (one
+    file per year), clock-aligned buckets, BAR_FORMAT records, zlib + base64 (same codec as bars/)."""
+    out = {}
+    for tf in (60, 15, 5):
+        agg = {}
+        for b in bars:
+            m = mins(b.dt)
+            k = m - m % tf
+            x = agg.get(k)
+            if x is None:
+                agg[k] = [ticks(b.o), ticks(b.h), ticks(b.l), ticks(b.c), b.dt.year]
+            else:
+                x[1] = max(x[1], ticks(b.h)); x[2] = min(x[2], ticks(b.l)); x[3] = ticks(b.c)
+        groups = defaultdict(bytearray)
+        for k in sorted(agg):
+            o, h, l, c, y = agg[k]
+            groups[str(y) if tf == 5 else "all"] += struct.pack(BAR_FORMAT, k, o, h - o, l - o, c - o)
+        (OUT / "tf").mkdir(parents=True, exist_ok=True)
+        for g, buf in groups.items():
+            name = f"{tf}m.txt" if g == "all" else f"{tf}m_{g}.txt"
+            (OUT / "tf" / name).write_bytes(base64.b64encode(zlib.compress(bytes(buf), 9)))
+        out[tf] = len(agg)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="*")
@@ -188,7 +215,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     bars, _ = load_window(EPOCH, RESERVE, SOURCES)
     assert bars[-1].dt < RESERVE, "reserve breached"
-    print(f"daily: {write_daily(bars)} sessions", flush=True)
+    print(f"daily: {write_daily(bars)} sessions; timeframes: {write_timeframes(bars)}", flush=True)
     if a.daily_only:
         return
     need = bytearray(mins(RESERVE) + 1)
