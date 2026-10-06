@@ -7,6 +7,7 @@ non-TP exits, IS < 2023-06-01 <= HO, three markets) and writes:
   dashboard/data/versions.json        stats per version (ALL/IS/HO, 3 markets, per year, equity curve)
                                       + the plain-language content from dashboard/content.yaml
   dashboard/data/trades_<id>.json     one compact row per trade (see TRADE_FIELDS)
+  dashboard/data/daily.json           daily session candles + prior-close VIX9D/VIX (pattern explorer)
   dashboard/data/bars/<YYYY-MM>.txt   the 1m bars any trade chart needs: BAR_FORMAT records,
                                       zlib-compressed, base64 (artifacts do not serve .bin)
 
@@ -147,13 +148,49 @@ def write_bars(bars, need):
     return n, len(by_month), size
 
 
+def write_daily(bars):
+    """Daily (CME session) candles for the pattern explorer: a bar from 18:00 ET belongs to the next
+    trading day. Adds the VIX9D/VIX ratio of the prior close when research/T37 has it (T37.B flag)."""
+    days = {}
+    for b in bars:
+        d = (b.dt + timedelta(hours=6)).date()
+        x = days.get(d)
+        if x is None:
+            days[d] = [b.o, b.h, b.l, b.c]
+        else:
+            x[1] = max(x[1], b.h); x[2] = min(x[2], b.l); x[3] = b.c
+    vix = {}
+    vp = ROOT / "research/T37/B_vix/flags/daily_vix.csv"
+    if vp.exists():
+        import csv
+        for r in csv.DictReader(open(vp)):
+            try:
+                vix[r["day"][:10]] = float(r["r9"])
+            except (KeyError, ValueError):
+                pass
+    rows = []
+    for d in sorted(days):
+        if d.weekday() >= 5 or d >= RESERVE.date():   # the 2026-10-01 18:00 session is partial / reserve-dated
+            continue
+        o, h, l, c = days[d]
+        prev = str(d - timedelta(days=1))   # the close that flags this session ([D-1 18:00, D 18:00))
+        rows.append([str(d), round(o, 2), round(h, 2), round(l, 2), round(c, 2), vix.get(prev)])
+    (OUT / "daily.json").write_text(json.dumps({"fields": ["day", "o", "h", "l", "c", "vix9d_vix_prior"],
+                                                "rows": rows}, separators=(",", ":")))
+    return len(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--daily-only", action="store_true", help="only rewrite dashboard/data/daily.json")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     bars, _ = load_window(EPOCH, RESERVE, SOURCES)
     assert bars[-1].dt < RESERVE, "reserve breached"
+    print(f"daily: {write_daily(bars)} sessions", flush=True)
+    if a.daily_only:
+        return
     need = bytearray(mins(RESERVE) + 1)
     vp = OUT / "versions.json"
     prev = {v["id"]: v for v in json.loads(vp.read_text())["versions"]} if (a.only and vp.exists()) else {}
