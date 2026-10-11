@@ -1,4 +1,4 @@
-# START HERE — the state of the project (updated 2026-10-05)
+# START HERE — the state of the project (updated 2026-10-11)
 
 Read this first in any new session. It says where we stand, what the strategy does, how the
 repo is organised, how we work, and every bug or trap we have found. Version history and the
@@ -6,6 +6,28 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
 `research/` (see the map below).
 
 ---
+
+## 0. Where we left off (2026-10-11) — read this first
+
+- **Strategy unchanged:** S6 (`config/current.yaml`) is still the current best, research only, not deployed.
+- **Blocking step:** the forward test (`scripts/paper_sim.py` on S6) still needs the user's go and TWS running.
+  It also starts the confirmation clock for the leads below. Log nightly: VIX9D/VIX and VIX/VIX3M at the 16:15 ET
+  close, the 20-day drift sign, event flags; per trade: stop/vol24 and the T37.B flag as a phantom shadow.
+- **Best unconfirmed lead:** T37.B: Asia shorts made PHANTOM on VIX9D/VIX ≥ 1.00 nights (+99.2 vs +72.3).
+  The 2016-19 one-time look is spent (inconclusive), so only the fresh reserve can confirm it (≥ 40 flagged Asia shorts).
+- **Rule adopted 2026-10-05: phantom beats skip.** A deployed veto holds the slot and sends no order. Skipping
+  lets opposite-side substitutes in, and they lose (T37). With phantom, a filter's gain = −(net R of the flagged
+  trades), so filter ideas can be screened exactly from a base trade list (T38/T39 did this).
+- **Recent user ideas tested, did not pass on this base:** T36 setup-flow gates; T38 phantom below the 20-day SMA
+  (0/162 — Asia longs below the MA are S6's BEST trades, +0.17 R/trade); T39 win-rate trailing gate with phantom
+  tracking + cooldown (0/240 — after weak stretches the next trades are BETTER: contrarian). Open lead, untested:
+  contrarian sizing (size up after a weak stretch), positive as a T39 report row on every stream but Asia shorts.
+- **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
+- **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
+  `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in
+  `dashboard/content.yaml`): versions, per-market results, every trade on its chart with shared notes, an account
+  simulator, and a zoomable full-screen Pattern explorer (1D/1h/15m/5m, MAs, markers, rolling WR, a condition table
+  for the range on screen). Rebuild after any new S-version; `--daily-only` refreshes only the explorer candles.
 
 ## 1. Where we stand
 
@@ -15,7 +37,7 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
 | **Status** | Research config, **not deployed**. The next step is a forward test (`scripts/paper_sim.py` on B2 — needs the user's go). The real-order bot `scripts/paper_bot.py` is stale (see Known bugs) and must not be used. |
 | **Adopt-candidate** | **S6c**: B2's London cell + `setup_wick_max_pts: 3.0` (only setup candles with a rejection wick ≤ 3 points). +62.9R vs +51.4R in London, drawdown 12.8 vs 22.8, beat a trade-matched random-thinning null 0/25 in every split. **Forward-test only** — small (+1.7R/yr), third wording of one idea, hurts Asia (needs a London-only scope before it can live inside B2). |
 | **Held leads** (not adopted; forward-sample material) | Asia **no-target hold** (exit only at stop / 09:30 / 8h) doubles backtest profit with 4× drawdown from a few trend nights; **K1 (TTrades sequence) in New York with no target** is the first NY cell positive in both halves (two years and the short side carry it); Asia trigger-body ≥ 0.6 and London next-candle re-touch cancel keep the profit on fewer trades. Details: `research/T31_sweep2.md`. |
-| **Last sweeps** | T27 (ICT battery on the old base), T28-T30 (new base found), T31 Sweep 2 (the IC-CISD sheet + every earlier idea re-opened, per market), **T32 Sweep 3** (vol-relative floor/target/wick, K1 on 5m, C2 15m/30m, key-level setups, hourly SMT — 0 passes; `research/T32_sweep3.md`), **T33 Sweep 4** (V2b TP 1.5×vol24, long-only, NY SMT stacks, A3 overlay, Asia C2 4h, K1 4h→15m — 0 passes, 3 stage-1 passes failed stage 2/P2-X; `research/T33_sweep4.md`), **T34 Sweep 5** (session-only vol wick/floor, K1 with the 1m gap, vol-tilted sizing, max-hold, Asia full block — 0 passes, 2 stage-1 passes failed in-sample; `research/T34_sweep5.md`), **T35** (D4 tercile sizing re-test on N2c — did not pass; `research/T35_sweep6.md`), **T36** (the user's setup-flow idea on a new shadow setup ledger — 4 gates × Asia/London + NY, 2 stage-1 passes, 0 full passes; `research/T36_setup_flow.md`), **T37 Sweep 7** (2026-10-05: the brainstorm's ideas in six parallel lanes on v0.47.0 — stop cap, VIX short veto, size tilts, event calendar, yen/BoJ veto, 1/3 runner; 19 primaries, 6 stage-1 passes, **1 full pass that also survives the Romano-Wolf family: Asia shorts made PHANTOM on VIX9D/VIX ≥ 1.00 nights, +99.2 vs +72.3, IS +41.0 / HO +58.2, adj p .049 — unconfirmed, it is the pick of a 400-cell screen; 2016-19 one-time RULE 4 look spent 2026-10-05: INCONCLUSIVE (5 flagged trades — S6 Asia is nearly empty pre-2020); waits for the reserve (≥ 40 flagged Asia shorts)**; the phantom arm (hold the slot, send nothing) recovered the gains the skip arm lost to opposite-side substitutes; `research/T37_sweep.md`). T33-T37: 56 primary cells, 14 stage-1 passes, 1 full pass (unconfirmed). Untested ideas: `research/BACKLOG_RESEARCH.md`; every positive sign: `research/POSITIVES.md`. 0 adoptions from backtests alone, by design. |
+| **Last sweeps** | T27 (ICT battery on the old base), T28-T30 (new base found), T31 Sweep 2 (the IC-CISD sheet + every earlier idea re-opened, per market), **T32 Sweep 3** (vol-relative floor/target/wick, K1 on 5m, C2 15m/30m, key-level setups, hourly SMT — 0 passes; `research/T32_sweep3.md`), **T33 Sweep 4** (V2b TP 1.5×vol24, long-only, NY SMT stacks, A3 overlay, Asia C2 4h, K1 4h→15m — 0 passes, 3 stage-1 passes failed stage 2/P2-X; `research/T33_sweep4.md`), **T34 Sweep 5** (session-only vol wick/floor, K1 with the 1m gap, vol-tilted sizing, max-hold, Asia full block — 0 passes, 2 stage-1 passes failed in-sample; `research/T34_sweep5.md`), **T35** (D4 tercile sizing re-test on N2c — did not pass; `research/T35_sweep6.md`), **T36** (the user's setup-flow idea on a new shadow setup ledger — 4 gates × Asia/London + NY, 2 stage-1 passes, 0 full passes; `research/T36_setup_flow.md`), **T37 Sweep 7** (2026-10-05: the brainstorm's ideas in six parallel lanes on v0.47.0 — stop cap, VIX short veto, size tilts, event calendar, yen/BoJ veto, 1/3 runner; 19 primaries, 6 stage-1 passes, **1 full pass that also survives the Romano-Wolf family: Asia shorts made PHANTOM on VIX9D/VIX ≥ 1.00 nights, +99.2 vs +72.3, IS +41.0 / HO +58.2, adj p .049 — unconfirmed, it is the pick of a 400-cell screen; 2016-19 one-time RULE 4 look spent 2026-10-05: INCONCLUSIVE (5 flagged trades — S6 Asia is nearly empty pre-2020); waits for the reserve (≥ 40 flagged Asia shorts)**; the phantom arm (hold the slot, send nothing) recovered the gains the skip arm lost to opposite-side substitutes; `research/T37_sweep.md`). **T38** (2026-10-06, user idea: phantom when the prior close is ≥ t% below the 20-day SMA × slope × side; 162 cells, 0 passes; `research/T38_ma_distance/`), **T39** (2026-10-06, user idea: win-rate trailing gate on taken + phantom trades with cooldown; 240 cells, 0 passes; `research/T39_wr_gate/`). T33-T39: 56 primaries + 402 sweep cells, 1 full pass (unconfirmed). Untested ideas: `research/BACKLOG_RESEARCH.md`; every positive sign: `research/POSITIVES.md`. 0 adoptions from backtests alone, by design. |
 | **Fresh-data reserve** | Bars from **2026-10-02** onward are never loaded by research runs (`t27_c1.py` asserts it). They are the one-shot sign-check for any candidate before adoption. |
 | **Yardstick** | Every number in this doc and in VERSIONS.md: bars 2020-01-01 → 2026-10-01, `same_bar_tp: defer`, NQ $20/pt, $2.86 round trip, 1 tick slippage on non-TP exits, IS < 2023-06-01 ≤ HO, three markets. Numbers quoted elsewhere (IDEAS.md before 2026-10-02, CONFIG.md's legacy section) were measured on other windows/conventions and are **not comparable**. |
 
@@ -92,6 +114,7 @@ The edge is small and lives in the setup selection (gap + session + hourly sweep
 
 **Documents**
 - `docs/START_HERE.md` (this), `docs/VERSIONS.md` (version results, latest first), `docs/IB_GATEWAY_IBC_SETUP.md`.
+- `dashboard/` — the user's dashboard (see §0); `research/brainstorm_2026-10-05/REPORT.md` — the losing-months brainstorm (ranked ideas, risk budget ≤ 0.5%/trade, forward-test logging list).
 - `CLAUDE.md` — the working rules. `CONFIG.md` — parameter evidence (legacy section + current banner). `BACKLOG.md` — trader questions Q1-Q19, incidents.
 - `research/IDEAS.md` — the full lab notebook (T1…T31; older numbers on old yardsticks). `research/T27_ict_test_cases.md` — the ICT battery design + status. `research/T31_sweep2.md` — Sweep 2 verdicts, leads, not-tried list.
 - `research/results/` — archived key JSONs (`reports/` is git-ignored).
@@ -247,12 +270,15 @@ setup or the hourly candle; **Q19** paper_bot must be rewired before any real or
 
 ## 8. What to do next
 
-1. **Forward test B2** with `paper_sim.py` (user's consent), and the N2c London shadow once a
-   `setup_wick_windows` scope exists (RULE 2 wiring) or as a London-only config alongside.
-2. **Keep the reserve clean** (2026-10-02 →); first sign-check when ≥ 6 months have accrued.
-3. **Next sweep candidates** (`research/T31_sweep2.md` "Not tried yet"): K1 on 5m structure
-   (1h → 5m → 1m), session/PD level as the setup reference (A3), volatility-relative floor/target/wick,
-   long-only variants where the side gap is large, 15m/30m C2 phase probes, SMT on the hourly candle,
-   trailing stop on tick data; and every DID-NOT-PASS re-run on whatever base the forward sample confirms.
-4. **Rewire `paper_bot.py`** before any real-order session (Q19).
-5. On any strategy change: new S-version in `scripts/version_report.py`, rerun, update `docs/VERSIONS.md` (RULE 5).
+1. **Forward test S6** with `paper_sim.py` (user's go + TWS), logging the nightly/per-trade fields in §0. Shadows
+   (never applied): T37.B VIX phantom, N2c London wick (`config/t33_b2_n2c_scoped.yaml`), London/NY 20-day drift tilt.
+2. **Keep the reserve clean** (2026-10-02 →). Sign-checks: T37.B at ≥ 40 flagged Asia shorts; S6 at ≥ 6 months.
+3. **Open, pre-registrable, on-disk data** (`research/BACKLOG_RESEARCH.md`, `research/T37_sweep.md` "next"):
+   contrarian sizing after weak stretches (T39 report row; judge against the rotated-gate null); NY/London
+   with-drift tilt; London opex-week shorts; stop cap floored at 12 pt; NY longs below the 20 SMA (T38 near-miss,
+   only relevant for a future NY rule set).
+4. **Engine work orders** (each a MINOR version): a second position slot (non-blocking runner), fill-time flag
+   matching, a side-restricted thinning null.
+5. **Rewire `paper_bot.py`** before any real-order session (Q19).
+6. On any strategy change: new S-version in `scripts/version_report.py`, rerun, update `docs/VERSIONS.md`,
+   `dashboard/content.yaml`, and rebuild the dashboard (RULE 5).
