@@ -128,7 +128,7 @@ def clustered_mda(X, y, nights, kind, params, cols, mask_eval, reps=5):
     """Cluster features on |Spearman| (distance 1-|rho|, average linkage, cut 0.5); permute one
     cluster at a time inside each test fold; importance = drop in eval-set OOF AUC (seed 0)."""
     Xd = pd.DataFrame(X, columns=cols)
-    rho = Xd.rank().corr().fillna(0).abs().values
+    rho = Xd.rank().corr().fillna(0).abs().values.copy()
     np.fill_diagonal(rho, 1.0)
     dist = squareform(1 - rho, checks=False)
     cl = fcluster(linkage(dist, "average"), 0.5, "distance")

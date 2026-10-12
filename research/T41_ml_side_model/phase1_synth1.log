@@ -1,0 +1,101 @@
+{"tag": "synth1", "built": "2026-10-12T12:15:16", "n_configs": 21, "n_rows": {"TierA": 818, "Asia": 403, "London": 415, "NY": 803}, "win_rate": {"TierA": 0.4951, "Asia": 0.4739, "London": 0.5157, "NY": 0.4932}}
+M1_C0.01 {'TierA': 0.5082, 'Asia': 0.492, 'London': 0.5032, 'NY': 0.4899, 'seed0_TierA': 0.5198}
+M1_C0.1 {'TierA': 0.5101, 'Asia': 0.4964, 'London': 0.5058, 'NY': 0.4891, 'seed0_TierA': 0.5198}
+M1_C1.0 {'TierA': 0.5139, 'Asia': 0.5041, 'London': 0.507, 'NY': 0.4868, 'seed0_TierA': 0.523}
+M2_A_g0 {'TierA': 0.5409, 'Asia': 0.5087, 'London': 0.5644, 'NY': 0.471, 'seed0_TierA': 0.5446}
+M2_A_g1 {'TierA': 0.5412, 'Asia': 0.5064, 'London': 0.5679, 'NY': 0.469, 'seed0_TierA': 0.5416}
+M2_A_g2 {'TierA': 0.5402, 'Asia': 0.517, 'London': 0.5586, 'NY': 0.4587, 'seed0_TierA': 0.5368}
+M2_A_g3 {'TierA': 0.5435, 'Asia': 0.5131, 'London': 0.5672, 'NY': 0.4674, 'seed0_TierA': 0.5392}
+M2_A_g4 {'TierA': 0.528, 'Asia': 0.503, 'London': 0.5453, 'NY': 0.4818, 'seed0_TierA': 0.5322}
+M2_A_g5 {'TierA': 0.5347, 'Asia': 0.5182, 'London': 0.543, 'NY': 0.476, 'seed0_TierA': 0.5351}
+M2_AB_g0 {'TierA': 0.5409, 'Asia': 0.5087, 'London': 0.5644, 'NY': 0.471, 'seed0_TierA': 0.5446}
+M2_AB_g1 {'TierA': 0.5416, 'Asia': 0.5069, 'London': 0.5681, 'NY': 0.4696, 'seed0_TierA': 0.5416}
+M2_AB_g2 {'TierA': 0.5398, 'Asia': 0.5158, 'London': 0.5584, 'NY': 0.4588, 'seed0_TierA': 0.5368}
+M2_AB_g3 {'TierA': 0.5431, 'Asia': 0.5101, 'London': 0.5696, 'NY': 0.4678, 'seed0_TierA': 0.5402}
+M2_AB_g4 {'TierA': 0.528, 'Asia': 0.5027, 'London': 0.5458, 'NY': 0.4826, 'seed0_TierA': 0.5324}
+M2_AB_g5 {'TierA': 0.5357, 'Asia': 0.5195, 'London': 0.5445, 'NY': 0.4751, 'seed0_TierA': 0.5374}
+M2_ABD_g0 {'TierA': 0.5578, 'Asia': 0.5401, 'London': 0.5701, 'NY': 0.4897, 'seed0_TierA': 0.54}
+M2_ABD_g1 {'TierA': 0.556, 'Asia': 0.5463, 'London': 0.559, 'NY': 0.4915, 'seed0_TierA': 0.5335}
+M2_ABD_g2 {'TierA': 0.5558, 'Asia': 0.5248, 'London': 0.5773, 'NY': 0.4829, 'seed0_TierA': 0.5251}
+M2_ABD_g3 {'TierA': 0.5581, 'Asia': 0.5283, 'London': 0.5799, 'NY': 0.4832, 'seed0_TierA': 0.5331}
+M2_ABD_g4 {'TierA': 0.539, 'Asia': 0.5224, 'London': 0.5482, 'NY': 0.4857, 'seed0_TierA': 0.5324}
+M2_ABD_g5 {'TierA': 0.5384, 'Asia': 0.514, 'London': 0.553, 'NY': 0.4904, 'seed0_TierA': 0.5263}
+{
+ "selected": "M2_A_g0",
+ "selected_auc": {
+  "TierA": 0.5409,
+  "Asia": 0.5087,
+  "London": 0.5644,
+  "NY": 0.471,
+  "seed0_TierA": 0.5446
+ },
+ "M0_auc": {
+  "TierA": 0.4981,
+  "Asia": 0.4985,
+  "London": 0.4571,
+  "NY": 0.4788
+ },
+ "calibration": {
+  "TierA": {
+   "slope": 1.279,
+   "intercept": 0.041,
+   "BSS": 0.0064,
+   "BSS_M0": -0.0038
+  },
+  "Asia": {
+   "slope": 0.332,
+   "intercept": -0.083,
+   "BSS": 0.0019,
+   "BSS_M0": -0.0001
+  },
+  "London": {
+   "slope": 1.862,
+   "intercept": 0.121,
+   "BSS": 0.0108,
+   "BSS_M0": -0.0074
+  },
+  "NY": {
+   "slope": -0.763,
+   "intercept": -0.029,
+   "BSS": -0.0105,
+   "BSS_M0": -0.0018
+  }
+ },
+ "null": {
+  "draws": 100,
+  "TierA_sel_mean": 0.5162,
+  "TierA_sel_p95": 0.5499,
+  "p_TierA": 0.099,
+  "p_Asia": 0.5941,
+  "Asia_mean": 0.5188,
+  "p_London": 0.0594,
+  "London_mean": 0.5074,
+  "p_NY": 0.7426,
+  "NY_mean": 0.4904
+ },
+ "verdict": "GREY \u2014 not killed, not passed; no Phase 2 without the user's decision",
+ "market_alive": {
+  "Asia": false,
+  "London": false,
+  "NY": false
+ },
+ "walk_forward": {
+  "2021": {
+   "TierA": 0.4865,
+   "Asia": 0.5128,
+   "London": 0.4708,
+   "NY": 0.4779
+  },
+  "2022": {
+   "TierA": 0.5482,
+   "Asia": 0.5399,
+   "London": 0.5572,
+   "NY": 0.5066
+  },
+  "2023": {
+   "TierA": 0.6071,
+   "London": 0.5635,
+   "NY": 0.5625
+  }
+ }
+}
