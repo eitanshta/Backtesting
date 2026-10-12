@@ -64,6 +64,9 @@ def configs():
 
 
 def make_model(kind, params, seed):
+    if kind in ("L1", "HGB"):       # T41.2 kinds (t41_2.py); M1 / M2 below are unchanged
+        import t41_2
+        return t41_2.make_model(kind, params, seed)
     if kind == "M1":
         return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
                              LogisticRegression(C=params["C"], max_iter=2000))

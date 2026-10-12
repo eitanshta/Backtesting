@@ -55,6 +55,5 @@ if __name__ == "__main__":
     pd.concat([ds, mt.drop(columns=["cell", "fill_dt", "side_str"])], axis=1).to_parquet(
         HERE / "features" / f"dataset_{tag}_t412.parquet", index=False)
     phase1.configs = configs
-    phase1.make_model = make_model
     sys.argv = [a if a != tag else f"{tag}_t412" for a in sys.argv]
     phase1.main()
