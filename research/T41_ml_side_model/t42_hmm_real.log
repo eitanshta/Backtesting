@@ -1,0 +1,87 @@
+{"tag": "real_t42hmm", "built": "2026-10-12T16:37:59", "n_configs": 7, "n_rows": {"TierA": 749, "Asia": 328, "London": 421, "NY": 831}, "win_rate": {"TierA": 0.5487, "Asia": 0.5579, "London": 0.5416, "NY": 0.4934}}
+HMM_5m_k2 {'TierA': 0.4625, 'Asia': 0.4907, 'London': 0.4346, 'NY': 0.4108, 'seed0_TierA': 0.4612}
+HMM_5m_k3 {'TierA': 0.4429, 'Asia': 0.4464, 'London': 0.4292, 'NY': 0.4256, 'seed0_TierA': 0.4665}
+HMM_5m_k4 {'TierA': 0.4712, 'Asia': 0.4872, 'London': 0.4485, 'NY': 0.4748, 'seed0_TierA': 0.4706}
+HMM_D_k2 {'TierA': 0.4849, 'Asia': 0.479, 'London': 0.4732, 'NY': 0.4446, 'seed0_TierA': 0.5034}
+HMM_D_k3 {'TierA': 0.4648, 'Asia': 0.4447, 'London': 0.4634, 'NY': 0.4449, 'seed0_TierA': 0.4796}
+HMM_D_k4 {'TierA': 0.5017, 'Asia': 0.4842, 'London': 0.5023, 'NY': 0.4601, 'seed0_TierA': 0.508}
+HMM_all {'TierA': 0.5079, 'Asia': 0.5345, 'London': 0.4775, 'NY': 0.4662, 'seed0_TierA': 0.4916}
+{
+ "selected": "HMM_D_k4",
+ "selected_auc": {
+  "TierA": 0.5017,
+  "Asia": 0.4842,
+  "London": 0.5023,
+  "NY": 0.4601,
+  "seed0_TierA": 0.508
+ },
+ "M0_auc": {
+  "TierA": 0.455,
+  "Asia": 0.4809,
+  "London": 0.397,
+  "NY": 0.4087
+ },
+ "calibration": {
+  "TierA": {
+   "slope": -0.113,
+   "intercept": 0.217,
+   "BSS": 0.0006,
+   "BSS_M0": -0.0043
+  },
+  "Asia": {
+   "slope": -0.449,
+   "intercept": 0.332,
+   "BSS": 0.0016,
+   "BSS_M0": -0.0031
+  },
+  "London": {
+   "slope": -0.041,
+   "intercept": 0.173,
+   "BSS": -0.0003,
+   "BSS_M0": -0.0053
+  },
+  "NY": {
+   "slope": -1.36,
+   "intercept": -0.07,
+   "BSS": -0.0066,
+   "BSS_M0": -0.0035
+  }
+ },
+ "null": {
+  "draws": 200,
+  "TierA_sel_mean": 0.5029,
+  "TierA_sel_p95": 0.5387,
+  "p_TierA": 0.398,
+  "p_Asia": 0.7114,
+  "Asia_mean": 0.5048,
+  "p_London": 0.4428,
+  "London_mean": 0.4973,
+  "p_NY": 0.8358,
+  "NY_mean": 0.4851
+ },
+ "verdict": "K1 \u2014 no signal: stop model work on Groups A+B+D at this n",
+ "market_alive": {
+  "Asia": false,
+  "London": false,
+  "NY": false
+ },
+ "walk_forward": {
+  "2021": {
+   "TierA": 0.4682,
+   "Asia": 0.4123,
+   "London": 0.4989,
+   "NY": 0.4423
+  },
+  "2022": {
+   "TierA": 0.4977,
+   "Asia": 0.5173,
+   "London": 0.5167,
+   "NY": 0.5554
+  },
+  "2023": {
+   "TierA": 0.4381,
+   "London": 0.4761,
+   "NY": 0.4848
+  }
+ }
+}

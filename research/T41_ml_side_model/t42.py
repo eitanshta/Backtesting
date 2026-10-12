@@ -51,7 +51,8 @@ def obs_5m(c, h, l):
     ref = pd.Series(rng).rolling(288, min_periods=288).mean().values          # causal: includes candle t
     r = np.diff(c, prepend=np.nan)
     absd = pd.Series(np.abs(r)).rolling(12, min_periods=12).sum().values
-    er = (c - np.concatenate([np.full(12, np.nan), c[:-12]])) / absd
+    num = c - np.concatenate([np.full(12, np.nan), c[:-12]])
+    er = np.where(absd > 0, num / np.where(absd > 0, absd, 1), np.where(np.isnan(absd), np.nan, 0.0))   # 12 flat candles -> 0
     X = np.c_[r / ref, np.log(rng / ref), er]
     return np.clip(X, -10, 10)
 
@@ -206,7 +207,7 @@ def states(tag):
             for mk in ("ASIA", "LONDON", "NEWYORK"):
                 mm = (df["market"] == mk).values if mk != "NEWYORK" else (df["cell"] == "NY").values
                 if mk != "NEWYORK":
-                    mm &= (df["cell"] == "S6").values
+                    mm = mm & (df["cell"] == "S6").values
                 tab[mk] = {int(s): {"n": int((mm & (st == s)).sum()),
                                     "wr": round(float(y[mm & (st == s)].mean()), 3) if (mm & (st == s)).any() else None}
                            for s in range(k)}

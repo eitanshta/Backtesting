@@ -1,0 +1,82 @@
+{"tag": "synth1_t42surv", "built": "2026-10-12T16:37:52", "n_configs": 2, "n_rows": {"TierA": 818, "Asia": 403, "London": 415, "NY": 803}, "win_rate": {"TierA": 0.4951, "Asia": 0.4739, "London": 0.5157, "NY": 0.4932}}
+SURV_M1 {'TierA': 0.5203, 'Asia': 0.526, 'London': 0.4991, 'NY': 0.4928, 'seed0_TierA': 0.528}
+SURV_A {'TierA': 0.5253, 'Asia': 0.5045, 'London': 0.5311, 'NY': 0.4857, 'seed0_TierA': 0.5414}
+{
+ "selected": "SURV_A",
+ "selected_auc": {
+  "TierA": 0.5253,
+  "Asia": 0.5045,
+  "London": 0.5311,
+  "NY": 0.4857,
+  "seed0_TierA": 0.5414
+ },
+ "M0_auc": {
+  "TierA": 0.4981,
+  "Asia": 0.4985,
+  "London": 0.4571,
+  "NY": 0.4788
+ },
+ "calibration": {
+  "TierA": {
+   "slope": 0.289,
+   "intercept": -0.015,
+   "BSS": -0.0128,
+   "BSS_M0": -0.0038
+  },
+  "Asia": {
+   "slope": 0.164,
+   "intercept": -0.085,
+   "BSS": -0.0154,
+   "BSS_M0": -0.0001
+  },
+  "London": {
+   "slope": 0.312,
+   "intercept": 0.037,
+   "BSS": -0.0102,
+   "BSS_M0": -0.0074
+  },
+  "NY": {
+   "slope": -0.076,
+   "intercept": -0.03,
+   "BSS": -0.0508,
+   "BSS_M0": -0.0018
+  }
+ },
+ "null": {
+  "draws": 100,
+  "TierA_sel_mean": 0.5092,
+  "TierA_sel_p95": 0.5374,
+  "p_TierA": 0.0495,
+  "p_Asia": 0.5743,
+  "Asia_mean": 0.5073,
+  "p_London": 0.1188,
+  "London_mean": 0.4977,
+  "p_NY": 0.5743,
+  "NY_mean": 0.4921
+ },
+ "verdict": "K1 \u2014 no signal: stop model work on Groups A+B+D at this n",
+ "market_alive": {
+  "Asia": false,
+  "London": false,
+  "NY": false
+ },
+ "walk_forward": {
+  "2021": {
+   "TierA": 0.5124,
+   "Asia": 0.5034,
+   "London": 0.5216,
+   "NY": 0.4925
+  },
+  "2022": {
+   "TierA": 0.5541,
+   "Asia": 0.5763,
+   "London": 0.5343,
+   "NY": 0.4574
+  },
+  "2023": {
+   "TierA": 0.6576,
+   "London": 0.7016,
+   "NY": 0.5772
+  }
+ }
+}
