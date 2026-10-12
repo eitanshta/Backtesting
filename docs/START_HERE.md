@@ -27,7 +27,8 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   `research/T41_ml_side_model/PLAN.md`): Phase 0 audits pass (identity 0 mismatches, prefix test 0 leaks); Phase 1
   IN-SAMPLE verdict **K1** — AUC .508 vs null .512 (p .41) on 21 logistic/tree configs over sweep, flow and daily
   features; trees and even market×side base rates ANTI-predict across purged folds (regime reversal). No holdout
-  look was spent. The named untested carrier is order flow (purchase — user's decision).
+  look was spent. T41.2 (multi-timeframe TA-Lib panel on 1m-daily + raw 1m/5m return windows, 216 inputs): also K1,
+  AUC .501 vs null .524 (p .49). The named untested carrier is order flow (purchase — user's decision).
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in
