@@ -1,0 +1,43 @@
+S6: OFF 874 trades, flow run 874, identical=True
+NY: OFF 825 trades, flow run 825, identical=True
+{
+ "code_version": "v0.47.0+1d48a6e",
+ "built": "2026-10-12T12:09:16",
+ "window": [
+  "2020-01-01 00:00:00",
+  "2023-05-31 23:59:00"
+ ],
+ "tag": "synth1",
+ "cells": {
+  "S6": {
+   "n_trades": 874,
+   "flow_identical": true
+  },
+  "NY": {
+   "n_trades": 825,
+   "flow_identical": true
+  }
+ },
+ "rows": {
+  "NY/NEWYORK/IS": 825,
+  "S6/ASIA/IS": 442,
+  "S6/LONDON/IS": 432
+ },
+ "is_resolved": {
+  "ASIA": 403,
+  "LONDON": 415,
+  "NEWYORK": 803
+ },
+ "is_win_rate": {
+  "ASIA": 0.4739,
+  "LONDON": 0.5157,
+  "NEWYORK": 0.4932
+ },
+ "nan_share": {
+  "sma20_dist_d": 0.0053,
+  "sma150_dist_d": 0.1813,
+  "sma20_slope_d": 0.0082,
+  "prior_rth_ret_d": 0.0018
+ }
+}
+done-synth

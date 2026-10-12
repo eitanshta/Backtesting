@@ -1,0 +1,45 @@
+{
+ "code_version": "v0.47.0+1d48a6e",
+ "built": "2026-10-12T12:09:17",
+ "window": [
+  "2020-01-01 00:00:00",
+  "2026-10-01 19:47:00"
+ ],
+ "tag": "real",
+ "cells": {
+  "S6": {
+   "n_trades": 2097,
+   "flow_identical": true,
+   "dashboard_identity_mismatches": 0
+  },
+  "NY": {
+   "n_trades": 1772,
+   "flow_identical": true
+  }
+ },
+ "rows": {
+  "NY/NEWYORK/HO": 919,
+  "NY/NEWYORK/IS": 853,
+  "S6/ASIA/HO": 687,
+  "S6/ASIA/IS": 357,
+  "S6/LONDON/HO": 597,
+  "S6/LONDON/IS": 456
+ },
+ "is_resolved": {
+  "ASIA": 328,
+  "LONDON": 421,
+  "NEWYORK": 831
+ },
+ "is_win_rate": {
+  "ASIA": 0.5579,
+  "LONDON": 0.5416,
+  "NEWYORK": 0.4934
+ },
+ "nan_share": {
+  "sma20_dist_d": 0.0018,
+  "sma150_dist_d": 0.0719,
+  "sma20_slope_d": 0.0031,
+  "prior_rth_ret_d": 0.0026,
+  "days_to_opex": 0.0088
+ }
+}
