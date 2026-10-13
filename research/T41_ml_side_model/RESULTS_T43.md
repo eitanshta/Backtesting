@@ -67,3 +67,18 @@ At these rates a 60-minute window catches a switch on most trades.
 
 ## Looks
 54 gate cells (not part of the ML 60-config budget).
+
+## The mirror rule: trade ONLY when flagged (phantom the calm trades). User question, 2026-10-13
+This is computed from the same 54 cells as R_all − R_flagged. It is not a new run, and no null was
+run.
+
+**Asia and London: the mirror rule also loses.**
+- Calm trades are profitable in both halves in 35 of 36 cells.
+- Phantoming them lowers R in 69 of 72 cell-halves.
+- The best case is London switch60 K4: +9.8 IS / −1.1 HO on 42 phantomed trades per half.
+
+**New York: the only market where calm trades lose in both halves.**
+- That happens in 5 cells: vol15 and vol30 for K2 and K3, plus vol60 K3.
+- Example: vol15 K2 phantoms only 46 / 68 trades and gains +9.4 / +9.3 R.
+- Calm is rare there: the volatile state covers 88–98 % of NY trades in those cells.
+- No null was run, and the reading is post-hoc. NY stays at −2.8 IS / +7.6 HO.
