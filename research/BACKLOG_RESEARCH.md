@@ -87,3 +87,9 @@ or deferred with its reason (B10, B16: pre-set conditions not met; B05, B20: dro
 after T35 (3 of the 6 allowed sweeps).** Remaining work is BLOCKED (table above) — chiefly the forward sample.
 Not built (would be new ideas): K1F as an ADDITIONAL setup source beside B2 London (needs a second state-machine
 track), a real 3m trigger for K1 4h→15m.
+
+## T47 — volume profile (added 2026-10-26, untested)
+
+Candidates VP1-VP15 from the Cam Cap volume-profile playlist, with definitions, roles and priors:
+`research/T47_volume_profile/TEST_IDEAS.md`. Tool: `src/volume_profile.py`. TESTABLE-NOW: VP1-VP14
+(1m bars; POC-keyed rules need the hlc3 approximation cousin). BLOCKED: VP15 (absorption / delta — tick data).
