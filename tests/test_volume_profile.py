@@ -121,3 +121,13 @@ def test_roll_is_detected_and_older_bars_shifted():
 def test_rows_group_ticks():
     p, v = vp.histogram([101.75], [100.0], [101.0], [80.0], row_pts=1.0)
     assert list(p) == [100.0, 101.0] and v.sum() == pytest.approx(80.0)
+
+
+def test_value_area_tie_survives_float_noise():
+    """T47 §7b: a symmetric profile whose neighbour sums differ only by float noise must grow both sides."""
+    base = np.array([1.0, 2.0, 3.0, 5.0, 3.0, 2.0, 1.0])
+    noisy = base.copy()
+    noisy[2] += 1e-13          # cumsum-style noise on one side of an exact tie
+    assert vp.value_area(noisy) == vp.value_area(base)
+    poc, lo, hi = vp.value_area(noisy)
+    assert poc == 3 and poc - lo == hi - poc

@@ -88,18 +88,21 @@ def value_area(vols, pct: float = VA_PCT, method: str = "tv"):
     """
     v = np.asarray(vols, float)
     n = len(v)
-    top = np.flatnonzero(v == v.max())
+    # T47 §7b: cumsum-built histograms carry ~1e-13 float noise, so exact ties (equal rows, equal
+    # neighbour sums) must be compared with a tolerance or the tie rules pick a side at random.
+    eps = 1e-9 * float(v.max()) if n else 0.0
+    top = np.flatnonzero(v >= v.max() - eps)
     poc = int(top[np.argmin(np.abs(top - (n - 1) / 2.0))])
     target = pct * v.sum()
     lo = hi = poc
     acc = v[poc]
     step = 1 if method == "tv" else 2
-    while acc < target and (lo > 0 or hi < n - 1):
+    while acc < target - eps and (lo > 0 or hi < n - 1):
         up = v[hi + 1: hi + 1 + step].sum() if hi < n - 1 else -1.0
         dn = v[max(lo - step, 0): lo].sum() if lo > 0 else -1.0
-        if up > dn:
+        if up > dn + eps:
             hi = min(hi + step, n - 1); acc += up
-        elif dn > up:
+        elif dn > up + eps:
             lo = max(lo - step, 0); acc += dn
         else:                                   # tie (incl. empty rows): grow both sides
             if hi < n - 1: hi = min(hi + step, n - 1); acc += up
