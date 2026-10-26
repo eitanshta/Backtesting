@@ -1,0 +1,2 @@
+last bar loaded: 2026-10-01 19:47:00
+[v0.47.0+7845e55-dirty] cell T46_a2_ny_c2 {'filter_action': 'phantom', 'ext_flags_file': 'research/T46_ttrades_playbook/wave1/flags/A2_NEWYORK.csv'}: 1002t WR 51.7 net +16.3 IS +15.5 HO +0.7 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 770t net -54.7

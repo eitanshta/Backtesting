@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-01-29 03:46:00,2020-01-29 04:18:00,LONDON,short,b4_body_max,0.5,,0,y,"short: run 03:45-03:46 (2 bars) body ratios [np.float64(0.5), np.float64(0.25)]"
+2020-05-14 06:39:00,2020-05-14 06:41:00,LONDON,long,b4_body_max,0.5556,,0,y,"long: run 06:37-06:38 (2 bars) body ratios [np.float64(0.13), np.float64(0.56)]"
+2020-09-07 03:29:00,2020-09-07 03:37:00,LONDON,short,b4_body_max,0.1818,,1,y,short: run 03:29-03:29 (1 bars) body ratios [np.float64(0.18)]
+2021-03-18 05:58:00,2021-03-18 06:14:00,LONDON,long,b4_body_max,,,1,y,long: S and prev not down-close -> no OB run
+2021-04-16 02:13:00,2021-04-16 03:03:00,LONDON,long,b4_body_max,0.8667,,0,y,long: run 02:12-02:12 (1 bars) body ratios [np.float64(0.87)]
+2021-07-22 07:55:00,2021-07-22 08:37:00,LONDON,short,b4_body_max,0.25,,1,y,short: run 07:55-07:55 (1 bars) body ratios [np.float64(0.25)]
+2022-07-06 09:14:00,2022-07-06 09:16:00,LONDON,short,b4_body_max,0.9444,,0,y,"short: run 09:12-09:13 (2 bars) body ratios [np.float64(0.94), np.float64(0.57)]"
+2022-09-01 02:49:00,2022-09-01 02:51:00,LONDON,short,b4_body_max,,,1,y,short: S and prev not up-close -> no OB run
+2024-08-14 08:49:00,2024-08-14 09:02:00,LONDON,long,b4_body_max,0.4,,1,y,"long: run 08:47-08:48 (2 bars) body ratios [np.float64(0.24), np.float64(0.4)]"
+2025-01-07 03:00:00,2025-01-07 03:17:00,LONDON,short,b4_body_max,,,1,y,short: S and prev not up-close -> no OB run
+2025-01-23 06:09:00,2025-01-23 06:22:00,LONDON,long,b4_body_max,0.5455,,0,y,"long: run 06:07-06:08 (2 bars) body ratios [np.float64(0.55), np.float64(0.3)]"
+2025-03-13 02:37:00,2025-03-13 03:09:00,LONDON,long,b4_body_max,0.5882,,0,y,long: run 02:36-02:36 (1 bars) body ratios [np.float64(0.59)]
+2025-05-09 03:21:00,2025-05-09 04:11:00,LONDON,long,b4_body_max,,,1,y,long: S and prev not down-close -> no OB run
+2025-07-08 05:47:00,2025-07-08 07:05:00,LONDON,long,b4_body_max,0.8889,,0,y,"long: run 05:45-05:47 (3 bars) body ratios [np.float64(0.31), np.float64(0.89), np.float64(0.08)]"
+2025-11-26 05:11:00,2025-11-26 05:33:00,LONDON,short,b4_body_max,0.9474,,0,y,"short: run 05:07-05:10 (4 bars) body ratios [np.float64(0.53), np.float64(0.84), np.float64(0.76), np.float64(0.95)]"
+2026-01-15 07:56:00,2026-01-15 07:58:00,LONDON,long,b4_body_max,0.575,,0,y,long: run 07:55-07:55 (1 bars) body ratios [np.float64(0.57)]
+2026-07-10 04:43:00,2026-07-10 04:57:00,LONDON,long,b4_body_max,,,1,y,long: S and prev not down-close -> no OB run
+2026-07-17 02:10:00,2026-07-17 02:15:00,LONDON,long,b4_body_max,,,1,y,long: S and prev not down-close -> no OB run
+2026-08-31 08:33:00,2026-08-31 09:15:00,LONDON,short,b4_body_max,0.2414,,1,y,short: run 08:33-08:33 (1 bars) body ratios [np.float64(0.24)]
+2026-09-01 03:00:00,2026-09-01 03:10:00,LONDON,long,b4_body_max,0.5357,,0,y,"long: run 02:58-02:59 (2 bars) body ratios [np.float64(0.54), np.float64(0.05)]"

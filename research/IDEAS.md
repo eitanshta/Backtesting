@@ -2289,3 +2289,9 @@ Positives P20-P28 in `research/POSITIVES.md`; not-tried lists per lane in `resea
 
 Reusable: the ledger gives a resolved shadow population ~15× the trade stream (Asia 1,744 resolved vs 1,044 trades on
 qualifying setups; 19,269 on raw sweeps) — a base-rate monitor for the forward test. Fresh reserve untouched.
+
+## T46 — TTrades playbook, Wave 1 (2026-10-26/27, v0.47.0, phantom re-scores) → `research/T46_ttrades_playbook/`
+
+| sweep | scope | outcome |
+|---|---|---|
+| **T46 W1** | Transcripts of the 10 most-viewed TTrades videos → three Fable lanes → `PLAYBOOK.md` (18 entries). Wave 1 = the flag-file screens: B2 one-tick sweep, C3 CE-invalidated gating gap (bars replica of the engine FVG tracker, identity 3,869/3,869), A3 Power of 3 / AMD session state, A1 daily closure bias, A2 intraday PD draw, C1 Silver Bullet 10-11 slice (stage 0), B4 OB body quality, A5 weekly bias / A4 open premium-discount (sign rows). Fable manager, side-stratified trade-matched null, 7 exact engine confirmations. | **24 cells, 0 PASS**; 1 stage-1 pass (A2 NY-c2 +15.5 / +0.7, p_HO .28). Every cell underpowered (MDE 35-62R) — non-passes are "uninformative below ~.22-.36 R/t". London reverse sign in six wordings (P29); Asia A4 reversed (flagged +63R, reverse p .046); C1 slice −18.4R both halves (engine cell not built). Did not pass on this base; not tried: per-entry lists in `wave1/VERDICTS.md`. Wave 2 (B1, C2, C4) next. |

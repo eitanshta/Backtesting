@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-03-27 07:35:00,2020-03-27 07:37:00,LONDON,long,depth_ticks,13,,0,y,long S.h 7656.5 prev.h 7652.75 S.l 7641.0 prev.l 7644.25 depth 13t
+2020-08-03 04:55:00,2020-08-03 05:07:00,LONDON,short,depth_ticks,1,,1,y,short S.h 10938.5 prev.h 10938.25 S.l 10934.5 prev.l 10935.75 depth 1t
+2020-11-04 08:00:00,2020-11-04 09:12:00,LONDON,short,depth_ticks,16,,0,y,short S.h 11658.25 prev.h 11654.25 S.l 11633.0 prev.l 11644.0 depth 16t
+2020-12-18 09:16:00,2020-12-18 09:22:00,LONDON,short,depth_ticks,1,,1,y,short S.h 12783.0 prev.h 12782.75 S.l 12780.5 prev.l 12779.5 depth 1t
+2021-03-05 06:08:00,2021-03-05 06:18:00,LONDON,short,depth_ticks,1,,1,y,short S.h 12434.25 prev.h 12434.0 S.l 12426.75 prev.l 12429.0 depth 1t
+2022-02-14 05:20:00,2022-02-14 05:25:00,LONDON,long,depth_ticks,21,,0,y,long S.h 14095.25 prev.h 14087.75 S.l 14077.5 prev.l 14082.75 depth 21t
+2022-06-14 05:35:00,2022-06-14 05:54:00,LONDON,long,depth_ticks,1,,1,y,long S.h 11390.0 prev.h 11382.25 S.l 11371.25 prev.l 11371.5 depth 1t
+2023-03-10 05:24:00,2023-03-10 06:34:00,LONDON,short,depth_ticks,2,,0,y,short S.h 12023.5 prev.h 12023.0 S.l 12015.25 prev.l 12017.0 depth 2t
+2024-01-17 03:23:00,2024-01-17 03:48:00,LONDON,short,depth_ticks,1,,1,y,short S.h 16854.5 prev.h 16854.25 S.l 16845.75 prev.l 16850.0 depth 1t
+2024-04-16 05:42:00,2024-04-16 06:46:00,LONDON,long,depth_ticks,1,,1,y,long S.h 17858.0 prev.h 17858.75 S.l 17851.5 prev.l 17851.75 depth 1t
+2024-05-24 03:40:00,2024-05-24 03:46:00,LONDON,long,depth_ticks,2,,0,y,long S.h 18701.0 prev.h 18701.0 S.l 18698.0 prev.l 18698.5 depth 2t
+2024-07-15 07:07:00,2024-07-15 07:46:00,LONDON,short,depth_ticks,10,,0,y,short S.h 20642.0 prev.h 20639.5 S.l 20630.0 prev.l 20633.5 depth 10t
+2025-01-14 02:50:00,2025-01-14 03:06:00,LONDON,long,depth_ticks,1,,1,y,long S.h 21063.25 prev.h 21064.25 S.l 21060.0 prev.l 21060.25 depth 1t
+2025-06-25 09:12:00,2025-06-25 09:28:00,LONDON,short,depth_ticks,8,,0,y,short S.h 22503.0 prev.h 22501.0 S.l 22498.75 prev.l 22496.75 depth 8t
+2026-01-30 04:59:00,2026-01-30 05:10:00,LONDON,long,depth_ticks,1,,1,y,long S.h 25708.0 prev.h 25713.0 S.l 25696.0 prev.l 25696.25 depth 1t
+2026-03-30 04:06:00,2026-03-30 04:08:00,LONDON,short,depth_ticks,2,,0,y,short S.h 23418.75 prev.h 23418.25 S.l 23399.25 prev.l 23399.75 depth 2t
+2026-05-12 09:10:00,2026-05-12 09:28:00,LONDON,short,depth_ticks,1,,1,y,short S.h 29219.0 prev.h 29218.75 S.l 29215.75 prev.l 29212.5 depth 1t
+2026-06-23 08:50:00,2026-06-23 08:55:00,LONDON,short,depth_ticks,8,,0,y,short S.h 29752.0 prev.h 29750.0 S.l 29735.25 prev.l 29738.5 depth 8t
+2026-07-30 03:46:00,2026-07-30 04:08:00,LONDON,short,depth_ticks,1,,1,y,short S.h 27441.75 prev.h 27441.5 S.l 27422.0 prev.l 27430.0 depth 1t
+2026-08-25 08:59:00,2026-08-25 09:01:00,LONDON,short,depth_ticks,12,,0,y,short S.h 29342.5 prev.h 29339.5 S.l 29333.5 prev.l 29333.5 depth 12t

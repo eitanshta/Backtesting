@@ -1,0 +1,12 @@
+{
+ "booked_n": 1002,
+ "booked_net": 16.26,
+ "booked_equals_base_minus_flagged": true,
+ "phantom_n": 770,
+ "phantom_net": -54.67,
+ "phantoms_equal_flagged": true,
+ "rescore_flag_n": 770,
+ "rescore_flag_net": -54.67,
+ "engine_code_diff_vs_dbf0872": "empty",
+ "tracked_dirty": "M research/BACKLOG_RESEARCH.md"
+}

@@ -1,0 +1,58 @@
+{
+ "A3_ACC_vs_T44": {
+  "n1": 103,
+  "n2": 333,
+  "inter": 20,
+  "jaccard": 0.048,
+  "expected_inter_if_indep": 32.6
+ },
+ "A3_ACC_vs_T45": {
+  "n1": 103,
+  "n2": 339,
+  "inter": 25,
+  "jaccard": 0.06,
+  "expected_inter_if_indep": 33.2
+ },
+ "A3_dir_vs_T44": {
+  "n1": 572,
+  "n2": 333,
+  "inter": 191,
+  "jaccard": 0.268,
+  "expected_inter_if_indep": 180.9
+ },
+ "A3_dir_vs_T45": {
+  "n1": 572,
+  "n2": 339,
+  "inter": 194,
+  "jaccard": 0.271,
+  "expected_inter_if_indep": 184.1
+ },
+ "A3_pkg_vs_T44": {
+  "n1": 675,
+  "n2": 333,
+  "inter": 211,
+  "jaccard": 0.265,
+  "expected_inter_if_indep": 213.5
+ },
+ "A3_pkg_vs_T45": {
+  "n1": 675,
+  "n2": 339,
+  "inter": 219,
+  "jaccard": 0.275,
+  "expected_inter_if_indep": 217.3
+ },
+ "C3_vs_T44": {
+  "n1": 274,
+  "n2": 333,
+  "inter": 98,
+  "jaccard": 0.193,
+  "expected_inter_if_indep": 86.6
+ },
+ "C3_vs_T45": {
+  "n1": 274,
+  "n2": 339,
+  "inter": 94,
+  "jaccard": 0.181,
+  "expected_inter_if_indep": 88.2
+ }
+}

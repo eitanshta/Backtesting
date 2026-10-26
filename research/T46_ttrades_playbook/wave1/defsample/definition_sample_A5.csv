@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-02-27 04:16:00,2020-02-27 04:46:00,LONDON,short,a5_wbias,-1,,0,y,PWH 9763.0 PWL 9411.5; week so far H 9365.0 L 8709.5 last close 8821.0; wbias -1; short
+2020-04-15 02:50:00,2020-04-15 03:08:00,LONDON,long,a5_wbias,1,,0,y,PWH 8326.25 PWL 7535.5; week so far H 8710.0 L 8073.25 last close 8703.25; wbias +1; long
+2020-10-14 02:30:00,2020-10-14 03:08:00,LONDON,short,a5_wbias,1,,1,y,PWH 11739.0 PWL 11197.5; week so far H 12249.0 L 11687.75 last close 12081.5; wbias +1; short
+2021-03-12 05:59:00,2021-03-12 06:09:00,LONDON,long,a5_wbias,0,,0,y,PWH 13328.25 PWL 12207.25; week so far H 13119.25 L 12281.75 last close 13043.5; wbias +0; long
+2021-08-19 03:00:00,2021-08-19 03:03:00,LONDON,long,a5_wbias,-1,,1,y,PWH 15157.25 PWL 14941.25; week so far H 15139.0 L 14806.5 last close 14839.5; wbias -1; long
+2021-12-21 07:44:00,2021-12-21 08:56:00,LONDON,short,a5_wbias,1,,1,y,PWH 16457.0 PWL 15651.75; week so far H 15851.75 L 15492.0 last close 15676.0; wbias +1; short
+2022-06-16 07:52:00,2022-06-16 07:55:00,LONDON,long,a5_wbias,-1,,1,y,PWH 12810.0 PWL 11823.0; week so far H 11794.25 L 11205.0 last close 11626.75; wbias -1; long
+2022-10-24 04:14:00,2022-10-24 04:16:00,LONDON,long,a5_wbias,0,,0,y,first TD of the week -> 0
+2023-02-22 02:49:00,2023-02-22 03:07:00,LONDON,long,a5_wbias,-1,,1,y,PWH 12792.75 PWL 12265.25; week so far H 12417.75 L 12090.25 last close 12111.5; wbias -1; long
+2024-06-26 02:12:00,2024-06-26 03:03:00,LONDON,short,a5_wbias,0,,0,y,PWH 20371.0 PWL 19640.5; week so far H 20030.25 L 19726.0 last close 19970.5; wbias +0; short
+2024-10-29 08:40:00,2024-10-29 08:53:00,LONDON,long,a5_wbias,0,,0,y,PWH 20707.25 PWL 20079.0; week so far H 20676.5 L 20486.0 last close 20507.25; wbias +0; long
+2024-12-26 08:43:00,2024-12-26 08:45:00,LONDON,long,a5_wbias,0,,0,y,PWH 22152.5 PWL 21006.5; week so far H 22049.75 L 21476.75 last close 22046.5; wbias +0; long
+2025-04-08 07:11:00,2025-04-08 07:14:00,LONDON,short,a5_wbias,1,,1,y,PWH 20044.25 PWL 17387.5; week so far H 18361.5 L 16460.0 last close 17628.75; wbias +1; short
+2025-04-16 03:37:00,2025-04-16 04:27:00,LONDON,short,a5_wbias,0,,0,y,PWH 19386.75 PWL 16460.0; week so far H 19256.0 L 18737.5 last close 18938.0; wbias +0; short
+2026-01-15 07:56:00,2026-01-15 07:58:00,LONDON,long,a5_wbias,-1,,1,y,PWH 25996.25 PWL 25406.5; week so far H 26045.5 L 25420.75 last close 25612.0; wbias -1; long
+2026-02-13 03:37:00,2026-02-13 04:03:00,LONDON,long,a5_wbias,0,,0,y,PWH 26027.75 PWL 24239.75; week so far H 25465.25 L 24721.5 last close 24822.0; wbias +0; long
+2026-03-03 06:37:00,2026-03-03 06:43:00,LONDON,short,a5_wbias,1,,1,y,PWH 25494.75 PWL 24668.0; week so far H 25101.0 L 24477.0 last close 24995.75; wbias +1; short
+2026-03-26 03:27:00,2026-03-26 03:29:00,LONDON,short,a5_wbias,1,,1,y,PWH 25210.5 PWL 23971.25; week so far H 24763.0 L 23772.5 last close 24367.75; wbias +1; short
+2026-07-17 02:59:00,2026-07-17 03:12:00,LONDON,short,a5_wbias,0,,0,y,PWH 30094.0 PWL 28909.75; week so far H 30062.5 L 29078.5 last close 29179.0; wbias +0; short
+2026-08-18 08:13:00,2026-08-18 08:23:00,LONDON,long,a5_wbias,-1,,1,y,PWH 30283.0 PWL 29533.5; week so far H 30343.0 L 30054.5 last close 30078.25; wbias -1; long

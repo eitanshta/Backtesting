@@ -38,6 +38,13 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   REVERSED in London: those trades are London's best (T44 WR 57-59 % vs 52 %, reverse p .039-.059; T45 monotone in both
   halves, reverse p .036). The two flag sets overlap only ~1/3 (117 of ~335, +25.3R) — two near-independent 'London likes a
   big move' signals. Post-hoc; needs its own pre-registration and the fresh reserve. `research/T44_htf_wick/`, `research/T45_range_used/`.
+- **T46 (2026-10-26/27, TTrades' 10 most-viewed videos → 3 Fable lanes → `research/T46_ttrades_playbook/PLAYBOOK.md`):**
+  Wave 1 = 9 phantom screens (one-tick sweep, CE-invalidated gap, Power of 3 / AMD, daily bias, PD draw, Silver Bullet
+  hour, OB body quality, weekly bias, open as premium/discount) — **24 cells, 0 passes**, all underpowered (full-rule MDE
+  35-62R). Leads (post-hoc): A2 in New York (veto trades against the day's PD draw) is the first NY phantom positive in
+  both halves (+15.5 / +0.7, failed stage 2 in HO); London's ICT-vetoed trades are its BETTER ones in six wordings (P29);
+  Asia "sell above the 18:00 open" is strongly reversed. Verdicts `research/T46_ttrades_playbook/wave1/VERDICTS.md`;
+  Wave 2 (B1 order-block-open line, C2 inverted FVG, C4) approved 2026-10-27. Resume note: `wave1/RESUME.md`.
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in

@@ -1,0 +1,90 @@
+{
+ "trades": "research/T45_range_used/runs/OFF_asia.csv",
+ "flagged_from": "research/T46_ttrades_playbook/wave1/flags/A1_ASIA.csv",
+ "metric": "net",
+ "draws": 2000,
+ "seed": 1,
+ "strata": [
+  "market",
+  "side",
+  "half"
+ ],
+ "rows": {
+  "ASIA": {
+   "pooled": {
+    "n_flagged": 426,
+    "n_base": 1044,
+    "flagged_R": 46.66,
+    "base_R": 72.25,
+    "phantom_R": 25.6,
+    "gain": -46.66,
+    "null_mean_gain": -33.21,
+    "null_sd_gain": 15.04,
+    "null_p95_gain": -8.72,
+    "p": 0.8126
+   },
+   "IS": {
+    "n_flagged": 150,
+    "n_base": 357,
+    "flagged_R": 25.24,
+    "base_R": 32.81,
+    "phantom_R": 7.56,
+    "gain": -25.24,
+    "null_mean_gain": -16.39,
+    "null_sd_gain": 8.82,
+    "null_p95_gain": -1.87,
+    "p": 0.8461
+   },
+   "HO": {
+    "n_flagged": 276,
+    "n_base": 687,
+    "flagged_R": 21.42,
+    "base_R": 39.45,
+    "phantom_R": 18.03,
+    "gain": -21.42,
+    "null_mean_gain": -16.82,
+    "null_sd_gain": 12.35,
+    "null_p95_gain": 3.14,
+    "p": 0.6402
+   }
+  },
+  "ALL": {
+   "pooled": {
+    "n_flagged": 426,
+    "n_base": 1044,
+    "flagged_R": 46.66,
+    "base_R": 72.25,
+    "phantom_R": 25.6,
+    "gain": -46.66,
+    "null_mean_gain": -33.21,
+    "null_sd_gain": 15.04,
+    "null_p95_gain": -8.72,
+    "p": 0.8126
+   },
+   "IS": {
+    "n_flagged": 150,
+    "n_base": 357,
+    "flagged_R": 25.24,
+    "base_R": 32.81,
+    "phantom_R": 7.56,
+    "gain": -25.24,
+    "null_mean_gain": -16.39,
+    "null_sd_gain": 8.82,
+    "null_p95_gain": -1.87,
+    "p": 0.8461
+   },
+   "HO": {
+    "n_flagged": 276,
+    "n_base": 687,
+    "flagged_R": 21.42,
+    "base_R": 39.45,
+    "phantom_R": 18.03,
+    "gain": -21.42,
+    "null_mean_gain": -16.82,
+    "null_sd_gain": 12.35,
+    "null_p95_gain": 3.14,
+    "p": 0.6402
+   }
+  }
+ }
+}

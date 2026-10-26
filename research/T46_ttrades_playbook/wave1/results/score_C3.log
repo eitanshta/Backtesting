@@ -1,0 +1,84 @@
+== ASIA n 1044 base {'ALL': 72.25, 'IS': 32.81, 'HO': 39.45}
+ primary: ALL flag 261t +21.5R wr 55.3 G -21.5 ON +50.7 keptWR 54.3 (+0.083/+0.065 R/t) | IS flag 88t +6.6R wr 53.8 G -6.6 ON +26.2 keptWR 56.5 (+0.075/+0.097 R/t) | HO flag 173t +14.9R wr 56.1 G -14.9 ON +24.5 keptWR 53.2 (+0.086/+0.048 R/t)
+    years {2020: -7.38, 2021: -4.08, 2022: 5.31, 2023: -0.54, 2024: -6.29, 2025: -1.54, 2026: -7.0} ok 1 kept gross/t 0.0808 s1 False s2 False
+    p_strat {'ALL': 0.5892, 'IS': 0.3878, 'HO': 0.6827} rev {'ALL': 0.4113, 'IS': 0.6127, 'HO': 0.3178}
+    ALL sides: long flag 134t +17.7 (wr 57.6) kept 386t +45.8  short flag 127t +3.8 (wr 52.7) kept 397t +4.9
+    IS sides: long flag 46t +5.2 (wr 54.8) kept 127t +22.8  short flag 42t +1.4 (wr 52.6) kept 142t +3.4
+    HO sides: long flag 88t +12.5 (wr 59.0) kept 259t +23.0  short flag 85t +2.4 (wr 52.7) kept 255t +1.5
+ cousin: ALL flag 50t +7.1R wr 57.8 G -7.1 ON +65.2 keptWR 54.4 (+0.141/+0.066 R/t) | IS flag 18t +5.0R wr 64.7 G -5.0 ON +27.8 keptWR 55.3 (+0.277/+0.082 R/t) | HO flag 32t +2.1R wr 53.6 G -2.1 ON +37.4 keptWR 53.9 (+0.065/+0.057 R/t)
+    years {2020: -6.11, 2021: 0.04, 2022: 1.1, 2023: -1.14, 2024: -1.54, 2025: -2.91, 2026: 3.51} ok 3 kept gross/t 0.0819 s1 False s2 False
+    p_strat {'ALL': 0.6612, 'IS': 0.7281, 'HO': 0.5202} rev {'ALL': 0.3393, 'IS': 0.2724, 'HO': 0.4803}
+    ALL sides: long flag 30t +5.2 (wr 60.7) kept 490t +58.3  short flag 20t +1.8 (wr 52.9) kept 504t +6.9
+    IS sides: long flag 13t +2.0 (wr 58.3) kept 160t +26.0  short flag 5t +2.9 (wr 80.0) kept 179t +1.8
+    HO sides: long flag 17t +3.2 (wr 62.5) kept 330t +32.3  short flag 15t -1.1 (wr 41.7) kept 325t +5.1
+  cousin_ok False PASS False
+ report nin1: ALL flag 555t +46.2R wr 55.1 G -46.2 ON +26.1 keptWR 53.9 (+0.083/+0.053 R/t) | IS flag 194t +24.9R wr 57.2 G -24.9 ON +7.9 keptWR 54.1 (+0.128/+0.049 R/t) | HO flag 361t +21.3R wr 54.0 G -21.3 ON +18.1 keptWR 53.9 (+0.059/+0.056 R/t)
+    years {2020: -12.36, 2021: -2.53, 2022: -9.39, 2023: -0.65, 2024: -10.9, 2025: 4.26, 2026: -14.62} ok 1 kept gross/t 0.0694 s1 False s2 False
+    p_strat {'ALL': 0.6877, 'IS': 0.7846, 'HO': 0.5252} rev {'ALL': 0.3128, 'IS': 0.2159, 'HO': 0.4753}
+    ALL sides: long flag 275t +28.4 (wr 55.9) kept 245t +35.2  short flag 280t +17.8 (wr 54.4) kept 244t -9.1
+    IS sides: long flag 94t +18.0 (wr 59.8) kept 79t +10.0  short flag 100t +6.8 (wr 54.8) kept 84t -2.1
+    HO sides: long flag 181t +10.3 (wr 53.8) kept 166t +25.1  short flag 180t +11.0 (wr 54.1) kept 160t -7.0
+
+== LONDON n 1053 base {'ALL': 51.43, 'IS': 25.93, 'HO': 25.5}
+ primary: ALL flag 274t +7.2R wr 52.9 G -7.2 ON +44.2 keptWR 53.8 (+0.026/+0.057 R/t) | IS flag 117t +7.7R wr 55.8 G -7.7 ON +18.3 keptWR 53.6 (+0.066/+0.054 R/t) | HO flag 157t -0.5R wr 51.0 G +0.5 ON +26.0 keptWR 54.0 (-0.003/+0.059 R/t)
+    years {2020: -2.35, 2021: -1.66, 2022: -3.04, 2023: 1.67, 2024: -6.41, 2025: 1.78, 2026: 2.82} ok 3 kept gross/t 0.0725 s1 False s2 False
+    p_strat {'ALL': 0.3413, 'IS': 0.5642, 'HO': 0.2549} rev {'ALL': 0.6592, 'IS': 0.4363, 'HO': 0.7456}
+    ALL sides: long flag 144t -0.8 (wr 51.1) kept 390t +28.8  short flag 130t +8.0 (wr 54.9) kept 389t +15.4
+    IS sides: long flag 54t +0.2 (wr 52.1) kept 164t +10.5  short flag 63t +7.5 (wr 58.9) kept 175t +7.8
+    HO sides: long flag 90t -0.9 (wr 50.6) kept 226t +18.3  short flag 67t +0.5 (wr 51.5) kept 214t +7.7
+ cousin: ALL flag 49t +9.8R wr 63.6 G -9.8 ON +41.6 keptWR 53.1 (+0.200/+0.042 R/t) | IS flag 22t +8.8R wr 77.8 G -8.8 ON +17.2 keptWR 53.1 (+0.398/+0.040 R/t) | HO flag 27t +1.1R wr 53.8 G -1.1 ON +24.4 keptWR 53.2 (+0.039/+0.043 R/t)
+    years {2020: -4.58, 2021: -0.64, 2022: -1.56, 2023: -1.94, 2024: -4.82, 2025: 0.58, 2026: 3.15} ok 2 kept gross/t 0.0574 s1 False s2 False
+    p_strat {'ALL': 0.8716, 'IS': 0.9495, 'HO': 0.5222} rev {'ALL': 0.1289, 'IS': 0.051, 'HO': 0.4783}
+    ALL sides: long flag 25t +0.5 (wr 54.5) kept 509t +27.5  short flag 24t +9.3 (wr 72.7) kept 495t +14.1
+    IS sides: long flag 9t +2.3 (wr 71.4) kept 209t +8.4  short flag 13t +6.5 (wr 81.8) kept 225t +8.8
+    HO sides: long flag 16t -1.8 (wr 46.7) kept 300t +19.1  short flag 11t +2.8 (wr 63.6) kept 270t +5.3
+  cousin_ok False PASS False
+ report nin1: ALL flag 578t +17.9R wr 52.8 G -17.9 ON +33.5 keptWR 54.5 (+0.031/+0.070 R/t) | IS flag 253t +12.8R wr 54.3 G -12.8 ON +13.2 keptWR 54.0 (+0.050/+0.065 R/t) | HO flag 325t +5.2R wr 51.7 G -5.2 ON +20.3 keptWR 55.0 (+0.016/+0.075 R/t)
+    years {2020: 5.28, 2021: -8.81, 2022: -7.43, 2023: 1.72, 2024: -2.67, 2025: -0.15, 2026: -5.89} ok 3 kept gross/t 0.0863 s1 False s2 False
+    p_strat {'ALL': 0.2704, 'IS': 0.4428, 'HO': 0.2414} rev {'ALL': 0.7301, 'IS': 0.5577, 'HO': 0.7591}
+    ALL sides: long flag 290t +16.8 (wr 54.1) kept 244t +11.3  short flag 288t +1.2 (wr 51.5) kept 231t +22.2
+    IS sides: long flag 122t +11.5 (wr 56.6) kept 96t -0.8  short flag 131t +1.2 (wr 52.1) kept 107t +14.0
+    HO sides: long flag 168t +5.2 (wr 52.4) kept 148t +12.1  short flag 157t -0.1 (wr 51.0) kept 124t +8.2
+
+== NEWYORK n 1772 base {'ALL': -38.42, 'IS': -24.58, 'HO': -13.83}
+ primary: ALL flag 482t -10.8R wr 49.9 G +10.8 ON -27.6 keptWR 49.6 (-0.022/-0.021 R/t) | IS flag 229t -19.9R wr 46.4 G +19.9 ON -4.7 keptWR 50.4 (-0.087/-0.007 R/t) | HO flag 253t +9.1R wr 53.0 G -9.1 ON -22.9 keptWR 48.9 (+0.036/-0.034 R/t)
+    years {2020: -1.29, 2021: -0.08, 2022: 4.7, 2023: 9.15, 2024: -9.28, 2025: 2.59, 2026: 5.04} ok 5 kept gross/t -0.0076 s1 False s2 False
+    p_strat {'ALL': 0.4843, 'IS': 0.1524, 'HO': 0.8416} rev {'ALL': 0.5162, 'IS': 0.8481, 'HO': 0.1589}
+    ALL sides: long flag 251t +12.2 (wr 53.5) kept 658t -27.1  short flag 231t -23.0 (wr 46.1) kept 632t -0.5
+    IS sides: long flag 120t -10.2 (wr 46.2) kept 325t -2.8  short flag 109t -9.7 (wr 46.7) kept 299t -1.9
+    HO sides: long flag 131t +22.4 (wr 60.3) kept 333t -24.4  short flag 122t -13.3 (wr 45.5) kept 333t +1.4
+ cousin: ALL flag 101t -13.4R wr 44.4 G +13.4 ON -25.0 keptWR 50.0 (-0.133/-0.015 R/t) | IS flag 37t -11.6R wr 35.1 G +11.6 ON -13.0 keptWR 50.0 (-0.314/-0.016 R/t) | HO flag 64t -1.8R wr 50.0 G +1.8 ON -12.0 keptWR 50.1 (-0.028/-0.014 R/t)
+    years {2020: -0.94, 2021: 3.14, 2022: 4.27, 2023: 1.23, 2024: -7.9, 2025: 7.36, 2026: 6.23} ok 5 kept gross/t -0.0012 s1 False s2 False
+    p_strat {'ALL': 0.1199, 'IS': 0.039, 'HO': 0.4618} rev {'ALL': 0.8806, 'IS': 0.9615, 'HO': 0.5387}
+    ALL sides: long flag 51t -2.6 (wr 49.0) kept 858t -12.3  short flag 50t -10.8 (wr 40.0) kept 813t -12.7
+    IS sides: long flag 19t -7.3 (wr 31.6) kept 426t -5.7  short flag 18t -4.3 (wr 38.9) kept 390t -7.3
+    HO sides: long flag 32t +4.7 (wr 60.0) kept 432t -6.6  short flag 32t -6.5 (wr 40.6) kept 423t -5.4
+  cousin_ok True PASS False
+ report nin1: ALL flag 996t -13.0R wr 50.2 G +13.0 ON -25.4 keptWR 49.1 (-0.013/-0.033 R/t) | IS flag 473t -15.2R wr 49.1 G +15.2 ON -9.4 keptWR 49.6 (-0.032/-0.025 R/t) | HO flag 523t +2.2R wr 51.2 G -2.2 ON -16.0 keptWR 48.6 (+0.004/-0.040 R/t)
+    years {2020: -6.18, 2021: -0.17, 2022: 14.55, 2023: -3.23, 2024: 0.18, 2025: 8.57, 2026: -0.71} ok 4 kept gross/t -0.0191 s1 False s2 False
+    p_strat {'ALL': 0.6607, 'IS': 0.4503, 'HO': 0.7486} rev {'ALL': 0.3398, 'IS': 0.5502, 'HO': 0.2519}
+    ALL sides: long flag 518t +4.2 (wr 51.2) kept 391t -19.1  short flag 478t -17.2 (wr 49.1) kept 385t -6.3
+    IS sides: long flag 255t -13.9 (wr 47.8) kept 190t +0.9  short flag 218t -1.3 (wr 50.7) kept 190t -10.3
+    HO sides: long flag 263t +18.1 (wr 54.5) kept 201t -20.0  short flag 260t -15.9 (wr 47.8) kept 195t +4.0
+
+== NEWYORK_noc2 n 6450 base {'ALL': -261.02, 'IS': -133.37, 'HO': -127.65}
+ primary: ALL flag 1708t -19.4R wr 50.2 G +19.4 ON -241.6 keptWR 48.1 (-0.011/-0.051 R/t) | IS flag 824t -36.4R wr 48.5 G +36.4 ON -97.0 keptWR 48.5 (-0.044/-0.043 R/t) | HO flag 884t +17.0R wr 51.8 G -17.0 ON -144.6 keptWR 47.7 (+0.019/-0.059 R/t)
+    years {2020: 5.38, 2021: -16.98, 2022: 40.37, 2023: 8.35, 2024: -7.52, 2025: -22.12, 2026: 11.92} ok 4 kept gross/t -0.0366 s1 False s2 False
+    p_strat {'ALL': 0.927, 'IS': 0.4923, 'HO': 0.9805} rev {'ALL': 0.0735, 'IS': 0.5082, 'HO': 0.02}
+    ALL sides: long flag 868t +20.2 (wr 52.1) kept 2362t -206.4  short flag 840t -39.6 (wr 48.2) kept 2380t -35.2
+    IS sides: long flag 430t -12.1 (wr 49.4) kept 1144t -72.6  short flag 394t -24.3 (wr 47.5) kept 1129t -24.4
+    HO sides: long flag 438t +32.3 (wr 54.8) kept 1218t -133.8  short flag 446t -15.3 (wr 48.9) kept 1251t -10.8
+ cousin: ALL flag 326t +10.8R wr 53.0 G -10.8 ON -271.9 keptWR 48.4 (+0.033/-0.044 R/t) | IS flag 151t +2.5R wr 52.1 G -2.5 ON -135.9 keptWR 48.3 (+0.017/-0.046 R/t) | HO flag 175t +8.3R wr 53.9 G -8.3 ON -136.0 keptWR 48.5 (+0.048/-0.043 R/t)
+    years {2020: -5.72, 2021: 4.09, 2022: -1.22, 2023: -7.15, 2024: -7.47, 2025: -0.98, 2026: 7.6} ok 2 kept gross/t -0.03 s1 False s2 False
+    p_strat {'ALL': 0.9085, 'IS': 0.7526, 'HO': 0.8811} rev {'ALL': 0.092, 'IS': 0.2479, 'HO': 0.1194}
+    ALL sides: long flag 162t +9.8 (wr 54.8) kept 3068t -196.0  short flag 164t +1.0 (wr 51.3) kept 3056t -75.8
+    IS sides: long flag 77t -0.6 (wr 50.7) kept 1497t -84.1  short flag 74t +3.2 (wr 53.5) kept 1449t -51.8
+    HO sides: long flag 85t +10.4 (wr 58.8) kept 1571t -112.0  short flag 90t -2.1 (wr 49.4) kept 1607t -24.0
+  cousin_ok False PASS False
+ report nin1: ALL flag 3510t -134.8R wr 48.8 G +134.8 ON -126.2 keptWR 48.4 (-0.038/-0.043 R/t) | IS flag 1683t -101.0R wr 47.7 G +101.0 ON -32.4 keptWR 49.5 (-0.060/-0.023 R/t) | HO flag 1827t -33.9R wr 49.8 G +33.9 ON -93.8 keptWR 47.5 (-0.018/-0.061 R/t)
+    years {2020: 26.66, 2021: -9.44, 2022: 85.8, 2023: 4.28, 2024: 19.36, 2025: -16.69, 2026: 24.88} ok 5 kept gross/t -0.0287 s1 False s2 False
+    p_strat {'ALL': 0.5692, 'IS': 0.1529, 'HO': 0.8911} rev {'ALL': 0.4313, 'IS': 0.8476, 'HO': 0.1094}
+    ALL sides: long flag 1753t -72.5 (wr 48.7) kept 1477t -113.7  short flag 1757t -62.4 (wr 48.9) kept 1463t -12.4
+    IS sides: long flag 868t -56.0 (wr 47.4) kept 706t -28.7  short flag 815t -45.0 (wr 48.0) kept 708t -3.6
+    HO sides: long flag 885t -16.5 (wr 49.9) kept 771t -85.0  short flag 942t -17.4 (wr 49.7) kept 755t -8.8
+

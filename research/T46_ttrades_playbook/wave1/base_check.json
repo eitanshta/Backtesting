@@ -1,0 +1,18 @@
+{
+ "head": "dbf0872",
+ "stamp": "v0.47.0+dbf0872",
+ "identical": true,
+ "n": 1053,
+ "net": 51.4,
+ "IS": 25.9,
+ "HO": 25.5,
+ "last_bar": "2026-10-01 19:47:00",
+ "git_diff_8d45338_HEAD_src_scripts_config": [
+  "scripts/README.md",
+  "scripts/definition_sample.py",
+  "scripts/power_check.py"
+ ],
+ "untracked_in_src": [
+  "src/volume_profile.py (not imported by the engine; not ours)"
+ ]
+}

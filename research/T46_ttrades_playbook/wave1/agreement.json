@@ -1,0 +1,470 @@
+{
+ "A1_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 426
+ },
+ "A1_cousin_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 157
+ },
+ "A1_rep_closure_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 269
+ },
+ "A2_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 230
+ },
+ "A2_cousin_pw_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 340
+ },
+ "A2_rep_last_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 233
+ },
+ "A3_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 687
+ },
+ "A3_c1_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 822
+ },
+ "A3_c2_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 378
+ },
+ "A3_rep_acc_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 309
+ },
+ "A3_rep_first_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 688
+ },
+ "A4_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 542
+ },
+ "A4_cousin_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 532
+ },
+ "A5_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 294
+ },
+ "B2_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 124
+ },
+ "B2_cousin_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 338
+ },
+ "B4_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 436
+ },
+ "B4_cousin_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 568
+ },
+ "B4_rep_first_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 597
+ },
+ "B4_rep_norun_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 176
+ },
+ "C3_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 261
+ },
+ "C3_cousin_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 50
+ },
+ "C3_rep_nin_ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 555
+ },
+ "c3_pertrade_vs_bar_ASIA": 0,
+ "fvg_in_false_ASIA": 0,
+ "A1_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 470
+ },
+ "A1_cousin_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 169
+ },
+ "A1_rep_closure_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 301
+ },
+ "A2_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 343
+ },
+ "A2_cousin_pw_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 379
+ },
+ "A2_rep_last_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 347
+ },
+ "A3_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 675
+ },
+ "A3_c1_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 733
+ },
+ "A3_c2_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 572
+ },
+ "A3_rep_acc_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 103
+ },
+ "A3_rep_first_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 670
+ },
+ "A4_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 410
+ },
+ "A4_cousin_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 442
+ },
+ "A5_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 300
+ },
+ "B2_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 115
+ },
+ "B2_cousin_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 314
+ },
+ "B4_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 417
+ },
+ "B4_cousin_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 547
+ },
+ "B4_rep_first_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 590
+ },
+ "B4_rep_norun_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 155
+ },
+ "C3_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 274
+ },
+ "C3_cousin_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 49
+ },
+ "C3_rep_nin_LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 578
+ },
+ "c3_pertrade_vs_bar_LONDON": 0,
+ "fvg_in_false_LONDON": 0,
+ "A1_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 715
+ },
+ "A1_cousin_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 255
+ },
+ "A1_rep_closure_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 460
+ },
+ "A2_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 770
+ },
+ "A2_cousin_pw_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 695
+ },
+ "A2_rep_last_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 850
+ },
+ "A3_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 1128
+ },
+ "A3_c1_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 1198
+ },
+ "A3_c2_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 887
+ },
+ "A3_rep_acc_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 241
+ },
+ "A3_rep_first_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 1135
+ },
+ "A4_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 690
+ },
+ "A4_cousin_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 666
+ },
+ "A5_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 502
+ },
+ "B2_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 109
+ },
+ "B2_cousin_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 299
+ },
+ "B4_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 817
+ },
+ "B4_cousin_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 1065
+ },
+ "B4_rep_first_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 1064
+ },
+ "B4_rep_norun_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 245
+ },
+ "C3_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 482
+ },
+ "C3_cousin_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 101
+ },
+ "C3_rep_nin_NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 996
+ },
+ "c3_pertrade_vs_bar_NEWYORK": 0,
+ "fvg_in_false_NEWYORK": 0,
+ "A1_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 2673
+ },
+ "A1_cousin_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 1002
+ },
+ "A1_rep_closure_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 1671
+ },
+ "A2_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 2356
+ },
+ "A2_cousin_pw_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 2274
+ },
+ "A2_rep_last_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 2597
+ },
+ "A3_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3516
+ },
+ "A3_c1_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3701
+ },
+ "A3_c2_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 2853
+ },
+ "A3_rep_acc_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 663
+ },
+ "A3_rep_first_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3504
+ },
+ "A4_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3299
+ },
+ "A4_cousin_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3270
+ },
+ "A5_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 1895
+ },
+ "B2_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 419
+ },
+ "B2_cousin_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 1198
+ },
+ "B4_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 2941
+ },
+ "B4_cousin_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3755
+ },
+ "B4_rep_first_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3903
+ },
+ "B4_rep_norun_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 885
+ },
+ "C3_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 1708
+ },
+ "C3_cousin_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 326
+ },
+ "C3_rep_nin_NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "flagged": 3510
+ },
+ "c3_pertrade_vs_bar_NEWYORK_noc2": 0,
+ "fvg_in_false_NEWYORK_noc2": 0
+}

@@ -1,0 +1,11 @@
+{
+ "stamp": "v0.47.0+7845e55-dirty (dirty = research/BACKLOG_RESEARCH.md edited by another session; src/scripts/config identical to dbf0872)",
+ "booked_n": 920,
+ "booked_net": 68.73,
+ "booked_equals_base_minus_flagged": true,
+ "phantom_n": 124,
+ "phantom_net": 3.52,
+ "phantoms_equal_flagged": true,
+ "rescore_flag_n": 124,
+ "rescore_flag_net": 3.52
+}
