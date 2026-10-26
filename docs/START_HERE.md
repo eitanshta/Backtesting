@@ -49,6 +49,10 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   C4 (setup must be the hour's first raid) REVERSED in London — the raided HOUR carries London, the raid candle loses;
   C2 inverted-FVG setups are coin flips in Asia/London. **Program: 30 cells, 0 passes.** NY leads (not rules): A2 draw veto,
   C4 fresh-raid slice (68t +13R), C2 `only` (735t +23.8R both halves). Verdicts `wave1/` + `wave2/VERDICTS.md`.
+  **Wave 3 (2026-10-27):** C6 `flatten: day` did not pass (Asia held trades −1.8R, never displaced a London trade;
+  London hold-into-NY worse). Independent audit of Waves 1-2: 7/7 PASS (reserve never loaded, fresh-seed re-scores within
+  ±.02, A2-NY engine run reproduced byte-for-byte at v0.49.1). **T46 closed: 33 cells, 0 passes, S6 unchanged.** Two
+  reserve-only looks pre-registered (not run, need the user's go): NY C2 `only` package; London T44 rel-q67 keep-only.
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in

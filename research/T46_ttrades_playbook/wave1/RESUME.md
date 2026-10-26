@@ -1,6 +1,10 @@
-# T46 — RESUME POINT (updated 2026-10-27: Wave 1 COMPLETE)
+# T46 — RESUME POINT (updated 2026-10-27 overnight: PROGRAM CLOSED — Waves 1-3 done, audited)
 
 ## Where we stopped
+- **CLOSED 2026-10-27:** Waves 1-3 = 33 cells, 0 PASS; independent audit 7/7 (`wave3/AUDIT.md`). Only open items need the
+  user: the two reserve-only looks in `wave3/PREREG.md` §2 (NY C2 `only` package; London T44 keep-only) or return to the
+  S6 forward test (manager's recommendation).
+### Earlier state (kept for history)
 - **Wave 1 is complete (2026-10-27):** 24/24 cells scored, 0 PASS, 1 stage-1 pass (A2 / NY-c2, failed stage 2 in
   HO). Verdicts + closing summary in `VERDICTS.md`. All cells underpowered (full-rule MDE 35-62R).
 - **Waiting on the user** for: (1) commit of the T46 folder, (2) doc updates (START_HERE §0, IDEAS.md, POSITIVES.md:
