@@ -93,3 +93,6 @@ track), a real 3m trigger for K1 4h→15m.
 Candidates VP1-VP15 from the Cam Cap volume-profile playlist, with definitions, roles and priors:
 `research/T47_volume_profile/TEST_IDEAS.md`. Tool: `src/volume_profile.py`. TESTABLE-NOW: VP1-VP14
 (1m bars; POC-keyed rules need the hlc3 approximation cousin). BLOCKED: VP15 (absorption / delta — tick data).
+**Wave L DONE 2026-10-27** (VP1-VP9, VP12, VP14 as overlays: 0 passes, `battery/VERDICTS.md`). **Still open:** E-stage
+VP10 (POC/node target), VP11 (stop behind a node), VP13 (standalone Asia balance fade), first-tap entry AT the level;
+TradingView visual check of the definitions.

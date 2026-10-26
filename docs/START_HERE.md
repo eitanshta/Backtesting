@@ -53,6 +53,13 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   London hold-into-NY worse). Independent audit of Waves 1-2: 7/7 PASS (reserve never loaded, fresh-seed re-scores within
   ±.02, A2-NY engine run reproduced byte-for-byte at v0.49.1). **T46 closed: 33 cells, 0 passes, S6 unchanged.** Two
   reserve-only looks pre-registered (not run, need the user's go): NY C2 `only` package; London T44 rel-q67 keep-only.
+- **T47 volume profile (2026-10-27 overnight, `research/T47_volume_profile/battery/`):** Wave L = the playlist's ideas as
+  phantom overlays on S6 (node on the path, balance shape, acceptance, POC compass, POC/VWAP premium-discount, confluence
+  sizing, first tap) — **11 verdict cells + 10 sign rows, 0 passes**, all underpowered. Same three patterns as T46: London's
+  vetoed trades are its better ones (P29 family), Asia "sell premium / buy discount" reversed on every anchor (P31), NY
+  points the source's way without paying (VP5 extremes-only keep set positive both halves, p .12 — lead). Untested and
+  open: E-stage ideas in their own roles (VP10 POC target, VP11 node stop, VP13 Asia balance fade); TradingView visual
+  check of the definitions not done. `src/volume_profile.py` tie-break fixed (e6f724e).
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in
