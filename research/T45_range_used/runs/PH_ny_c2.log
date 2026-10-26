@@ -1,0 +1,2 @@
+last bar loaded: 2026-10-01 19:47:00
+[v0.47.0+7322492] cell PH_ny_c2 {'ext_flags_file': 'research/T45_range_used/flags_NEWYORK_ru20.csv', 'filter_action': 'phantom'}: 1165t WR 49.4 net -30.4 IS -31.4 HO +1.0 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 607t net -8.0
