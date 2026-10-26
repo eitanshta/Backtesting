@@ -102,7 +102,20 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .board { position: relative; border-radius: 30px; overflow: hidden; border: 1px solid var(--edge); height: var(--stage-h);
   background-color: #0A0B14; background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.3px), radial-gradient(700px 420px at 72% 30%, rgba(247, 147, 26, 0.07), rgba(247, 147, 26, 0) 70%);
   background-size: 22px 22px, 100% 100%; }
-.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+.board > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+.dock { position: absolute; left: 14px; right: 14px; bottom: 12px; display: grid; gap: 8px; }
+.evbar { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.evlist { display: flex; gap: 6px; overflow-x: auto; min-width: 0; flex: 1; scrollbar-width: none; padding: 2px; }
+.evlist::-webkit-scrollbar { display: none; }
+.evchip { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 34px; padding: 0 12px 0 6px; border-radius: 999px; font-size: 12.5px; white-space: nowrap;
+  background: rgba(7, 8, 14, 0.78); border: 1px solid var(--edge); color: var(--soft); backdrop-filter: blur(6px); }
+.evchip:hover { border-color: var(--edge-2); color: var(--ink); }
+.evchip.on { border-color: var(--dot); color: var(--ink); background: color-mix(in srgb, var(--dot) 18%, rgba(7, 8, 14, 0.85)); }
+.evchip .b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-family: var(--num); font-size: 10.5px; color: var(--ground); background: var(--dot); }
+.evchip em { font-style: normal; font-family: var(--num); font-size: 11px; color: var(--faint); }
+.evnav { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--edge-2); background: rgba(7, 8, 14, 0.78); font-size: 14px; }
+.evnav:hover { background: rgba(255, 255, 255, 0.08); }
+.mini { width: 100%; height: 44px; display: block; border-radius: 12px; background: rgba(7, 8, 14, 0.6); border: 1px solid var(--edge); cursor: ew-resize; touch-action: none; }
 .hud { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; pointer-events: none; }
 .legend { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 9px 14px; border-radius: 999px; background: rgba(7, 8, 14, 0.72); border: 1px solid var(--edge); font-size: 12px; color: var(--mute); backdrop-filter: blur(6px); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -116,7 +129,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .tip { position: absolute; pointer-events: none; max-width: 280px; padding: 10px 12px; border-radius: 14px; background: rgba(12, 13, 22, 0.95); border: 1px solid var(--edge-2); font-size: 13px; z-index: 4; }
 .tip .m { display: block; font-family: var(--num); font-size: 11.5px; color: var(--mute); margin-bottom: 3px; }
 .tip .ev { display: block; color: var(--accent-hi); font-size: 12.5px; margin-top: 3px; }
-.selbar { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+.selbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
   padding: 8px 8px 8px 16px; border-radius: 999px; background: rgba(7, 8, 14, 0.8); border: 1px solid var(--edge); backdrop-filter: blur(6px); font-size: 13px; color: var(--mute); }
 .selbar b { color: var(--ink); font-weight: 500; }
 .selbar .hot { min-height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--ground); background: linear-gradient(180deg, #FFC56B, #F7931A); }
@@ -184,7 +197,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
             <span><i class="kb" style="background:rgba(61,245,167,.35)"></i>Target zone</span>
             <span><i class="kb" style="background:rgba(255,77,109,.35)"></i>Stop zone</span>
             <span><i class="k" style="background:#A99BFF"></i>Tagged in a comment</span>
-            <span style="color:var(--faint)">Scroll to zoom · drag to move · click a candle to select it</span>
+            <span style="color:var(--faint)">Scroll or pinch to zoom · swipe or drag to pan · F to fit</span>
           </div>
           <div class="hbtns">
             <div class="zoom">
@@ -195,7 +208,11 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
           </div>
         </div>
         <div class="tip" id="tip" hidden></div>
-        <div class="selbar" id="selbar"></div>
+        <div class="dock" id="dock">
+          <div class="evbar" id="evbar" aria-label="Events of this setup"></div>
+          <canvas class="mini" id="mini" aria-label="Whole setup; drag the window to move the chart"></canvas>
+          <div class="selbar" id="selbar"></div>
+        </div>
       </section>
 
       <section class="record" aria-label="Sample">
@@ -267,7 +284,7 @@ function renderPanel() {
     </div>
     <div class="sec">Events <em>click one to find it on the chart</em></div>
     <div class="steps" id="steps">${s.steps.map(e => `
-      <button class="step${selIdx === e.i ? ' on' : ''}" data-i="${e.i}" style="--dot:${e.color}">
+      <button class="step${evCur === e.n - 1 ? ' on' : ''}" data-i="${e.i}" data-k="${e.n - 1}" style="--dot:${e.color}">
         <span class="b">${e.n}</span>
         <span><h4>${esc(e.label)}</h4><p>${esc(e.text)}</p></span>
         <span class="d">${e.i2 != null && e.k !== 'fvg' ? hm(e.t) + '–' + hm(e.t2) : hm(e.t)}</span>
@@ -275,7 +292,7 @@ function renderPanel() {
     <div class="sec">Comments <em id="ccount"></em></div>
     <div class="thread" id="thread"></div>
     <div class="composer" id="composer"></div>`;
-  panel.querySelectorAll('.step').forEach(b => b.onclick = () => selectCandle(+b.dataset.i, true));
+  panel.querySelectorAll('.step').forEach(b => b.onclick = () => focusEvent(+b.dataset.k));
   renderComposer(); renderThread();
 }
 
@@ -351,15 +368,27 @@ function taggedSet(s) {
 
 // ---------- chart ----------
 const board = document.getElementById('board'), cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
-const PAD = { l: 14, r: 74, t: 70, b: 92 };
-let W = 0, H = 0, geo = null;
-function fit() { const s = SETUPS[cur]; view = { a: -1, b: s.candles.length + 3 }; }
+const mini = document.getElementById('mini'), mctx = mini.getContext('2d'), dock = document.getElementById('dock');
+const PAD = { l: 14, r: 74, t: 64, b: 160 };
+const MIN_SPAN = 14;
+let W = 0, H = 0, MW = 0, MH = 0, geo = null, evCur = -1, hoverY = null;
+function fit() { const n = SETUPS[cur].candles.length; view = { a: -1.5, b: n + 2.5 }; }
+function clampView() {
+  const n = SETUPS[cur].candles.length, lo = -4, hi = n + 4;
+  const span = Math.min(hi - lo, Math.max(MIN_SPAN, view.b - view.a));
+  const a = span >= hi - lo ? lo : Math.min(hi - span, Math.max(lo, view.a));
+  view = { a, b: a + span };
+}
 function resize() {
   const r = board.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-  W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
+  W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  MW = mini.clientWidth; MH = mini.clientHeight; mini.width = Math.round(MW * dpr); mini.height = Math.round(MH * dpr); mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  PAD.b = dock.offsetHeight + 44;
+  draw();
 }
 function draw() {
   const s = SETUPS[cur]; if (!s || !W) return;
+  clampView();
   ctx.clearRect(0, 0, W, H);
   const pw = W - PAD.l - PAD.r, ph = H - PAD.t - PAD.b, span = view.b - view.a, bw = pw / span;
   const x = i => PAD.l + (i - view.a + 0.5) * bw;
@@ -369,24 +398,27 @@ function draw() {
   const fi = ev(s, 'fill').i, xi = ev(s, 'exit').i;
   if (fi <= i1 && xi >= i0) { lo = Math.min(lo, s.stop, s.tp); hi = Math.max(hi, s.stop, s.tp); }
   if (!isFinite(lo)) { lo = s.stop; hi = s.tp; }
-  const padY = (hi - lo) * 0.08 || 2; lo -= padY; hi += padY;
+  const padY = (hi - lo) * 0.10 || 2; lo -= padY; hi += padY;
   const y = v => PAD.t + (hi - v) / (hi - lo) * ph;
-  geo = { x, y, bw, i0, i1, lo, hi };
+  geo = { x, y, bw, i0, i1, lo, hi, ph };
+  const mono = (sz, wt = 400) => `${wt} ${sz}px "Martian Mono", ui-monospace, monospace`;
 
   // grid + price axis
-  ctx.font = '10.5px "Martian Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle';
-  const step = niceStep((hi - lo) / 6);
+  ctx.font = mono(10.5); ctx.textBaseline = 'middle';
+  const step = niceStep((hi - lo) / 7);
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PAD.l, y(v)); ctx.lineTo(W - PAD.r, y(v)); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PAD.l, Math.round(y(v)) + 0.5); ctx.lineTo(W - PAD.r, Math.round(y(v)) + 0.5); ctx.stroke();
     ctx.fillStyle = C.faint; ctx.textAlign = 'left'; ctx.fillText(v.toFixed(step < 1 ? 2 : 0), W - PAD.r + 10, y(v));
   }
-  // time axis
+  // time axis: label spacing adapts to zoom
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  const every = [1, 2, 5, 10, 15, 30, 60].find(n => n * bw >= 64) || 120;
+  const every = [1, 2, 5, 10, 15, 30, 60].find(n => n * bw >= 56) || 120;
+  const tAxis = H - PAD.b + 10;
   for (let i = i0; i <= i1; i++) {
     const m = +s.candles[i][0].slice(14, 16) + 60 * +s.candles[i][0].slice(11, 13);
     if (m % every) continue;
-    ctx.fillStyle = C.faint; ctx.fillText(hm(s.candles[i][0]), x(i), H - PAD.b + 10);
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.beginPath(); ctx.moveTo(Math.round(x(i)) + 0.5, PAD.t); ctx.lineTo(Math.round(x(i)) + 0.5, PAD.t + ph); ctx.stroke();
+    ctx.fillStyle = C.faint; ctx.font = mono(10.5); ctx.fillText(hm(s.candles[i][0]), x(i), tAxis);
   }
 
   ctx.save(); ctx.beginPath(); ctx.rect(PAD.l, PAD.t - 40, pw, ph + 80); ctx.clip();
@@ -405,107 +437,200 @@ function draw() {
   // hourly sweep level
   const c2 = ev(s, 'c2');
   if (c2) hline(c2.px, x(Math.max(0, c2.i ?? 0)) - bw / 2, x(ev(s, 'setup').i) + bw / 2, C.story, [6, 4], 'prev hour ' + (s.side === 'short' ? 'high' : 'low'));
-  // the line, setup → fill
+  // the line, setup → exit
   hline(s.entry, x(ev(s, 'setup').i) - bw / 2, zx1, 'rgba(242,238,230,0.75)', [4, 4]);
 
-  // selection + hover bands
-  if (selIdx != null) { ctx.fillStyle = 'rgba(247,147,26,0.13)'; ctx.fillRect(x(selIdx) - Math.max(bw, 6) / 2, PAD.t - 40, Math.max(bw, 6), ph + 80); }
-  if (hoverIdx != null && hoverIdx !== selIdx) { ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x(hoverIdx), PAD.t - 40); ctx.lineTo(x(hoverIdx), PAD.t + ph + 40); ctx.stroke(); ctx.setLineDash([]); }
+  // selected candle band
+  if (selIdx != null) { const sw = Math.max(bw, 8); ctx.fillStyle = 'rgba(247,147,26,0.14)'; ctx.fillRect(x(selIdx) - sw / 2, PAD.t - 40, sw, ph + 80); }
 
-  // candles
-  const cw = Math.max(1, Math.min(bw * 0.68, 18));
+  // candles: body fills ~75% of the slot at every zoom, so zooming in widens candles instead of the gaps
+  const cw = Math.max(1, Math.min(bw * 0.76, 64)), wick = bw > 24 ? 2 : 1;
   for (let i = i0; i <= i1; i++) {
     const [, o, h, l, c] = s.candles[i], up = c >= o, cx = x(i);
-    ctx.strokeStyle = up ? C.up : C.dnEdge; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(Math.round(cx) + 0.5, y(h)); ctx.lineTo(Math.round(cx) + 0.5, y(l)); ctx.stroke();
+    ctx.fillStyle = up ? C.up : C.dnEdge; ctx.fillRect(Math.round(cx - wick / 2), y(h), wick, Math.max(1, y(l) - y(h)));
     const top = y(Math.max(o, c)), hgt = Math.max(1, Math.abs(y(o) - y(c)));
     ctx.fillStyle = up ? C.up : C.dn; ctx.fillRect(cx - cw / 2, top, cw, hgt);
-    if (!up && cw > 3) { ctx.strokeStyle = C.dnEdge; ctx.strokeRect(cx - cw / 2 + 0.5, top + 0.5, cw - 1, Math.max(0, hgt - 1)); }
+    if (!up && cw > 3) { ctx.strokeStyle = C.dnEdge; ctx.lineWidth = 1; ctx.strokeRect(cx - cw / 2 + 0.5, top + 0.5, cw - 1, Math.max(0, hgt - 1)); }
   }
-  // event markers (stacked per candle, above or below)
-  const stack = new Map();
+  // event markers (stacked per candle); names appear once candles are wide enough to read
+  const stack = new Map(), named = bw >= 22, focusEv = evCur >= 0 ? s.steps[evCur] : null;
   for (const e of s.steps) {
     if (e.i == null || e.i < i0 - 1 || e.i > i1 + 1) continue;
     const cdl = s.candles[e.i], above = e.k === 'fvg' || e.k === 'c2' ? s.side === 'short' : (e.px ?? cdl[4]) >= (cdl[2] + cdl[3]) / 2;
     const key = e.i + (above ? 'a' : 'b'), k = stack.get(key) || 0; stack.set(key, k + 1);
-    const cy = above ? y(cdl[2]) - 14 - k * 22 : y(cdl[3]) + 14 + k * 22;
-    ctx.beginPath(); ctx.arc(x(e.i), cy, 9, 0, Math.PI * 2); ctx.fillStyle = e.color; ctx.shadowColor = e.color; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
-    ctx.fillStyle = '#07080E'; ctx.font = '500 10.5px "Martian Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.n, x(e.i), cy + 0.5);
+    const cx = x(e.i), cy = above ? y(cdl[2]) - 16 - k * 24 : y(cdl[3]) + 16 + k * 24, on = e === focusEv;
+    ctx.beginPath(); ctx.arc(cx, cy, on ? 11 : 9.5, 0, Math.PI * 2); ctx.fillStyle = e.color; ctx.shadowColor = e.color; ctx.shadowBlur = on ? 18 : 10; ctx.fill(); ctx.shadowBlur = 0;
+    if (on) { ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = '#07080E'; ctx.font = mono(10.5, 500); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.n, cx, cy + 0.5);
+    if (named || on) {
+      ctx.font = '600 12px "Geist", system-ui, sans-serif'; const tw = ctx.measureText(e.label).width;
+      const lx = cx + 15, ly = cy - 10;
+      ctx.fillStyle = 'rgba(7,8,14,0.88)'; roundRect(lx, ly, tw + 16, 20, 10); ctx.fill();
+      ctx.strokeStyle = e.color; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = e.color; ctx.textAlign = 'left'; ctx.fillText(e.label, lx + 8, cy + 0.5);
+    }
+  }
+  // crosshair
+  if (hoverIdx != null && !drag?.moved) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(Math.round(x(hoverIdx)) + 0.5, PAD.t - 40); ctx.lineTo(Math.round(x(hoverIdx)) + 0.5, PAD.t + ph + 40); ctx.stroke();
+    if (hoverY != null && hoverY >= PAD.t && hoverY <= PAD.t + ph) { ctx.beginPath(); ctx.moveTo(PAD.l, Math.round(hoverY) + 0.5); ctx.lineTo(W - PAD.r, Math.round(hoverY) + 0.5); ctx.stroke(); }
+    ctx.setLineDash([]);
   }
   ctx.restore();
   // right-edge price labels
   priceTag(s.tp, 'rgba(61,245,167,0.95)', 'TP'); priceTag(s.stop, 'rgba(255,77,109,0.95)', 'SL'); priceTag(s.entry, C.ink, 'EN');
+  if (hoverIdx != null && hoverY != null && hoverY >= PAD.t && hoverY <= PAD.t + ph) priceTag(hi - (hoverY - PAD.t) / ph * (hi - lo), C.accentHi, '', true);
+  if (hoverIdx != null) { // time tag on the axis
+    const t = hm(s.candles[hoverIdx][0]); ctx.font = mono(10.5, 500); const tw = ctx.measureText(t).width + 14;
+    ctx.fillStyle = C.accentHi; roundRect(x(hoverIdx) - tw / 2, tAxis - 3, tw, 18, 9); ctx.fill();
+    ctx.fillStyle = '#07080E'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(t, x(hoverIdx), tAxis);
+  }
   // tagged candles: dots under the time axis
-  for (const i of taggedSet(s)) if (i >= i0 && i <= i1) { ctx.beginPath(); ctx.arc(x(i), H - PAD.b + 30, 4, 0, Math.PI * 2); ctx.fillStyle = C.story; ctx.fill(); }
+  for (const i of taggedSet(s)) if (i >= i0 && i <= i1) { ctx.beginPath(); ctx.arc(x(i), tAxis + 26, 4, 0, Math.PI * 2); ctx.fillStyle = C.story; ctx.fill(); }
+  drawMini();
 
   function hline(v, x0, x1, color, dash, label) {
     ctx.strokeStyle = color; ctx.lineWidth = 1.25; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, y(v)); ctx.lineTo(x1, y(v)); ctx.stroke(); ctx.setLineDash([]);
-    if (label) { ctx.fillStyle = color; ctx.font = '10.5px "Martian Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(label, x0 + 4, y(v) - 3); }
+    if (label) { ctx.fillStyle = color; ctx.font = mono(10.5); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(label, x0 + 4, y(v) - 3); }
   }
-  function priceTag(v, color, t) {
+  function priceTag(v, color, t, exact) {
     if (v < lo || v > hi) return;
     const ty = y(v); ctx.fillStyle = color; roundRect(W - PAD.r + 4, ty - 9, PAD.r - 8, 18, 9); ctx.fill();
-    ctx.fillStyle = '#07080E'; ctx.font = '500 10px "Martian Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(t + ' ' + v.toFixed(0), W - PAD.r + 4 + (PAD.r - 8) / 2, ty + 0.5);
+    ctx.fillStyle = '#07080E'; ctx.font = mono(10, 500); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(exact ? v.toFixed(2) : t + ' ' + v.toFixed(0), W - PAD.r + 4 + (PAD.r - 8) / 2, ty + 0.5);
   }
+}
+function drawMini() {
+  const s = SETUPS[cur], n = s.candles.length; if (!MW || !n) return;
+  mctx.clearRect(0, 0, MW, MH);
+  let lo = Infinity, hi = -Infinity; for (const c of s.candles) { lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); }
+  const mx = v => v / n * MW, my = v => 7 + (hi - v) / ((hi - lo) || 1) * (MH - 14);
+  const fi = ev(s, 'fill').i, xi = ev(s, 'exit').i;
+  mctx.fillStyle = s.outcome === 'win' ? 'rgba(61,245,167,0.12)' : 'rgba(255,77,109,0.12)'; mctx.fillRect(mx(fi), 0, mx(xi + 1) - mx(fi), MH);
+  mctx.beginPath(); s.candles.forEach((c, i) => { const px_ = mx(i + 0.5), py = my(c[4]); i ? mctx.lineTo(px_, py) : mctx.moveTo(px_, py); });
+  mctx.strokeStyle = C.soft; mctx.lineWidth = 1.25; mctx.stroke();
+  for (const e of s.steps) { if (e.i == null) continue; mctx.fillStyle = e.color; mctx.fillRect(Math.round(mx(e.i + 0.5)) - 1, MH - 9, 2, 7); }
+  const a = Math.max(0, mx(view.a)), b = Math.min(MW, mx(view.b));
+  mctx.fillStyle = 'rgba(7,8,14,0.55)'; mctx.fillRect(0, 0, a, MH); mctx.fillRect(b, 0, MW - b, MH);
+  mctx.strokeStyle = C.accentHi; mctx.lineWidth = 1.5; mctx.strokeRect(a + 0.75, 0.75, Math.max(4, b - a - 1.5), MH - 1.5);
 }
 function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
 function idxAt(mx) { if (!geo) return null; const s = SETUPS[cur]; const i = Math.round(view.a + (mx - PAD.l) / geo.bw - 0.5); return i >= 0 && i < s.candles.length ? i : null; }
 
+// selection, events
+function syncSel() {
+  renderSelbar(); renderEvbar();
+  document.querySelectorAll('.step').forEach(b => b.classList.toggle('on', +b.dataset.k === evCur));
+  document.querySelectorAll('#thread .tag').forEach(b => b.classList.toggle('on', +b.dataset.i === selIdx));
+}
 function selectCandle(i, reveal) {
-  selIdx = i; const s = SETUPS[cur];
-  if (reveal && (i < view.a + 2 || i > view.b - 2)) { const span = view.b - view.a; view.a = i - span / 2; view.b = i + span / 2; }
-  renderSelbar(); draw();
-  document.querySelectorAll('.step').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-  document.querySelectorAll('#thread .tag').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  const s = SETUPS[cur]; selIdx = i;
+  const k = s.steps.findIndex(e => e.i === i); evCur = k;
+  if (reveal) {
+    let span = view.b - view.a; if (span > 90) span = 60;
+    if (i < view.a + 2 || i > view.b - 3 || span !== view.b - view.a) {
+      const a = i < view.a + 2 ? i - 2 : i > view.b - 3 ? i + 3 - span : view.a;
+      view = { a: span !== view.b - view.a ? i - span / 2 : a, b: (span !== view.b - view.a ? i - span / 2 : a) + span };
+    }
+  }
+  syncSel(); draw();
+}
+function focusEvent(k) {
+  const s = SETUPS[cur], n = s.steps.length; if (!n) return;
+  evCur = ((k % n) + n) % n; const e = s.steps[evCur];
+  const a = Math.min(e.i, e.i2 ?? e.i), b = Math.max(e.i, e.i2 ?? e.i, e.k === 'fvg' ? ev(s, 'setup').i : e.i);
+  const span = Math.max(36, b - a + 20), mid = (a + b) / 2;
+  view = { a: mid - span / 2, b: mid + span / 2 };
+  selIdx = e.i; syncSel(); draw();
+}
+const evbar = document.getElementById('evbar');
+function renderEvbar() {
+  const s = SETUPS[cur];
+  evbar.innerHTML = `<button class="evnav" id="evprev" aria-label="Previous event">↑</button><div class="evlist">${s.steps.map((e, k) =>
+    `<button class="evchip${k === evCur ? ' on' : ''}" data-k="${k}" style="--dot:${e.color}"><span class="b">${e.n}</span>${esc(e.label)}<em>${hm(e.t)}</em></button>`).join('')}</div>
+    <button class="evnav" id="evnext" aria-label="Next event">↓</button>`;
+  evbar.querySelectorAll('.evchip').forEach(b => b.onclick = () => focusEvent(+b.dataset.k));
+  document.getElementById('evprev').onclick = () => focusEvent(evCur < 0 ? s.steps.length - 1 : evCur - 1);
+  document.getElementById('evnext').onclick = () => focusEvent(evCur + 1);
+  evbar.querySelector('.evchip.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 const selbar = document.getElementById('selbar');
 function renderSelbar() {
   const s = SETUPS[cur];
-  if (selIdx == null) { selbar.innerHTML = `<span>Click any candle to select it, then tag it in a comment.</span><button class="hot" disabled>Tag in comment</button>`; return; }
+  if (selIdx == null) { selbar.innerHTML = `<span>Click a candle or an event to examine it. ← → step candles, ↑ ↓ step events.</span><button class="hot" disabled>Tag in comment</button>`; return; }
   const [t, o, h, l, c] = s.candles[selIdx], evs = s.steps.filter(e => e.i === selIdx).map(e => e.label).join(', ');
-  selbar.innerHTML = `<span class="num"><b>${hm(t)}</b> · O ${px(o)} H ${px(h)} L ${px(l)} C ${px(c)}${evs ? ` · <span style="color:var(--accent-hi);font-family:var(--ui)">${esc(evs)}</span>` : ''}</span>
+  selbar.innerHTML = `<span class="num"><b>${hm(t)}</b> · O ${px(o)} H ${px(h)} L ${px(l)} C ${px(c)} · range ${(h - l).toFixed(2)} · body ${(c - o >= 0 ? '+' : '−') + Math.abs(c - o).toFixed(2)}${evs ? ` · <span style="color:var(--accent-hi);font-family:var(--ui)">${esc(evs)}</span>` : ''}</span>
     <button class="hot" id="tagbtn"${canWrite && db ? '' : ' disabled'}>Tag in comment</button>`;
   const b = document.getElementById('tagbtn'); if (b) b.onclick = () => insertTag(selIdx);
 }
 
-// pointer: drag to pan, click to select, wheel to zoom
-let drag = null;
-cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, a: view.a, b: view.b, moved: false }; cv.setPointerCapture(e.pointerId); });
+// pointer: drag or swipe to pan, pinch or scroll to zoom, click to select
+const ptrs = new Map(); let drag = null, pinch = null;
+cv.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, e.clientX); cv.setPointerCapture(e.pointerId);
+  if (ptrs.size === 2) {
+    const [p, q] = [...ptrs.values()], r = cv.getBoundingClientRect(), mid = (p + q) / 2 - r.left, span = view.b - view.a;
+    const at = view.a + (mid - PAD.l) / geo.bw;
+    pinch = { d: Math.abs(p - q) || 1, span, at, k: (at - view.a) / span }; drag = null;
+  } else if (ptrs.size === 1) drag = { x: e.clientX, a: view.a, b: view.b, moved: false };
+});
 cv.addEventListener('pointermove', e => {
   const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-  if (drag) {
-    const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true;
-    if (drag.moved) { const d = dx / geo.bw; view.a = drag.a - d; view.b = drag.b - d; tip.hidden = true; draw(); return; }
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, e.clientX);
+  if (pinch && ptrs.size === 2) {
+    const [p, q] = [...ptrs.values()], ns = pinch.span * pinch.d / (Math.abs(p - q) || 1);
+    view.a = pinch.at - ns * pinch.k; view.b = view.a + ns; tip.hidden = true; draw(); return;
   }
-  const i = idxAt(mx); if (i !== hoverIdx) { hoverIdx = i; draw(); }
-  if (i == null) { tip.hidden = true; return; }
+  if (drag) {
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) { drag.moved = true; cv.style.cursor = 'grabbing'; }
+    if (drag.moved) { const d = dx / geo.bw; view.a = drag.a - d; view.b = drag.b - d; tip.hidden = true; hoverIdx = null; draw(); return; }
+  }
+  const i = idxAt(mx); hoverIdx = i; hoverY = my; draw();
+  if (i == null || e.pointerType === 'touch') { tip.hidden = true; return; }
   const s = SETUPS[cur], [t, o, h, l, c] = s.candles[i], evs = s.steps.filter(x => x.i === i);
   tip.innerHTML = `<span class="m">${day(t)} · ${hm(t)} ET</span><span class="num">O ${px(o)} · H ${px(h)}<br>L ${px(l)} · C ${px(c)}</span>${evs.map(x => `<span class="ev">${x.n}. ${esc(x.label)}</span>`).join('')}`;
   tip.hidden = false;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
-  tip.style.left = Math.min(W - tw - 10, Math.max(10, mx + 16)) + 'px'; tip.style.top = Math.min(H - th - 70, Math.max(70, my + 16)) + 'px';
+  tip.style.left = (mx + 16 + tw > W - PAD.r ? mx - tw - 16 : mx + 16) + 'px'; tip.style.top = Math.min(H - PAD.b - th, Math.max(PAD.t, my + 16)) + 'px';
 });
-cv.addEventListener('pointerup', e => {
+function endPtr(e) {
   const r = cv.getBoundingClientRect();
-  if (drag && !drag.moved) { const i = idxAt(e.clientX - r.left); if (i != null) selectCandle(i); }
-  drag = null;
-});
-cv.addEventListener('pointerleave', () => { tip.hidden = true; hoverIdx = null; draw(); });
+  if (drag && !drag.moved && !pinch && ptrs.size === 1) { const i = idxAt(e.clientX - r.left); if (i != null) selectCandle(i); }
+  ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; cv.style.cursor = ''; }
+}
+cv.addEventListener('pointerup', endPtr);
+cv.addEventListener('pointercancel', endPtr);
+cv.addEventListener('pointerleave', () => { if (drag) return; tip.hidden = true; hoverIdx = null; hoverY = null; draw(); });
 cv.addEventListener('wheel', e => {
-  e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left;
-  zoomAt(mx, e.deltaY > 0 ? 1.15 : 1 / 1.15);
+  e.preventDefault(); if (!geo) return;
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
+  const horiz = e.shiftKey || (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY));
+  if (horiz) { const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unit / geo.bw; view.a += d; view.b += d; tip.hidden = true; draw(); return; }
+  zoomAt(mx, Math.exp(e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0022)));
 }, { passive: false });
 cv.addEventListener('dblclick', () => { fit(); draw(); });
 function zoomAt(mx, f) {
-  const span = view.b - view.a, n = SETUPS[cur].candles.length, ns = Math.min(n + 20, Math.max(12, span * f));
-  const at = view.a + (mx - PAD.l) / geo.bw, k = (at - view.a) / span;
+  const span = view.b - view.a, at = view.a + (mx - PAD.l) / geo.bw, k = (at - view.a) / span, ns = span * f;
   view.a = at - ns * k; view.b = view.a + ns; draw();
 }
-document.getElementById('zin').onclick = () => zoomAt(PAD.l + (W - PAD.l - PAD.r) / 2, 1 / 1.4);
-document.getElementById('zout').onclick = () => zoomAt(PAD.l + (W - PAD.l - PAD.r) / 2, 1.4);
+const centerX = () => selIdx != null && selIdx >= view.a && selIdx <= view.b ? geo.x(selIdx) : PAD.l + (W - PAD.l - PAD.r) / 2;
+document.getElementById('zin').onclick = () => zoomAt(centerX(), 1 / 1.5);
+document.getElementById('zout').onclick = () => zoomAt(centerX(), 1.5);
 document.getElementById('zfit').onclick = () => { fit(); draw(); };
+
+// overview strip: drag the window, or click to jump
+let mdrag = null;
+mini.addEventListener('pointerdown', e => {
+  const r = mini.getBoundingClientRect(), n = SETUPS[cur].candles.length, v = (e.clientX - r.left) / r.width * n, span = view.b - view.a;
+  if (v < view.a || v > view.b) { view.a = v - span / 2; view.b = v + span / 2; }
+  mdrag = { x: e.clientX, a: view.a, span, scale: n / r.width }; mini.setPointerCapture(e.pointerId); draw();
+});
+mini.addEventListener('pointermove', e => { if (!mdrag) return; view.a = mdrag.a + (e.clientX - mdrag.x) * mdrag.scale; view.b = view.a + mdrag.span; draw(); });
+mini.addEventListener('pointerup', () => { mdrag = null; });
+mini.addEventListener('pointercancel', () => { mdrag = null; });
+mini.addEventListener('wheel', e => { e.preventDefault(); const d = (e.deltaX || e.deltaY) / MW * SETUPS[cur].candles.length; view.a += d; view.b += d; draw(); }, { passive: false });
 
 // ---------- record, tabs, cards ----------
 const FILTERS = [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses'], ['ASIA', 'Asia'], ['LONDON', 'London']];
@@ -513,7 +638,7 @@ const keep = s => filter === 'all' || s.outcome === filter || s.market === filte
 function renderStrip() {
   const counts = {}; for (const c of comments) counts[c.setup] = (counts[c.setup] || 0) + 1;
   document.getElementById('tabs').innerHTML = FILTERS.map(([k, l]) => `<button class="tab" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('') +
-    `<span class="hint">← → to step through setups</span>`;
+    `<span class="hint">, . switch setups</span>`;
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { filter = b.dataset.f; renderStrip(); });
   document.getElementById('cards').innerHTML = SETUPS.map((s, i) => keep(s) ? `
     <button class="card${i === cur ? ' on' : ''}" data-i="${i}">
@@ -536,21 +661,31 @@ function renderFacts() {
     `The fair-value gap is recomputed from the bars; every other event comes from the engine.`;
 }
 function choose(i) {
-  cur = i; selIdx = null; hoverIdx = null; fit(); renderPanel(); renderSelbar(); renderStrip(); draw();
+  cur = i; selIdx = null; hoverIdx = null; evCur = -1; fit(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip(); draw();
   document.querySelector('.card.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   try { history.replaceState(null, '', '#' + SETUPS[i].id); } catch (e) {}
 }
 document.addEventListener('keydown', e => {
-  if (e.target.closest('textarea, input')) return;
-  const vis = SETUPS.map((s, i) => keep(s) ? i : -1).filter(i => i >= 0), p = vis.indexOf(cur);
-  if (e.key === 'ArrowRight' && vis.length) choose(vis[(p + 1) % vis.length]);
-  if (e.key === 'ArrowLeft' && vis.length) choose(vis[(p - 1 + vis.length) % vis.length]);
+  if (e.target.closest('textarea, input') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const s = SETUPS[cur], vis = SETUPS.map((x, i) => keep(x) ? i : -1).filter(i => i >= 0), p = vis.indexOf(cur);
+  const k = e.key;
+  if (k === 'ArrowDown' || k === ']') { e.preventDefault(); focusEvent(evCur + 1); }
+  else if (k === 'ArrowUp' || k === '[') { e.preventDefault(); focusEvent(evCur < 0 ? s.steps.length - 1 : evCur - 1); }
+  else if (k === 'ArrowRight' || k === 'ArrowLeft') {
+    e.preventDefault(); const d = (k === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 10 : 1);
+    const base = selIdx ?? (k === 'ArrowRight' ? Math.max(-1, Math.floor(view.a)) : Math.min(s.candles.length, Math.ceil(view.b)));
+    selectCandle(Math.min(s.candles.length - 1, Math.max(0, base + d)), true);
+  }
+  else if ((k === '.' || k === ',') && vis.length) choose(vis[(p + (k === '.' ? 1 : -1) + vis.length) % vis.length]);
+  else if (k === '+' || k === '=') zoomAt(centerX(), 1 / 1.5);
+  else if (k === '-' || k === '_') zoomAt(centerX(), 1.5);
+  else if (k === 'f' || k === '0') { fit(); draw(); }
 });
 
 // ---------- boot ----------
 const fromHash = SETUPS.findIndex(s => '#' + s.id === location.hash);
 cur = fromHash >= 0 ? fromHash : 0;
-fit(); renderFacts(); renderPanel(); renderSelbar(); renderStrip();
+fit(); renderFacts(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip();
 new ResizeObserver(resize).observe(board);
 document.fonts && document.fonts.ready.then(draw);
 
