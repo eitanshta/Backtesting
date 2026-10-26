@@ -1,0 +1,5447 @@
+{
+ "check1": {
+  "compared": "every run JSON (has last_bar) and engine log under wave1/, wave2/, research/results/T46/: last_bar < 2026-10-02 and the 'last bar loaded' assertion line; plus max datetime in every CSV (trades, flags, features)",
+  "n_run_json": 101,
+  "n_run_logs": 56,
+  "n_nonrun_json": 133,
+  "n_nonrun_logs": 38,
+  "last_bars_seen": [
+   "2026-10-01 19:47:00"
+  ],
+  "exceptions": [
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_asia.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_london.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_c2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_noc2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_asia.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_london.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_c2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_noc2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_asia.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_london.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_c2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_noc2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_asia.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_london.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_c2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_noc2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_asia.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_london.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_c2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_noc2.log",
+    "why": "engine log has no 'last bar loaded' (reserve assertion) line",
+    "sibling_json_last_bar": "2026-10-01 19:47:00"
+   }
+  ],
+  "run_json_without_sibling_log": [
+   "research/T46_ttrades_playbook/wave1/base_check.json",
+   "research/results/T46/wave2/CL_asia.json",
+   "research/results/T46/wave2/CL_london.json",
+   "research/results/T46/wave2/CL_ny_c2.json",
+   "research/results/T46/wave2/CL_ny_noc2.json",
+   "research/results/T46/wave2/OFF14_asia.json",
+   "research/results/T46/wave2/OFF14_london.json",
+   "research/results/T46/wave2/OFF14_ny_c2.json",
+   "research/results/T46/wave2/OFF14_ny_noc2.json",
+   "research/results/T46/wave2/OFF_asia.json",
+   "research/results/T46/wave2/OFF_london.json",
+   "research/results/T46/wave2/OFF_ny_c2.json",
+   "research/results/T46/wave2/OFF_ny_noc2.json",
+   "research/results/T46/wave2/ON14_asia.json",
+   "research/results/T46/wave2/ON14_london.json",
+   "research/results/T46/wave2/ON14_ny_c2.json",
+   "research/results/T46/wave2/ON14_ny_noc2.json",
+   "research/results/T46/wave2/ONPS_asia.json",
+   "research/results/T46/wave2/ONPS_london.json",
+   "research/results/T46/wave2/ONPS_ny_c2.json",
+   "research/results/T46/wave2/ONPS_ny_noc2.json",
+   "research/results/T46/wave2/ON_asia.json",
+   "research/results/T46/wave2/ON_london.json",
+   "research/results/T46/wave2/ON_ny_c2.json",
+   "research/results/T46/wave2/ON_ny_noc2.json",
+   "research/results/T46/wave2/c2/ANY_asia.json",
+   "research/results/T46/wave2/c2/ANY_london.json",
+   "research/results/T46/wave2/c2/ANY_ny_c2.json",
+   "research/results/T46/wave2/c2/ANY_ny_noc2.json",
+   "research/results/T46/wave2/c2/MINAGE_asia.json",
+   "research/results/T46/wave2/c2/MINAGE_london.json",
+   "research/results/T46/wave2/c2/MINAGE_ny_c2.json",
+   "research/results/T46/wave2/c2/MINAGE_ny_noc2.json",
+   "research/results/T46/wave2/c2/OFF_asia.json",
+   "research/results/T46/wave2/c2/OFF_london.json",
+   "research/results/T46/wave2/c2/OFF_ny_c2.json",
+   "research/results/T46/wave2/c2/OFF_ny_noc2.json",
+   "research/results/T46/wave2/c2/ONLY_asia.json",
+   "research/results/T46/wave2/c2/ONLY_london.json",
+   "research/results/T46/wave2/c2/ONLY_ny_c2.json",
+   "research/results/T46/wave2/c2/ONLY_ny_noc2.json",
+   "research/results/T46/wave2/c2/ON_asia.json",
+   "research/results/T46/wave2/c2/ON_london.json",
+   "research/results/T46/wave2/c2/ON_ny_c2.json",
+   "research/results/T46/wave2/c2/ON_ny_noc2.json"
+  ],
+  "csv_files_scanned": 192,
+  "csv_with_datetime_ge_reserve": {},
+  "max_csv_datetime": "2026-10-01 16:00:00",
+  "data_files_last_bar_on_disk": {
+   "data/NQ_1m_10yr.csv": "2026-05-31 19:59:00",
+   "data/NQ_1m_oos.csv": "2026-10-01 19:47:00"
+  },
+  "run_json": [
+   {
+    "file": "research/T46_ttrades_playbook/wave1/base_check.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a1_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a2_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a2_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a3c2_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_b2_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_b4_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_c3_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.47.0+7845e55-dirty"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.0+b2c66f3"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.0+b2c66f3"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.0+b2c66f3"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.0+b2c66f3"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c4/ENGINE_c4_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/CL_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/CL_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/CL_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/CL_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF14_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF14_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF14_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF14_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/OFF_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON14_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON14_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON14_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON14_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ONPS_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ONPS_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ONPS_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ONPS_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/ON_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.48.0+cc3a91c"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ANY_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ANY_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ANY_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ANY_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/MINAGE_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/MINAGE_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/MINAGE_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/MINAGE_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/OFF_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/OFF_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/OFF_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/OFF_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ONLY_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ONLY_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ONLY_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ONLY_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ON_asia.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ON_london.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ON_ny_c2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   },
+   {
+    "file": "research/results/T46/wave2/c2/ON_ny_noc2.json",
+    "last_bar": "2026-10-01 19:47:00",
+    "code_version": "v0.49.1+270e3c9"
+   }
+  ],
+  "run_logs": [
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a1_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a2_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a2_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_a3c2_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_b2_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_b4_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/runs/ENGINE_c3_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_asia.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_london.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_c2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_noc2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_asia.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_london.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_c2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_noc2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_asia.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_london.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_c2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_noc2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_asia.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_london.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_c2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_noc2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_asia.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_london.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_c2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_noc2.log",
+    "reserve_line": null
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c4/ENGINE_c4_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/CL_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF14_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON14_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ONPS_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_asia.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_london.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_ny_c2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/runs/ON_ny_noc2.log",
+    "reserve_line": "2026-10-01 19:47:00"
+   }
+  ]
+ },
+ "check2": {
+  "compared": "code_version of every run JSON (+ version constant at the stamped commit); git diff dbf0872 7845e55 -- src scripts config; git show --name-only of cc3a91c / b2c66f3 / 270e3c9 vs the PREREG build specs",
+  "stamps": {
+   "None": {
+    "n_files": 1,
+    "dirty": false,
+    "files": [
+     "research/T46_ttrades_playbook/wave1/base_check.json"
+    ],
+    "version_matches_commit": null
+   },
+   "v0.47.0+7845e55-dirty": {
+    "n_files": 7,
+    "dirty": true,
+    "files": [
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_a1_london.json",
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_a2_london.json",
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_a2_ny_c2.json",
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_a3c2_london.json",
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_b2_asia.json",
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_b4_london.json",
+     "research/T46_ttrades_playbook/wave1/runs/ENGINE_c3_london.json"
+    ],
+    "version_at_commit": "0.47.0",
+    "version_matches_commit": true
+   },
+   "v0.49.0+b2c66f3": {
+    "n_files": 4,
+    "dirty": false,
+    "files": [
+     "research/T46_ttrades_playbook/wave2/c2/runs/OFF_asia.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs/OFF_london.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_noc2.json"
+    ],
+    "version_at_commit": "0.49.0",
+    "version_matches_commit": true
+   },
+   "v0.49.1+270e3c9": {
+    "n_files": 40,
+    "dirty": false,
+    "files": [
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_asia.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_london.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ANY_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_asia.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_london.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/MINAGE_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_asia.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_london.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_asia.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_london.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ONLY_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ON_asia.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ON_london.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/c2/runs2/ON_ny_noc2.json",
+     "research/results/T46/wave2/c2/ANY_asia.json",
+     "research/results/T46/wave2/c2/ANY_london.json",
+     "research/results/T46/wave2/c2/ANY_ny_c2.json",
+     "research/results/T46/wave2/c2/ANY_ny_noc2.json",
+     "research/results/T46/wave2/c2/MINAGE_asia.json",
+     "research/results/T46/wave2/c2/MINAGE_london.json",
+     "research/results/T46/wave2/c2/MINAGE_ny_c2.json",
+     "research/results/T46/wave2/c2/MINAGE_ny_noc2.json",
+     "research/results/T46/wave2/c2/OFF_asia.json",
+     "research/results/T46/wave2/c2/OFF_london.json",
+     "research/results/T46/wave2/c2/OFF_ny_c2.json",
+     "research/results/T46/wave2/c2/OFF_ny_noc2.json",
+     "research/results/T46/wave2/c2/ONLY_asia.json",
+     "research/results/T46/wave2/c2/ONLY_london.json",
+     "research/results/T46/wave2/c2/ONLY_ny_c2.json",
+     "research/results/T46/wave2/c2/ONLY_ny_noc2.json",
+     "research/results/T46/wave2/c2/ON_asia.json",
+     "research/results/T46/wave2/c2/ON_london.json",
+     "research/results/T46/wave2/c2/ON_ny_c2.json",
+     "research/results/T46/wave2/c2/ON_ny_noc2.json"
+    ],
+    "version_at_commit": "0.49.1",
+    "version_matches_commit": true
+   },
+   "v0.48.0+cc3a91c": {
+    "n_files": 49,
+    "dirty": false,
+    "files": [
+     "research/T46_ttrades_playbook/wave2/c4/ENGINE_c4_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/CL_asia.json",
+     "research/T46_ttrades_playbook/wave2/runs/CL_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/CL_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/runs/CL_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF14_asia.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF14_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF14_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF14_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF_asia.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/runs/OFF_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON14_asia.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON14_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON14_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON14_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/runs/ONPS_asia.json",
+     "research/T46_ttrades_playbook/wave2/runs/ONPS_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/ONPS_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/runs/ONPS_ny_noc2.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON_asia.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON_london.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON_ny_c2.json",
+     "research/T46_ttrades_playbook/wave2/runs/ON_ny_noc2.json",
+     "research/results/T46/wave2/CL_asia.json",
+     "research/results/T46/wave2/CL_london.json",
+     "research/results/T46/wave2/CL_ny_c2.json",
+     "research/results/T46/wave2/CL_ny_noc2.json",
+     "research/results/T46/wave2/OFF14_asia.json",
+     "research/results/T46/wave2/OFF14_london.json",
+     "research/results/T46/wave2/OFF14_ny_c2.json",
+     "research/results/T46/wave2/OFF14_ny_noc2.json",
+     "research/results/T46/wave2/OFF_asia.json",
+     "research/results/T46/wave2/OFF_london.json",
+     "research/results/T46/wave2/OFF_ny_c2.json",
+     "research/results/T46/wave2/OFF_ny_noc2.json",
+     "research/results/T46/wave2/ON14_asia.json",
+     "research/results/T46/wave2/ON14_london.json",
+     "research/results/T46/wave2/ON14_ny_c2.json",
+     "research/results/T46/wave2/ON14_ny_noc2.json",
+     "research/results/T46/wave2/ONPS_asia.json",
+     "research/results/T46/wave2/ONPS_london.json",
+     "research/results/T46/wave2/ONPS_ny_c2.json",
+     "research/results/T46/wave2/ONPS_ny_noc2.json",
+     "research/results/T46/wave2/ON_asia.json",
+     "research/results/T46/wave2/ON_london.json",
+     "research/results/T46/wave2/ON_ny_c2.json",
+     "research/results/T46/wave2/ON_ny_noc2.json"
+    ],
+    "version_at_commit": "0.48.0",
+    "version_matches_commit": true
+   }
+  },
+  "dirty_stamps": [
+   "v0.47.0+7845e55-dirty"
+  ],
+  "base_check_stamp": "v0.47.0+dbf0872",
+  "base_check_identical": true,
+  "git_diff_dbf0872_7845e55_src_scripts_config": "EMPTY",
+  "git_diff_dbf0872_7845e55_all_paths": [
+   "dashboard/setup_review/index.html",
+   "dashboard/setup_review/setups.json",
+   "dashboard/setup_review/template.html"
+  ],
+  "build_commits": {
+   "cc3a91c": {
+    "files": [
+     "scripts/backtest_hybrid.py",
+     "scripts/backtest_sim.py",
+     "scripts/paper_sim.py",
+     "src/sim_engine.py",
+     "src/state_machine.py",
+     "src/version.py"
+    ],
+    "spec": "wave2 PREREG \u00a71 Build: line_mode in state_machine (_protected_swing, install block, _arm_on_break helper), PaperSimEngine kwarg (sim_engine), backtest_sim/paper_sim/backtest_hybrid (RULE 2), version 0.48.0",
+    "outside_spec": [],
+    "spec_files_not_touched": [],
+    "STRATEGY_VERSION_at_commit": "0.48.0",
+    "expected_version": "0.48.0",
+    "stat": "cc3a91c v0.48.0: T46.B1 line_mode (setup_extreme | ob_open | cisd_low), default OFF\n\n scripts/backtest_hybrid.py |   1 +\n scripts/backtest_sim.py    |   1 +\n scripts/paper_sim.py       |   1 +\n src/sim_engine.py          |   2 +\n src/state_machine.py       | 220 ++++++++++++++++++++++++++-------------------\n src/version.py             |   8 +-\n 6 files changed, 140 insertions(+), 93 deletions(-)"
+   },
+   "b2c66f3": {
+    "files": [
+     "scripts/backtest_hybrid.py",
+     "scripts/backtest_sim.py",
+     "scripts/paper_sim.py",
+     "src/sim_engine.py",
+     "src/state_machine.py",
+     "src/version.py"
+    ],
+    "spec": "wave2 PREREG \u00a76 Build: fvg_inversion kwargs through PaperSimEngine -> StateMachine; backtest_sim/backtest_hybrid/paper_sim; version 0.49.0",
+    "outside_spec": [],
+    "spec_files_not_touched": [],
+    "STRATEGY_VERSION_at_commit": "0.49.0",
+    "expected_version": "0.49.0",
+    "stat": "b2c66f3 v0.49.0: T46.C2 fvg_inversion (off | or | only), default OFF\n\n scripts/backtest_hybrid.py |  3 ++\n scripts/backtest_sim.py    |  3 ++\n scripts/paper_sim.py       |  3 ++\n src/sim_engine.py          |  5 ++++\n src/state_machine.py       | 69 +++++++++++++++++++++++++++++++++++++++++++++-\n src/version.py             |  8 +++++-\n 6 files changed, 89 insertions(+), 2 deletions(-)"
+   },
+   "270e3c9": {
+    "files": [
+     "scripts/backtest_hybrid.py",
+     "scripts/backtest_sim.py",
+     "scripts/paper_sim.py",
+     "src/sim_engine.py",
+     "src/state_machine.py",
+     "src/version.py"
+    ],
+    "spec": "wave2 PREREG \u00a76a: one new option fvg_inversion_min_age_min, PATCH bump 0.49.1",
+    "outside_spec": [],
+    "spec_files_not_touched": [],
+    "STRATEGY_VERSION_at_commit": "0.49.1",
+    "expected_version": "0.49.1",
+    "stat": "270e3c9 v0.49.1: T46.C2 cousin fvg_inversion_min_age_min (default 0 = v0.49.0 behaviour)\n\n scripts/backtest_hybrid.py |  1 +\n scripts/backtest_sim.py    |  1 +\n scripts/paper_sim.py       |  1 +\n src/sim_engine.py          |  3 ++-\n src/state_machine.py       | 10 +++++++---\n src/version.py             |  4 +++-\n 6 files changed, 15 insertions(+), 5 deletions(-)"
+   }
+  },
+  "head_now": "f6b745b",
+  "diff_270e3c9_HEAD_src_scripts_config": [
+   "config/t46_c6_london_hold.yaml"
+  ],
+  "dirty_detail_recorded": {
+   "engine_confirm_A1_LONDON.json": "M research/BACKLOG_RESEARCH.md",
+   "engine_confirm_A2_LONDON.json": "M research/BACKLOG_RESEARCH.md",
+   "engine_confirm_A2_NEWYORK.json": "M research/BACKLOG_RESEARCH.md",
+   "engine_confirm_A3_LONDON.json": "M research/BACKLOG_RESEARCH.md",
+   "engine_confirm_B2_ASIA.json": null,
+   "engine_confirm_B4_LONDON.json": "M research/BACKLOG_RESEARCH.md",
+   "engine_confirm_C3_LONDON.json": "M research/BACKLOG_RESEARCH.md"
+  }
+ },
+ "check3": {
+  "compared": "independent phantom re-score (OFF list + flag file via ExtFlags.match) vs the recorded results JSON: n_flag, G per half, per-year G, years_ok, kept gross R/t; fresh side-stratified null (half x side strata, 2,000 draws, seed 7) vs recorded seed-1 p",
+  "cells": {
+   "B2_LONDON": {
+    "flags": "research/T46_ttrades_playbook/wave1/flags/B2_LONDON.csv",
+    "recorded": "research/T46_ttrades_playbook/wave1/results/results_B2_LONDON.json",
+    "audit": {
+     "ALL": {
+      "n": 1053,
+      "n_flag": 115,
+      "flag_net": 14.74,
+      "gain": -14.74,
+      "base": 51.43,
+      "on": 36.69
+     },
+     "IS": {
+      "n": 456,
+      "n_flag": 53,
+      "flag_net": -4.24,
+      "gain": 4.24,
+      "base": 25.93,
+      "on": 30.17
+     },
+     "HO": {
+      "n": 597,
+      "n_flag": 62,
+      "flag_net": 18.98,
+      "gain": -18.98,
+      "base": 25.5,
+      "on": 6.52
+     },
+     "years": {
+      "2020": 3.9,
+      "2021": 1.59,
+      "2022": -0.87,
+      "2023": -1.33,
+      "2024": -6.49,
+      "2025": -5.69,
+      "2026": -5.84
+     },
+     "years_ok": 2,
+     "kept_gross_per_t": 0.055
+    },
+    "compare": {
+     "ALL.n": [
+      1053,
+      1053
+     ],
+     "ALL.n_flag": [
+      115,
+      115
+     ],
+     "ALL.flag_net": [
+      14.74,
+      14.74
+     ],
+     "ALL.gain": [
+      -14.74,
+      -14.74
+     ],
+     "ALL.base": [
+      51.43,
+      51.43
+     ],
+     "ALL.on": [
+      36.69,
+      36.69
+     ],
+     "IS.n": [
+      456,
+      456
+     ],
+     "IS.n_flag": [
+      53,
+      53
+     ],
+     "IS.flag_net": [
+      -4.24,
+      -4.24
+     ],
+     "IS.gain": [
+      4.24,
+      4.24
+     ],
+     "IS.base": [
+      25.93,
+      25.93
+     ],
+     "IS.on": [
+      30.17,
+      30.17
+     ],
+     "HO.n": [
+      597,
+      597
+     ],
+     "HO.n_flag": [
+      62,
+      62
+     ],
+     "HO.flag_net": [
+      18.98,
+      18.98
+     ],
+     "HO.gain": [
+      -18.98,
+      -18.98
+     ],
+     "HO.base": [
+      25.5,
+      25.5
+     ],
+     "HO.on": [
+      6.52,
+      6.52
+     ],
+     "year.2020": [
+      3.9,
+      3.9
+     ],
+     "year.2021": [
+      1.59,
+      1.59
+     ],
+     "year.2022": [
+      -0.87,
+      -0.87
+     ],
+     "year.2023": [
+      -1.33,
+      -1.33
+     ],
+     "year.2024": [
+      -6.49,
+      -6.49
+     ],
+     "year.2025": [
+      -5.69,
+      -5.69
+     ],
+     "year.2026": [
+      -5.84,
+      -5.84
+     ],
+     "years_ok": [
+      2,
+      2
+     ],
+     "kept_gross_per_t": [
+      0.055,
+      0.055
+     ]
+    },
+    "mismatches": [],
+    "rounding_only_0.01_on_ON": [],
+    "p_recorded_seed1_2000": {
+     "ALL": 0.8336,
+     "IS": 0.1264,
+     "HO": 0.99
+    },
+    "p_audit_seed7_2000": {
+     "ALL": 0.8191,
+     "IS": 0.1294,
+     "HO": 0.9885
+    },
+    "dp_seed7_minus_seed1": {
+     "ALL": -0.0145,
+     "IS": 0.003,
+     "HO": -0.0015
+    },
+    "dp_outside_0.02": [],
+    "p_audit_seed7_20000_supplement": {
+     "ALL": 0.8237,
+     "IS": 0.1369,
+     "HO": 0.9886
+    }
+   },
+   "A2_NEWYORK": {
+    "flags": "research/T46_ttrades_playbook/wave1/flags/A2_NEWYORK.csv",
+    "recorded": "research/T46_ttrades_playbook/wave1/results/results_A2_NEWYORK.json",
+    "audit": {
+     "ALL": {
+      "n": 1772,
+      "n_flag": 770,
+      "flag_net": -54.68,
+      "gain": 54.68,
+      "base": -38.42,
+      "on": 16.26
+     },
+     "IS": {
+      "n": 853,
+      "n_flag": 376,
+      "flag_net": -40.12,
+      "gain": 40.12,
+      "base": -24.58,
+      "on": 15.54
+     },
+     "HO": {
+      "n": 919,
+      "n_flag": 394,
+      "flag_net": -14.55,
+      "gain": 14.55,
+      "base": -13.83,
+      "on": 0.72
+     },
+     "years": {
+      "2020": 8.63,
+      "2021": 5.08,
+      "2022": 16.65,
+      "2023": 0.87,
+      "2024": 12.2,
+      "2025": 18.57,
+      "2026": -7.34
+     },
+     "years_ok": 6,
+     "kept_gross_per_t": 0.0297
+    },
+    "compare": {
+     "ALL.n": [
+      1772,
+      1772
+     ],
+     "ALL.n_flag": [
+      770,
+      770
+     ],
+     "ALL.flag_net": [
+      -54.68,
+      -54.67
+     ],
+     "ALL.gain": [
+      54.68,
+      54.67
+     ],
+     "ALL.base": [
+      -38.42,
+      -38.42
+     ],
+     "ALL.on": [
+      16.26,
+      16.26
+     ],
+     "IS.n": [
+      853,
+      853
+     ],
+     "IS.n_flag": [
+      376,
+      376
+     ],
+     "IS.flag_net": [
+      -40.12,
+      -40.12
+     ],
+     "IS.gain": [
+      40.12,
+      40.12
+     ],
+     "IS.base": [
+      -24.58,
+      -24.58
+     ],
+     "IS.on": [
+      15.54,
+      15.54
+     ],
+     "HO.n": [
+      919,
+      919
+     ],
+     "HO.n_flag": [
+      394,
+      394
+     ],
+     "HO.flag_net": [
+      -14.55,
+      -14.55
+     ],
+     "HO.gain": [
+      14.55,
+      14.55
+     ],
+     "HO.base": [
+      -13.83,
+      -13.83
+     ],
+     "HO.on": [
+      0.72,
+      0.72
+     ],
+     "year.2020": [
+      8.63,
+      8.63
+     ],
+     "year.2021": [
+      5.08,
+      5.08
+     ],
+     "year.2022": [
+      16.65,
+      16.65
+     ],
+     "year.2023": [
+      0.87,
+      0.87
+     ],
+     "year.2024": [
+      12.2,
+      12.2
+     ],
+     "year.2025": [
+      18.57,
+      18.57
+     ],
+     "year.2026": [
+      -7.34,
+      -7.34
+     ],
+     "years_ok": [
+      6,
+      6
+     ],
+     "kept_gross_per_t": [
+      0.0297,
+      0.0297
+     ]
+    },
+    "mismatches": [],
+    "rounding_only_0.01_on_ON": [
+     "ALL.flag_net: audit -54.68 vs recorded -54.67 (exact decimal flagged sum -54.6750)",
+     "ALL.gain: audit 54.68 vs recorded 54.67 (exact decimal flagged sum -54.6750)"
+    ],
+    "p_recorded_seed1_2000": {
+     "ALL": 0.03,
+     "IS": 0.0225,
+     "HO": 0.2794
+    },
+    "p_audit_seed7_2000": {
+     "ALL": 0.0295,
+     "IS": 0.0205,
+     "HO": 0.2954
+    },
+    "dp_seed7_minus_seed1": {
+     "ALL": -0.0005,
+     "IS": -0.002,
+     "HO": 0.016
+    },
+    "dp_outside_0.02": [],
+    "p_audit_seed7_20000_supplement": {
+     "ALL": 0.0338,
+     "IS": 0.0216,
+     "HO": 0.2863
+    }
+   },
+   "C4_LONDON": {
+    "flags": "research/T46_ttrades_playbook/wave2/c4/flags/C4_LONDON.csv",
+    "recorded": "research/T46_ttrades_playbook/wave2/c4/results_C4_LONDON.json",
+    "audit": {
+     "ALL": {
+      "n": 1053,
+      "n_flag": 981,
+      "flag_net": 56.24,
+      "gain": -56.24,
+      "base": 51.43,
+      "on": -4.81
+     },
+     "IS": {
+      "n": 456,
+      "n_flag": 429,
+      "flag_net": 20.96,
+      "gain": -20.96,
+      "base": 25.93,
+      "on": 4.96
+     },
+     "HO": {
+      "n": 597,
+      "n_flag": 552,
+      "flag_net": 35.28,
+      "gain": -35.28,
+      "base": 25.5,
+      "on": -9.78
+     },
+     "years": {
+      "2020": 3.08,
+      "2021": -16.28,
+      "2022": -9.23,
+      "2023": -8.15,
+      "2024": -12.37,
+      "2025": -14.3,
+      "2026": 1.01
+     },
+     "years_ok": 2,
+     "kept_gross_per_t": -0.0501
+    },
+    "compare": {
+     "ALL.n": [
+      1053,
+      1053
+     ],
+     "ALL.n_flag": [
+      981,
+      981
+     ],
+     "ALL.flag_net": [
+      56.24,
+      56.24
+     ],
+     "ALL.gain": [
+      -56.24,
+      -56.24
+     ],
+     "ALL.base": [
+      51.43,
+      51.43
+     ],
+     "ALL.on": [
+      -4.81,
+      -4.81
+     ],
+     "IS.n": [
+      456,
+      456
+     ],
+     "IS.n_flag": [
+      429,
+      429
+     ],
+     "IS.flag_net": [
+      20.96,
+      20.96
+     ],
+     "IS.gain": [
+      -20.96,
+      -20.96
+     ],
+     "IS.base": [
+      25.93,
+      25.93
+     ],
+     "IS.on": [
+      4.96,
+      4.96
+     ],
+     "HO.n": [
+      597,
+      597
+     ],
+     "HO.n_flag": [
+      552,
+      552
+     ],
+     "HO.flag_net": [
+      35.28,
+      35.28
+     ],
+     "HO.gain": [
+      -35.28,
+      -35.28
+     ],
+     "HO.base": [
+      25.5,
+      25.5
+     ],
+     "HO.on": [
+      -9.78,
+      -9.78
+     ],
+     "year.2020": [
+      3.08,
+      3.08
+     ],
+     "year.2021": [
+      -16.28,
+      -16.28
+     ],
+     "year.2022": [
+      -9.23,
+      -9.23
+     ],
+     "year.2023": [
+      -8.15,
+      -8.15
+     ],
+     "year.2024": [
+      -12.37,
+      -12.37
+     ],
+     "year.2025": [
+      -14.3,
+      -14.3
+     ],
+     "year.2026": [
+      1.01,
+      1.01
+     ],
+     "years_ok": [
+      2,
+      2
+     ],
+     "kept_gross_per_t": [
+      -0.0501,
+      -0.0501
+     ]
+    },
+    "mismatches": [],
+    "rounding_only_0.01_on_ON": [],
+    "p_recorded_seed1_2000": {
+     "ALL": 0.8371,
+     "IS": 0.2414,
+     "HO": 0.962
+    },
+    "p_audit_seed7_2000": {
+     "ALL": 0.8516,
+     "IS": 0.2584,
+     "HO": 0.9615
+    },
+    "dp_seed7_minus_seed1": {
+     "ALL": 0.0145,
+     "IS": 0.017,
+     "HO": -0.0005
+    },
+    "dp_outside_0.02": [],
+    "p_audit_seed7_20000_supplement": {
+     "ALL": 0.8481,
+     "IS": 0.2472,
+     "HO": 0.9649
+    }
+   }
+  }
+ },
+ "check4": {
+  "compared": "20 random FLAGGED London base setups (5 each A3 package, A1, C3, C4; seed 7) + 20 unflagged (supplement): state recomputed from raw CSV bars via load_window (not the npz cache), hand-written logic over bars <= setup label only, vs the flag file",
+  "n_flagged_checked": 20,
+  "flagged_mismatches": 0,
+  "n_unflagged_checked": 20,
+  "unflagged_mismatches": 0,
+  "c3_fvg_in_false": [],
+  "rows": [
+   {
+    "entry": "A3_package",
+    "set": "flagged",
+    "setup_dt": "2024-10-04 04:50:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "R_hi": 20069.5,
+     "R_lo": 19948.25,
+     "last_excursion": null,
+     "S_close": 20015.0,
+     "state": "ACC"
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "flagged",
+    "setup_dt": "2025-02-11 04:38:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "R_hi": 21812.75,
+     "R_lo": 21750.25,
+     "last_excursion": "lo",
+     "S_close": 21751.0,
+     "dir": 1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "flagged",
+    "setup_dt": "2025-05-16 07:44:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "R_hi": 21436.25,
+     "R_lo": 21348.75,
+     "last_excursion": "hi",
+     "S_close": 21466.0,
+     "dir": 1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "flagged",
+    "setup_dt": "2026-06-09 03:29:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "R_hi": 29593.0,
+     "R_lo": 29303.5,
+     "last_excursion": "hi",
+     "S_close": 29612.75,
+     "dir": 1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "flagged",
+    "setup_dt": "2026-07-20 03:12:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "R_hi": 28963.5,
+     "R_lo": 28762.75,
+     "last_excursion": null,
+     "S_close": 28810.75,
+     "state": "ACC"
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2020-02-27 04:16:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "R_hi": 8826.0,
+     "R_lo": 8701.0,
+     "last_excursion": "hi",
+     "S_close": 8811.75,
+     "dir": -1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2022-05-02 03:33:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "R_hi": 12971.0,
+     "R_lo": 12840.5,
+     "last_excursion": "hi",
+     "S_close": 12937.0,
+     "dir": -1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2022-06-23 08:02:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "R_hi": 11604.75,
+     "R_lo": 11482.75,
+     "last_excursion": "hi",
+     "S_close": 11674.0,
+     "dir": 1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2026-03-24 06:40:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "R_hi": 24457.75,
+     "R_lo": 24222.75,
+     "last_excursion": "hi",
+     "S_close": 24395.5,
+     "dir": -1
+    }
+   },
+   {
+    "entry": "A3_package",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2026-06-02 07:24:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "R_hi": 30470.25,
+     "R_lo": 30317.75,
+     "last_excursion": "hi",
+     "S_close": 30529.75,
+     "dir": 1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "flagged",
+    "setup_dt": "2020-12-18 09:16:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "D": "2020-12-18",
+     "P": "2020-12-17",
+     "P2": "2020-12-16",
+     "PDH": 12766.75,
+     "PDL": 12672.0,
+     "PDC": 12753.0,
+     "PD2H": 12704.75,
+     "PD2L": 12572.0,
+     "bias": 1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "flagged",
+    "setup_dt": "2022-06-14 05:35:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "D": "2022-06-14",
+     "P": "2022-06-13",
+     "P2": "2022-06-10",
+     "PDH": 11772.5,
+     "PDL": 11254.5,
+     "PDC": 11331.0,
+     "PD2H": 12338.75,
+     "PD2L": 11823.0,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "flagged",
+    "setup_dt": "2022-09-07 02:49:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "D": "2022-09-07",
+     "P": "2022-09-06",
+     "P2": "2022-09-05",
+     "PDH": 12244.5,
+     "PDL": 11930.0,
+     "PDC": 12020.25,
+     "PD2H": 12167.5,
+     "PD2L": 12054.0,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "flagged",
+    "setup_dt": "2024-01-05 04:29:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "D": "2024-01-05",
+     "P": "2024-01-04",
+     "P2": "2024-01-03",
+     "PDH": 16587.25,
+     "PDL": 16436.0,
+     "PDC": 16450.75,
+     "PD2H": 16737.25,
+     "PD2L": 16522.0,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "flagged",
+    "setup_dt": "2026-02-13 03:37:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "D": "2026-02-13",
+     "P": "2026-02-12",
+     "P2": "2026-02-11",
+     "PDH": 25419.75,
+     "PDL": 24721.5,
+     "PDC": 24822.0,
+     "PD2H": 25465.25,
+     "PD2L": 25058.25,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2023-05-15 07:51:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "D": "2023-05-15",
+     "P": "2023-05-12",
+     "P2": "2023-05-11",
+     "PDH": 13494.25,
+     "PDL": 13310.5,
+     "PDC": 13370.5,
+     "PD2H": 13470.25,
+     "PD2L": 13361.5,
+     "bias": 0
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2023-11-14 08:46:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "D": "2023-11-14",
+     "P": "2023-11-13",
+     "P2": "2023-11-10",
+     "PDH": 15601.25,
+     "PDL": 15465.25,
+     "PDC": 15557.25,
+     "PD2H": 15612.75,
+     "PD2L": 15207.25,
+     "bias": 0
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2024-03-19 09:00:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "D": "2024-03-19",
+     "P": "2024-03-18",
+     "P2": "2024-03-15",
+     "PDH": 18381.0,
+     "PDL": 18062.25,
+     "PDC": 18227.75,
+     "PD2H": 18322.75,
+     "PD2L": 18006.25,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2024-08-08 05:28:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "D": "2024-08-08",
+     "P": "2024-08-07",
+     "P2": "2024-08-06",
+     "PDH": 18558.5,
+     "PDL": 17836.25,
+     "PDC": 17854.5,
+     "PD2H": 18483.25,
+     "PD2L": 17966.0,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "A1",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2024-10-04 04:50:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "D": "2024-10-04",
+     "P": "2024-10-03",
+     "P2": "2024-10-02",
+     "PDH": 20113.75,
+     "PDL": 19852.0,
+     "PDC": 19958.25,
+     "PD2H": 20090.25,
+     "PD2L": 19833.5,
+     "bias": -1
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "flagged",
+    "setup_dt": "2022-09-02 02:16:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "gap_lo": 12258.5,
+     "gap_hi": 12260.75,
+     "kind": "up",
+     "t3": "2022-09-02 02:13:00",
+     "CE": 12259.625,
+     "n_ce": 1,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "flagged",
+    "setup_dt": "2023-11-14 08:46:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "gap_lo": 15794.25,
+     "gap_hi": 15795.0,
+     "kind": "down",
+     "t3": "2023-11-14 08:44:00",
+     "CE": 15794.625,
+     "n_ce": 1,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "flagged",
+    "setup_dt": "2025-01-07 07:15:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "gap_lo": 21738.0,
+     "gap_hi": 21744.25,
+     "kind": "up",
+     "t3": "2025-01-07 07:11:00",
+     "CE": 21741.125,
+     "n_ce": 1,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "flagged",
+    "setup_dt": "2025-04-29 08:10:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "gap_lo": 19494.75,
+     "gap_hi": 19507.5,
+     "kind": "up",
+     "t3": "2025-04-29 08:06:00",
+     "CE": 19501.125,
+     "n_ce": 2,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "flagged",
+    "setup_dt": "2026-09-02 03:31:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "gap_lo": 29091.5,
+     "gap_hi": 29098.25,
+     "kind": "down",
+     "t3": "2026-09-02 03:26:00",
+     "CE": 29094.875,
+     "n_ce": 1,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2020-03-30 09:09:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "gap_lo": 7659.0,
+     "gap_hi": 7666.5,
+     "kind": "up",
+     "t3": "2020-03-30 08:57:00",
+     "CE": 7662.75,
+     "n_ce": 0,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2020-04-09 07:31:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "gap_lo": 8135.75,
+     "gap_hi": 8145.25,
+     "kind": "down",
+     "t3": "2020-04-09 07:30:00",
+     "CE": 8140.5,
+     "n_ce": 0,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2021-01-28 02:56:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "gap_lo": 13011.25,
+     "gap_hi": 13016.25,
+     "kind": "down",
+     "t3": "2021-01-28 02:54:00",
+     "CE": 13013.75,
+     "n_ce": 0,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2023-07-18 06:46:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "gap_lo": 15822.5,
+     "gap_hi": 15823.75,
+     "kind": "up",
+     "t3": "2023-07-18 06:44:00",
+     "CE": 15823.125,
+     "n_ce": 0,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C3",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2025-01-21 02:51:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "gap_lo": 21633.5,
+     "gap_hi": 21636.75,
+     "kind": "down",
+     "t3": "2025-01-21 02:47:00",
+     "CE": 21635.125,
+     "n_ce": 0,
+     "fvg_in_at_S": true
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "flagged",
+    "setup_dt": "2023-06-22 07:23:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "prev_hour_level": 14976.0,
+     "hour_pre_extreme": 14970.0,
+     "n_pre_bars": 23,
+     "stale": true
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "flagged",
+    "setup_dt": "2025-02-25 05:54:00",
+    "side": "long",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "prev_hour_level": 21301.75,
+     "hour_pre_extreme": 21296.0,
+     "n_pre_bars": 54,
+     "stale": true
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "flagged",
+    "setup_dt": "2026-02-04 07:43:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "prev_hour_level": 25483.5,
+     "hour_pre_extreme": 25490.5,
+     "n_pre_bars": 43,
+     "stale": true
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "flagged",
+    "setup_dt": "2026-02-20 08:45:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "prev_hour_level": 24849.5,
+     "hour_pre_extreme": 24864.0,
+     "n_pre_bars": 45,
+     "stale": true
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "flagged",
+    "setup_dt": "2026-06-24 07:58:00",
+    "side": "short",
+    "flag_file_says": true,
+    "recomputed_flag": true,
+    "match": true,
+    "state": {
+     "prev_hour_level": 29851.0,
+     "hour_pre_extreme": 29865.0,
+     "n_pre_bars": 58,
+     "stale": true
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2020-03-25 07:00:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "prev_hour_level": 7443.75,
+     "hour_pre_extreme": null,
+     "n_pre_bars": 0,
+     "stale": false
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2020-08-07 03:00:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "prev_hour_level": 11201.25,
+     "hour_pre_extreme": null,
+     "n_pre_bars": 0,
+     "stale": false
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2021-08-19 03:00:00",
+    "side": "long",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "prev_hour_level": 14739.0,
+     "hour_pre_extreme": null,
+     "n_pre_bars": 0,
+     "stale": false
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2022-02-10 03:00:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "prev_hour_level": 15032.0,
+     "hour_pre_extreme": null,
+     "n_pre_bars": 0,
+     "stale": false
+    }
+   },
+   {
+    "entry": "C4",
+    "set": "unflagged (supplement)",
+    "setup_dt": "2026-08-04 02:00:00",
+    "side": "short",
+    "flag_file_says": false,
+    "recomputed_flag": false,
+    "match": true,
+    "state": {
+     "prev_hour_level": 29074.75,
+     "hour_pre_extreme": null,
+     "n_pre_bars": 0,
+     "stale": false
+    }
+   }
+  ]
+ },
+ "check5": {
+  "compared": "byte cmp of the Wave-2 OFF lists (v0.48.0, v0.49.0, v0.49.1) vs T45's; A2-NY Wave-1 engine confirmation re-run at HEAD (all new options OFF) vs the recorded run",
+  "off_list_identity": [
+   {
+    "list": "research/T46_ttrades_playbook/wave2/runs/OFF_asia.csv",
+    "vs": "research/T45_range_used/runs/OFF_asia.csv",
+    "byte_identical": true,
+    "stamp": "v0.48.0+cc3a91c",
+    "expected_stamp": "v0.48.0+cc3a91c"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/runs/OFF_london.csv",
+    "vs": "research/T45_range_used/runs/OFF_london.csv",
+    "byte_identical": true,
+    "stamp": "v0.48.0+cc3a91c",
+    "expected_stamp": "v0.48.0+cc3a91c"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_c2.csv",
+    "vs": "research/T45_range_used/runs/OFF_ny_c2.csv",
+    "byte_identical": true,
+    "stamp": "v0.48.0+cc3a91c",
+    "expected_stamp": "v0.48.0+cc3a91c"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_noc2.csv",
+    "vs": "research/T45_range_used/runs/OFF_ny_noc2.csv",
+    "byte_identical": true,
+    "stamp": "v0.48.0+cc3a91c",
+    "expected_stamp": "v0.48.0+cc3a91c"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_asia.csv",
+    "vs": "research/T45_range_used/runs/OFF_asia.csv",
+    "byte_identical": true,
+    "stamp": "v0.49.0+b2c66f3",
+    "expected_stamp": "v0.49.0+b2c66f3"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_london.csv",
+    "vs": "research/T45_range_used/runs/OFF_london.csv",
+    "byte_identical": true,
+    "stamp": "v0.49.0+b2c66f3",
+    "expected_stamp": "v0.49.0+b2c66f3"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_c2.csv",
+    "vs": "research/T45_range_used/runs/OFF_ny_c2.csv",
+    "byte_identical": true,
+    "stamp": "v0.49.0+b2c66f3",
+    "expected_stamp": "v0.49.0+b2c66f3"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs/OFF_ny_noc2.csv",
+    "vs": "research/T45_range_used/runs/OFF_ny_noc2.csv",
+    "byte_identical": true,
+    "stamp": "v0.49.0+b2c66f3",
+    "expected_stamp": "v0.49.0+b2c66f3"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_asia.csv",
+    "vs": "research/T45_range_used/runs/OFF_asia.csv",
+    "byte_identical": false,
+    "first15_columns_identical": true,
+    "rows": [
+     1044,
+     1044
+    ],
+    "stamp": "v0.49.1+270e3c9",
+    "note": "run_c2.py writes a 16th column gate_source; compared on the first 15 (= T45's columns)"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_london.csv",
+    "vs": "research/T45_range_used/runs/OFF_london.csv",
+    "byte_identical": false,
+    "first15_columns_identical": true,
+    "rows": [
+     1053,
+     1053
+    ],
+    "stamp": "v0.49.1+270e3c9",
+    "note": "run_c2.py writes a 16th column gate_source; compared on the first 15 (= T45's columns)"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_c2.csv",
+    "vs": "research/T45_range_used/runs/OFF_ny_c2.csv",
+    "byte_identical": false,
+    "first15_columns_identical": true,
+    "rows": [
+     1772,
+     1772
+    ],
+    "stamp": "v0.49.1+270e3c9",
+    "note": "run_c2.py writes a 16th column gate_source; compared on the first 15 (= T45's columns)"
+   },
+   {
+    "list": "research/T46_ttrades_playbook/wave2/c2/runs2/OFF_ny_noc2.csv",
+    "vs": "research/T45_range_used/runs/OFF_ny_noc2.csv",
+    "byte_identical": false,
+    "first15_columns_identical": true,
+    "rows": [
+     6450,
+     6450
+    ],
+    "stamp": "v0.49.1+270e3c9",
+    "note": "run_c2.py writes a 16th column gate_source; compared on the first 15 (= T45's columns)"
+   }
+  ],
+  "off_list_mismatches": [],
+  "a2ny_rerun": {
+   "command": ".venv/bin/python scripts/t27_c1.py --cell T46_audit_a2_ny_c2 --config config/t31_ny_c2.yaml --keep-session --set filter_action=phantom --set ext_flags_file=research/T46_ttrades_playbook/wave1/flags/A2_NEWYORK.csv --output .../wave3/audit_runs/AUDIT_a2_ny_c2.json --trades-out ..._trades.csv --phantoms-out ..._phantoms.csv",
+   "stamp": "v0.49.1+f6b745b",
+   "last_bar": "2026-10-01 19:47:00",
+   "reserve_line_in_log": [
+    "2026-10-01 19:47:00"
+   ],
+   "booked_n": 1002,
+   "booked_net": 16.26,
+   "booked_IS": 15.54,
+   "booked_HO": 0.72,
+   "phantom_n": 770,
+   "phantom_net": -54.68,
+   "recorded": {
+    "booked_n": 1002,
+    "booked_net": 16.26,
+    "phantom_n": 770,
+    "phantom_net": -54.67,
+    "stamp": "v0.47.0+7845e55-dirty"
+   },
+   "json_ALL_IS_HO_rerun": [
+    {
+     "n": 1002,
+     "wr": 51.7,
+     "gross": 29.7,
+     "net": 16.3,
+     "dd": 27.6,
+     "per": 0.0162,
+     "gper": 0.0297,
+     "r": 24.41,
+     "cut": 23
+    },
+    15.5,
+    0.7
+   ],
+   "json_ALL_IS_HO_recorded": [
+    {
+     "n": 1002,
+     "wr": 51.7,
+     "gross": 29.7,
+     "net": 16.3,
+     "dd": 27.6,
+     "per": 0.0162,
+     "gper": 0.0297,
+     "r": 24.41,
+     "cut": 23
+    },
+    15.5,
+    0.7
+   ],
+   "gates_rerun_vs_recorded": [
+    {
+     "fvg": 250543,
+     "htf_c2": 16356
+    },
+    {
+     "fvg": 250543,
+     "htf_c2": 16356
+    }
+   ],
+   "installed_rerun_vs_recorded": [
+    4062,
+    4062
+   ],
+   "trades_csv_byte_identical_to_wave1": true,
+   "phantoms_csv_byte_identical_to_wave1": true,
+   "booked_rows_equal_base_minus_flagged": true,
+   "phantom_keys_equal_flagged_keys": true,
+   "booked_keys_equal_base_minus_flagged": true,
+   "audit_flagged_n": 770,
+   "audit_flagged_net": -54.68
+  }
+ },
+ "check6": {
+  "compared": "every recorded shift-0 detection rate (positive_control shift 0, det_null_all = p_ALL <= .05 firing rate, 300 reps) in every power JSON under T46 vs the band 2-9 %",
+  "n": 37,
+  "exceptions": [],
+  "rows": [
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A1_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.037,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A1_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.047,
+    "reps": 300,
+    "det_stage2_null": 0.013,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A1_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.033,
+    "reps": 300,
+    "det_stage2_null": 0.003,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A2_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A2_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.017,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A2_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.03,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A3_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.043,
+    "reps": 300,
+    "det_stage2_null": 0.003,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A3_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.073,
+    "reps": 300,
+    "det_stage2_null": 0.013,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A3_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.037,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A3_c2_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.053,
+    "reps": 300,
+    "det_stage2_null": 0.017,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A3_c2_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.037,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A3_c2_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A4_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.037,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A4_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.037,
+    "reps": 300,
+    "det_stage2_null": 0.0,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A4_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.013,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A5_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.01,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A5_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.01,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_A5_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.05,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_B2_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.047,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_B2_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.08,
+    "reps": 300,
+    "det_stage2_null": 0.013,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_B2_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.043,
+    "reps": 300,
+    "det_stage2_null": 0.017,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_B4_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.063,
+    "reps": 300,
+    "det_stage2_null": 0.013,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_B4_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.047,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_B4_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.04,
+    "reps": 300,
+    "det_stage2_null": 0.01,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_C1s0_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.063,
+    "reps": 300,
+    "det_stage2_null": 0.003,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_C3_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.047,
+    "reps": 300,
+    "det_stage2_null": 0.01,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_C3_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.063,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave1/power/power_C3_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.033,
+    "reps": 300,
+    "det_stage2_null": 0.003,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/power_c2_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.067,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/power_c2_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.08,
+    "reps": 300,
+    "det_stage2_null": 0.013,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c2/power_c2_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.073,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c4/power_c4_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.04,
+    "reps": 300,
+    "det_stage2_null": 0.007,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c4/power_c4_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.037,
+    "reps": 300,
+    "det_stage2_null": 0.01,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/c4/power_c4_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.02,
+    "reps": 300,
+    "det_stage2_null": 0.0,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/power_b1_ASIA.json",
+    "market": "ASIA",
+    "shift0_det_null_all": 0.04,
+    "reps": 300,
+    "det_stage2_null": 0.01,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/power_b1_LONDON.json",
+    "market": "LONDON",
+    "shift0_det_null_all": 0.043,
+    "reps": 300,
+    "det_stage2_null": 0.003,
+    "within_2_9pct": true
+   },
+   {
+    "file": "research/T46_ttrades_playbook/wave2/power_b1_NEWYORK.json",
+    "market": "NEWYORK",
+    "shift0_det_null_all": 0.053,
+    "reps": 300,
+    "det_stage2_null": 0.02,
+    "within_2_9pct": true
+   }
+  ],
+  "power_table_json_present": true
+ },
+ "check7": {
+  "compared": "Wave-1 (+C4) results JSONs: ON = base + G and G = -flagged net per half for primary and cousin, IS+HO = ALL, sum of per-year G = ALL G, primary recomputed from OFF list + flag file; engine confirmations booked = base + G / phantoms = flagged from the engine CSVs; C1-s0 slice recomputed; B1 mechanism buckets and C2 occupancy reconciliations re-added and recomputed from the run CSVs",
+  "wave1_cells": {
+   "A1_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A1_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 426,
+     "gain": -46.66,
+     "on": 25.6
+    },
+    "primary_IS_HO_G": [
+     -25.24,
+     -21.42
+    ]
+   },
+   "A1_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A1_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 470,
+     "gain": -6.31,
+     "on": 45.12
+    },
+    "primary_IS_HO_G": [
+     -7.66,
+     1.35
+    ]
+   },
+   "A1_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A1_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 715,
+     "gain": 17.87,
+     "on": -20.55
+    },
+    "primary_IS_HO_G": [
+     23.54,
+     -5.67
+    ]
+   },
+   "A1_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A1_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 2673,
+     "gain": 109.6,
+     "on": -151.42
+    },
+    "primary_IS_HO_G": [
+     65.47,
+     44.13
+    ]
+   },
+   "A2_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A2_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 230,
+     "gain": -6.01,
+     "on": 66.25
+    },
+    "primary_IS_HO_G": [
+     -6.64,
+     0.64
+    ]
+   },
+   "A2_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A2_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 343,
+     "gain": -35.99,
+     "on": 15.44
+    },
+    "primary_IS_HO_G": [
+     -17.91,
+     -18.08
+    ]
+   },
+   "A2_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A2_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 770,
+     "gain": 54.67,
+     "on": 16.26
+    },
+    "primary_IS_HO_G": [
+     40.12,
+     14.55
+    ]
+   },
+   "A2_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A2_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 2356,
+     "gain": 119.98,
+     "on": -141.04
+    },
+    "primary_IS_HO_G": [
+     41.96,
+     78.02
+    ]
+   },
+   "A3_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A3_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 687,
+     "gain": -26.75,
+     "on": 45.5
+    },
+    "primary_IS_HO_G": [
+     -20.19,
+     -6.56
+    ]
+   },
+   "A3_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A3_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 572,
+     "gain": -36.68,
+     "on": 14.74
+    },
+    "primary_IS_HO_G": [
+     -15.2,
+     -21.48
+    ]
+   },
+   "A3_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A3_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 1128,
+     "gain": 23.35,
+     "on": -15.06
+    },
+    "primary_IS_HO_G": [
+     16.46,
+     6.89
+    ]
+   },
+   "A3_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A3_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 3516,
+     "gain": 153.76,
+     "on": -107.27
+    },
+    "primary_IS_HO_G": [
+     69.14,
+     84.62
+    ]
+   },
+   "A4_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A4_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 542,
+     "gain": -63.01,
+     "on": 9.24
+    },
+    "primary_IS_HO_G": [
+     -27.23,
+     -35.79
+    ]
+   },
+   "A4_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A4_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 410,
+     "gain": -18.32,
+     "on": 33.11
+    },
+    "primary_IS_HO_G": [
+     -9.87,
+     -8.45
+    ]
+   },
+   "A4_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A4_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 690,
+     "gain": -4.37,
+     "on": -42.79
+    },
+    "primary_IS_HO_G": [
+     -11.99,
+     7.62
+    ]
+   },
+   "A4_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A4_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 3299,
+     "gain": 67.95,
+     "on": -193.08
+    },
+    "primary_IS_HO_G": [
+     53.48,
+     14.47
+    ]
+   },
+   "A5_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A5_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 294,
+     "gain": -17.14,
+     "on": 55.12
+    },
+    "primary_IS_HO_G": [
+     -4.35,
+     -12.79
+    ]
+   },
+   "A5_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A5_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 300,
+     "gain": -34.33,
+     "on": 17.1
+    },
+    "primary_IS_HO_G": [
+     -12.17,
+     -22.16
+    ]
+   },
+   "A5_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A5_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 502,
+     "gain": -2.72,
+     "on": -41.14
+    },
+    "primary_IS_HO_G": [
+     1.52,
+     -4.24
+    ]
+   },
+   "A5_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_A5_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 1895,
+     "gain": 103.12,
+     "on": -157.9
+    },
+    "primary_IS_HO_G": [
+     26.78,
+     76.34
+    ]
+   },
+   "B2_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B2_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 124,
+     "gain": -3.52,
+     "on": 68.73
+    },
+    "primary_IS_HO_G": [
+     -5.37,
+     1.85
+    ]
+   },
+   "B2_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B2_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 115,
+     "gain": -14.74,
+     "on": 36.69
+    },
+    "primary_IS_HO_G": [
+     4.24,
+     -18.98
+    ]
+   },
+   "B2_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B2_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 109,
+     "gain": 8.67,
+     "on": -29.75
+    },
+    "primary_IS_HO_G": [
+     4.46,
+     4.21
+    ]
+   },
+   "B2_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B2_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 419,
+     "gain": 13.19,
+     "on": -247.83
+    },
+    "primary_IS_HO_G": [
+     16.75,
+     -3.56
+    ]
+   },
+   "B4_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B4_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 436,
+     "gain": -14.17,
+     "on": 58.08
+    },
+    "primary_IS_HO_G": [
+     -13.31,
+     -0.86
+    ]
+   },
+   "B4_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B4_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 417,
+     "gain": -37.45,
+     "on": 13.98
+    },
+    "primary_IS_HO_G": [
+     -19.6,
+     -17.86
+    ]
+   },
+   "B4_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B4_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 817,
+     "gain": 24.34,
+     "on": -14.08
+    },
+    "primary_IS_HO_G": [
+     -0.44,
+     24.78
+    ]
+   },
+   "B4_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_B4_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 2941,
+     "gain": 120.41,
+     "on": -140.61
+    },
+    "primary_IS_HO_G": [
+     61.71,
+     58.7
+    ]
+   },
+   "C3_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_C3_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 261,
+     "gain": -21.52,
+     "on": 50.73
+    },
+    "primary_IS_HO_G": [
+     -6.61,
+     -14.91
+    ]
+   },
+   "C3_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_C3_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 274,
+     "gain": -7.19,
+     "on": 44.23
+    },
+    "primary_IS_HO_G": [
+     -7.67,
+     0.48
+    ]
+   },
+   "C3_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_C3_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 482,
+     "gain": 10.82,
+     "on": -27.59
+    },
+    "primary_IS_HO_G": [
+     19.91,
+     -9.09
+    ]
+   },
+   "C3_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave1/results/results_C3_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 1708,
+     "gain": 19.39,
+     "on": -241.63
+    },
+    "primary_IS_HO_G": [
+     36.37,
+     -16.98
+    ]
+   },
+   "C4_ASIA": {
+    "file": "research/T46_ttrades_playbook/wave2/c4/results_C4_ASIA.json",
+    "issues": [],
+    "base": {
+     "ALL": 72.25,
+     "IS": 32.81,
+     "HO": 39.45
+    },
+    "primary_ALL": {
+     "n_flag": 378,
+     "gain": -15.77,
+     "on": 56.48
+    },
+    "primary_IS_HO_G": [
+     -8.85,
+     -6.92
+    ]
+   },
+   "C4_LONDON": {
+    "file": "research/T46_ttrades_playbook/wave2/c4/results_C4_LONDON.json",
+    "issues": [],
+    "base": {
+     "ALL": 51.43,
+     "IS": 25.93,
+     "HO": 25.5
+    },
+    "primary_ALL": {
+     "n_flag": 981,
+     "gain": -56.24,
+     "on": -4.81
+    },
+    "primary_IS_HO_G": [
+     -20.96,
+     -35.28
+    ]
+   },
+   "C4_NEWYORK": {
+    "file": "research/T46_ttrades_playbook/wave2/c4/results_C4_NEWYORK.json",
+    "issues": [],
+    "base": {
+     "ALL": -38.42,
+     "IS": -24.58,
+     "HO": -13.83
+    },
+    "primary_ALL": {
+     "n_flag": 1704,
+     "gain": 51.64,
+     "on": 13.22
+    },
+    "primary_IS_HO_G": [
+     32.14,
+     19.5
+    ]
+   },
+   "C4_NEWYORK_noc2": {
+    "file": "research/T46_ttrades_playbook/wave2/c4/results_C4_NEWYORK_noc2.json",
+    "issues": [],
+    "base": {
+     "ALL": -261.02,
+     "IS": -133.37,
+     "HO": -127.65
+    },
+    "primary_ALL": {
+     "n_flag": 2397,
+     "gain": 132.9,
+     "on": -128.13
+    },
+    "primary_IS_HO_G": [
+     74.44,
+     58.45
+    ]
+   }
+  },
+  "n_wave1_files": 36,
+  "rounding_ties": [
+   "A2_NEWYORK primary.ALL.gain: audit 54.68 vs recorded 54.67 \u2014 rounding tie, exact decimal flagged sum -54.6750",
+   "B4_NEWYORK primary.IS.on: audit -25.03 vs recorded -25.02 \u2014 rounding tie, exact decimal flagged sum 0.4414"
+  ],
+  "wave1_files_with_issues": {},
+  "engine_confirmations": {
+   "B2_ASIA": {
+    "booked_n_csv": 920,
+    "booked_net_csv": 68.73,
+    "phantom_n_csv": 124,
+    "phantom_net_csv": 3.52,
+    "recorded_booked": [
+     920,
+     68.73
+    ],
+    "recorded_phantom": [
+     124,
+     3.52
+    ],
+    "rescore_ON": 68.73,
+    "rescore_flag": [
+     124,
+     3.52
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "C3_LONDON": {
+    "booked_n_csv": 779,
+    "booked_net_csv": 44.23,
+    "phantom_n_csv": 274,
+    "phantom_net_csv": 7.19,
+    "recorded_booked": [
+     779,
+     44.23
+    ],
+    "recorded_phantom": [
+     274,
+     7.19
+    ],
+    "rescore_ON": 44.23,
+    "rescore_flag": [
+     274,
+     7.19
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "A3_LONDON": {
+    "booked_n_csv": 481,
+    "booked_net_csv": 14.74,
+    "phantom_n_csv": 572,
+    "phantom_net_csv": 36.68,
+    "recorded_booked": [
+     481,
+     14.74
+    ],
+    "recorded_phantom": [
+     572,
+     36.68
+    ],
+    "rescore_ON": 14.74,
+    "rescore_flag": [
+     572,
+     36.68
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "A1_LONDON": {
+    "booked_n_csv": 583,
+    "booked_net_csv": 45.12,
+    "phantom_n_csv": 470,
+    "phantom_net_csv": 6.31,
+    "recorded_booked": [
+     583,
+     45.12
+    ],
+    "recorded_phantom": [
+     470,
+     6.31
+    ],
+    "rescore_ON": 45.12,
+    "rescore_flag": [
+     470,
+     6.31
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "A2_LONDON": {
+    "booked_n_csv": 710,
+    "booked_net_csv": 15.44,
+    "phantom_n_csv": 343,
+    "phantom_net_csv": 35.99,
+    "recorded_booked": [
+     710,
+     15.44
+    ],
+    "recorded_phantom": [
+     343,
+     35.99
+    ],
+    "rescore_ON": 15.44,
+    "rescore_flag": [
+     343,
+     35.99
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "A2_NEWYORK": {
+    "booked_n_csv": 1002,
+    "booked_net_csv": 16.26,
+    "phantom_n_csv": 770,
+    "phantom_net_csv": -54.68,
+    "recorded_booked": [
+     1002,
+     16.26
+    ],
+    "recorded_phantom": [
+     770,
+     -54.67
+    ],
+    "rescore_ON": 16.26,
+    "rescore_flag": [
+     770,
+     -54.67
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "B4_LONDON": {
+    "booked_n_csv": 636,
+    "booked_net_csv": 13.98,
+    "phantom_n_csv": 417,
+    "phantom_net_csv": 37.45,
+    "recorded_booked": [
+     636,
+     13.98
+    ],
+    "recorded_phantom": [
+     417,
+     37.45
+    ],
+    "rescore_ON": 13.98,
+    "rescore_flag": [
+     417,
+     37.45
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   },
+   "C4_LONDON": {
+    "booked_n_csv": 72,
+    "booked_net_csv": -4.81,
+    "phantom_n_csv": 981,
+    "phantom_net_csv": 56.24,
+    "recorded_booked": [
+     72,
+     -4.81
+    ],
+    "recorded_phantom": [
+     981,
+     56.24
+    ],
+    "rescore_ON": -4.81,
+    "rescore_flag": [
+     981,
+     56.24
+    ],
+    "booked_rows_equal_base_minus_flagged": true,
+    "ok": true
+   }
+  },
+  "engine_confirmations_not_ok": [],
+  "c1_s0": {
+   "ALL": {
+    "audit_n": 249,
+    "audit_net": -18.42,
+    "audit_long": 121,
+    "audit_short": 128,
+    "recorded_n": 249,
+    "recorded_net": -18.42,
+    "recorded_long": 121,
+    "recorded_short": 128
+   },
+   "IS": {
+    "audit_n": 121,
+    "audit_net": -0.72,
+    "audit_long": 57,
+    "audit_short": 64,
+    "recorded_n": 121,
+    "recorded_net": -0.72,
+    "recorded_long": 57,
+    "recorded_short": 64
+   },
+   "HO": {
+    "audit_n": 128,
+    "audit_net": -17.71,
+    "audit_long": 64,
+    "audit_short": 64,
+    "recorded_n": 128,
+    "recorded_net": -17.71,
+    "recorded_long": 64,
+    "recorded_short": 64
+   }
+  },
+  "occupancy": {
+   "B1": {
+    "ASIA.ON.price": {
+     "sum_bucket_gain": -50.2,
+     "on_minus_off": -50.18,
+     "gain_ok": true,
+     "sum_on_n": 1178,
+     "on_n": 1178,
+     "sum_off_n": 1044,
+     "off_n": 1044,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "ASIA.ON.depth": {
+     "sum_bucket_gain": -50.2,
+     "on_minus_off": -50.18,
+     "gain_ok": true,
+     "sum_on_n": 1178,
+     "on_n": 1178,
+     "sum_off_n": 1044,
+     "off_n": 1044,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "ASIA.ON.csv": {
+     "csv_shared": 668,
+     "rec_shared": 668,
+     "csv_only_on": 510,
+     "rec_only_on": 510,
+     "csv_only_off": 376,
+     "rec_only_off": 376,
+     "csv_on_n": 1178,
+     "csv_off_n": 1044,
+     "csv_on_net": 22.07,
+     "rec_on_net": 22.07,
+     "csv_off_net": 72.25,
+     "rec_off_net": 72.25,
+     "readd_parts": -50.19,
+     "on_minus_off_csv": -50.19,
+     "ok": true
+    },
+    "ASIA.CL.price": {
+     "sum_bucket_gain": -47.22,
+     "on_minus_off": -47.21,
+     "gain_ok": true,
+     "sum_on_n": 1229,
+     "on_n": 1229,
+     "sum_off_n": 1044,
+     "off_n": 1044,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "ASIA.CL.depth": {
+     "sum_bucket_gain": -47.21,
+     "on_minus_off": -47.21,
+     "gain_ok": true,
+     "sum_on_n": 1229,
+     "on_n": 1229,
+     "sum_off_n": 1044,
+     "off_n": 1044,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "ASIA.CL.csv": {
+     "csv_shared": 684,
+     "rec_shared": 684,
+     "csv_only_on": 545,
+     "rec_only_on": 545,
+     "csv_only_off": 360,
+     "rec_only_off": 360,
+     "csv_on_n": 1229,
+     "csv_off_n": 1044,
+     "csv_on_net": 25.04,
+     "rec_on_net": 25.04,
+     "csv_off_net": 72.25,
+     "rec_off_net": 72.25,
+     "readd_parts": -47.21,
+     "on_minus_off_csv": -47.21,
+     "ok": true
+    },
+    "LONDON.ON.price": {
+     "sum_bucket_gain": -44.99,
+     "on_minus_off": -44.98,
+     "gain_ok": true,
+     "sum_on_n": 1146,
+     "on_n": 1146,
+     "sum_off_n": 1053,
+     "off_n": 1053,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "LONDON.ON.depth": {
+     "sum_bucket_gain": -44.99,
+     "on_minus_off": -44.98,
+     "gain_ok": true,
+     "sum_on_n": 1146,
+     "on_n": 1146,
+     "sum_off_n": 1053,
+     "off_n": 1053,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "LONDON.ON.csv": {
+     "csv_shared": 746,
+     "rec_shared": 746,
+     "csv_only_on": 400,
+     "rec_only_on": 400,
+     "csv_only_off": 307,
+     "rec_only_off": 307,
+     "csv_on_n": 1146,
+     "csv_off_n": 1053,
+     "csv_on_net": 6.45,
+     "rec_on_net": 6.45,
+     "csv_off_net": 51.43,
+     "rec_off_net": 51.43,
+     "readd_parts": -44.98,
+     "on_minus_off_csv": -44.98,
+     "ok": true
+    },
+    "LONDON.CL.price": {
+     "sum_bucket_gain": -28.26,
+     "on_minus_off": -28.25,
+     "gain_ok": true,
+     "sum_on_n": 1232,
+     "on_n": 1232,
+     "sum_off_n": 1053,
+     "off_n": 1053,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "LONDON.CL.depth": {
+     "sum_bucket_gain": -28.25,
+     "on_minus_off": -28.25,
+     "gain_ok": true,
+     "sum_on_n": 1232,
+     "on_n": 1232,
+     "sum_off_n": 1053,
+     "off_n": 1053,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "LONDON.CL.csv": {
+     "csv_shared": 758,
+     "rec_shared": 758,
+     "csv_only_on": 474,
+     "rec_only_on": 474,
+     "csv_only_off": 295,
+     "rec_only_off": 295,
+     "csv_on_n": 1232,
+     "csv_off_n": 1053,
+     "csv_on_net": 23.18,
+     "rec_on_net": 23.18,
+     "csv_off_net": 51.43,
+     "rec_off_net": 51.43,
+     "readd_parts": -28.24,
+     "on_minus_off_csv": -28.24,
+     "ok": true
+    },
+    "NEWYORK.ON.price": {
+     "sum_bucket_gain": -17.62,
+     "on_minus_off": -17.62,
+     "gain_ok": true,
+     "sum_on_n": 1786,
+     "on_n": 1786,
+     "sum_off_n": 1772,
+     "off_n": 1772,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK.ON.depth": {
+     "sum_bucket_gain": -17.61,
+     "on_minus_off": -17.62,
+     "gain_ok": true,
+     "sum_on_n": 1786,
+     "on_n": 1786,
+     "sum_off_n": 1772,
+     "off_n": 1772,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK.ON.csv": {
+     "csv_shared": 1378,
+     "rec_shared": 1378,
+     "csv_only_on": 408,
+     "rec_only_on": 408,
+     "csv_only_off": 394,
+     "rec_only_off": 394,
+     "csv_on_n": 1786,
+     "csv_off_n": 1772,
+     "csv_on_net": -56.04,
+     "rec_on_net": -56.04,
+     "csv_off_net": -38.42,
+     "rec_off_net": -38.42,
+     "readd_parts": -17.62,
+     "on_minus_off_csv": -17.62,
+     "ok": true
+    },
+    "NEWYORK.CL.price": {
+     "sum_bucket_gain": 9.39,
+     "on_minus_off": 9.4,
+     "gain_ok": true,
+     "sum_on_n": 1867,
+     "on_n": 1867,
+     "sum_off_n": 1772,
+     "off_n": 1772,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK.CL.depth": {
+     "sum_bucket_gain": 9.39,
+     "on_minus_off": 9.4,
+     "gain_ok": true,
+     "sum_on_n": 1867,
+     "on_n": 1867,
+     "sum_off_n": 1772,
+     "off_n": 1772,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK.CL.csv": {
+     "csv_shared": 1420,
+     "rec_shared": 1420,
+     "csv_only_on": 447,
+     "rec_only_on": 447,
+     "csv_only_off": 352,
+     "rec_only_off": 352,
+     "csv_on_n": 1867,
+     "csv_off_n": 1772,
+     "csv_on_net": -29.02,
+     "rec_on_net": -29.02,
+     "csv_off_net": -38.42,
+     "rec_off_net": -38.42,
+     "readd_parts": 9.4,
+     "on_minus_off_csv": 9.4,
+     "ok": true
+    },
+    "NEWYORK_noc2.ON.price": {
+     "sum_bucket_gain": 75.7,
+     "on_minus_off": 75.71,
+     "gain_ok": true,
+     "sum_on_n": 6330,
+     "on_n": 6330,
+     "sum_off_n": 6450,
+     "off_n": 6450,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK_noc2.ON.depth": {
+     "sum_bucket_gain": 75.71,
+     "on_minus_off": 75.71,
+     "gain_ok": true,
+     "sum_on_n": 6330,
+     "on_n": 6330,
+     "sum_off_n": 6450,
+     "off_n": 6450,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK_noc2.ON.csv": {
+     "csv_shared": 4466,
+     "rec_shared": 4466,
+     "csv_only_on": 1864,
+     "rec_only_on": 1864,
+     "csv_only_off": 1984,
+     "rec_only_off": 1984,
+     "csv_on_n": 6330,
+     "csv_off_n": 6450,
+     "csv_on_net": -185.31,
+     "rec_on_net": -185.31,
+     "csv_off_net": -261.02,
+     "rec_off_net": -261.02,
+     "readd_parts": 75.71,
+     "on_minus_off_csv": 75.71,
+     "ok": true
+    },
+    "NEWYORK_noc2.CL.price": {
+     "sum_bucket_gain": 115.75,
+     "on_minus_off": 115.74,
+     "gain_ok": true,
+     "sum_on_n": 6436,
+     "on_n": 6436,
+     "sum_off_n": 6450,
+     "off_n": 6450,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK_noc2.CL.depth": {
+     "sum_bucket_gain": 115.76,
+     "on_minus_off": 115.74,
+     "gain_ok": true,
+     "sum_on_n": 6436,
+     "on_n": 6436,
+     "sum_off_n": 6450,
+     "off_n": 6450,
+     "n_ok": true,
+     "bad_buckets": []
+    },
+    "NEWYORK_noc2.CL.csv": {
+     "csv_shared": 4585,
+     "rec_shared": 4585,
+     "csv_only_on": 1851,
+     "rec_only_on": 1851,
+     "csv_only_off": 1865,
+     "rec_only_off": 1865,
+     "csv_on_n": 6436,
+     "csv_off_n": 6450,
+     "csv_on_net": -145.28,
+     "rec_on_net": -145.28,
+     "csv_off_net": -261.02,
+     "rec_off_net": -261.02,
+     "readd_parts": 115.74,
+     "on_minus_off_csv": 115.74,
+     "ok": true
+    }
+   },
+   "C2": {
+    "ASIA.ON": {
+     "csv_shared": 929,
+     "rec_shared": 929,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       115,
+       -2.28
+      ],
+      "IS": [
+       48,
+       -3.41
+      ],
+      "HO": [
+       67,
+       1.14
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       115,
+       -2.28
+      ],
+      "IS": [
+       48,
+       -3.41
+      ],
+      "HO": [
+       67,
+       1.14
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       306,
+       -0.24
+      ],
+      "IS": [
+       111,
+       3.12
+      ],
+      "HO": [
+       195,
+       -3.36
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       306,
+       -0.24
+      ],
+      "IS": [
+       111,
+       3.12
+      ],
+      "HO": [
+       195,
+       -3.36
+      ]
+     },
+     "csv_new_non_ifvg": [
+      7,
+      1.85
+     ],
+     "rec_new_non_ifvg": [
+      7,
+      1.85
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 306,
+     "rec_ifvg_total": 306,
+     "rec_reconcile": {
+      "on_minus_off": 3.89,
+      "parts": 3.89
+     },
+     "readd_recorded_parts": 3.89,
+     "csv_on_minus_off": 3.89,
+     "csv_parts": 3.89,
+     "n_identity_on": [
+      1242,
+      1242
+     ],
+     "n_identity_off": [
+      1044,
+      1044
+     ],
+     "ok": true
+    },
+    "ASIA.ONLY": {
+     "csv_shared": 42,
+     "rec_shared": 42,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       1002,
+       63.45
+      ],
+      "IS": [
+       347,
+       30.16
+      ],
+      "HO": [
+       655,
+       33.29
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       1002,
+       63.45
+      ],
+      "IS": [
+       347,
+       30.16
+      ],
+      "HO": [
+       655,
+       33.29
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       460,
+       -1.71
+      ],
+      "IS": [
+       161,
+       2.83
+      ],
+      "HO": [
+       299,
+       -4.54
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       460,
+       -1.71
+      ],
+      "IS": [
+       161,
+       2.83
+      ],
+      "HO": [
+       299,
+       -4.54
+      ]
+     },
+     "csv_new_non_ifvg": [
+      0,
+      0.0
+     ],
+     "rec_new_non_ifvg": [
+      0,
+      0
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 42,
+     "csv_ifvg_total": 502,
+     "rec_ifvg_total": 502,
+     "rec_reconcile": {
+      "on_minus_off": -65.16,
+      "parts": -65.16
+     },
+     "readd_recorded_parts": -65.16,
+     "csv_on_minus_off": -65.16,
+     "csv_parts": -65.16,
+     "n_identity_on": [
+      502,
+      502
+     ],
+     "n_identity_off": [
+      1044,
+      1044
+     ],
+     "ok": true
+    },
+    "ASIA.MINAGE": {
+     "csv_shared": 1013,
+     "rec_shared": 1013,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       31,
+       -2.29
+      ],
+      "IS": [
+       12,
+       -0.14
+      ],
+      "HO": [
+       19,
+       -2.15
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       31,
+       -2.29
+      ],
+      "IS": [
+       12,
+       -0.14
+      ],
+      "HO": [
+       19,
+       -2.15
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       89,
+       -2.85
+      ],
+      "IS": [
+       32,
+       -2.65
+      ],
+      "HO": [
+       57,
+       -0.21
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       89,
+       -2.85
+      ],
+      "IS": [
+       32,
+       -2.65
+      ],
+      "HO": [
+       57,
+       -0.21
+      ]
+     },
+     "csv_new_non_ifvg": [
+      1,
+      0.99
+     ],
+     "rec_new_non_ifvg": [
+      1,
+      0.99
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 89,
+     "rec_ifvg_total": 89,
+     "rec_reconcile": {
+      "on_minus_off": 0.43,
+      "parts": 0.43
+     },
+     "readd_recorded_parts": 0.43,
+     "csv_on_minus_off": 0.43,
+     "csv_parts": 0.43,
+     "n_identity_on": [
+      1103,
+      1103
+     ],
+     "n_identity_off": [
+      1044,
+      1044
+     ],
+     "ok": true
+    },
+    "ASIA.ANY": {
+     "csv_shared": 884,
+     "rec_shared": 884,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       160,
+       -4.58
+      ],
+      "IS": [
+       66,
+       1.52
+      ],
+      "HO": [
+       94,
+       -6.1
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       160,
+       -4.58
+      ],
+      "IS": [
+       66,
+       1.52
+      ],
+      "HO": [
+       94,
+       -6.1
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       430,
+       -9.2
+      ],
+      "IS": [
+       156,
+       7.71
+      ],
+      "HO": [
+       274,
+       -16.9
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       430,
+       -9.2
+      ],
+      "IS": [
+       156,
+       7.71
+      ],
+      "HO": [
+       274,
+       -16.9
+      ]
+     },
+     "csv_new_non_ifvg": [
+      12,
+      4.78
+     ],
+     "rec_new_non_ifvg": [
+      12,
+      4.78
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 430,
+     "rec_ifvg_total": 430,
+     "rec_reconcile": {
+      "on_minus_off": 0.17,
+      "parts": 0.17
+     },
+     "readd_recorded_parts": 0.16,
+     "csv_on_minus_off": 0.17,
+     "csv_parts": 0.17,
+     "n_identity_on": [
+      1326,
+      1326
+     ],
+     "n_identity_off": [
+      1044,
+      1044
+     ],
+     "ok": true
+    },
+    "LONDON.ON": {
+     "csv_shared": 992,
+     "rec_shared": 992,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       61,
+       8.1
+      ],
+      "IS": [
+       27,
+       0.56
+      ],
+      "HO": [
+       34,
+       7.54
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       61,
+       8.1
+      ],
+      "IS": [
+       27,
+       0.56
+      ],
+      "HO": [
+       34,
+       7.54
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       279,
+       -7.38
+      ],
+      "IS": [
+       111,
+       -1.34
+      ],
+      "HO": [
+       168,
+       -6.04
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       279,
+       -7.38
+      ],
+      "IS": [
+       111,
+       -1.34
+      ],
+      "HO": [
+       168,
+       -6.04
+      ]
+     },
+     "csv_new_non_ifvg": [
+      2,
+      1.98
+     ],
+     "rec_new_non_ifvg": [
+      2,
+      1.98
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 279,
+     "rec_ifvg_total": 279,
+     "rec_reconcile": {
+      "on_minus_off": -13.5,
+      "parts": -13.5
+     },
+     "readd_recorded_parts": -13.5,
+     "csv_on_minus_off": -13.5,
+     "csv_parts": -13.5,
+     "n_identity_on": [
+      1273,
+      1273
+     ],
+     "n_identity_off": [
+      1053,
+      1053
+     ],
+     "ok": true
+    },
+    "LONDON.ONLY": {
+     "csv_shared": 32,
+     "rec_shared": 32,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       1021,
+       51.33
+      ],
+      "IS": [
+       441,
+       30.59
+      ],
+      "HO": [
+       580,
+       20.74
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       1021,
+       51.33
+      ],
+      "IS": [
+       441,
+       30.59
+      ],
+      "HO": [
+       580,
+       20.74
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       338,
+       -11.13
+      ],
+      "IS": [
+       136,
+       2.02
+      ],
+      "HO": [
+       202,
+       -13.16
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       338,
+       -11.13
+      ],
+      "IS": [
+       136,
+       2.02
+      ],
+      "HO": [
+       202,
+       -13.16
+      ]
+     },
+     "csv_new_non_ifvg": [
+      0,
+      0.0
+     ],
+     "rec_new_non_ifvg": [
+      0,
+      0
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 32,
+     "csv_ifvg_total": 370,
+     "rec_ifvg_total": 370,
+     "rec_reconcile": {
+      "on_minus_off": -62.47,
+      "parts": -62.47
+     },
+     "readd_recorded_parts": -62.46,
+     "csv_on_minus_off": -62.47,
+     "csv_parts": -62.47,
+     "n_identity_on": [
+      370,
+      370
+     ],
+     "n_identity_off": [
+      1053,
+      1053
+     ],
+     "ok": true
+    },
+    "LONDON.MINAGE": {
+     "csv_shared": 1035,
+     "rec_shared": 1035,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       18,
+       -4.31
+      ],
+      "IS": [
+       7,
+       -1.11
+      ],
+      "HO": [
+       11,
+       -3.19
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       18,
+       -4.31
+      ],
+      "IS": [
+       7,
+       -1.11
+      ],
+      "HO": [
+       11,
+       -3.19
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       69,
+       -5.22
+      ],
+      "IS": [
+       22,
+       -1.73
+      ],
+      "HO": [
+       47,
+       -3.5
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       69,
+       -5.22
+      ],
+      "IS": [
+       22,
+       -1.73
+      ],
+      "HO": [
+       47,
+       -3.5
+      ]
+     },
+     "csv_new_non_ifvg": [
+      0,
+      0.0
+     ],
+     "rec_new_non_ifvg": [
+      0,
+      0
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 69,
+     "rec_ifvg_total": 69,
+     "rec_reconcile": {
+      "on_minus_off": -0.91,
+      "parts": -0.91
+     },
+     "readd_recorded_parts": -0.91,
+     "csv_on_minus_off": -0.91,
+     "csv_parts": -0.91,
+     "n_identity_on": [
+      1104,
+      1104
+     ],
+     "n_identity_off": [
+      1053,
+      1053
+     ],
+     "ok": true
+    },
+    "LONDON.ANY": {
+     "csv_shared": 920,
+     "rec_shared": 920,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       133,
+       5.35
+      ],
+      "IS": [
+       56,
+       -5.81
+      ],
+      "HO": [
+       77,
+       11.15
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       133,
+       5.35
+      ],
+      "IS": [
+       56,
+       -5.81
+      ],
+      "HO": [
+       77,
+       11.15
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       510,
+       -26.22
+      ],
+      "IS": [
+       202,
+       -0.36
+      ],
+      "HO": [
+       308,
+       -25.85
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       510,
+       -26.22
+      ],
+      "IS": [
+       202,
+       -0.36
+      ],
+      "HO": [
+       308,
+       -25.85
+      ]
+     },
+     "csv_new_non_ifvg": [
+      4,
+      3.97
+     ],
+     "rec_new_non_ifvg": [
+      4,
+      3.97
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 510,
+     "rec_ifvg_total": 510,
+     "rec_reconcile": {
+      "on_minus_off": -27.6,
+      "parts": -27.6
+     },
+     "readd_recorded_parts": -27.6,
+     "csv_on_minus_off": -27.6,
+     "csv_parts": -27.6,
+     "n_identity_on": [
+      1434,
+      1434
+     ],
+     "n_identity_off": [
+      1053,
+      1053
+     ],
+     "ok": true
+    },
+    "NEWYORK.ON": {
+     "csv_shared": 1678,
+     "rec_shared": 1678,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       94,
+       16.22
+      ],
+      "IS": [
+       44,
+       8.34
+      ],
+      "HO": [
+       50,
+       7.88
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       94,
+       16.22
+      ],
+      "IS": [
+       44,
+       8.34
+      ],
+      "HO": [
+       50,
+       7.88
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       565,
+       34.97
+      ],
+      "IS": [
+       247,
+       26.79
+      ],
+      "HO": [
+       318,
+       8.18
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       565,
+       34.97
+      ],
+      "IS": [
+       247,
+       26.79
+      ],
+      "HO": [
+       318,
+       8.18
+      ]
+     },
+     "csv_new_non_ifvg": [
+      5,
+      -3.09
+     ],
+     "rec_new_non_ifvg": [
+      5,
+      -3.09
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 565,
+     "rec_ifvg_total": 565,
+     "rec_reconcile": {
+      "on_minus_off": 15.66,
+      "parts": 15.66
+     },
+     "readd_recorded_parts": 15.66,
+     "csv_on_minus_off": 15.66,
+     "csv_parts": 15.66,
+     "n_identity_on": [
+      2248,
+      2248
+     ],
+     "n_identity_off": [
+      1772,
+      1772
+     ],
+     "ok": true
+    },
+    "NEWYORK.ONLY": {
+     "csv_shared": 76,
+     "rec_shared": 76,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       1696,
+       -37.63
+      ],
+      "IS": [
+       817,
+       -19.25
+      ],
+      "HO": [
+       879,
+       -18.37
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       1696,
+       -37.63
+      ],
+      "IS": [
+       817,
+       -19.25
+      ],
+      "HO": [
+       879,
+       -18.37
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       659,
+       24.6
+      ],
+      "IS": [
+       294,
+       24.19
+      ],
+      "HO": [
+       365,
+       0.41
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       659,
+       24.6
+      ],
+      "IS": [
+       294,
+       24.19
+      ],
+      "HO": [
+       365,
+       0.41
+      ]
+     },
+     "csv_new_non_ifvg": [
+      0,
+      0.0
+     ],
+     "rec_new_non_ifvg": [
+      0,
+      0
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 76,
+     "csv_ifvg_total": 735,
+     "rec_ifvg_total": 735,
+     "rec_reconcile": {
+      "on_minus_off": 62.23,
+      "parts": 62.23
+     },
+     "readd_recorded_parts": 62.23,
+     "csv_on_minus_off": 62.23,
+     "csv_parts": 62.23,
+     "n_identity_on": [
+      735,
+      735
+     ],
+     "n_identity_off": [
+      1772,
+      1772
+     ],
+     "ok": true
+    },
+    "NEWYORK.MINAGE": {
+     "csv_shared": 1741,
+     "rec_shared": 1741,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       31,
+       4.09
+      ],
+      "IS": [
+       18,
+       4.79
+      ],
+      "HO": [
+       13,
+       -0.69
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       31,
+       4.09
+      ],
+      "IS": [
+       18,
+       4.79
+      ],
+      "HO": [
+       13,
+       -0.69
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       136,
+       -4.92
+      ],
+      "IS": [
+       54,
+       6.29
+      ],
+      "HO": [
+       82,
+       -11.21
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       136,
+       -4.92
+      ],
+      "IS": [
+       54,
+       6.29
+      ],
+      "HO": [
+       82,
+       -11.21
+      ]
+     },
+     "csv_new_non_ifvg": [
+      4,
+      -2.06
+     ],
+     "rec_new_non_ifvg": [
+      4,
+      -2.06
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 136,
+     "rec_ifvg_total": 136,
+     "rec_reconcile": {
+      "on_minus_off": -11.08,
+      "parts": -11.08
+     },
+     "readd_recorded_parts": -11.07,
+     "csv_on_minus_off": -11.08,
+     "csv_parts": -11.08,
+     "n_identity_on": [
+      1881,
+      1881
+     ],
+     "n_identity_off": [
+      1772,
+      1772
+     ],
+     "ok": true
+    },
+    "NEWYORK.ANY": {
+     "csv_shared": 1600,
+     "rec_shared": 1600,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       172,
+       24.29
+      ],
+      "IS": [
+       78,
+       13.78
+      ],
+      "HO": [
+       94,
+       10.51
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       172,
+       24.29
+      ],
+      "IS": [
+       78,
+       13.78
+      ],
+      "HO": [
+       94,
+       10.51
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       974,
+       27.9
+      ],
+      "IS": [
+       433,
+       22.44
+      ],
+      "HO": [
+       541,
+       5.46
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       974,
+       27.9
+      ],
+      "IS": [
+       433,
+       22.44
+      ],
+      "HO": [
+       541,
+       5.46
+      ]
+     },
+     "csv_new_non_ifvg": [
+      6,
+      -2.1
+     ],
+     "rec_new_non_ifvg": [
+      6,
+      -2.1
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 974,
+     "rec_ifvg_total": 974,
+     "rec_reconcile": {
+      "on_minus_off": 1.51,
+      "parts": 1.51
+     },
+     "readd_recorded_parts": 1.51,
+     "csv_on_minus_off": 1.51,
+     "csv_parts": 1.51,
+     "n_identity_on": [
+      2580,
+      2580
+     ],
+     "n_identity_off": [
+      1772,
+      1772
+     ],
+     "ok": true
+    },
+    "NEWYORK_noc2.ON": {
+     "csv_shared": 5596,
+     "rec_shared": 5596,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       854,
+       -13.87
+      ],
+      "IS": [
+       414,
+       14.12
+      ],
+      "HO": [
+       440,
+       -27.99
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       854,
+       -13.87
+      ],
+      "IS": [
+       414,
+       14.12
+      ],
+      "HO": [
+       440,
+       -27.99
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       2358,
+       -41.63
+      ],
+      "IS": [
+       1062,
+       -36.56
+      ],
+      "HO": [
+       1296,
+       -5.07
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       2358,
+       -41.63
+      ],
+      "IS": [
+       1062,
+       -36.56
+      ],
+      "HO": [
+       1296,
+       -5.07
+      ]
+     },
+     "csv_new_non_ifvg": [
+      60,
+      3.14
+     ],
+     "rec_new_non_ifvg": [
+      60,
+      3.14
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 2358,
+     "rec_ifvg_total": 2358,
+     "rec_reconcile": {
+      "on_minus_off": -24.62,
+      "parts": -24.62
+     },
+     "readd_recorded_parts": -24.62,
+     "csv_on_minus_off": -24.62,
+     "csv_parts": -24.62,
+     "n_identity_on": [
+      8014,
+      8014
+     ],
+     "n_identity_off": [
+      6450,
+      6450
+     ],
+     "ok": true
+    },
+    "NEWYORK_noc2.ONLY": {
+     "csv_shared": 250,
+     "rec_shared": 250,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       6200,
+       -250.63
+      ],
+      "IS": [
+       2979,
+       -123.05
+      ],
+      "HO": [
+       3221,
+       -127.59
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       6200,
+       -250.63
+      ],
+      "IS": [
+       2979,
+       -123.05
+      ],
+      "HO": [
+       3221,
+       -127.59
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       3198,
+       -14.38
+      ],
+      "IS": [
+       1452,
+       -11.9
+      ],
+      "HO": [
+       1746,
+       -2.48
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       3198,
+       -14.38
+      ],
+      "IS": [
+       1452,
+       -11.9
+      ],
+      "HO": [
+       1746,
+       -2.48
+      ]
+     },
+     "csv_new_non_ifvg": [
+      0,
+      0.0
+     ],
+     "rec_new_non_ifvg": [
+      0,
+      0
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 250,
+     "csv_ifvg_total": 3448,
+     "rec_ifvg_total": 3448,
+     "rec_reconcile": {
+      "on_minus_off": 236.25,
+      "parts": 236.25
+     },
+     "readd_recorded_parts": 236.25,
+     "csv_on_minus_off": 236.25,
+     "csv_parts": 236.25,
+     "n_identity_on": [
+      3448,
+      3448
+     ],
+     "n_identity_off": [
+      6450,
+      6450
+     ],
+     "ok": true
+    },
+    "NEWYORK_noc2.MINAGE": {
+     "csv_shared": 6194,
+     "rec_shared": 6194,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       256,
+       -25.04
+      ],
+      "IS": [
+       120,
+       -9.5
+      ],
+      "HO": [
+       136,
+       -15.54
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       256,
+       -25.04
+      ],
+      "IS": [
+       120,
+       -9.5
+      ],
+      "HO": [
+       136,
+       -15.54
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       683,
+       11.07
+      ],
+      "IS": [
+       297,
+       15.67
+      ],
+      "HO": [
+       386,
+       -4.6
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       683,
+       11.07
+      ],
+      "IS": [
+       297,
+       15.67
+      ],
+      "HO": [
+       386,
+       -4.6
+      ]
+     },
+     "csv_new_non_ifvg": [
+      26,
+      -2.42
+     ],
+     "rec_new_non_ifvg": [
+      26,
+      -2.42
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 683,
+     "rec_ifvg_total": 683,
+     "rec_reconcile": {
+      "on_minus_off": 33.69,
+      "parts": 33.69
+     },
+     "readd_recorded_parts": 33.69,
+     "csv_on_minus_off": 33.69,
+     "csv_parts": 33.69,
+     "n_identity_on": [
+      6903,
+      6903
+     ],
+     "n_identity_off": [
+      6450,
+      6450
+     ],
+     "ok": true
+    },
+    "NEWYORK_noc2.ANY": {
+     "csv_shared": 5345,
+     "rec_shared": 5345,
+     "csv_shared_mismatch": 0,
+     "rec_shared_mismatch": 0,
+     "csv_lost": {
+      "ALL": [
+       1105,
+       -23.8
+      ],
+      "IS": [
+       525,
+       15.31
+      ],
+      "HO": [
+       580,
+       -39.1
+      ]
+     },
+     "rec_lost": {
+      "ALL": [
+       1105,
+       -23.8
+      ],
+      "IS": [
+       525,
+       15.31
+      ],
+      "HO": [
+       580,
+       -39.1
+      ]
+     },
+     "csv_added_ifvg": {
+      "ALL": [
+       3398,
+       -50.0
+      ],
+      "IS": [
+       1548,
+       -91.84
+      ],
+      "HO": [
+       1850,
+       41.83
+      ]
+     },
+     "rec_added_ifvg": {
+      "ALL": [
+       3398,
+       -50.0
+      ],
+      "IS": [
+       1548,
+       -91.84
+      ],
+      "HO": [
+       1850,
+       41.83
+      ]
+     },
+     "csv_new_non_ifvg": [
+      68,
+      -1.08
+     ],
+     "rec_new_non_ifvg": [
+      68,
+      -1.08
+     ],
+     "ifvg_trades_whose_key_is_also_in_OFF": 0,
+     "csv_ifvg_total": 3398,
+     "rec_ifvg_total": 3398,
+     "rec_reconcile": {
+      "on_minus_off": -27.28,
+      "parts": -27.28
+     },
+     "readd_recorded_parts": -27.28,
+     "csv_on_minus_off": -27.28,
+     "csv_parts": -27.28,
+     "n_identity_on": [
+      8811,
+      8811
+     ],
+     "n_identity_off": [
+      6450,
+      6450
+     ],
+     "ok": true
+    }
+   }
+  },
+  "occupancy_not_ok": []
+ },
+ "meta": {
+  "script": "research/T46_ttrades_playbook/wave3/audit_waves12.py",
+  "head": "f6b745b",
+  "run_at": "2026-10-27T01:30:45",
+  "independence": "imports only src.ext_flags and scripts.bar_window (raw CSV loader); nothing from wave1/ or wave2/; wave1/flags/ present, not regenerated"
+ }
+}

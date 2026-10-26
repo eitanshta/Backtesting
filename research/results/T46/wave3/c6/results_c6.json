@@ -1,0 +1,1045 @@
+{
+ "runs": {
+  "OFF_combined": {
+   "n": 2097,
+   "wr": 54.1,
+   "gross": 157.43,
+   "net": 123.68,
+   "IS": {
+    "n": 813,
+    "net": 58.73,
+    "wr": 54.9,
+    "dd": 14.31
+   },
+   "HO": {
+    "n": 1284,
+    "net": 64.95,
+    "wr": 53.6,
+    "dd": 14.74
+   },
+   "years": {
+    "2020": 11.08,
+    "2021": 26.13,
+    "2022": 26.79,
+    "2023": -4.48,
+    "2024": 17.16,
+    "2025": 17.13,
+    "2026": 29.88
+   },
+   "long": {
+    "n": 1054,
+    "net": 91.58
+   },
+   "short": {
+    "n": 1043,
+    "net": 32.1
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 902,
+     "net": -923.56
+    },
+    "TP": {
+     "n": 1062,
+     "net": 1052.7
+    },
+    "session_end": {
+     "n": 131,
+     "net": -5.56
+    },
+    "session_gap": {
+     "n": 2,
+     "net": 0.1
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 0,
+    "net": 0
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 79,
+    "net": -0.49,
+    "sl_gapped_through": 0
+   },
+   "sl_gapped_through_all": "1",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 72.25
+    },
+    "london": {
+     "n": 1053,
+     "net": 51.43
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 20062
+  },
+  "ON_combined": {
+   "n": 2097,
+   "wr": 53.9,
+   "gross": 155.02,
+   "net": 121.88,
+   "IS": {
+    "n": 813,
+    "net": 60.92,
+    "wr": 54.9,
+    "dd": 14.77
+   },
+   "HO": {
+    "n": 1284,
+    "net": 60.96,
+    "wr": 53.3,
+    "dd": 13.46
+   },
+   "years": {
+    "2020": 13.74,
+    "2021": 26.91,
+    "2022": 24.62,
+    "2023": -3.16,
+    "2024": 11.88,
+    "2025": 15.49,
+    "2026": 32.41
+   },
+   "long": {
+    "n": 1054,
+    "net": 97.2
+   },
+   "short": {
+    "n": 1043,
+    "net": 24.69
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 942,
+     "net": -964.49
+    },
+    "TP": {
+     "n": 1101,
+     "net": 1091.35
+    },
+    "session_end": {
+     "n": 52,
+     "net": -5.07
+    },
+    "session_gap": {
+     "n": 2,
+     "net": 0.1
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 73,
+    "net": 3.86
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 75,
+    "net": -4.24,
+    "sl_gapped_through": "1"
+   },
+   "sl_gapped_through_all": "2",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 70.46
+    },
+    "london": {
+     "n": 1053,
+     "net": 51.43
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 20062
+  },
+  "ON240_combined": {
+   "n": 2097,
+   "wr": 53.8,
+   "gross": 152.83,
+   "net": 119.65,
+   "IS": {
+    "n": 813,
+    "net": 58.69,
+    "wr": 54.8,
+    "dd": 14.77
+   },
+   "HO": {
+    "n": 1284,
+    "net": 60.96,
+    "wr": 53.3,
+    "dd": 13.46
+   },
+   "years": {
+    "2020": 13.74,
+    "2021": 25.49,
+    "2022": 24.62,
+    "2023": -3.97,
+    "2024": 11.88,
+    "2025": 15.49,
+    "2026": 32.41
+   },
+   "long": {
+    "n": 1054,
+    "net": 94.97
+   },
+   "short": {
+    "n": 1043,
+    "net": 24.69
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 942,
+     "net": -964.49
+    },
+    "TP": {
+     "n": 1099,
+     "net": 1089.37
+    },
+    "max_hold": {
+     "n": 2,
+     "net": -0.25
+    },
+    "session_end": {
+     "n": 52,
+     "net": -5.07
+    },
+    "session_gap": {
+     "n": 2,
+     "net": 0.1
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 73,
+    "net": 1.63
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 77,
+    "net": -4.5,
+    "sl_gapped_through": "1"
+   },
+   "sl_gapped_through_all": "2",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 68.22
+    },
+    "london": {
+     "n": 1053,
+     "net": 51.43
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 20062
+  },
+  "ON720_combined": {
+   "n": 2097,
+   "wr": 53.9,
+   "gross": 155.02,
+   "net": 121.88,
+   "IS": {
+    "n": 813,
+    "net": 60.92,
+    "wr": 54.9,
+    "dd": 14.77
+   },
+   "HO": {
+    "n": 1284,
+    "net": 60.96,
+    "wr": 53.3,
+    "dd": 13.46
+   },
+   "years": {
+    "2020": 13.74,
+    "2021": 26.91,
+    "2022": 24.62,
+    "2023": -3.16,
+    "2024": 11.88,
+    "2025": 15.49,
+    "2026": 32.41
+   },
+   "long": {
+    "n": 1054,
+    "net": 97.2
+   },
+   "short": {
+    "n": 1043,
+    "net": 24.69
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 942,
+     "net": -964.49
+    },
+    "TP": {
+     "n": 1101,
+     "net": 1091.35
+    },
+    "session_end": {
+     "n": 52,
+     "net": -5.07
+    },
+    "session_gap": {
+     "n": 2,
+     "net": 0.1
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 73,
+    "net": 3.86
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 75,
+    "net": -4.24,
+    "sl_gapped_through": "1"
+   },
+   "sl_gapped_through_all": "2",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 70.46
+    },
+    "london": {
+     "n": 1053,
+     "net": 51.43
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 20062
+  },
+  "ON_asia": {
+   "n": 1044,
+   "wr": 54.2,
+   "gross": 86.84,
+   "net": 70.46,
+   "IS": {
+    "n": 357,
+    "net": 35.0,
+    "wr": 55.7,
+    "dd": 9.56
+   },
+   "HO": {
+    "n": 687,
+    "net": 35.46,
+    "wr": 53.4,
+    "dd": 17.72
+   },
+   "years": {
+    "2020": 13.96,
+    "2021": 8.71,
+    "2022": 16.54,
+    "2023": -9.55,
+    "2024": -0.35,
+    "2025": 3.53,
+    "2026": 37.62
+   },
+   "long": {
+    "n": 520,
+    "net": 69.16
+   },
+   "short": {
+    "n": 524,
+    "net": 1.3
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 478,
+     "net": -489.42
+    },
+    "TP": {
+     "n": 565,
+     "net": 560.07
+    },
+    "session_gap": {
+     "n": 1,
+     "net": -0.19
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 73,
+    "net": 3.86
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 75,
+    "net": -4.24,
+    "sl_gapped_through": "1"
+   },
+   "sl_gapped_through_all": "1",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 70.46
+    },
+    "london": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 15058
+  },
+  "ON240_asia": {
+   "n": 1044,
+   "wr": 54.1,
+   "gross": 84.65,
+   "net": 68.22,
+   "IS": {
+    "n": 357,
+    "net": 32.77,
+    "wr": 55.5,
+    "dd": 9.56
+   },
+   "HO": {
+    "n": 687,
+    "net": 35.46,
+    "wr": 53.4,
+    "dd": 17.72
+   },
+   "years": {
+    "2020": 13.96,
+    "2021": 7.28,
+    "2022": 16.54,
+    "2023": -10.36,
+    "2024": -0.35,
+    "2025": 3.53,
+    "2026": 37.62
+   },
+   "long": {
+    "n": 520,
+    "net": 66.92
+   },
+   "short": {
+    "n": 524,
+    "net": 1.3
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 478,
+     "net": -489.42
+    },
+    "TP": {
+     "n": 563,
+     "net": 558.09
+    },
+    "max_hold": {
+     "n": 2,
+     "net": -0.25
+    },
+    "session_gap": {
+     "n": 1,
+     "net": -0.19
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 73,
+    "net": 1.63
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 77,
+    "net": -4.5,
+    "sl_gapped_through": "1"
+   },
+   "sl_gapped_through_all": "1",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 68.22
+    },
+    "london": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 15058
+  },
+  "ON720_asia": {
+   "n": 1044,
+   "wr": 54.2,
+   "gross": 86.84,
+   "net": 70.46,
+   "IS": {
+    "n": 357,
+    "net": 35.0,
+    "wr": 55.7,
+    "dd": 9.56
+   },
+   "HO": {
+    "n": 687,
+    "net": 35.46,
+    "wr": 53.4,
+    "dd": 17.72
+   },
+   "years": {
+    "2020": 13.96,
+    "2021": 8.71,
+    "2022": 16.54,
+    "2023": -9.55,
+    "2024": -0.35,
+    "2025": 3.53,
+    "2026": 37.62
+   },
+   "long": {
+    "n": 520,
+    "net": 69.16
+   },
+   "short": {
+    "n": 524,
+    "net": 1.3
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 478,
+     "net": -489.42
+    },
+    "TP": {
+     "n": 565,
+     "net": 560.07
+    },
+    "session_gap": {
+     "n": 1,
+     "net": -0.19
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 73,
+    "net": 3.86
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 75,
+    "net": -4.24,
+    "sl_gapped_through": "1"
+   },
+   "sl_gapped_through_all": "1",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 70.46
+    },
+    "london": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "code_version": "v0.49.1+98a0a86",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 15058
+  },
+  "OFFL16_london": {
+   "n": 1053,
+   "wr": 53.6,
+   "gross": 68.18,
+   "net": 51.43,
+   "IS": {
+    "n": 456,
+    "net": 25.93,
+    "wr": 54.2,
+    "dd": 22.77
+   },
+   "HO": {
+    "n": 597,
+    "net": 25.5,
+    "wr": 53.2,
+    "dd": 14.86
+   },
+   "years": {
+    "2020": -0.23,
+    "2021": 18.2,
+    "2022": 8.08,
+    "2023": 6.39,
+    "2024": 12.23,
+    "2025": 11.96,
+    "2026": -5.2
+   },
+   "long": {
+    "n": 534,
+    "net": 28.04
+   },
+   "short": {
+    "n": 519,
+    "net": 23.39
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 464,
+     "net": -475.07
+    },
+    "TP": {
+     "n": 536,
+     "net": 531.28
+    },
+    "session_end": {
+     "n": 52,
+     "net": -5.07
+    },
+    "session_gap": {
+     "n": 1,
+     "net": 0.28
+    }
+   },
+   "median_bars_held": 10,
+   "held_past_window_close": {
+    "n": 0,
+    "net": 0
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 0,
+    "net": 0,
+    "sl_gapped_through": 0
+   },
+   "sl_gapped_through_all": "1",
+   "by_window": {
+    "asia": {
+     "n": 0,
+     "net": 0
+    },
+    "london": {
+     "n": 1053,
+     "net": 51.43
+    }
+   },
+   "code_version": "v0.49.1+f6b745b",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 5004
+  },
+  "ONL16_london": {
+   "n": 1053,
+   "wr": 52.9,
+   "gross": 62.29,
+   "net": 45.81,
+   "IS": {
+    "n": 456,
+    "net": 24.74,
+    "wr": 53.5,
+    "dd": 24.21
+   },
+   "HO": {
+    "n": 597,
+    "net": 21.07,
+    "wr": 52.5,
+    "dd": 17.15
+   },
+   "years": {
+    "2020": 1.02,
+    "2021": 16.57,
+    "2022": 7.77,
+    "2023": 6.6,
+    "2024": 11.83,
+    "2025": 10.0,
+    "2026": -7.99
+   },
+   "long": {
+    "n": 534,
+    "net": 27.71
+   },
+   "short": {
+    "n": 519,
+    "net": 18.1
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 495,
+     "net": -506.61
+    },
+    "TP": {
+     "n": 557,
+     "net": 552.13
+    },
+    "session_gap": {
+     "n": 1,
+     "net": 0.28
+    }
+   },
+   "median_bars_held": 10,
+   "held_past_window_close": {
+    "n": 24,
+    "net": -4.25
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 0,
+    "net": 0,
+    "sl_gapped_through": 0
+   },
+   "sl_gapped_through_all": "1",
+   "by_window": {
+    "asia": {
+     "n": 0,
+     "net": 0
+    },
+    "london": {
+     "n": 1053,
+     "net": 45.81
+    }
+   },
+   "code_version": "v0.49.1+f6b745b",
+   "last_bar": "2026-10-01 19:47:00",
+   "installed": 5004
+  },
+  "OFF_asia": {
+   "n": 1044,
+   "wr": 54.6,
+   "gross": 89.25,
+   "net": 72.25,
+   "IS": {
+    "n": 357,
+    "net": 32.81,
+    "wr": 55.8,
+    "dd": 9.44
+   },
+   "HO": {
+    "n": 687,
+    "net": 39.45,
+    "wr": 53.9,
+    "dd": 15.21
+   },
+   "years": {
+    "2020": 11.31,
+    "2021": 7.92,
+    "2022": 18.71,
+    "2023": -10.87,
+    "2024": 4.93,
+    "2025": 5.17,
+    "2026": 35.08
+   },
+   "long": {
+    "n": 520,
+    "net": 63.54
+   },
+   "short": {
+    "n": 524,
+    "net": 8.71
+   },
+   "exit_kinds": {
+    "SL": {
+     "n": 438,
+     "net": -448.49
+    },
+    "TP": {
+     "n": 526,
+     "net": 521.42
+    },
+    "session_end": {
+     "n": 79,
+     "net": -0.49
+    },
+    "session_gap": {
+     "n": 1,
+     "net": -0.19
+    }
+   },
+   "median_bars_held": 9,
+   "held_past_window_close": {
+    "n": 0,
+    "net": 0
+   },
+   "exits_in_dead_hours_00_02": {
+    "n": 79,
+    "net": -0.49,
+    "sl_gapped_through": 0
+   },
+   "sl_gapped_through_all": "0",
+   "by_window": {
+    "asia": {
+     "n": 1044,
+     "net": 72.25
+    },
+    "london": {
+     "n": 0,
+     "net": 0
+    }
+   }
+  }
+ },
+ "identity": {
+  "OFF_combined_vs_S6": {
+   "n": 2097,
+   "net": 123.68,
+   "IS": 58.73,
+   "HO": 64.95
+  },
+  "OFFL16_equals_T45_london": true
+ },
+ "combined": {
+  "cut_subset": {
+   "ALL": {
+    "n": 133,
+    "off_net": -5.46,
+    "on_found": 133,
+    "on_net": -7.26,
+    "on_exit_kinds": {
+     "SL": 40,
+     "TP": 39,
+     "session_end": 52,
+     "session_gap": 2
+    }
+   },
+   "IS": {
+    "n": 64,
+    "off_net": -1.95,
+    "on_found": 64,
+    "on_net": 0.24,
+    "on_exit_kinds": {
+     "SL": 13,
+     "TP": 16,
+     "session_end": 35
+    }
+   },
+   "HO": {
+    "n": 69,
+    "off_net": -3.51,
+    "on_found": 69,
+    "on_net": -7.5,
+    "on_exit_kinds": {
+     "SL": 27,
+     "TP": 23,
+     "session_end": 17,
+     "session_gap": 2
+    }
+   },
+   "noncut_shared": 1964,
+   "noncut_mismatch": 0,
+   "noncut_lost": {
+    "n": 0,
+    "net": 0,
+    "by_half": {
+     "IS": 0,
+     "HO": 0
+    }
+   },
+   "new_in_on": {
+    "n": 0,
+    "net": 0,
+    "by_half": {
+     "IS": 0,
+     "HO": 0
+    }
+   }
+  },
+  "p2x": {
+   "delta": {
+    "IS": 2.19,
+    "HO": -3.99
+   },
+   "gain": -1.8,
+   "stage_net_ok": false,
+   "years_not_worse": 4,
+   "top5_on_minus_top5_off": 0.01,
+   "top5_share": null,
+   "best_on_year": 2026,
+   "gain_without_best_on_year": -4.33,
+   "dd": {
+    "IS": {
+     "on": 14.77,
+     "off": 14.31,
+     "ratio": 1.032
+    },
+    "HO": {
+     "on": 13.46,
+     "off": 14.74,
+     "ratio": 0.913
+    }
+   },
+   "cousin240_delta": {
+    "IS": -0.04,
+    "HO": -3.99
+   },
+   "cousin240_sign_agrees": false
+  },
+  "guards": "gain -1.8  top5% ON 104.0 OFF 104.0 tail_gain +0.0 -> concentration FAIL\nbest year 2020 (+2.7); gain without it -4.5 -> FAIL\nstress IS: ON +54.0 vs OFF +50.6 -> PASS\nstress HO: ON +51.7 vs OFF +53.9 -> FAIL",
+  "london_window_trades": {
+   "off": {
+    "n": 1053,
+    "net": 51.43
+   },
+   "on": {
+    "n": 1053,
+    "net": 51.43
+   }
+  },
+  "asia_window_trades": {
+   "off": {
+    "n": 1044,
+    "net": 72.25
+   },
+   "on": {
+    "n": 1044,
+    "net": 70.46
+   }
+  }
+ },
+ "asia": {
+  "cut_subset": {
+   "ALL": {
+    "n": 80,
+    "off_net": -0.68,
+    "on_found": 80,
+    "on_net": -2.47,
+    "on_exit_kinds": {
+     "SL": 40,
+     "TP": 39,
+     "session_gap": 1
+    }
+   },
+   "IS": {
+    "n": 29,
+    "off_net": 0.35,
+    "on_found": 29,
+    "on_net": 2.54,
+    "on_exit_kinds": {
+     "SL": 13,
+     "TP": 16
+    }
+   },
+   "HO": {
+    "n": 51,
+    "off_net": -1.02,
+    "on_found": 51,
+    "on_net": -5.01,
+    "on_exit_kinds": {
+     "SL": 27,
+     "TP": 23,
+     "session_gap": 1
+    }
+   },
+   "noncut_shared": 964,
+   "noncut_mismatch": 0,
+   "noncut_lost": {
+    "n": 0,
+    "net": 0,
+    "by_half": {
+     "IS": 0,
+     "HO": 0
+    }
+   },
+   "new_in_on": {
+    "n": 0,
+    "net": 0,
+    "by_half": {
+     "IS": 0,
+     "HO": 0
+    }
+   }
+  },
+  "p2x": {
+   "delta": {
+    "IS": 2.19,
+    "HO": -3.99
+   },
+   "gain": -1.79,
+   "stage_net_ok": false,
+   "years_not_worse": 4,
+   "top5_on_minus_top5_off": 0.01,
+   "top5_share": null,
+   "best_on_year": 2026,
+   "gain_without_best_on_year": -4.33,
+   "dd": {
+    "IS": {
+     "on": 9.56,
+     "off": 9.44,
+     "ratio": 1.013
+    },
+    "HO": {
+     "on": 17.72,
+     "off": 15.21,
+     "ratio": 1.165
+    }
+   },
+   "cousin240_delta": {
+    "IS": -0.04,
+    "HO": -3.99
+   },
+   "cousin240_sign_agrees": false
+  },
+  "guards": "gain -1.8  top5% ON 52.0 OFF 52.0 tail_gain +0.0 -> concentration FAIL\nbest year 2020 (+2.7); gain without it -4.5 -> FAIL\nstress IS: ON +32.4 vs OFF +29.0 -> PASS\nstress HO: ON +30.8 vs OFF +33.0 -> FAIL"
+ },
+ "london_hold": {
+  "cut_subset": {
+   "ALL": {
+    "n": 53,
+    "off_net": -4.79,
+    "on_found": 53,
+    "on_net": -10.41,
+    "on_exit_kinds": {
+     "SL": 31,
+     "TP": 21,
+     "session_gap": 1
+    }
+   },
+   "IS": {
+    "n": 35,
+    "off_net": -2.3,
+    "on_found": 35,
+    "on_net": -3.49,
+    "on_exit_kinds": {
+     "SL": 19,
+     "TP": 16
+    }
+   },
+   "HO": {
+    "n": 18,
+    "off_net": -2.49,
+    "on_found": 18,
+    "on_net": -6.92,
+    "on_exit_kinds": {
+     "SL": 12,
+     "TP": 5,
+     "session_gap": 1
+    }
+   },
+   "noncut_shared": 1000,
+   "noncut_mismatch": 0,
+   "noncut_lost": {
+    "n": 0,
+    "net": 0,
+    "by_half": {
+     "IS": 0,
+     "HO": 0
+    }
+   },
+   "new_in_on": {
+    "n": 0,
+    "net": 0,
+    "by_half": {
+     "IS": 0,
+     "HO": 0
+    }
+   }
+  },
+  "p2x": {
+   "delta": {
+    "IS": -1.19,
+    "HO": -4.43
+   },
+   "gain": -5.62,
+   "stage_net_ok": false,
+   "years_not_worse": 2,
+   "top5_on_minus_top5_off": 0.01,
+   "top5_share": null,
+   "best_on_year": 2021,
+   "gain_without_best_on_year": -3.99,
+   "dd": {
+    "IS": {
+     "on": 24.21,
+     "off": 22.77,
+     "ratio": 1.063
+    },
+    "HO": {
+     "on": 17.15,
+     "off": 14.86,
+     "ratio": 1.154
+    }
+   }
+  },
+  "guards": "gain -5.6  top5% ON 52.0 OFF 52.0 tail_gain +0.0 -> concentration FAIL\nbest year 2020 (+1.3); gain without it -6.9 -> FAIL\nstress IS: ON +21.5 vs OFF +21.6 -> FAIL\nstress HO: ON +16.9 vs OFF +20.9 -> FAIL"
+ }
+}
