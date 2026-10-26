@@ -1,0 +1,154 @@
+{
+ "ASIA": {
+  "ru20": {
+   "thr": 0.387516,
+   "IS_share_flagged": 0.3333,
+   "HO_share_flagged": 0.3828,
+   "IS_quartiles": [
+    0.199,
+    0.296,
+    0.475
+   ],
+   "HO_quartiles": [
+    0.207,
+    0.326,
+    0.476
+   ],
+   "n_IS": 357,
+   "n_HO": 687,
+   "flag_days": 1716
+  },
+  "ru10": {
+   "thr": 0.356197,
+   "IS_share_flagged": 0.3333,
+   "HO_share_flagged": 0.4425,
+   "IS_quartiles": [
+    0.199,
+    0.278,
+    0.406
+   ],
+   "HO_quartiles": [
+    0.208,
+    0.322,
+    0.456
+   ],
+   "n_IS": 357,
+   "n_HO": 687,
+   "flag_days": 1741
+  }
+ },
+ "LONDON": {
+  "ru20": {
+   "thr": 0.599433,
+   "IS_share_flagged": 0.3333,
+   "HO_share_flagged": 0.3132,
+   "IS_quartiles": [
+    0.341,
+    0.47,
+    0.675
+   ],
+   "HO_quartiles": [
+    0.341,
+    0.469,
+    0.653
+   ],
+   "n_IS": 456,
+   "n_HO": 597,
+   "flag_days": 1506
+  },
+  "ru10": {
+   "thr": 0.555321,
+   "IS_share_flagged": 0.3333,
+   "HO_share_flagged": 0.3518,
+   "IS_quartiles": [
+    0.342,
+    0.468,
+    0.644
+   ],
+   "HO_quartiles": [
+    0.342,
+    0.464,
+    0.654
+   ],
+   "n_IS": 456,
+   "n_HO": 597,
+   "flag_days": 1582
+  }
+ },
+ "NEWYORK": {
+  "ru20": {
+   "thr": 0.916445,
+   "IS_share_flagged": 0.3341,
+   "HO_share_flagged": 0.3504,
+   "IS_quartiles": [
+    0.563,
+    0.759,
+    1.029
+   ],
+   "HO_quartiles": [
+    0.572,
+    0.768,
+    1.064
+   ],
+   "n_IS": 853,
+   "n_HO": 919,
+   "flag_days": 924
+  },
+  "ru10": {
+   "thr": 0.901476,
+   "IS_share_flagged": 0.3341,
+   "HO_share_flagged": 0.3787,
+   "IS_quartiles": [
+    0.561,
+    0.751,
+    0.996
+   ],
+   "HO_quartiles": [
+    0.577,
+    0.766,
+    1.048
+   ],
+   "n_IS": 853,
+   "n_HO": 919,
+   "flag_days": 971
+  }
+ },
+ "NEWYORK_noc2": {
+  "ru20": {
+   "thr": 0.942642,
+   "IS_share_flagged": 0.3335,
+   "HO_share_flagged": 0.3585,
+   "IS_quartiles": [
+    0.601,
+    0.792,
+    1.056
+   ],
+   "HO_quartiles": [
+    0.608,
+    0.811,
+    1.09
+   ],
+   "n_IS": 3097,
+   "n_HO": 3353,
+   "flag_days": 865
+  },
+  "ru10": {
+   "thr": 0.922626,
+   "IS_share_flagged": 0.3335,
+   "HO_share_flagged": 0.3979,
+   "IS_quartiles": [
+    0.61,
+    0.791,
+    1.018
+   ],
+   "HO_quartiles": [
+    0.612,
+    0.819,
+    1.097
+   ],
+   "n_IS": 3097,
+   "n_HO": 3353,
+   "flag_days": 926
+  }
+ }
+}
