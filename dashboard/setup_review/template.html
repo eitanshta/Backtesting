@@ -27,7 +27,7 @@ body { margin: 0; color: var(--ink); font: 15px/1.5 var(--ui); background-color:
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
-.c-win { color: var(--win); } .c-loss { color: var(--loss-ink); }
+.c-win { color: var(--win); } .c-loss { color: var(--loss-ink); } .c-flat { color: var(--accent-hi); }
 
 .app { display: flex; flex-direction: column; gap: 14px; padding-block: 18px 26px;
   padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -49,7 +49,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .pscroll { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 24px 30px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; scrollbar-color: #2E3044 transparent; }
 .statusline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .status { font-family: var(--num); font-size: 11px; letter-spacing: 0.12em; padding: 5px 11px; border-radius: 999px; color: var(--ground); text-transform: uppercase; }
-.status.win { background: var(--win); } .status.loss { background: var(--loss); }
+.status.win { background: var(--win); } .status.loss { background: var(--loss); } .status.flat { background: var(--accent-hi); }
 .meta { font-size: 13px; color: var(--mute); }
 .headline { margin: 0; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.27; letter-spacing: -0.015em; text-wrap: balance; }
 .widget { border-radius: 22px; padding: 16px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--edge); display: grid; gap: 12px; }
@@ -140,8 +140,9 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
   background: linear-gradient(120deg, rgba(36, 31, 56, 0.7), rgba(15, 16, 25, 0.7)); border: 1px solid var(--edge); }
 .record h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
 .beads { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.bead { width: 14px; height: 14px; border-radius: 50%; transition: transform .2s; }
-.bead:hover { transform: scale(1.35); }
+.bead { width: 9px; height: 9px; border-radius: 50%; transition: transform .2s; }
+.beads { gap: 4px; max-height: 92px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2E3044 transparent; }
+.bead:hover { transform: scale(1.6); }
 .bead.on { outline: 2px solid var(--ink); outline-offset: 2px; }
 .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--soft); }
 .facts b { color: var(--ink); font-weight: 600; }
@@ -216,12 +217,13 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
       </section>
 
       <section class="record" aria-label="Sample">
-        <h2>Sample</h2>
+        <h2 id="rechead">Trades</h2>
         <div class="beads" id="beads"></div>
         <div class="facts" id="facts"></div>
       </section>
 
       <section class="strip" aria-label="Setups">
+        <div class="tabs" id="months"></div>
         <div class="tabs" id="tabs"></div>
         <div class="cards" id="cards"></div>
       </section>
@@ -253,12 +255,14 @@ let comments = [], db = null, user = null, uid = null, canWrite = false, names =
 
 // ---------- per-setup derived data ----------
 for (const s of SETUPS) {
+  s.tone = s.outcome === 'win' ? 'win' : s.outcome === 'loss' ? 'loss' : 'flat';
+  s.tc = { win: C.win, loss: C.loss, flat: C.accentHi }[s.tone];
   s.idx = new Map(s.candles.map((c, i) => [c[0], i]));
   s.byHm = new Map(s.candles.map((c, i) => [hm(c[0]), i]));
   s.events.forEach(e => { e.i = s.idx.get(e.t); if (e.t2) e.i2 = s.idx.get(e.t2); });
   s.steps = s.events.slice().sort((a, b) => (a.i - b.i) || (EV_ORDER.indexOf(a.k) - EV_ORDER.indexOf(b.k)));
-  s.steps.forEach((e, n) => { e.n = n + 1; e.color = e.k === 'exit' ? (s.outcome === 'win' ? C.win : C.loss) : EV_COLOR[e.k]; });
-  s.title = `${s.side === 'long' ? 'Long' : 'Short'} in ${MKT[s.market]}, ${s.exit_kind === 'TP' ? 'target hit' : s.exit_kind === 'SL' ? 'stopped out' : 'closed'} after ${s.bars_held} min`;
+  s.steps.forEach((e, n) => { e.n = n + 1; e.color = e.k === 'exit' ? s.tc : EV_COLOR[e.k]; });
+  s.title = `${s.side === 'long' ? 'Long' : 'Short'} in ${MKT[s.market]}, ${{ TP: 'target hit', SL: 'stopped out', session_end: 'flattened at the window close', session_gap: 'flattened at a data gap' }[s.exit_kind] || 'closed (' + s.exit_kind + ')'} after ${s.bars_held} min`;
 }
 const ev = (s, k) => s.events.find(e => e.k === k);
 
@@ -268,11 +272,11 @@ function renderPanel() {
   const s = SETUPS[cur]; if (!s) { panel.innerHTML = '<p class="empty">No setups in the data file.</p>'; return; }
   const exit = ev(s, 'exit');
   panel.innerHTML = `
-    <div class="statusline"><span class="status ${s.outcome}">${s.outcome === 'win' ? 'Win' : 'Loss'}</span>
+    <div class="statusline"><span class="status ${s.tone}">${{ win: 'Win', loss: 'Loss', flat: 'Flattened' }[s.tone]}</span>
       <span class="meta">${MKT[s.market]} · ${s.side} · ${day(s.fill_dt)} · fill ${hm(s.fill_dt)} ET</span></div>
     <h1 class="headline">${esc(s.title)}</h1>
     <div class="widget">
-      <div class="bigr"><b class="${s.outcome === 'win' ? 'c-win' : 'c-loss'}">${fmtR(s.net_r)}</b><span>net after costs<br>${fmtR(s.rr)} before</span></div>
+      <div class="bigr"><b class="c-${s.tone}">${fmtR(s.net_r)}</b><span>net after costs<br>${fmtR(s.rr)} before</span></div>
       <div class="kv">
         <div><small>Entry</small><span>${px(s.entry)}</span></div>
         <div><small>Stop</small><span>${px(s.stop)}</span></div>
@@ -500,7 +504,7 @@ function drawMini() {
   let lo = Infinity, hi = -Infinity; for (const c of s.candles) { lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); }
   const mx = v => v / n * MW, my = v => 7 + (hi - v) / ((hi - lo) || 1) * (MH - 14);
   const fi = ev(s, 'fill').i, xi = ev(s, 'exit').i;
-  mctx.fillStyle = s.outcome === 'win' ? 'rgba(61,245,167,0.12)' : 'rgba(255,77,109,0.12)'; mctx.fillRect(mx(fi), 0, mx(xi + 1) - mx(fi), MH);
+  mctx.fillStyle = { win: 'rgba(61,245,167,0.12)', loss: 'rgba(255,77,109,0.12)', flat: 'rgba(255,179,71,0.12)' }[s.tone]; mctx.fillRect(mx(fi), 0, mx(xi + 1) - mx(fi), MH);
   mctx.beginPath(); s.candles.forEach((c, i) => { const px_ = mx(i + 0.5), py = my(c[4]); i ? mctx.lineTo(px_, py) : mctx.moveTo(px_, py); });
   mctx.strokeStyle = C.soft; mctx.lineWidth = 1.25; mctx.stroke();
   for (const e of s.steps) { if (e.i == null) continue; mctx.fillStyle = e.color; mctx.fillRect(Math.round(mx(e.i + 0.5)) - 1, MH - 9, 2, 7); }
@@ -626,32 +630,45 @@ mini.addEventListener('pointercancel', () => { mdrag = null; });
 mini.addEventListener('wheel', e => { e.preventDefault(); const d = (e.deltaX || e.deltaY) / MW * SETUPS[cur].candles.length; view.a += d; view.b += d; draw(); }, { passive: false });
 
 // ---------- record, tabs, cards ----------
-const FILTERS = [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses'], ['ASIA', 'Asia'], ['LONDON', 'London']];
-const keep = s => filter === 'all' || s.outcome === filter || s.market === filter;
+const FILTERS = [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses'], ['flat', 'Flattened'], ['ASIA', 'Asia'], ['LONDON', 'London']];
+const MONTHS = [...new Set(SETUPS.map(s => s.fill_dt.slice(0, 7)))];
+let month = 'all';
+const keep = s => (filter === 'all' || s.tone === filter || s.market === filter) && (month === 'all' || s.fill_dt.startsWith(month));
+const monthName = m => new Date(m + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 function renderStrip() {
   const counts = {}; for (const c of comments) counts[c.setup] = (counts[c.setup] || 0) + 1;
   document.getElementById('tabs').innerHTML = FILTERS.map(([k, l]) => `<button class="tab" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('') +
     `<span class="hint">, . switch setups</span>`;
-  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { filter = b.dataset.f; renderStrip(); });
+  document.getElementById('months').innerHTML = [['all', 'All months'], ...MONTHS.map(m => [m, monthName(m)])].map(([k, l]) =>
+    `<button class="tab" data-m="${k}" aria-pressed="${month === k}">${l}</button>`).join('');
+  document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => { filter = b.dataset.f; pickVisible(); });
+  document.querySelectorAll('#months .tab').forEach(b => b.onclick = () => { month = b.dataset.m; pickVisible(); });
+  renderFacts();
   document.getElementById('cards').innerHTML = SETUPS.map((s, i) => keep(s) ? `
     <button class="card${i === cur ? ' on' : ''}" data-i="${i}">
-      <span class="m"><i class="k" style="background:${s.outcome === 'win' ? C.win : C.loss};box-shadow:0 0 8px ${s.outcome === 'win' ? C.win : C.loss}"></i>${MKT[s.market]} · ${day(s.fill_dt)}</span>
+      <span class="m"><i class="k" style="background:${s.tc};box-shadow:0 0 8px ${s.tc}"></i>${MKT[s.market]} · ${day(s.fill_dt)}</span>
       <span class="t">${esc(s.title)}</span>
-      <span class="g"><b class="${s.outcome === 'win' ? 'c-win' : 'c-loss'}">${fmtR(s.net_r)}</b><span>${counts[s.id] ? counts[s.id] + ' comment' + (counts[s.id] > 1 ? 's' : '') : 'no comments'}</span></span>
+      <span class="g"><b class="c-${s.tone}">${fmtR(s.net_r)}</b><span>${counts[s.id] ? counts[s.id] + ' comment' + (counts[s.id] > 1 ? 's' : '') : 'no comments'}</span></span>
     </button>` : '').join('');
   document.querySelectorAll('.card').forEach(b => b.onclick = () => choose(+b.dataset.i));
-  document.getElementById('beads').innerHTML = SETUPS.map((s, i) => `<button class="bead${i === cur ? ' on' : ''}" data-i="${i}" title="${esc(s.title)} · ${day(s.fill_dt)}"
-    style="background:${s.outcome === 'win' ? C.win : C.loss};box-shadow:0 0 8px ${s.outcome === 'win' ? 'rgba(61,245,167,.5)' : 'rgba(255,77,109,.5)'}" aria-label="${esc(s.title)}"></button>`).join('');
+  document.getElementById('beads').innerHTML = SETUPS.map((s, i) => !keep(s) ? '' : `<button class="bead${i === cur ? ' on' : ''}" data-i="${i}" title="${esc(s.title)} · ${day(s.fill_dt)}"
+    style="background:${s.tc}" aria-label="${esc(s.title)}"></button>`).join('');
   document.querySelectorAll('.bead').forEach(b => b.onclick = () => choose(+b.dataset.i));
 }
 function renderFacts() {
-  const w = SETUPS.filter(s => s.outcome === 'win').length, by = m => SETUPS.filter(s => s.market === m).length;
-  document.getElementById('facts').innerHTML = `<span><b>${w}</b> wins · <b>${SETUPS.length - w}</b> losses</span>
-    <span><b>${by('ASIA')}</b> Asia · <b>${by('LONDON')}</b> London</span>
-    <span>Picked at random from S6 trades, ${META.pick_from ? META.pick_from.slice(0, 7) : ''} → ${META.window ? META.window[1].slice(0, 7) : ''}</span>`;
+  const vis = SETUPS.filter(keep), w = vis.filter(s => s.tone === 'win').length, l = vis.filter(s => s.tone === 'loss').length;
+  const net = vis.reduce((t, s) => t + (s.net_r || 0), 0), by = m => vis.filter(s => s.market === m).length;
+  document.getElementById('facts').innerHTML = `<span><b>${vis.length}</b> trades · <b>${w}</b> wins · <b>${l}</b> losses · <b>${vis.length - w - l}</b> flattened</span>
+    <span>Win rate <b>${vis.length ? (100 * w / vis.length).toFixed(1) : '–'}%</b></span>
+    <span>Net <b class="${net >= 0 ? 'c-win' : 'c-loss'}">${fmtR(net)}</b> after costs</span>
+    <span><b>${by('ASIA')}</b> Asia · <b>${by('LONDON')}</b> London</span>`;
   document.getElementById('foot').textContent = `Strategy S6 (${META.config || 'config/current.yaml'}), code ${META.code_version || ''}, built ${META.built ? META.built.slice(0, 10) : ''}. ` +
-    `NQ 1-minute bars, times in ET. The sample is split evenly between wins and losses for review, so its total says nothing about performance. ` +
-    `The fair-value gap is recomputed from the bars; every other event comes from the engine.`;
+    (META.mode === 'all' ? `Every S6 trade filled from ${META.pick_from} to ${META.window[1]} (the last bar on disk). ` : `A seeded sample split evenly between wins and losses, so its total says nothing about performance. `) +
+    `NQ 1-minute bars, times in ET. Net R includes costs. The fair-value gap is recomputed from the bars; every other event comes from the engine.`;
+}
+function pickVisible() {
+  if (!keep(SETUPS[cur])) { const j = SETUPS.findIndex(keep); if (j >= 0) { choose(j); return; } }
+  renderStrip();
 }
 function choose(i) {
   cur = i; selIdx = null; hoverIdx = null; evCur = -1; fit(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip(); draw();
@@ -677,8 +694,9 @@ document.addEventListener('keydown', e => {
 
 // ---------- boot ----------
 const fromHash = SETUPS.findIndex(s => '#' + s.id === location.hash);
-cur = fromHash >= 0 ? fromHash : 0;
-fit(); renderFacts(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip();
+cur = fromHash >= 0 ? fromHash : SETUPS.length - 1;
+fit(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip();
+requestAnimationFrame(() => document.querySelector('.card.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
 new ResizeObserver(resize).observe(board);
 document.fonts && document.fonts.ready.then(draw);
 
