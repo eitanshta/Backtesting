@@ -8,6 +8,8 @@ The current strategy is S6 (`config/current.yaml`, `docs/VERSIONS.md`); the engi
 |---|---|
 | `t27_c1.py` | one engine run of a config ("cell"): IS/HO, ASIA/LONDON/NEWYORK, per year, by month, gate counts; asserts the fresh reserve |
 | `version_report.py` | every strategy version (S1-S6c) on one yardstick → `research/results/versions.json` → `docs/VERSIONS.md` |
+| `power_check.py` | pre-registration power statement for a phantom screen: MDE per market × half + positive control (planted effect vs the trade-matched null) |
+| `definition_sample.py` | definition-check sample (~10 flagged + ~10 unflagged base trades, no outcomes) for the trade-review dashboard |
 | `test_idea.py` | ON vs OFF on the RULE 4 halves with a per-market gate |
 | `t27_labels.py` | post-hoc labels (Stage 0) with leak checks and a year-stratified null |
 | `t27_rescore.py`, `t31_k6c.py`, `t31_x1.py` | exit re-scores (identity replay first; engine numbers are the judged ones) |
