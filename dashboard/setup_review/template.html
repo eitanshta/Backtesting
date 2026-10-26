@@ -300,7 +300,7 @@ function renderThread() {
       <div><div class="who"><b>${esc(name)}</b><span>${esc(when)}</span>${c.author === uid ? `<button data-del="${esc(c.id)}">Delete</button>` : ''}</div>
       <div class="body">${bodyHtml(s, c.text || '')}</div></div></div>`;
   }).join('');
-  el.querySelectorAll('.tag').forEach(b => b.onclick = () => selectCandle(+b.dataset.i, true));
+  el.querySelectorAll('.tag').forEach(b => b.onclick = () => selectCandle(+b.dataset.i, true, C.story));
   el.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
     b.disabled = true; try { await db.collection('comments').doc(b.dataset.del).delete(); } catch (e) { b.disabled = false; }
   });
@@ -444,6 +444,18 @@ function draw() {
     if (on) { ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.stroke(); }
     ctx.fillStyle = '#07080E'; ctx.font = mono(10.5, 500); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.n, cx, cy + 0.5);
   }
+  // pulse
+  if (pulse && pulse.i >= i0 - 1 && pulse.i <= i1 + 1) {
+    const p = Math.min(1, (performance.now() - pulse.t0) / PULSE_MS), cdl = s.candles[pulse.i], cx = x(pulse.i), half = Math.max(cw / 2, 3);
+    const top = y(cdl[2]), bot = y(cdl[3]), colW = Math.max(bw, 12);
+    ctx.fillStyle = hexA(pulse.color, 0.30 * (1 - p)); ctx.fillRect(cx - colW / 2, PAD.t - 40, colW, ph + 80);
+    for (const off of [0, 0.3]) {
+      const q = REDUCED ? 0.25 : (p - off) / (1 - off * 0.5); if (q < 0 || q > 1) continue;
+      const g = 4 + q * 28;
+      ctx.strokeStyle = hexA(pulse.color, 1 - q); ctx.lineWidth = 3 * (1 - q) + 0.75; ctx.shadowColor = pulse.color; ctx.shadowBlur = 16 * (1 - q);
+      roundRect(cx - half - g, top - g, 2 * (half + g), Math.max(4, bot - top) + 2 * g, Math.min(12, half + g)); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+  }
   // crosshair
   if (hoverIdx != null && !drag?.moved) {
     ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
@@ -499,26 +511,34 @@ function syncSel() {
   document.querySelectorAll('.step').forEach(b => b.classList.toggle('on', +b.dataset.k === evCur));
   document.querySelectorAll('#thread .tag').forEach(b => b.classList.toggle('on', +b.dataset.i === selIdx));
 }
-function selectCandle(i, reveal) {
+// keep the user's zoom: only pan when the candle is off screen (centre it, or nudge it in when stepping)
+function reveal(i, nudge) {
+  if (i >= view.a + 1 && i <= view.b - 2) return;
+  const span = view.b - view.a;
+  if (nudge) view = i < view.a + 1 ? { a: i - 1, b: i - 1 + span } : { a: i + 2 - span, b: i + 2 };
+  else view = { a: i - span / 2, b: i + span / 2 };
+}
+function selectCandle(i, show, pulseColor) {
   const s = SETUPS[cur]; selIdx = i;
-  const k = s.steps.findIndex(e => e.i === i); evCur = k;
-  if (reveal) {
-    let span = view.b - view.a; if (span > 90) span = 60;
-    if (i < view.a + 2 || i > view.b - 3 || span !== view.b - view.a) {
-      const a = i < view.a + 2 ? i - 2 : i > view.b - 3 ? i + 3 - span : view.a;
-      view = { a: span !== view.b - view.a ? i - span / 2 : a, b: (span !== view.b - view.a ? i - span / 2 : a) + span };
-    }
-  }
+  evCur = s.steps.findIndex(e => e.i === i);
+  if (show) reveal(i, !pulseColor);
   syncSel(); draw();
+  if (pulseColor) flash(i, pulseColor);
 }
 function focusEvent(k) {
   const s = SETUPS[cur], n = s.steps.length; if (!n) return;
   evCur = ((k % n) + n) % n; const e = s.steps[evCur];
-  const a = Math.min(e.i, e.i2 ?? e.i), b = Math.max(e.i, e.i2 ?? e.i, e.k === 'fvg' ? ev(s, 'setup').i : e.i);
-  const span = Math.max(36, b - a + 20), mid = (a + b) / 2;
-  view = { a: mid - span / 2, b: mid + span / 2 };
-  selIdx = e.i; syncSel(); draw();
+  reveal(e.i); selIdx = e.i; syncSel(); flash(e.i, e.color);
 }
+// eye-catching pulse on a candle: a glowing column plus two rings expanding out of it
+const PULSE_MS = 1400, REDUCED = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+let pulse = null;
+function flash(i, color) {
+  pulse = { i, color: color || C.accentHi, t0: performance.now() };
+  const tick = () => { if (!pulse) return; if (performance.now() - pulse.t0 < PULSE_MS) { draw(); requestAnimationFrame(tick); } else { pulse = null; draw(); } };
+  requestAnimationFrame(tick);
+}
+const hexA = (hex, a) => { const h = hex.replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h.slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.max(0, a).toFixed(3)})`; };
 const evbar = document.getElementById('evbar');
 function renderEvbar() {
   const s = SETUPS[cur];
