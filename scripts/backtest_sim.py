@@ -125,6 +125,9 @@ def run(bars, cfg, **override):
         entry_mode=st.get("entry_mode", "break_retest"),   # when it is traded (v0.28.0)
         setup_wick_rule=st.get("setup_wick_rule", "off"),  # off|longer|beyond (v0.31.0)
         line_mode=st.get("line_mode", "setup_extreme"),   # T46.B1 (v0.48.0)
+        fvg_inversion=st.get("fvg_inversion", "off"),   # T46.C2 (v0.49.0)
+        fvg_inversion_max_age_min=st.get("fvg_inversion_max_age_min", 240),
+        fvg_inversion_side=st.get("fvg_inversion_side", "directional"),
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)

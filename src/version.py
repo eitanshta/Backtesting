@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.49.0 T46.C2 build, default OFF (S6 and the anchor unchanged): fvg_inversion off | or | only — a gap first
+         closed through its far edge flips role (broken up-gap -> resistance for shorts, broken down-gap ->
+         support for longs; one slot per kind, dies on a close back through or after
+         fvg_inversion_max_age_min, 240); "or" installs a setup if fvg_in OR ifvg_in, "only" on ifvg_in alone;
+         fvg_inversion_side directional | any. Judged on state that predates the bar; gate_source + ifvg_* on
+         the setup. Wired in backtest_sim, backtest_hybrid, paper_sim (RULE 2).
   0.48.0 T46.B1 build, default OFF (S6 and the anchor unchanged): line_mode setup_extreme | ob_open |
          cisd_low — the trigger line / retest entry at the setup candle's extreme (default), the OPEN of the
          first candle of the order-block run (_protected_swing's up-close run for a short), or that run's
@@ -847,7 +853,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.48.0"
+STRATEGY_VERSION = "0.49.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

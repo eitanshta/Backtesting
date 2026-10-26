@@ -295,6 +295,8 @@ class SweepStateMachine:
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
                  setup_wick_rule: str = "off",
                  line_mode: str = "setup_extreme",
+                 fvg_inversion: str = "off", fvg_inversion_max_age_min: int = 240,
+                 fvg_inversion_side: str = "directional",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -638,6 +640,23 @@ class SweepStateMachine:
         self.fvg_side_mode = fvg_side_mode
         assert setup_gate_mode in ("and", "or"), setup_gate_mode
         self.setup_gate_mode = setup_gate_mode
+        # fvg_inversion (T46.C2, v0.49.0): a gap first closed through its far edge flips
+        # role (ICT inverted FVG). A broken up-gap becomes resistance for SHORTS
+        # (inv_res), a broken down-gap support for LONGS (inv_sup); one slot per kind,
+        # a newer break overwrites it; it dies on a close back through its original side
+        # or after fvg_inversion_max_age_min. "or": a setup installs if fvg_in OR ifvg_in;
+        # "only": ifvg_in alone; "off" (default): nothing tracked. fvg_inversion_side
+        # "any" judges both sides against the most recent alive zone of either kind.
+        assert fvg_inversion in ("off", "or", "only"), fvg_inversion
+        assert fvg_inversion_side in ("directional", "any"), fvg_inversion_side
+        assert fvg_inversion == "off" or (fvg_filter and fvg_mode == "close_in" and strategy_mode == "default"
+                                           and setup_gate_mode == "and"), \
+            "fvg_inversion needs fvg_filter + fvg_mode close_in + strategy_mode default + setup_gate_mode and"
+        self.fvg_inversion = fvg_inversion
+        self.fvg_inversion_max_age_min = fvg_inversion_max_age_min
+        self.fvg_inversion_side = fvg_inversion_side
+        self.inv_res = None          # {"lo","hi","inv_dt","kind"} — gates shorts
+        self.inv_sup = None          # gates longs
         # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
         # replay and live bot feed it identically. tf 0 = OFF (anchor untouched).
         self.liq_sweep_tf_min = liq_sweep_tf_min
@@ -725,7 +744,14 @@ class SweepStateMachine:
         # form / break gaps for the candles that follow.
         fvg_short = self._fvg_features(bar, "short")
         fvg_long = self._fvg_features(bar, "long")
-        self._fvg_update(bar)
+        if self.fvg_inversion != "off":
+            ifvg = {sd: self._ifvg_features(bar, sd) for sd in ("short", "long")}
+            pre = [(g, g["broken"]) for g in (self.fvg_down, self.fvg_up) if g is not None]
+            self._fvg_update(bar)
+            self._inv_advance(bar, pre)
+        else:
+            ifvg = None
+            self._fvg_update(bar)
         if self.liq is not None:
             self.liq.note(bar)          # judged against the levels standing before this bar
         self._trend.update(bar)
@@ -906,6 +932,16 @@ class SweepStateMachine:
                 and not blocked:
             fvg = fvg_short if side == "short" else fvg_long
             why = self._fvg_reject(fvg)
+            if ifvg is not None:
+                fi = ifvg[side]
+                if self.fvg_inversion == "only":
+                    why = None if fi["ifvg_in"] else "not_in_ifvg"
+                    gate_source = "ifvg"
+                else:
+                    gate_source = ("both" if fi["ifvg_in"] else "fvg") if why is None else ("ifvg" if fi["ifvg_in"] else None)
+                    if why is not None and fi["ifvg_in"]:
+                        why = None
+                fvg = {**fvg, **fi, "gate_source": gate_source}
             if or_mode:
                 # OR: a setup if EITHER gate passes; filtered only when both fail
                 if why is not None and swing_fail is not None:
@@ -1387,6 +1423,37 @@ class SweepStateMachine:
             fvg_up = {"lo": c1.h, "hi": c3.l, "dt": c3.dt, "kind": "up", "broken": False,
                       "attempts": 0, "broken_dt": None}
         return fvg_down, fvg_up
+
+    def _inv_alive(self, z, bar) -> bool:
+        return z is not None and (bar.dt - z["inv_dt"]).total_seconds() / 60.0 <= self.fvg_inversion_max_age_min
+
+    def _ifvg_features(self, bar, side) -> dict:
+        """T46.C2: the inverted zone this candle is judged against (state that PREDATES it)."""
+        if self.fvg_inversion_side == "any":
+            zs = [z for z in (self.inv_res, self.inv_sup) if self._inv_alive(z, bar)]
+            z = max(zs, key=lambda x: x["inv_dt"]) if zs else None
+        else:
+            z = self.inv_res if side == "short" else self.inv_sup
+            z = z if self._inv_alive(z, bar) else None
+        if z is None:
+            return {"ifvg_in": False, "ifvg_lo": None, "ifvg_hi": None, "ifvg_size": None, "ifvg_age_min": None}
+        return {"ifvg_in": z["lo"] <= bar.c <= z["hi"], "ifvg_lo": z["lo"], "ifvg_hi": z["hi"],
+                "ifvg_size": z["hi"] - z["lo"], "ifvg_age_min": (bar.dt - z["inv_dt"]).total_seconds() / 60.0}
+
+    def _inv_advance(self, bar, pre) -> None:
+        """T46.C2: kill inverted zones closed back through (or too old), then invert the
+        gaps this bar broke for the first time (`pre` = the gaps standing before it)."""
+        if self.inv_res is not None and (bar.c > self.inv_res["hi"] or not self._inv_alive(self.inv_res, bar)):
+            self.inv_res = None
+        if self.inv_sup is not None and (bar.c < self.inv_sup["lo"] or not self._inv_alive(self.inv_sup, bar)):
+            self.inv_sup = None
+        for g, was_broken in pre:
+            if not was_broken and g["broken"]:
+                z = {"lo": g["lo"], "hi": g["hi"], "inv_dt": bar.dt, "kind": g["kind"], "gap_dt": g["dt"]}
+                if g["kind"] == "up":
+                    self.inv_res = z
+                else:
+                    self.inv_sup = z
 
     def _fvg_features(self, bar, side) -> dict:
         """How this candle sits relative to the gap it is judged against.
