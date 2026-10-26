@@ -94,7 +94,7 @@ def main():
                 r["stage1"] = bool(G["IS"] >= -3 and G["HO"] >= -3 and max(G["IS"], G["HO"]) > 0
                                    and r["years_ok"] >= 4 and r["kept_gross_per"] > 0 and r["n_flag"] > 0)
                 if mk.startswith("NEWYORK"):
-                    r["stage1"] = r["stage1"] and r["on_IS"] > 0 and r["on_HO"] > 0
+                    r["stage1"] = bool(r["stage1"] and r["on_IS"] > 0 and r["on_HO"] > 0)
                 rows[(mk, form, q)] = r
     for (mk, form, q), r in rows.items():
         cous = rows[(mk, "pts" if form == "rel" else "rel", q)]

@@ -1,0 +1,3 @@
+flags_newyork_rel_q75.csv: 13043 intervals, thr 7.2508
+last bar loaded: 2026-10-01 19:47:00
+[v0.47.0+8091c50-dirty] cell T44_newyork_rel_q75 {'filter_action': 'phantom', 'ext_flags_file': '/Users/eitanshtainkort/Documents/Backtesting/research/T44_htf_wick/runs/flags_newyork_rel_q75.csv'}: 1325t WR 50.3 net -15.5 IS -21.2 HO +5.8 gates {'fvg': 250543, 'htf_c2': 16356} | phantoms 447t net -22.9

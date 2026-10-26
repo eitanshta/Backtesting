@@ -1,0 +1,32 @@
+{
+ "asia_rel_q67": {
+  "engine_phantoms": 361,
+  "engine_phantom_net": 16.69,
+  "screen_flagged": 361,
+  "screen_flag_net": 16.69,
+  "engine_kept": 683,
+  "engine_kept_net": 55.57,
+  "sequence_equals_base": true,
+  "match": true
+ },
+ "newyork_rel_q75": {
+  "engine_phantoms": 447,
+  "engine_phantom_net": -22.95,
+  "screen_flagged": 447,
+  "screen_flag_net": -22.95,
+  "engine_kept": 1325,
+  "engine_kept_net": -15.47,
+  "sequence_equals_base": true,
+  "match": true
+ },
+ "london_rel_q67": {
+  "engine_phantoms": 333,
+  "engine_phantom_net": 39.37,
+  "screen_flagged": 333,
+  "screen_flag_net": 39.37,
+  "engine_kept": 720,
+  "engine_kept_net": 12.06,
+  "sequence_equals_base": true,
+  "match": true
+ }
+}
