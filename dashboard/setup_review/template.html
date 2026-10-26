@@ -32,7 +32,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .app { display: flex; flex-direction: column; gap: 14px; padding-block: 18px 26px;
   padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .main { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: 16px; align-items: start; }
-.rightcol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rightcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; position: sticky; top: 18px; height: calc(100vh - 36px); min-height: 560px; }
 
 /* left panel */
 .panel { border-radius: 30px; min-width: 0; overflow: hidden; display: flex; flex-direction: column;
@@ -99,7 +99,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .note { font-size: 12.5px; color: var(--faint); margin: 0; }
 
 /* board */
-.board { position: relative; border-radius: 30px; overflow: hidden; border: 1px solid var(--edge); height: var(--stage-h);
+.board { position: relative; border-radius: 30px; overflow: hidden; border: 1px solid var(--edge); flex: 1; min-height: 0;
   background-color: #0A0B14; background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.3px), radial-gradient(700px 420px at 72% 30%, rgba(247, 147, 26, 0.07), rgba(247, 147, 26, 0) 70%);
   background-size: 22px 22px, 100% 100%; }
 .board > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
@@ -135,44 +135,31 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .selbar .hot { min-height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--ground); background: linear-gradient(180deg, #FFC56B, #F7931A); }
 .selbar .hot:disabled { opacity: .4; cursor: default; }
 
-/* record + cards */
-.record { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 22px; align-items: center; padding: 14px 20px; border-radius: 24px;
-  background: linear-gradient(120deg, rgba(36, 31, 56, 0.7), rgba(15, 16, 25, 0.7)); border: 1px solid var(--edge); }
-.record h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
-.beads { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.bead { width: 9px; height: 9px; border-radius: 50%; transition: transform .2s; }
-.beads { gap: 4px; max-height: 92px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2E3044 transparent; }
-.bead:hover { transform: scale(1.6); }
-.bead.on { outline: 2px solid var(--ink); outline-offset: 2px; }
-.facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--soft); }
-.facts b { color: var(--ink); font-weight: 600; }
-.strip { display: grid; gap: 10px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tab { padding: 8px 16px; min-height: 40px; border-radius: 999px; border: 1px solid var(--edge); background: var(--glass-2); font-size: 14px; color: var(--mute); }
-.tab[aria-pressed="true"] { color: var(--ground); background: var(--ink); border-color: var(--ink); font-weight: 600; }
-.tabs .hint { margin-left: auto; font-size: 13px; color: var(--faint); }
-.cards { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #2A2D3E transparent; }
-.card { flex: 0 0 220px; scroll-snap-align: start; text-align: left; padding: 14px 16px; border-radius: 22px; background: var(--glass-2); border: 1px solid var(--edge);
-  display: flex; flex-direction: column; gap: 6px; transition: transform .25s, border-color .25s, background .25s; }
-.card:hover { transform: translateY(-3px); border-color: var(--edge-2); }
-.card.on { background: linear-gradient(160deg, rgba(247, 147, 26, 0.2), rgba(34, 30, 52, 0.9)); border-color: rgba(255, 179, 71, 0.8); }
-.card .m { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute); }
-.card .t { font-size: 14px; line-height: 1.35; }
-.card .g { font-family: var(--num); font-size: 11.5px; margin-top: auto; display: flex; justify-content: space-between; gap: 8px; }
-.card .g span { color: var(--faint); }
-.foot { font-size: 12px; color: var(--faint); margin: 0; }
+/* toolbar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex: none; }
+.navb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--edge-2); background: var(--glass-2); font-size: 18px; line-height: 1; flex: none; }
+.navb:hover { background: rgba(255, 255, 255, 0.08); }
+.sel { min-height: 38px; max-width: 100%; border-radius: 999px; padding: 0 34px 0 14px; font: 13.5px var(--ui); color: var(--ink); background-color: var(--glass-2);
+  border: 1px solid var(--edge-2); appearance: none; -webkit-appearance: none; cursor: pointer; min-width: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A9ADBD' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; }
+.sel option { background: #12131C; color: var(--ink); }
+.sel.trade { flex: 1 1 260px; font-family: var(--num); font-size: 12.5px; }
+.stats { font-size: 13px; color: var(--mute); white-space: nowrap; margin-left: auto; }
+.stats b { color: var(--ink); font-weight: 600; }
+.foot { font-size: 12px; line-height: 1.55; color: var(--faint); margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--edge); }
 
-.app { --stage-h: clamp(520px, calc(100vh - 300px), 820px); }
 @media (max-width: 1020px) {
   .main { grid-template-columns: minmax(0, 1fr); }
   .panel { position: static; height: auto; min-height: 0; max-height: none; }
   .main .rightcol { order: -1; }
-  .board { height: 62vh; min-height: 420px; }
+  .rightcol { position: static; height: auto; min-height: 0; }
+  .board { flex: none; height: 78vh; min-height: 460px; }
   .brand span { display: none; }
 }
 @media (max-width: 560px) {
   .app { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .record { grid-template-columns: minmax(0, 1fr); }
+  .stats { margin-left: 0; }
   .pscroll { padding: 20px 16px 26px; }
   .panel, .board { border-radius: 24px; }
   .legend { display: none; }
@@ -190,6 +177,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
       <div class="pscroll" id="panel"></div>
     </section>
     <div class="rightcol">
+      <div class="bar" id="bar" aria-label="Choose a trade"></div>
       <section class="board" id="board" aria-label="One-minute NQ candles of the selected setup with its events marked">
         <canvas id="cv"></canvas>
         <div class="hud">
@@ -216,18 +204,6 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
         </div>
       </section>
 
-      <section class="record" aria-label="Sample">
-        <h2 id="rechead">Trades</h2>
-        <div class="beads" id="beads"></div>
-        <div class="facts" id="facts"></div>
-      </section>
-
-      <section class="strip" aria-label="Setups">
-        <div class="tabs" id="months"></div>
-        <div class="tabs" id="tabs"></div>
-        <div class="cards" id="cards"></div>
-      </section>
-      <p class="foot" id="foot"></p>
     </div>
   </div>
 </div>
@@ -295,7 +271,8 @@ function renderPanel() {
       </button>`).join('')}</div>
     <div class="sec">Comments <em id="ccount"></em></div>
     <div class="thread" id="thread"></div>
-    <div class="composer" id="composer"></div>`;
+    <div class="composer" id="composer"></div>
+    <p class="foot">${esc(footText())}</p>`;
   panel.querySelectorAll('.step').forEach(b => b.onclick = () => focusEvent(+b.dataset.k));
   renderComposer(); renderThread();
 }
@@ -629,50 +606,46 @@ mini.addEventListener('pointerup', () => { mdrag = null; });
 mini.addEventListener('pointercancel', () => { mdrag = null; });
 mini.addEventListener('wheel', e => { e.preventDefault(); const d = (e.deltaX || e.deltaY) / MW * SETUPS[cur].candles.length; view.a += d; view.b += d; draw(); }, { passive: false });
 
-// ---------- record, tabs, cards ----------
-const FILTERS = [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses'], ['flat', 'Flattened'], ['ASIA', 'Asia'], ['LONDON', 'London']];
+// ---------- trade picker (toolbar) ----------
+const FILTERS = [['all', 'All trades'], ['win', 'Wins'], ['loss', 'Losses'], ['flat', 'Flattened'], ['ASIA', 'Asia'], ['LONDON', 'London']];
 const MONTHS = [...new Set(SETUPS.map(s => s.fill_dt.slice(0, 7)))];
 let month = 'all';
 const keep = s => (filter === 'all' || s.tone === filter || s.market === filter) && (month === 'all' || s.fill_dt.startsWith(month));
 const monthName = m => new Date(m + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-function renderStrip() {
-  const counts = {}; for (const c of comments) counts[c.setup] = (counts[c.setup] || 0) + 1;
-  document.getElementById('tabs').innerHTML = FILTERS.map(([k, l]) => `<button class="tab" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('') +
-    `<span class="hint">, . switch setups</span>`;
-  document.getElementById('months').innerHTML = [['all', 'All months'], ...MONTHS.map(m => [m, monthName(m)])].map(([k, l]) =>
-    `<button class="tab" data-m="${k}" aria-pressed="${month === k}">${l}</button>`).join('');
-  document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => { filter = b.dataset.f; pickVisible(); });
-  document.querySelectorAll('#months .tab').forEach(b => b.onclick = () => { month = b.dataset.m; pickVisible(); });
-  renderFacts();
-  document.getElementById('cards').innerHTML = SETUPS.map((s, i) => keep(s) ? `
-    <button class="card${i === cur ? ' on' : ''}" data-i="${i}">
-      <span class="m"><i class="k" style="background:${s.tc};box-shadow:0 0 8px ${s.tc}"></i>${MKT[s.market]} · ${day(s.fill_dt)}</span>
-      <span class="t">${esc(s.title)}</span>
-      <span class="g"><b class="c-${s.tone}">${fmtR(s.net_r)}</b><span>${counts[s.id] ? counts[s.id] + ' comment' + (counts[s.id] > 1 ? 's' : '') : 'no comments'}</span></span>
-    </button>` : '').join('');
-  document.querySelectorAll('.card').forEach(b => b.onclick = () => choose(+b.dataset.i));
-  document.getElementById('beads').innerHTML = SETUPS.map((s, i) => !keep(s) ? '' : `<button class="bead${i === cur ? ' on' : ''}" data-i="${i}" title="${esc(s.title)} · ${day(s.fill_dt)}"
-    style="background:${s.tc}" aria-label="${esc(s.title)}"></button>`).join('');
-  document.querySelectorAll('.bead').forEach(b => b.onclick = () => choose(+b.dataset.i));
-}
-function renderFacts() {
-  const vis = SETUPS.filter(keep), w = vis.filter(s => s.tone === 'win').length, l = vis.filter(s => s.tone === 'loss').length;
-  const net = vis.reduce((t, s) => t + (s.net_r || 0), 0), by = m => vis.filter(s => s.market === m).length;
-  document.getElementById('facts').innerHTML = `<span><b>${vis.length}</b> trades · <b>${w}</b> wins · <b>${l}</b> losses · <b>${vis.length - w - l}</b> flattened</span>
-    <span>Win rate <b>${vis.length ? (100 * w / vis.length).toFixed(1) : '–'}%</b></span>
-    <span>Net <b class="${net >= 0 ? 'c-win' : 'c-loss'}">${fmtR(net)}</b> after costs</span>
-    <span><b>${by('ASIA')}</b> Asia · <b>${by('LONDON')}</b> London</span>`;
-  document.getElementById('foot').textContent = `Strategy S6 (${META.config || 'config/current.yaml'}), code ${META.code_version || ''}, built ${META.built ? META.built.slice(0, 10) : ''}. ` +
+const dshort = t => new Date(t.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+function footText() {
+  return `Strategy S6 (${META.config || 'config/current.yaml'}), code ${META.code_version || ''}, built ${META.built ? META.built.slice(0, 10) : ''}. ` +
     (META.mode === 'all' ? `Every S6 trade filled from ${META.pick_from} to ${META.window[1]} (the last bar on disk). ` : `A seeded sample split evenly between wins and losses, so its total says nothing about performance. `) +
     `NQ 1-minute bars, times in ET. Net R includes costs. The fair-value gap is recomputed from the bars; every other event comes from the engine.`;
 }
+function renderBar() {
+  const counts = {}; for (const c of comments) counts[c.setup] = (counts[c.setup] || 0) + 1;
+  const vis = SETUPS.map((s, i) => [s, i]).filter(([s]) => keep(s));
+  const w = vis.filter(([s]) => s.tone === 'win').length, net = vis.reduce((t, [s]) => t + (s.net_r || 0), 0);
+  const opt = (s, i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${dshort(s.fill_dt)} ${hm(s.fill_dt)} · ${MKT[s.market]} ${s.side} · ${fmtR(s.net_r)}${counts[s.id] ? ` · ${counts[s.id]} comment${counts[s.id] > 1 ? 's' : ''}` : ''}</option>`;
+  document.getElementById('bar').innerHTML = `
+    <button class="navb" id="prevT" aria-label="Previous trade">‹</button>
+    <select class="sel trade" id="pickT" aria-label="Trade">${keep(SETUPS[cur]) ? '' : opt(SETUPS[cur], cur)}${vis.map(([s, i]) => opt(s, i)).join('')}</select>
+    <button class="navb" id="nextT" aria-label="Next trade">›</button>
+    <select class="sel" id="pickM" aria-label="Month">${[['all', 'All months'], ...MONTHS.map(m => [m, monthName(m)])].map(([k, l]) => `<option value="${k}"${k === month ? ' selected' : ''}>${l}</option>`).join('')}</select>
+    <select class="sel" id="pickF" aria-label="Show">${FILTERS.map(([k, l]) => `<option value="${k}"${k === filter ? ' selected' : ''}>${l}</option>`).join('')}</select>
+    <span class="stats"><b>${vis.length}</b> trades · WR <b>${vis.length ? (100 * w / vis.length).toFixed(1) : '–'}%</b> · net <b class="${net >= 0 ? 'c-win' : 'c-loss'}">${fmtR(net)}</b></span>`;
+  document.getElementById('pickT').onchange = e => choose(+e.target.value);
+  document.getElementById('pickM').onchange = e => { month = e.target.value; pickVisible(); };
+  document.getElementById('pickF').onchange = e => { filter = e.target.value; pickVisible(); };
+  document.getElementById('prevT').onclick = () => stepTrade(-1);
+  document.getElementById('nextT').onclick = () => stepTrade(1);
+}
+function stepTrade(d) {
+  const vis = SETUPS.map((s, i) => keep(s) ? i : -1).filter(i => i >= 0); if (!vis.length) return;
+  const p = vis.indexOf(cur); choose(vis[p < 0 ? 0 : (p + d + vis.length) % vis.length]);
+}
 function pickVisible() {
   if (!keep(SETUPS[cur])) { const j = SETUPS.findIndex(keep); if (j >= 0) { choose(j); return; } }
-  renderStrip();
+  renderBar();
 }
 function choose(i) {
-  cur = i; selIdx = null; hoverIdx = null; evCur = -1; fit(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip(); draw();
-  document.querySelector('.card.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  cur = i; selIdx = null; hoverIdx = null; evCur = -1; fit(); renderPanel(); renderSelbar(); renderEvbar(); renderBar(); draw();
   try { history.replaceState(null, '', '#' + SETUPS[i].id); } catch (e) {}
 }
 document.addEventListener('keydown', e => {
@@ -686,7 +659,7 @@ document.addEventListener('keydown', e => {
     const base = selIdx ?? (k === 'ArrowRight' ? Math.max(-1, Math.floor(view.a)) : Math.min(s.candles.length, Math.ceil(view.b)));
     selectCandle(Math.min(s.candles.length - 1, Math.max(0, base + d)), true);
   }
-  else if ((k === '.' || k === ',') && vis.length) choose(vis[(p + (k === '.' ? 1 : -1) + vis.length) % vis.length]);
+  else if (k === '.' || k === ',') stepTrade(k === '.' ? 1 : -1);
   else if (k === '+' || k === '=') zoomAt(centerX(), 1 / 1.5);
   else if (k === '-' || k === '_') zoomAt(centerX(), 1.5);
   else if (k === 'f' || k === '0') { fit(); draw(); }
@@ -695,8 +668,7 @@ document.addEventListener('keydown', e => {
 // ---------- boot ----------
 const fromHash = SETUPS.findIndex(s => '#' + s.id === location.hash);
 cur = fromHash >= 0 ? fromHash : SETUPS.length - 1;
-fit(); renderPanel(); renderSelbar(); renderEvbar(); renderStrip();
-requestAnimationFrame(() => document.querySelector('.card.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
+fit(); renderPanel(); renderSelbar(); renderEvbar(); renderBar();
 new ResizeObserver(resize).observe(board);
 document.fonts && document.fonts.ready.then(draw);
 
@@ -715,7 +687,7 @@ document.fonts && document.fonts.ready.then(draw);
     if (user && ids.length) {
       try { const ps = await user.profiles(ids); for (const id of ids) { names[id] = (ps[id] && ps[id].name) || 'Someone'; } for (const c of comments) c.authorColor = ps[c.author]?.color; } catch (e) {}
     }
-    renderThread(); renderStrip(); draw();
+    renderThread(); renderBar(); draw();
   }, () => {});
 })();
 })();
