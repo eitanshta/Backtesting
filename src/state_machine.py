@@ -296,7 +296,7 @@ class SweepStateMachine:
                  setup_wick_rule: str = "off",
                  line_mode: str = "setup_extreme",
                  fvg_inversion: str = "off", fvg_inversion_max_age_min: int = 240,
-                 fvg_inversion_side: str = "directional",
+                 fvg_inversion_side: str = "directional", fvg_inversion_min_age_min: int = 0,
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -655,6 +655,9 @@ class SweepStateMachine:
         self.fvg_inversion = fvg_inversion
         self.fvg_inversion_max_age_min = fvg_inversion_max_age_min
         self.fvg_inversion_side = fvg_inversion_side
+        # v0.49.1: an inverted zone gates only once it is at least this many minutes old
+        # (0 = no minimum, the v0.49.0 behaviour).
+        self.fvg_inversion_min_age_min = fvg_inversion_min_age_min
         self.inv_res = None          # {"lo","hi","inv_dt","kind"} — gates shorts
         self.inv_sup = None          # gates longs
         # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
@@ -1437,8 +1440,9 @@ class SweepStateMachine:
             z = z if self._inv_alive(z, bar) else None
         if z is None:
             return {"ifvg_in": False, "ifvg_lo": None, "ifvg_hi": None, "ifvg_size": None, "ifvg_age_min": None}
-        return {"ifvg_in": z["lo"] <= bar.c <= z["hi"], "ifvg_lo": z["lo"], "ifvg_hi": z["hi"],
-                "ifvg_size": z["hi"] - z["lo"], "ifvg_age_min": (bar.dt - z["inv_dt"]).total_seconds() / 60.0}
+        age = (bar.dt - z["inv_dt"]).total_seconds() / 60.0
+        return {"ifvg_in": z["lo"] <= bar.c <= z["hi"] and age >= self.fvg_inversion_min_age_min,
+                "ifvg_lo": z["lo"], "ifvg_hi": z["hi"], "ifvg_size": z["hi"] - z["lo"], "ifvg_age_min": age}
 
     def _inv_advance(self, bar, pre) -> None:
         """T46.C2: kill inverted zones closed back through (or too old), then invert the

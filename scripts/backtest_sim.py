@@ -128,6 +128,7 @@ def run(bars, cfg, **override):
         fvg_inversion=st.get("fvg_inversion", "off"),   # T46.C2 (v0.49.0)
         fvg_inversion_max_age_min=st.get("fvg_inversion_max_age_min", 240),
         fvg_inversion_side=st.get("fvg_inversion_side", "directional"),
+        fvg_inversion_min_age_min=st.get("fvg_inversion_min_age_min", 0),   # T46.C2 (v0.49.1)
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)

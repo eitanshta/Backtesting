@@ -132,6 +132,7 @@ class PaperSim:
             fvg_inversion=cfg["strategy"].get("fvg_inversion", "off"),   # T46.C2 (v0.49.0)
             fvg_inversion_max_age_min=cfg["strategy"].get("fvg_inversion_max_age_min", 240),
             fvg_inversion_side=cfg["strategy"].get("fvg_inversion_side", "directional"),
+            fvg_inversion_min_age_min=cfg["strategy"].get("fvg_inversion_min_age_min", 0),   # T46.C2 (v0.49.1)
             htf_c2_tf_min=cfg["strategy"].get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
             htf_c2_filter=cfg["strategy"].get("htf_c2_filter", False),
             htf_c2_windows=cfg["strategy"].get("htf_c2_windows", None),   # T29 (v0.38.0)

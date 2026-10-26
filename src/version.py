@@ -7,6 +7,8 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.49.1 T46.C2 cousin: fvg_inversion_min_age_min (default 0 = v0.49.0) — an inverted zone gates only once it is
+         at least that many minutes old. Wired in backtest_sim, backtest_hybrid, paper_sim (RULE 2).
   0.49.0 T46.C2 build, default OFF (S6 and the anchor unchanged): fvg_inversion off | or | only — a gap first
          closed through its far edge flips role (broken up-gap -> resistance for shorts, broken down-gap ->
          support for longs; one slot per kind, dies on a close back through or after
@@ -853,7 +855,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.49.0"
+STRATEGY_VERSION = "0.49.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 
