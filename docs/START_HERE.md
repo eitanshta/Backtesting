@@ -33,6 +33,11 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   11/12 variants). T43 (user idea: phantom when the frozen 5m HMM state changed / was volatile in the last 15-60
   min; 54 cells): 0 full passes; in Asia the flagged trades are BETTER (+.22 vs +.08 R/t IS, +.17 vs +.03 HO, post-hoc),
   NY switch rules stage-1 only (best family p .135). The named untested carrier is order flow (purchase — user's decision).
+- **T44/T45 (2026-10-26, from TTrades 'Fractal Model – Candle 2'):** phantom when the forming 1h candle's opposing run
+  at the setup close is large (T44, Q18) or when the trading day has used much of its ADR20 (T45) — both 0 passes. Both are
+  REVERSED in London: those trades are London's best (T44 WR 57-59 % vs 52 %, reverse p .039-.059; T45 monotone in both
+  halves, reverse p .036). The two flag sets overlap only ~1/3 (117 of ~335, +25.3R) — two near-independent 'London likes a
+  big move' signals. Post-hoc; needs its own pre-registration and the fresh reserve. `research/T44_htf_wick/`, `research/T45_range_used/`.
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in
