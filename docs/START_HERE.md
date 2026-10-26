@@ -191,6 +191,14 @@ no `-dirty`. Archive the JSONs you will cite into `research/results/` (reports/ 
 - **RULE 5** every strategy change updates `docs/VERSIONS.md` (new S-version in `version_report.py`, rerun, paste).
 - **Pre-registration.** Definitions, parameter values, pass rules and cousins are written down before
   the first run; a second parameter value is a new numbered test.
+- **Before any outcome is computed (added 2026-10-26, `optimize-research` skill):** (1) **definition check** —
+  plain-language rule, what the source says, every interpretation choice and the alternatives not taken, and a
+  ~20-trade sample (`scripts/definition_sample.py`, no outcomes) the user confirms on the trade-review dashboard;
+  (2) **power statement** — `scripts/power_check.py` gives the MDE per market × half and a positive control
+  (planted effect found by the same null); a test that cannot see a plausible effect is labelled underpowered,
+  and every non-pass reports the MDE it ruled out (T44/T45 London: full-rule MDE ≈ 0.24 R/trade ≈ 12 WR pts ≈ +54R);
+  (3) **role of the idea** (filter / selection / sizing / exit) tested in that role, and a confluence package
+  pre-registered as ONE whole-model hypothesis rather than only as separate pieces.
 - **Stage 1 → Stage 2.** Stage 1 = ON vs OFF per market (net ≥ OFF in IS and HO ±3R, strictly better in
   one; ≥ 4/7 years not worse; gross/t > 0). Stage 2 = 25-seed in-engine `skip_prob` null at
   **q = 1 − installed_ON / installed_OFF** (p ≤ .05 pooled and ≤ .10 per half); when the null's trade
