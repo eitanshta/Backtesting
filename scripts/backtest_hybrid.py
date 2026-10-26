@@ -120,6 +120,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         sweep_mode=st.get("sweep_mode", "close"),
         entry_mode=st.get("entry_mode", "break_retest"),
         setup_wick_rule=st.get("setup_wick_rule", "off"),
+        line_mode=st.get("line_mode", "setup_extreme"),   # T46.B1 (v0.48.0)
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)

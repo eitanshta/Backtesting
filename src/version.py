@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.48.0 T46.B1 build, default OFF (S6 and the anchor unchanged): line_mode setup_extreme | ob_open |
+         cisd_low — the trigger line / retest entry at the setup candle's extreme (default), the OPEN of the
+         first candle of the order-block run (_protected_swing's up-close run for a short), or that run's
+         lowest low; no run -> the S6 line. A setup candle that already closed through the new line arms on
+         itself (trigger_at_setup) via _arm_on_break, the SETUP branch's arming step factored out unchanged.
+         Wired in backtest_sim, backtest_hybrid and paper_sim (RULE 2); trades.csv columns unchanged.
   0.47.0 T37 build, all default OFF (S6 and the anchor unchanged; OFF t31_asia / t31_london reproduce
          S6 to the trade: 1044t +72.3R / 1053t +51.4R). filter_action skip | phantom (applies to the new
          external-flag gate and to the max_r_vol_mult cap): a phantom setup lives on exactly like a real
@@ -841,7 +847,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.47.0"
+STRATEGY_VERSION = "0.48.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

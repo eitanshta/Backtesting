@@ -294,6 +294,7 @@ class SweepStateMachine:
                  entry_embargo_bars: int = 0, embargo_mode: str = "wait",
                  sweep_mode: str = "close", entry_mode: str = "break_retest",
                  setup_wick_rule: str = "off",
+                 line_mode: str = "setup_extreme",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -547,6 +548,19 @@ class SweepStateMachine:
         # gap 33 bars over 60k bars), so it has never fired on real data.
         assert setup_wick_rule in ("off", "longer", "beyond"), setup_wick_rule
         self.setup_wick_rule = setup_wick_rule
+        # line_mode (T46.B1, v0.48.0): WHERE the trigger line / retest entry sits.
+        #   "setup_extreme" (default, every prior result): the setup candle's low (short) /
+        #       high (long).
+        #   "ob_open": the OPEN of the first candle of the order-block run (the engine's
+        #       _protected_swing up-close run for a short, down-close for a long).
+        #   "cisd_low": that run's lowest low (short) / highest high (long).
+        # No run -> the S6 line, unchanged. When the setup candle has ALREADY closed
+        # through the new line the trigger has happened: the setup arms on that candle
+        # (trigger_at_setup) through the same arming code the SETUP branch uses.
+        assert line_mode in ("setup_extreme", "ob_open", "cisd_low"), line_mode
+        assert line_mode == "setup_extreme" or (strategy_mode == "default" and entry_mode == "break_retest"), \
+            "line_mode needs strategy_mode default + entry_mode break_retest"
+        self.line_mode = line_mode
         self.tick = tick
         self.min_successive = min_successive
         self.min_r_pts = min_r_pts
@@ -808,96 +822,7 @@ class SweepStateMachine:
                 events.append({"type": "armed", "dt": bar.dt, **st})
                 consumed = True
             elif broke:
-                if self.entry_mode in ("fvg_edge", "trigger_mid"):
-                    # K3: the resting order is placed AWAY from the trigger line.
-                    st["trigger_line"] = st["line"]
-                    if self.entry_mode == "fvg_edge":
-                        # the gating gap's near edge: short -> fvg_lo, long -> fvg_hi; when that
-                        # edge is not beyond the line (the gap starts below/above it) the line stays
-                        lo, hi = st.get("fvg_lo"), st.get("fvg_hi")
-                        if st["side"] == "short" and lo is not None:
-                            st["line"] = max(st["line"], lo)
-                        elif st["side"] == "long" and hi is not None:
-                            st["line"] = min(st["line"], hi)
-                    else:
-                        st["line"] = round((bar.h + bar.l) / 2 / self.tick) * self.tick
-                if self.stop_mode in ("protected_swing", "protected_body"):
-                    ps = st["prot_swing"] if self.stop_mode == "protected_swing" else st["prot_body"]
-                    buf = self.swing_stop_ticks * self.tick
-                    sw = ((ps + buf) if st["side"] == "short" else (ps - buf), st.get("prot_swing_dt"))
-                elif self.stop_mode == "swing":
-                    sw = self._swing_stop(st)
-                elif self.stop_mode == "swing_entry":
-                    # PROVISIONAL: the real stop is resolved at the touch (entry_stop).
-                    # Same scan, anchored at the break bar, so `armed` has numbers.
-                    pv = self.entry_stop(st, list(self.recent))
-                    sw = (pv["stop"], pv["stop_dt"]) if pv is not None else None
-                elif self.stop_mode not in ("protected_swing", "protected_body"):
-                    sw = None
-                swstop, swdt = sw if sw is not None else (None, None)
-                # B2 "wick": stop beyond the SETUP candle's own far wick + k ticks.
-                wkstop = None
-                if self.stop_mode == "wick":
-                    if st["side"] == "long":
-                        wkstop = st["setup_wick"] - self.wick_stop_ticks * self.tick
-                    else:
-                        wkstop = st["setup_wick"] + self.wick_stop_ticks * self.tick
-                if st["side"] == "long":
-                    if wkstop is not None:
-                        stop = wkstop
-                    else:
-                        stop = swstop if swstop is not None else st["ext"] - self.tick
-                    r = st["line"] - stop
-                    tp = self._tp(st["line"], r, "long")
-                else:
-                    if wkstop is not None:
-                        stop = wkstop
-                    else:
-                        stop = swstop if swstop is not None else st["ext"] + self.tick
-                    r = stop - st["line"]
-                    tp = self._tp(st["line"], r, "short")
-                # which candle defined the stop: setup candle (wick), swing pivot, or extreme bar
-                if wkstop is not None:
-                    stop_dt = st.get("setup_dt")
-                elif swstop is not None:
-                    stop_dt = swdt
-                else:
-                    stop_dt = st.get("ext_dt")
-                ok = r > 0 and r >= self._floor()
-                reason = None if ok else "below_floor"
-                if ok and self.max_r_pts > 0 and r > self.max_r_pts:
-                    ok, reason = False, "above_cap"
-                vol_phantom = False
-                if ok and self.max_r_vol_mult > 0 and self.vol_fn is not None:
-                    v = self.vol_fn()
-                    if v > 0 and r > self.max_r_vol_mult * v:   # v<=0 => can't judge, allow
-                        if self.filter_action == "phantom":
-                            vol_phantom = True      # T37: arm it, but as a phantom
-                        else:
-                            ok, reason = False, "above_vol_cap"
-                if ok and self.extra_arm_filter is not None:
-                    st_probe = dict(st, stop=stop, r=r, tp=tp)
-                    if not self.extra_arm_filter(st_probe, bar):
-                        ok, reason = False, "filter"
-                if ok and self.overext_filter and not self._overext_ok(st):
-                    ok, reason = False, "overext"
-                if ok and self.trig_body_min > 0:
-                    rng = bar.h - bar.l
-                    if rng <= 0 or abs(bar.c - bar.o) / rng < self.trig_body_min:
-                        ok, reason = False, "trig_body"
-                if ok and self.trig_late_skip_min > 0 and bar.dt.minute + 1 > self.trig_late_skip_min:
-                    ok, reason = False, "trig_late"
-                if ok:
-                    st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt,
-                              stop_dt=stop_dt, armed_idx=self._bar_i)
-                    if vol_phantom and not st.get("phantom"):
-                        st["phantom"] = "vol_cap"
-                    self.state = ("PENDING", st)
-                    events.append({"type": "armed", "dt": bar.dt, **st})
-                else:
-                    events.append({"type": "rejected", "dt": bar.dt, "reason": reason,
-                                   "r": r, **{k: st[k] for k in ("side", "line")}})
-                    self.state = None
+                self._arm_on_break(st, bar, events)
                 consumed = True
 
         if self.iccisd_ltf_min > 0:
@@ -1145,6 +1070,21 @@ class SweepStateMachine:
                 st["phantom"] = ext_phantom
             if self.strategy_mode == "iccisd" and st.get("cisd_level") is not None:
                 st["line"] = st["cisd_level"]          # IC-CISD trigger + retest entry level
+            if self.line_mode != "setup_extreme":
+                lvl = st.get("ob_open") if self.line_mode == "ob_open" else st.get("cisd_level")
+                st["line_s6"], st["trigger_at_setup"] = st["line"], False
+                st["line_src"] = "s6" if lvl is None else self.line_mode
+                if lvl is not None:
+                    st["line"] = lvl
+                    if (bar.c > lvl) if side == "long" else (bar.c < lvl):
+                        # the setup candle itself closed through the line: the trigger
+                        # has happened -> arm now, exactly as a later break would
+                        st["trigger_at_setup"] = True
+                        self.state = ("SETUP", st)
+                        events.append({"type": "setup", "dt": bar.dt, "side": side,
+                                       "line": st["line"]})
+                        self._arm_on_break(st, bar, events)
+                        return events
             if self.entry_mode in ("break_retest", "trigger_close", "fvg_edge", "trigger_mid"):
                 # trigger_close waits for the same break of the line; only the
                 # entry after it differs (market at the next open, no retest).
@@ -1191,6 +1131,101 @@ class SweepStateMachine:
                             self.state = None
 
         return events
+
+    def _arm_on_break(self, st, bar, events) -> None:
+        """The SETUP branch's "breakout on close -> stop / R gates / PENDING" step on `bar`
+        (the break candle). Shared by the SETUP branch and the line_mode trigger-at-setup
+        install (T46.B1, v0.48.0) so the arming logic exists once."""
+        if self.entry_mode in ("fvg_edge", "trigger_mid"):
+            # K3: the resting order is placed AWAY from the trigger line.
+            st["trigger_line"] = st["line"]
+            if self.entry_mode == "fvg_edge":
+                # the gating gap's near edge: short -> fvg_lo, long -> fvg_hi; when that
+                # edge is not beyond the line (the gap starts below/above it) the line stays
+                lo, hi = st.get("fvg_lo"), st.get("fvg_hi")
+                if st["side"] == "short" and lo is not None:
+                    st["line"] = max(st["line"], lo)
+                elif st["side"] == "long" and hi is not None:
+                    st["line"] = min(st["line"], hi)
+            else:
+                st["line"] = round((bar.h + bar.l) / 2 / self.tick) * self.tick
+        if self.stop_mode in ("protected_swing", "protected_body"):
+            ps = st["prot_swing"] if self.stop_mode == "protected_swing" else st["prot_body"]
+            buf = self.swing_stop_ticks * self.tick
+            sw = ((ps + buf) if st["side"] == "short" else (ps - buf), st.get("prot_swing_dt"))
+        elif self.stop_mode == "swing":
+            sw = self._swing_stop(st)
+        elif self.stop_mode == "swing_entry":
+            # PROVISIONAL: the real stop is resolved at the touch (entry_stop).
+            # Same scan, anchored at the break bar, so `armed` has numbers.
+            pv = self.entry_stop(st, list(self.recent))
+            sw = (pv["stop"], pv["stop_dt"]) if pv is not None else None
+        elif self.stop_mode not in ("protected_swing", "protected_body"):
+            sw = None
+        swstop, swdt = sw if sw is not None else (None, None)
+        # B2 "wick": stop beyond the SETUP candle's own far wick + k ticks.
+        wkstop = None
+        if self.stop_mode == "wick":
+            if st["side"] == "long":
+                wkstop = st["setup_wick"] - self.wick_stop_ticks * self.tick
+            else:
+                wkstop = st["setup_wick"] + self.wick_stop_ticks * self.tick
+        if st["side"] == "long":
+            if wkstop is not None:
+                stop = wkstop
+            else:
+                stop = swstop if swstop is not None else st["ext"] - self.tick
+            r = st["line"] - stop
+            tp = self._tp(st["line"], r, "long")
+        else:
+            if wkstop is not None:
+                stop = wkstop
+            else:
+                stop = swstop if swstop is not None else st["ext"] + self.tick
+            r = stop - st["line"]
+            tp = self._tp(st["line"], r, "short")
+        # which candle defined the stop: setup candle (wick), swing pivot, or extreme bar
+        if wkstop is not None:
+            stop_dt = st.get("setup_dt")
+        elif swstop is not None:
+            stop_dt = swdt
+        else:
+            stop_dt = st.get("ext_dt")
+        ok = r > 0 and r >= self._floor()
+        reason = None if ok else "below_floor"
+        if ok and self.max_r_pts > 0 and r > self.max_r_pts:
+            ok, reason = False, "above_cap"
+        vol_phantom = False
+        if ok and self.max_r_vol_mult > 0 and self.vol_fn is not None:
+            v = self.vol_fn()
+            if v > 0 and r > self.max_r_vol_mult * v:   # v<=0 => can't judge, allow
+                if self.filter_action == "phantom":
+                    vol_phantom = True      # T37: arm it, but as a phantom
+                else:
+                    ok, reason = False, "above_vol_cap"
+        if ok and self.extra_arm_filter is not None:
+            st_probe = dict(st, stop=stop, r=r, tp=tp)
+            if not self.extra_arm_filter(st_probe, bar):
+                ok, reason = False, "filter"
+        if ok and self.overext_filter and not self._overext_ok(st):
+            ok, reason = False, "overext"
+        if ok and self.trig_body_min > 0:
+            rng = bar.h - bar.l
+            if rng <= 0 or abs(bar.c - bar.o) / rng < self.trig_body_min:
+                ok, reason = False, "trig_body"
+        if ok and self.trig_late_skip_min > 0 and bar.dt.minute + 1 > self.trig_late_skip_min:
+            ok, reason = False, "trig_late"
+        if ok:
+            st.update(stop=stop, r=r, tp=tp, breakout_dt=bar.dt,
+                      stop_dt=stop_dt, armed_idx=self._bar_i)
+            if vol_phantom and not st.get("phantom"):
+                st["phantom"] = "vol_cap"
+            self.state = ("PENDING", st)
+            events.append({"type": "armed", "dt": bar.dt, **st})
+        else:
+            events.append({"type": "rejected", "dt": bar.dt, "reason": reason,
+                           "r": r, **{k: st[k] for k in ("side", "line")}})
+            self.state = None
 
     # ------------------------------------------------------------------
     def _r_gates(self, r):
@@ -1441,7 +1476,7 @@ class SweepStateMachine:
         if end is None:
             return {"prot_swing": s.h if side == "short" else s.l, "prot_swing_dt": s.dt,
                     "prot_body": max(s.o, s.c) if side == "short" else min(s.o, s.c),
-                    "cisd_run_len": None, "cisd_level": None}
+                    "cisd_run_len": None, "cisd_level": None, "ob_open": None}
         k = end
         while k - 1 >= 0 and up(bars[k - 1]):
             k -= 1
@@ -1450,7 +1485,8 @@ class SweepStateMachine:
         return {"prot_swing": pick.h if side == "short" else pick.l, "prot_swing_dt": pick.dt,
                 "prot_body": max(pick.o, pick.c) if side == "short" else min(pick.o, pick.c),
                 "cisd_run_len": len(run),
-                "cisd_level": min(b.l for b in run) if side == "short" else max(b.h for b in run)}
+                "cisd_level": min(b.l for b in run) if side == "short" else max(b.h for b in run),
+                "ob_open": bars[k].o}
 
     def _tp(self, line, r, side):
         """TP price: line -/+ tp_r_mult * R; tp_r_mult 0 -> unreachable (no target)."""
