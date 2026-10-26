@@ -44,7 +44,11 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   35-62R). Leads (post-hoc): A2 in New York (veto trades against the day's PD draw) is the first NY phantom positive in
   both halves (+15.5 / +0.7, failed stage 2 in HO); London's ICT-vetoed trades are its BETTER ones in six wordings (P29);
   Asia "sell above the 18:00 open" is strongly reversed. Verdicts `research/T46_ttrades_playbook/wave1/VERDICTS.md`;
-  Wave 2 (B1 order-block-open line, C2 inverted FVG, C4) approved 2026-10-27. Resume note: `wave1/RESUME.md`.
+  **Wave 2 (2026-10-27, engine v0.48.0-0.49.1, all options default OFF, S6 identity proven at each):** B1 order-block-open
+  line worse than S6's in every market (Asia +22 vs +72, London +6 vs +51; Q12: S6's setup extreme beats both OB readings);
+  C4 (setup must be the hour's first raid) REVERSED in London — the raided HOUR carries London, the raid candle loses;
+  C2 inverted-FVG setups are coin flips in Asia/London. **Program: 30 cells, 0 passes.** NY leads (not rules): A2 draw veto,
+  C4 fresh-raid slice (68t +13R), C2 `only` (735t +23.8R both halves). Verdicts `wave1/` + `wave2/VERDICTS.md`.
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in
