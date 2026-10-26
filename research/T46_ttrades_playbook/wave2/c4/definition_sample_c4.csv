@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-05-05 05:00:00,2020-05-05 05:05:00,LONDON,long,pre_excess_pts,,,0,y,long: prev hour 04:00 low 8824.75; S (05:00) is the hour's first bar beyond it -> fresh; S l 8822.25 c 8834.25
+2020-07-30 09:27:00,2020-07-30 09:29:00,LONDON,long,pre_excess_pts,15.75,,1,y,long: prev hour 08:00 low 10536.25; hour first went beyond it at 09:00 (27 bars before S) -> stale; S l 10557.25 c 10558.75
+2021-02-19 05:44:00,2021-02-19 06:23:00,LONDON,short,pre_excess_pts,2.5,,1,y,short: prev hour 04:00 high 13690.0; hour first went beyond it at 05:14 (30 bars before S) -> stale; S h 13685.75 c 13684.5
+2021-03-15 06:50:00,2021-03-15 07:10:00,LONDON,long,pre_excess_pts,7.0,,1,y,long: prev hour 05:00 low 12957.25; hour first went beyond it at 06:34 (16 bars before S) -> stale; S l 12966.0 c 12968.25
+2021-05-06 07:00:00,2021-05-06 07:03:00,LONDON,long,pre_excess_pts,,,0,y,long: prev hour 06:00 low 13508.75; S (07:00) is the hour's first bar beyond it -> fresh; S l 13505.5 c 13516.5
+2022-03-23 02:34:00,2022-03-23 02:37:00,LONDON,short,pre_excess_pts,8.0,,1,y,short: prev hour 01:00 high 14668.0; hour first went beyond it at 02:15 (19 bars before S) -> stale; S h 14665.0 c 14664.0
+2023-05-31 09:11:00,2023-05-31 09:25:00,LONDON,long,pre_excess_pts,-2.5,,0,y,long: prev hour 08:00 low 14315.75; S (09:11) is the hour's first bar beyond it -> fresh; S l 14315.0 c 14324.75
+2024-04-17 03:22:00,2024-04-17 03:33:00,LONDON,short,pre_excess_pts,2.0,,1,y,short: prev hour 02:00 high 17862.5; hour first went beyond it at 03:16 (6 bars before S) -> stale; S h 17855.5 c 17845.25
+2024-11-18 07:56:00,2024-11-18 09:07:00,LONDON,long,pre_excess_pts,2.5,,1,y,long: prev hour 06:00 low 20552.75; hour first went beyond it at 07:33 (23 bars before S) -> stale; S l 20561.0 c 20565.75
+2025-01-07 03:00:00,2025-01-07 03:17:00,LONDON,short,pre_excess_pts,,,0,y,short: prev hour 02:00 high 21733.0; S (03:00) is the hour's first bar beyond it -> fresh; S h 21736.0 c 21724.5
+2025-05-22 08:01:00,2025-05-22 08:06:00,LONDON,long,pre_excess_pts,-5.5,,0,y,long: prev hour 07:00 low 21075.25; S (08:01) is the hour's first bar beyond it -> fresh; S l 21069.25 c 21097.75
+2025-06-09 03:00:00,2025-06-09 03:11:00,LONDON,short,pre_excess_pts,,,0,y,short: prev hour 02:00 high 21768.0; S (03:00) is the hour's first bar beyond it -> fresh; S h 21769.5 c 21763.0
+2025-11-04 04:09:00,2025-11-04 04:17:00,LONDON,long,pre_excess_pts,-2.75,,0,y,long: prev hour 03:00 low 25729.75; S (04:09) is the hour's first bar beyond it -> fresh; S l 25727.75 c 25744.75
+2025-11-26 07:01:00,2025-11-26 08:08:00,LONDON,long,pre_excess_pts,-0.5,,0,y,long: prev hour 06:00 low 25173.75; S (07:01) is the hour's first bar beyond it -> fresh; S l 25172.5 c 25179.5
+2026-01-12 05:20:00,2026-01-12 05:22:00,LONDON,short,pre_excess_pts,0.0,,0,y,short: prev hour 04:00 high 25706.5; S (05:20) is the hour's first bar beyond it -> fresh; S h 25707.0 c 25697.5
+2026-01-21 05:08:00,2026-01-21 05:21:00,LONDON,long,pre_excess_pts,7.0,,1,y,long: prev hour 04:00 low 25128.75; hour first went beyond it at 05:00 (8 bars before S) -> stale; S l 25151.25 c 25157.25
+2026-01-28 03:47:00,2026-01-28 05:11:00,LONDON,long,pre_excess_pts,12.25,,1,y,long: prev hour 02:00 low 26289.0; hour first went beyond it at 03:18 (29 bars before S) -> stale; S l 26281.75 c 26289.5
+2026-03-03 08:33:00,2026-03-03 08:42:00,LONDON,long,pre_excess_pts,-1.5,,0,y,long: prev hour 07:00 low 24478.5; S (08:33) is the hour's first bar beyond it -> fresh; S l 24474.25 c 24502.75
+2026-03-12 06:35:00,2026-03-12 06:39:00,LONDON,short,pre_excess_pts,5.5,,1,y,short: prev hour 05:00 high 24921.5; hour first went beyond it at 06:00 (35 bars before S) -> stale; S h 24907.5 c 24895.5
+2026-05-15 06:43:00,2026-05-15 09:28:00,LONDON,short,pre_excess_pts,28.5,,1,y,short: prev hour 05:00 high 29289.25; hour first went beyond it at 06:17 (26 bars before S) -> stale; S h 29267.25 c 29258.25

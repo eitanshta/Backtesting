@@ -1,0 +1,53 @@
+{
+ "cell": "MINAGE_ny_c2",
+ "config": "config/t31_ny_c2.yaml",
+ "override": {
+  "fvg_inversion": "or",
+  "fvg_inversion_min_age_min": 10
+ },
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 4422,
+ "setup_filtered": {
+  "fvg|not_in_fvg": 248072,
+  "htf_c2|no_htf_c2": 18428
+ },
+ "armed_by_source": {
+  "ifvg": 158,
+  "fvg": 2009,
+  "both": 16
+ },
+ "ALL": {
+  "n": 1881,
+  "wr": 49.4,
+  "gross": -23.2,
+  "net": -49.5,
+  "dd": 83.5,
+  "per": -0.0263,
+  "gper": -0.0124,
+  "r": 24.01,
+  "cut": 40
+ },
+ "IS": {
+  "n": 889,
+  "wr": 49.4,
+  "gross": -10.1,
+  "net": -23.1,
+  "dd": 55.0,
+  "per": -0.026,
+  "gper": -0.0114,
+  "r": 22.29,
+  "cut": 23
+ },
+ "HO": {
+  "n": 992,
+  "wr": 49.4,
+  "gross": -13.1,
+  "net": -26.4,
+  "dd": 38.5,
+  "per": -0.0266,
+  "gper": -0.0132,
+  "r": 25.55,
+  "cut": 17
+ }
+}

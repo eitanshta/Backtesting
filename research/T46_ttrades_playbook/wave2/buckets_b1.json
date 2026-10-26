@@ -1,0 +1,350 @@
+{
+ "ASIA": {
+  "ALL": {
+   "n": 1044,
+   "no_run": 0.1686,
+   "line_eq": 0.0354,
+   "line_above_S6": 0.3946,
+   "line_below_S6": 0.4013,
+   "line_differs": 0.796,
+   "trigger_at_setup": 0.1274,
+   "run_len": {
+    "1": 0.3314,
+    "2": 0.2577,
+    "3+": 0.2423
+   },
+   "by_side": {
+    "long": {
+     "no_run": 90,
+     "line_eq": 18,
+     "line_above_S6": 263,
+     "line_below_S6": 149
+    },
+    "short": {
+     "no_run": 86,
+     "line_eq": 19,
+     "line_above_S6": 149,
+     "line_below_S6": 270
+    }
+   }
+  },
+  "IS": {
+   "n": 357,
+   "no_run": 0.1429,
+   "line_eq": 0.0392,
+   "line_above_S6": 0.4006,
+   "line_below_S6": 0.4174,
+   "line_differs": 0.8179,
+   "trigger_at_setup": 0.1569,
+   "run_len": {
+    "1": 0.3697,
+    "2": 0.2493,
+    "3+": 0.2381
+   },
+   "by_side": {
+    "long": {
+     "no_run": 26,
+     "line_eq": 4,
+     "line_above_S6": 86,
+     "line_below_S6": 57
+    },
+    "short": {
+     "no_run": 25,
+     "line_eq": 10,
+     "line_above_S6": 57,
+     "line_below_S6": 92
+    }
+   }
+  },
+  "HO": {
+   "n": 687,
+   "no_run": 0.182,
+   "line_eq": 0.0335,
+   "line_above_S6": 0.3916,
+   "line_below_S6": 0.393,
+   "line_differs": 0.7846,
+   "trigger_at_setup": 0.1121,
+   "run_len": {
+    "1": 0.3115,
+    "2": 0.262,
+    "3+": 0.2445
+   },
+   "by_side": {
+    "long": {
+     "no_run": 64,
+     "line_eq": 14,
+     "line_above_S6": 177,
+     "line_below_S6": 92
+    },
+    "short": {
+     "no_run": 61,
+     "line_eq": 9,
+     "line_above_S6": 92,
+     "line_below_S6": 178
+    }
+   }
+  }
+ },
+ "LONDON": {
+  "ALL": {
+   "n": 1053,
+   "no_run": 0.1472,
+   "line_eq": 0.0389,
+   "line_above_S6": 0.416,
+   "line_below_S6": 0.3979,
+   "line_differs": 0.8139,
+   "trigger_at_setup": 0.1292,
+   "run_len": {
+    "1": 0.3523,
+    "2": 0.2602,
+    "3+": 0.2403
+   },
+   "by_side": {
+    "long": {
+     "no_run": 79,
+     "line_eq": 22,
+     "line_above_S6": 279,
+     "line_below_S6": 154
+    },
+    "short": {
+     "no_run": 76,
+     "line_eq": 19,
+     "line_above_S6": 159,
+     "line_below_S6": 265
+    }
+   }
+  },
+  "IS": {
+   "n": 456,
+   "no_run": 0.1294,
+   "line_eq": 0.0461,
+   "line_above_S6": 0.4123,
+   "line_below_S6": 0.4123,
+   "line_differs": 0.8246,
+   "trigger_at_setup": 0.1294,
+   "run_len": {
+    "1": 0.3487,
+    "2": 0.2785,
+    "3+": 0.2434
+   },
+   "by_side": {
+    "long": {
+     "no_run": 30,
+     "line_eq": 9,
+     "line_above_S6": 114,
+     "line_below_S6": 65
+    },
+    "short": {
+     "no_run": 29,
+     "line_eq": 12,
+     "line_above_S6": 74,
+     "line_below_S6": 123
+    }
+   }
+  },
+  "HO": {
+   "n": 597,
+   "no_run": 0.1608,
+   "line_eq": 0.0335,
+   "line_above_S6": 0.4188,
+   "line_below_S6": 0.3869,
+   "line_differs": 0.8057,
+   "trigger_at_setup": 0.129,
+   "run_len": {
+    "1": 0.3551,
+    "2": 0.2462,
+    "3+": 0.2379
+   },
+   "by_side": {
+    "long": {
+     "no_run": 49,
+     "line_eq": 13,
+     "line_above_S6": 165,
+     "line_below_S6": 89
+    },
+    "short": {
+     "no_run": 47,
+     "line_eq": 7,
+     "line_above_S6": 85,
+     "line_below_S6": 142
+    }
+   }
+  }
+ },
+ "NEWYORK": {
+  "ALL": {
+   "n": 1772,
+   "no_run": 0.1383,
+   "line_eq": 0.0237,
+   "line_above_S6": 0.4317,
+   "line_below_S6": 0.4063,
+   "line_differs": 0.838,
+   "trigger_at_setup": 0.1343,
+   "run_len": {
+    "1": 0.3578,
+    "2": 0.2619,
+    "3+": 0.2421
+   },
+   "by_side": {
+    "long": {
+     "no_run": 126,
+     "line_eq": 23,
+     "line_above_S6": 468,
+     "line_below_S6": 292
+    },
+    "short": {
+     "no_run": 119,
+     "line_eq": 19,
+     "line_above_S6": 297,
+     "line_below_S6": 428
+    }
+   }
+  },
+  "IS": {
+   "n": 853,
+   "no_run": 0.1501,
+   "line_eq": 0.0258,
+   "line_above_S6": 0.4502,
+   "line_below_S6": 0.374,
+   "line_differs": 0.8242,
+   "trigger_at_setup": 0.1395,
+   "run_len": {
+    "1": 0.3411,
+    "2": 0.2685,
+    "3+": 0.2403
+   },
+   "by_side": {
+    "long": {
+     "no_run": 72,
+     "line_eq": 11,
+     "line_above_S6": 234,
+     "line_below_S6": 128
+    },
+    "short": {
+     "no_run": 56,
+     "line_eq": 11,
+     "line_above_S6": 150,
+     "line_below_S6": 191
+    }
+   }
+  },
+  "HO": {
+   "n": 919,
+   "no_run": 0.1273,
+   "line_eq": 0.0218,
+   "line_above_S6": 0.4146,
+   "line_below_S6": 0.4363,
+   "line_differs": 0.8509,
+   "trigger_at_setup": 0.1295,
+   "run_len": {
+    "1": 0.3732,
+    "2": 0.2557,
+    "3+": 0.2437
+   },
+   "by_side": {
+    "long": {
+     "no_run": 54,
+     "line_eq": 12,
+     "line_above_S6": 234,
+     "line_below_S6": 164
+    },
+    "short": {
+     "no_run": 63,
+     "line_eq": 8,
+     "line_above_S6": 147,
+     "line_below_S6": 237
+    }
+   }
+  }
+ },
+ "NEWYORK_noc2": {
+  "ALL": {
+   "n": 6450,
+   "no_run": 0.1372,
+   "line_eq": 0.0194,
+   "line_above_S6": 0.4223,
+   "line_below_S6": 0.4211,
+   "line_differs": 0.8434,
+   "trigger_at_setup": 0.1394,
+   "run_len": {
+    "1": 0.351,
+    "2": 0.2636,
+    "3+": 0.2482
+   },
+   "by_side": {
+    "long": {
+     "no_run": 438,
+     "line_eq": 67,
+     "line_above_S6": 1679,
+     "line_below_S6": 1046
+    },
+    "short": {
+     "no_run": 447,
+     "line_eq": 58,
+     "line_above_S6": 1045,
+     "line_below_S6": 1670
+    }
+   }
+  },
+  "IS": {
+   "n": 3097,
+   "no_run": 0.1495,
+   "line_eq": 0.0168,
+   "line_above_S6": 0.4233,
+   "line_below_S6": 0.4104,
+   "line_differs": 0.8337,
+   "trigger_at_setup": 0.1489,
+   "run_len": {
+    "1": 0.35,
+    "2": 0.2619,
+    "3+": 0.2386
+   },
+   "by_side": {
+    "long": {
+     "no_run": 225,
+     "line_eq": 26,
+     "line_above_S6": 797,
+     "line_below_S6": 526
+    },
+    "short": {
+     "no_run": 238,
+     "line_eq": 26,
+     "line_above_S6": 514,
+     "line_below_S6": 745
+    }
+   }
+  },
+  "HO": {
+   "n": 3353,
+   "no_run": 0.1259,
+   "line_eq": 0.0218,
+   "line_above_S6": 0.4214,
+   "line_below_S6": 0.431,
+   "line_differs": 0.8524,
+   "trigger_at_setup": 0.1306,
+   "run_len": {
+    "1": 0.3519,
+    "2": 0.2651,
+    "3+": 0.2571
+   },
+   "by_side": {
+    "long": {
+     "no_run": 213,
+     "line_eq": 41,
+     "line_above_S6": 882,
+     "line_below_S6": 520
+    },
+    "short": {
+     "no_run": 209,
+     "line_eq": 32,
+     "line_above_S6": 531,
+     "line_below_S6": 925
+    }
+   }
+  }
+ },
+ "prefix_test": {
+  "points": 300,
+  "mismatches": 0
+ }
+}

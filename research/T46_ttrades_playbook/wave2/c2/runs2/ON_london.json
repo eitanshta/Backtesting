@@ -1,0 +1,52 @@
+{
+ "cell": "ON_london",
+ "config": "config/t31_london.yaml",
+ "override": {
+  "fvg_inversion": "or"
+ },
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 6738,
+ "setup_filtered": {
+  "fvg|not_in_fvg": 244387,
+  "htf_c2|no_htf_c2": 29712
+ },
+ "armed_by_source": {
+  "ifvg": 330,
+  "fvg": 1098,
+  "both": 34
+ },
+ "ALL": {
+  "n": 1273,
+  "wr": 52.6,
+  "gross": 58.5,
+  "net": 37.9,
+  "dd": 22.0,
+  "per": 0.0298,
+  "gper": 0.0459,
+  "r": 19.02,
+  "cut": 65
+ },
+ "IS": {
+  "n": 542,
+  "wr": 53.7,
+  "gross": 35.0,
+  "net": 26.0,
+  "dd": 22.0,
+  "per": 0.048,
+  "gper": 0.0645,
+  "r": 18.3,
+  "cut": 39
+ },
+ "HO": {
+  "n": 731,
+  "wr": 51.8,
+  "gross": 23.5,
+  "net": 11.9,
+  "dd": 16.0,
+  "per": 0.0163,
+  "gper": 0.0322,
+  "r": 19.55,
+  "cut": 26
+ }
+}

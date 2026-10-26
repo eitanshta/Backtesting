@@ -1,0 +1,53 @@
+{
+ "cell": "MINAGE_london",
+ "config": "config/t31_london.yaml",
+ "override": {
+  "fvg_inversion": "or",
+  "fvg_inversion_min_age_min": 10
+ },
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 5395,
+ "setup_filtered": {
+  "fvg|not_in_fvg": 251539,
+  "htf_c2|no_htf_c2": 24030
+ },
+ "armed_by_source": {
+  "fvg": 1167,
+  "ifvg": 81,
+  "both": 3
+ },
+ "ALL": {
+  "n": 1104,
+  "wr": 53.5,
+  "gross": 68.2,
+  "net": 50.5,
+  "dd": 22.0,
+  "per": 0.0458,
+  "gper": 0.0617,
+  "r": 19.21,
+  "cut": 56
+ },
+ "IS": {
+  "n": 471,
+  "wr": 54.0,
+  "gross": 33.0,
+  "net": 25.3,
+  "dd": 22.0,
+  "per": 0.0537,
+  "gper": 0.0702,
+  "r": 18.39,
+  "cut": 36
+ },
+ "HO": {
+  "n": 633,
+  "wr": 53.1,
+  "gross": 35.1,
+  "net": 25.2,
+  "dd": 16.1,
+  "per": 0.0398,
+  "gper": 0.0555,
+  "r": 19.82,
+  "cut": 20
+ }
+}

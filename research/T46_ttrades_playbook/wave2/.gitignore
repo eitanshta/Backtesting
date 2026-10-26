@@ -1,0 +1,3 @@
+*.npz
+flags/
+__pycache__/

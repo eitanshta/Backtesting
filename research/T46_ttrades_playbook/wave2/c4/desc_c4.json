@@ -1,0 +1,563 @@
+{
+ "LONDON": {
+  "excess_quartile_edges": [
+   4.25,
+   8.75,
+   16.25
+  ],
+  "ALL|fresh_all": {
+   "n": 72,
+   "net": -4.81,
+   "R_per_t": -0.067,
+   "wr": 46.4
+  },
+  "ALL|fresh_first_bar": {
+   "n": 40,
+   "net": -3.69,
+   "R_per_t": -0.092,
+   "wr": 44.7
+  },
+  "ALL|fresh_not_first": {
+   "n": 32,
+   "net": -1.12,
+   "R_per_t": -0.035,
+   "wr": 48.4
+  },
+  "ALL|stale_age1-5": {
+   "n": 128,
+   "net": 16.4,
+   "R_per_t": 0.128,
+   "wr": 57.7
+  },
+  "ALL|stale_age6-20": {
+   "n": 309,
+   "net": 7.84,
+   "R_per_t": 0.025,
+   "wr": 52.6
+  },
+  "ALL|stale_age21+": {
+   "n": 544,
+   "net": 32.0,
+   "R_per_t": 0.059,
+   "wr": 54.1
+  },
+  "ALL|stale_excessQ1": {
+   "n": 238,
+   "net": -0.38,
+   "R_per_t": -0.002,
+   "wr": 50.9
+  },
+  "ALL|stale_excessQ2": {
+   "n": 246,
+   "net": 19.74,
+   "R_per_t": 0.08,
+   "wr": 55.8
+  },
+  "ALL|stale_excessQ3": {
+   "n": 244,
+   "net": 30.84,
+   "R_per_t": 0.126,
+   "wr": 57.2
+  },
+  "ALL|stale_excessQ4": {
+   "n": 253,
+   "net": 6.05,
+   "R_per_t": 0.024,
+   "wr": 52.5
+  },
+  "IS|fresh_all": {
+   "n": 27,
+   "net": 4.96,
+   "R_per_t": 0.184,
+   "wr": 58.3
+  },
+  "IS|fresh_first_bar": {
+   "n": 21,
+   "net": 1.68,
+   "R_per_t": 0.08,
+   "wr": 52.6
+  },
+  "IS|fresh_not_first": {
+   "n": 6,
+   "net": 3.28,
+   "R_per_t": 0.547,
+   "wr": 80.0
+  },
+  "IS|stale_age1-5": {
+   "n": 55,
+   "net": 2.12,
+   "R_per_t": 0.039,
+   "wr": 53.7
+  },
+  "IS|stale_age6-20": {
+   "n": 137,
+   "net": 4.5,
+   "R_per_t": 0.033,
+   "wr": 53.7
+  },
+  "IS|stale_age21+": {
+   "n": 237,
+   "net": 14.34,
+   "R_per_t": 0.061,
+   "wr": 54.1
+  },
+  "IS|stale_excessQ1": {
+   "n": 101,
+   "net": -5.83,
+   "R_per_t": -0.058,
+   "wr": 47.9
+  },
+  "IS|stale_excessQ2": {
+   "n": 120,
+   "net": 14.75,
+   "R_per_t": 0.123,
+   "wr": 58.7
+  },
+  "IS|stale_excessQ3": {
+   "n": 107,
+   "net": 15.37,
+   "R_per_t": 0.144,
+   "wr": 58.0
+  },
+  "IS|stale_excessQ4": {
+   "n": 101,
+   "net": -3.33,
+   "R_per_t": -0.033,
+   "wr": 50.0
+  },
+  "HO|fresh_all": {
+   "n": 45,
+   "net": -9.78,
+   "R_per_t": -0.217,
+   "wr": 40.0
+  },
+  "HO|fresh_first_bar": {
+   "n": 19,
+   "net": -5.38,
+   "R_per_t": -0.283,
+   "wr": 36.8
+  },
+  "HO|fresh_not_first": {
+   "n": 26,
+   "net": -4.4,
+   "R_per_t": -0.169,
+   "wr": 42.3
+  },
+  "HO|stale_age1-5": {
+   "n": 73,
+   "net": 14.28,
+   "R_per_t": 0.196,
+   "wr": 60.9
+  },
+  "HO|stale_age6-20": {
+   "n": 172,
+   "net": 3.34,
+   "R_per_t": 0.019,
+   "wr": 51.8
+  },
+  "HO|stale_age21+": {
+   "n": 307,
+   "net": 17.66,
+   "R_per_t": 0.058,
+   "wr": 54.2
+  },
+  "HO|stale_excessQ1": {
+   "n": 137,
+   "net": 5.44,
+   "R_per_t": 0.04,
+   "wr": 53.0
+  },
+  "HO|stale_excessQ2": {
+   "n": 126,
+   "net": 4.99,
+   "R_per_t": 0.04,
+   "wr": 53.3
+  },
+  "HO|stale_excessQ3": {
+   "n": 137,
+   "net": 15.47,
+   "R_per_t": 0.113,
+   "wr": 56.6
+  },
+  "HO|stale_excessQ4": {
+   "n": 152,
+   "net": 9.38,
+   "R_per_t": 0.062,
+   "wr": 54.2
+  }
+ },
+ "ASIA": {
+  "excess_quartile_edges": [
+   8.0,
+   19.0,
+   38.25
+  ],
+  "ALL|fresh_all": {
+   "n": 666,
+   "net": 56.48,
+   "R_per_t": 0.085,
+   "wr": 55.4
+  },
+  "ALL|fresh_first_bar": {
+   "n": 31,
+   "net": 5.2,
+   "R_per_t": 0.168,
+   "wr": 58.6
+  },
+  "ALL|fresh_not_first": {
+   "n": 635,
+   "net": 51.28,
+   "R_per_t": 0.081,
+   "wr": 55.2
+  },
+  "ALL|stale_age1-5": {
+   "n": 51,
+   "net": 0.34,
+   "R_per_t": 0.007,
+   "wr": 50.0
+  },
+  "ALL|stale_age6-20": {
+   "n": 130,
+   "net": 6.23,
+   "R_per_t": 0.048,
+   "wr": 53.7
+  },
+  "ALL|stale_age21+": {
+   "n": 197,
+   "net": 9.2,
+   "R_per_t": 0.047,
+   "wr": 53.6
+  },
+  "ALL|stale_excessQ1": {
+   "n": 93,
+   "net": 7.54,
+   "R_per_t": 0.081,
+   "wr": 54.9
+  },
+  "ALL|stale_excessQ2": {
+   "n": 94,
+   "net": 8.09,
+   "R_per_t": 0.086,
+   "wr": 55.3
+  },
+  "ALL|stale_excessQ3": {
+   "n": 94,
+   "net": -7.63,
+   "R_per_t": -0.081,
+   "wr": 47.7
+  },
+  "ALL|stale_excessQ4": {
+   "n": 97,
+   "net": 7.77,
+   "R_per_t": 0.08,
+   "wr": 54.7
+  },
+  "IS|fresh_all": {
+   "n": 228,
+   "net": 23.96,
+   "R_per_t": 0.105,
+   "wr": 56.4
+  },
+  "IS|fresh_first_bar": {
+   "n": 12,
+   "net": -6.25,
+   "R_per_t": -0.521,
+   "wr": 25.0
+  },
+  "IS|fresh_not_first": {
+   "n": 216,
+   "net": 30.21,
+   "R_per_t": 0.14,
+   "wr": 58.3
+  },
+  "IS|stale_age1-5": {
+   "n": 14,
+   "net": 1.78,
+   "R_per_t": 0.127,
+   "wr": 57.1
+  },
+  "IS|stale_age6-20": {
+   "n": 47,
+   "net": 4.65,
+   "R_per_t": 0.099,
+   "wr": 55.6
+  },
+  "IS|stale_age21+": {
+   "n": 68,
+   "net": 2.42,
+   "R_per_t": 0.036,
+   "wr": 53.4
+  },
+  "IS|stale_excessQ1": {
+   "n": 35,
+   "net": -1.41,
+   "R_per_t": -0.04,
+   "wr": 48.4
+  },
+  "IS|stale_excessQ2": {
+   "n": 36,
+   "net": 7.32,
+   "R_per_t": 0.203,
+   "wr": 60.6
+  },
+  "IS|stale_excessQ3": {
+   "n": 32,
+   "net": -0.74,
+   "R_per_t": -0.023,
+   "wr": 51.7
+  },
+  "IS|stale_excessQ4": {
+   "n": 26,
+   "net": 3.67,
+   "R_per_t": 0.141,
+   "wr": 58.3
+  },
+  "HO|fresh_all": {
+   "n": 438,
+   "net": 32.53,
+   "R_per_t": 0.074,
+   "wr": 54.8
+  },
+  "HO|fresh_first_bar": {
+   "n": 19,
+   "net": 11.46,
+   "R_per_t": 0.603,
+   "wr": 82.4
+  },
+  "HO|fresh_not_first": {
+   "n": 419,
+   "net": 21.07,
+   "R_per_t": 0.05,
+   "wr": 53.6
+  },
+  "HO|stale_age1-5": {
+   "n": 37,
+   "net": -1.44,
+   "R_per_t": -0.039,
+   "wr": 47.1
+  },
+  "HO|stale_age6-20": {
+   "n": 83,
+   "net": 1.58,
+   "R_per_t": 0.019,
+   "wr": 52.6
+  },
+  "HO|stale_age21+": {
+   "n": 129,
+   "net": 6.78,
+   "R_per_t": 0.053,
+   "wr": 53.7
+  },
+  "HO|stale_excessQ1": {
+   "n": 58,
+   "net": 8.94,
+   "R_per_t": 0.154,
+   "wr": 58.8
+  },
+  "HO|stale_excessQ2": {
+   "n": 58,
+   "net": 0.77,
+   "R_per_t": 0.013,
+   "wr": 51.9
+  },
+  "HO|stale_excessQ3": {
+   "n": 62,
+   "net": -6.89,
+   "R_per_t": -0.111,
+   "wr": 45.6
+  },
+  "HO|stale_excessQ4": {
+   "n": 71,
+   "net": 4.1,
+   "R_per_t": 0.058,
+   "wr": 53.5
+  }
+ },
+ "NEWYORK": {
+  "excess_quartile_edges": [
+   5.75,
+   12.5,
+   22.75
+  ],
+  "ALL|fresh_all": {
+   "n": 68,
+   "net": 13.22,
+   "R_per_t": 0.194,
+   "wr": 60.3
+  },
+  "ALL|fresh_first_bar": {
+   "n": 32,
+   "net": 7.68,
+   "R_per_t": 0.24,
+   "wr": 62.5
+  },
+  "ALL|fresh_not_first": {
+   "n": 36,
+   "net": 5.54,
+   "R_per_t": 0.154,
+   "wr": 58.3
+  },
+  "ALL|stale_age1-5": {
+   "n": 236,
+   "net": -18.2,
+   "R_per_t": -0.077,
+   "wr": 46.8
+  },
+  "ALL|stale_age6-20": {
+   "n": 562,
+   "net": -8.43,
+   "R_per_t": -0.015,
+   "wr": 50.1
+  },
+  "ALL|stale_age21+": {
+   "n": 906,
+   "net": -25.01,
+   "R_per_t": -0.028,
+   "wr": 49.4
+  },
+  "ALL|stale_excessQ1": {
+   "n": 421,
+   "net": -6.44,
+   "R_per_t": -0.015,
+   "wr": 50.2
+  },
+  "ALL|stale_excessQ2": {
+   "n": 421,
+   "net": -6.28,
+   "R_per_t": -0.015,
+   "wr": 49.9
+  },
+  "ALL|stale_excessQ3": {
+   "n": 435,
+   "net": -27.4,
+   "R_per_t": -0.063,
+   "wr": 47.8
+  },
+  "ALL|stale_excessQ4": {
+   "n": 427,
+   "net": -11.52,
+   "R_per_t": -0.027,
+   "wr": 49.3
+  },
+  "IS|fresh_all": {
+   "n": 34,
+   "net": 7.55,
+   "R_per_t": 0.222,
+   "wr": 61.8
+  },
+  "IS|fresh_first_bar": {
+   "n": 15,
+   "net": 4.83,
+   "R_per_t": 0.322,
+   "wr": 66.7
+  },
+  "IS|fresh_not_first": {
+   "n": 19,
+   "net": 2.72,
+   "R_per_t": 0.143,
+   "wr": 57.9
+  },
+  "IS|stale_age1-5": {
+   "n": 114,
+   "net": -4.61,
+   "R_per_t": -0.04,
+   "wr": 48.6
+  },
+  "IS|stale_age6-20": {
+   "n": 271,
+   "net": -21.34,
+   "R_per_t": -0.079,
+   "wr": 46.8
+  },
+  "IS|stale_age21+": {
+   "n": 434,
+   "net": -6.19,
+   "R_per_t": -0.014,
+   "wr": 50.1
+  },
+  "IS|stale_excessQ1": {
+   "n": 226,
+   "net": -24.25,
+   "R_per_t": -0.107,
+   "wr": 45.5
+  },
+  "IS|stale_excessQ2": {
+   "n": 199,
+   "net": -3.61,
+   "R_per_t": -0.018,
+   "wr": 49.7
+  },
+  "IS|stale_excessQ3": {
+   "n": 208,
+   "net": -0.83,
+   "R_per_t": -0.004,
+   "wr": 50.7
+  },
+  "IS|stale_excessQ4": {
+   "n": 186,
+   "net": -3.45,
+   "R_per_t": -0.019,
+   "wr": 49.7
+  },
+  "HO|fresh_all": {
+   "n": 34,
+   "net": 5.66,
+   "R_per_t": 0.167,
+   "wr": 58.8
+  },
+  "HO|fresh_first_bar": {
+   "n": 17,
+   "net": 2.85,
+   "R_per_t": 0.167,
+   "wr": 58.8
+  },
+  "HO|fresh_not_first": {
+   "n": 17,
+   "net": 2.82,
+   "R_per_t": 0.166,
+   "wr": 58.8
+  },
+  "HO|stale_age1-5": {
+   "n": 122,
+   "net": -13.59,
+   "R_per_t": -0.111,
+   "wr": 45.1
+  },
+  "HO|stale_age6-20": {
+   "n": 291,
+   "net": 12.91,
+   "R_per_t": 0.044,
+   "wr": 53.1
+  },
+  "HO|stale_age21+": {
+   "n": 472,
+   "net": -18.82,
+   "R_per_t": -0.04,
+   "wr": 48.8
+  },
+  "HO|stale_excessQ1": {
+   "n": 195,
+   "net": 17.81,
+   "R_per_t": 0.091,
+   "wr": 55.8
+  },
+  "HO|stale_excessQ2": {
+   "n": 222,
+   "net": -2.67,
+   "R_per_t": -0.012,
+   "wr": 50.0
+  },
+  "HO|stale_excessQ3": {
+   "n": 227,
+   "net": -26.57,
+   "R_per_t": -0.117,
+   "wr": 45.0
+  },
+  "HO|stale_excessQ4": {
+   "n": 241,
+   "net": -8.07,
+   "R_per_t": -0.033,
+   "wr": 48.9
+  }
+ }
+}

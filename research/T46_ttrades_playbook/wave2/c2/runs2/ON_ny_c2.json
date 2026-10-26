@@ -1,0 +1,52 @@
+{
+ "cell": "ON_ny_c2",
+ "config": "config/t31_ny_c2.yaml",
+ "override": {
+  "fvg_inversion": "or"
+ },
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 5525,
+ "setup_filtered": {
+  "fvg|not_in_fvg": 241894,
+  "htf_c2|no_htf_c2": 23393
+ },
+ "armed_by_source": {
+  "ifvg": 655,
+  "fvg": 1893,
+  "both": 88
+ },
+ "ALL": {
+  "n": 2248,
+  "wr": 50.2,
+  "gross": 8.2,
+  "net": -22.8,
+  "dd": 64.4,
+  "per": -0.0101,
+  "gper": 0.0036,
+  "r": 24.57,
+  "cut": 42
+ },
+ "IS": {
+  "n": 1056,
+  "wr": 50.4,
+  "gross": 9.0,
+  "net": -6.1,
+  "dd": 42.0,
+  "per": -0.0058,
+  "gper": 0.0085,
+  "r": 22.56,
+  "cut": 21
+ },
+ "HO": {
+  "n": 1192,
+  "wr": 50.1,
+  "gross": -0.8,
+  "net": -16.6,
+  "dd": 42.4,
+  "per": -0.0139,
+  "gper": -0.0007,
+  "r": 26.34,
+  "cut": 21
+ }
+}

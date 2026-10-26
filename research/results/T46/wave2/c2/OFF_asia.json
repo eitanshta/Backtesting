@@ -1,0 +1,47 @@
+{
+ "cell": "OFF_asia",
+ "config": "config/t31_asia.yaml",
+ "override": {},
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 15058,
+ "setup_filtered": {
+  "fvg|not_in_fvg": 121677
+ },
+ "armed_by_source": {
+  "None": 1306
+ },
+ "ALL": {
+  "n": 1044,
+  "wr": 54.6,
+  "gross": 89.2,
+  "net": 72.3,
+  "dd": 22.7,
+  "per": 0.0692,
+  "gper": 0.0855,
+  "r": 18.56,
+  "cut": 79
+ },
+ "IS": {
+  "n": 357,
+  "wr": 55.8,
+  "gross": 39.1,
+  "net": 32.8,
+  "dd": 9.4,
+  "per": 0.0919,
+  "gper": 0.1095,
+  "r": 16.49,
+  "cut": 29
+ },
+ "HO": {
+  "n": 687,
+  "wr": 53.9,
+  "gross": 50.2,
+  "net": 39.4,
+  "dd": 15.2,
+  "per": 0.0574,
+  "gper": 0.073,
+  "r": 19.63,
+  "cut": 50
+ }
+}

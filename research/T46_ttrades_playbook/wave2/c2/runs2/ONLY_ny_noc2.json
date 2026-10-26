@@ -1,0 +1,49 @@
+{
+ "cell": "ONLY_ny_noc2",
+ "config": "config/t31_ny_noc2.yaml",
+ "override": {
+  "fvg_inversion": "only"
+ },
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 9672,
+ "setup_filtered": {
+  "fvg|not_in_ifvg": 260737
+ },
+ "armed_by_source": {
+  "ifvg": 4008
+ },
+ "ALL": {
+  "n": 3448,
+  "wr": 50.3,
+  "gross": 24.1,
+  "net": -24.8,
+  "dd": 83.0,
+  "per": -0.0072,
+  "gper": 0.007,
+  "r": 23.51,
+  "cut": 78
+ },
+ "IS": {
+  "n": 1570,
+  "wr": 50.0,
+  "gross": 0.9,
+  "net": -22.2,
+  "dd": 46.2,
+  "per": -0.0142,
+  "gper": 0.0006,
+  "r": 22.0,
+  "cut": 42
+ },
+ "HO": {
+  "n": 1878,
+  "wr": 50.6,
+  "gross": 23.1,
+  "net": -2.5,
+  "dd": 68.3,
+  "per": -0.0014,
+  "gper": 0.0123,
+  "r": 24.77,
+  "cut": 36
+ }
+}

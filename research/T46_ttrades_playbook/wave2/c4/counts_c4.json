@@ -1,0 +1,468 @@
+{
+ "ASIA": {
+  "stale": {
+   "ALL": {
+    "n": 1044,
+    "k": 378,
+    "long": 206,
+    "short": 172
+   },
+   "IS": {
+    "n": 357,
+    "k": 129,
+    "long": 74,
+    "short": 55
+   },
+   "HO": {
+    "n": 687,
+    "k": 249,
+    "long": 132,
+    "short": 117
+   }
+  },
+  "stale_cousin": {
+   "ALL": {
+    "n": 1044,
+    "k": 327,
+    "long": 177,
+    "short": 150
+   },
+   "IS": {
+    "n": 357,
+    "k": 115,
+    "long": 65,
+    "short": 50
+   },
+   "HO": {
+    "n": 687,
+    "k": 212,
+    "long": 112,
+    "short": 100
+   }
+  },
+  "fresh_first_bar": {
+   "ALL": {
+    "n": 1044,
+    "k": 31,
+    "long": 12,
+    "short": 19
+   },
+   "IS": {
+    "n": 357,
+    "k": 12,
+    "long": 4,
+    "short": 8
+   },
+   "HO": {
+    "n": 687,
+    "k": 19,
+    "long": 8,
+    "short": 11
+   }
+  },
+  "c2_ok": {
+   "ALL": {
+    "n": 1044,
+    "k": 195,
+    "long": 96,
+    "short": 99
+   },
+   "IS": {
+    "n": 357,
+    "k": 67,
+    "long": 34,
+    "short": 33
+   },
+   "HO": {
+    "n": 687,
+    "k": 128,
+    "long": 62,
+    "short": 66
+   }
+  },
+  "age_buckets": {
+   "1-5": 51,
+   "6-20": 130,
+   "21+": 197
+  },
+  "pre_excess_pts_quartiles": [
+   8.0,
+   19.0,
+   38.25
+  ],
+  "c2_violations_first5": [
+   {
+    "setup": "2020-02-20 20:30:00",
+    "side": "short",
+    "prev": 9612.25,
+    "pre": 9610.0,
+    "s_ext": 9602.0,
+    "s_c": 9601.0
+   },
+   {
+    "setup": "2020-02-25 20:06:00",
+    "side": "short",
+    "prev": 8924.0,
+    "pre": 8888.75,
+    "s_ext": 8871.25,
+    "s_c": 8869.0
+   },
+   {
+    "setup": "2020-02-25 22:09:00",
+    "side": "short",
+    "prev": 8948.25,
+    "pre": 8939.75,
+    "s_ext": 8932.25,
+    "s_c": 8928.0
+   },
+   {
+    "setup": "2020-02-26 20:16:00",
+    "side": "short",
+    "prev": 8852.75,
+    "pre": 8826.0,
+    "s_ext": 8789.5,
+    "s_c": 8780.75
+   },
+   {
+    "setup": "2020-02-26 22:04:00",
+    "side": "long",
+    "prev": 8737.75,
+    "pre": 8738.0,
+    "s_ext": 8741.0,
+    "s_c": 8743.25
+   }
+  ],
+  "agree_C4_mismatches": 0,
+  "agree_C4_cousin_mismatches": 0
+ },
+ "LONDON": {
+  "stale": {
+   "ALL": {
+    "n": 1053,
+    "k": 981,
+    "long": 498,
+    "short": 483
+   },
+   "IS": {
+    "n": 456,
+    "k": 429,
+    "long": 207,
+    "short": 222
+   },
+   "HO": {
+    "n": 597,
+    "k": 552,
+    "long": 291,
+    "short": 261
+   }
+  },
+  "stale_cousin": {
+   "ALL": {
+    "n": 1053,
+    "k": 853,
+    "long": 437,
+    "short": 416
+   },
+   "IS": {
+    "n": 456,
+    "k": 374,
+    "long": 183,
+    "short": 191
+   },
+   "HO": {
+    "n": 597,
+    "k": 479,
+    "long": 254,
+    "short": 225
+   }
+  },
+  "fresh_first_bar": {
+   "ALL": {
+    "n": 1053,
+    "k": 40,
+    "long": 18,
+    "short": 22
+   },
+   "IS": {
+    "n": 456,
+    "k": 21,
+    "long": 9,
+    "short": 12
+   },
+   "HO": {
+    "n": 597,
+    "k": 19,
+    "long": 9,
+    "short": 10
+   }
+  },
+  "c2_ok": {
+   "ALL": {
+    "n": 1053,
+    "k": 1053,
+    "long": 534,
+    "short": 519
+   },
+   "IS": {
+    "n": 456,
+    "k": 456,
+    "long": 218,
+    "short": 238
+   },
+   "HO": {
+    "n": 597,
+    "k": 597,
+    "long": 316,
+    "short": 281
+   }
+  },
+  "age_buckets": {
+   "1-5": 128,
+   "6-20": 309,
+   "21+": 544
+  },
+  "pre_excess_pts_quartiles": [
+   4.25,
+   8.75,
+   16.25
+  ],
+  "c2_violations_first5": [],
+  "agree_C4_mismatches": 0,
+  "agree_C4_cousin_mismatches": 0
+ },
+ "NEWYORK": {
+  "stale": {
+   "ALL": {
+    "n": 1772,
+    "k": 1704,
+    "long": 882,
+    "short": 822
+   },
+   "IS": {
+    "n": 853,
+    "k": 819,
+    "long": 435,
+    "short": 384
+   },
+   "HO": {
+    "n": 919,
+    "k": 885,
+    "long": 447,
+    "short": 438
+   }
+  },
+  "stale_cousin": {
+   "ALL": {
+    "n": 1772,
+    "k": 1468,
+    "long": 742,
+    "short": 726
+   },
+   "IS": {
+    "n": 853,
+    "k": 705,
+    "long": 364,
+    "short": 341
+   },
+   "HO": {
+    "n": 919,
+    "k": 763,
+    "long": 378,
+    "short": 385
+   }
+  },
+  "fresh_first_bar": {
+   "ALL": {
+    "n": 1772,
+    "k": 32,
+    "long": 15,
+    "short": 17
+   },
+   "IS": {
+    "n": 853,
+    "k": 15,
+    "long": 5,
+    "short": 10
+   },
+   "HO": {
+    "n": 919,
+    "k": 17,
+    "long": 10,
+    "short": 7
+   }
+  },
+  "c2_ok": {
+   "ALL": {
+    "n": 1772,
+    "k": 1772,
+    "long": 909,
+    "short": 863
+   },
+   "IS": {
+    "n": 853,
+    "k": 853,
+    "long": 445,
+    "short": 408
+   },
+   "HO": {
+    "n": 919,
+    "k": 919,
+    "long": 464,
+    "short": 455
+   }
+  },
+  "age_buckets": {
+   "1-5": 236,
+   "6-20": 562,
+   "21+": 906
+  },
+  "pre_excess_pts_quartiles": [
+   5.75,
+   12.5,
+   22.75
+  ],
+  "c2_violations_first5": [],
+  "agree_C4_mismatches": 0,
+  "agree_C4_cousin_mismatches": 0
+ },
+ "NEWYORK_noc2": {
+  "stale": {
+   "ALL": {
+    "n": 6450,
+    "k": 2397,
+    "long": 1227,
+    "short": 1170
+   },
+   "IS": {
+    "n": 3097,
+    "k": 1204,
+    "long": 624,
+    "short": 580
+   },
+   "HO": {
+    "n": 3353,
+    "k": 1193,
+    "long": 603,
+    "short": 590
+   }
+  },
+  "stale_cousin": {
+   "ALL": {
+    "n": 6450,
+    "k": 2125,
+    "long": 1068,
+    "short": 1057
+   },
+   "IS": {
+    "n": 3097,
+    "k": 1063,
+    "long": 539,
+    "short": 524
+   },
+   "HO": {
+    "n": 3353,
+    "k": 1062,
+    "long": 529,
+    "short": 533
+   }
+  },
+  "fresh_first_bar": {
+   "ALL": {
+    "n": 6450,
+    "k": 164,
+    "long": 80,
+    "short": 84
+   },
+   "IS": {
+    "n": 3097,
+    "k": 73,
+    "long": 38,
+    "short": 35
+   },
+   "HO": {
+    "n": 3353,
+    "k": 91,
+    "long": 42,
+    "short": 49
+   }
+  },
+  "c2_ok": {
+   "ALL": {
+    "n": 6450,
+    "k": 1278,
+    "long": 672,
+    "short": 606
+   },
+   "IS": {
+    "n": 3097,
+    "k": 616,
+    "long": 327,
+    "short": 289
+   },
+   "HO": {
+    "n": 3353,
+    "k": 662,
+    "long": 345,
+    "short": 317
+   }
+  },
+  "age_buckets": {
+   "1-5": 272,
+   "6-20": 779,
+   "21+": 1346
+  },
+  "pre_excess_pts_quartiles": [
+   11.25,
+   25.0,
+   48.5
+  ],
+  "c2_violations_first5": [
+   {
+    "setup": "2020-01-07 09:30:00",
+    "side": "short",
+    "prev": 8882.75,
+    "pre": 8869.5,
+    "s_ext": 8874.5,
+    "s_c": 8862.0
+   },
+   {
+    "setup": "2020-01-08 11:28:00",
+    "side": "long",
+    "prev": 8856.0,
+    "pre": 8862.0,
+    "s_ext": 8873.0,
+    "s_c": 8886.5
+   },
+   {
+    "setup": "2020-01-09 13:00:00",
+    "side": "short",
+    "prev": 9009.5,
+    "pre": "",
+    "s_ext": 8981.25,
+    "s_c": 8978.0
+   },
+   {
+    "setup": "2020-01-14 09:50:00",
+    "side": "long",
+    "prev": 9075.0,
+    "pre": 9052.25,
+    "s_ext": 9055.25,
+    "s_c": 9058.75
+   },
+   {
+    "setup": "2020-01-23 14:54:00",
+    "side": "short",
+    "prev": 9214.0,
+    "pre": 9224.0,
+    "s_ext": 9221.25,
+    "s_c": 9217.25
+   }
+  ],
+  "agree_C4_mismatches": 0,
+  "agree_C4_cousin_mismatches": 0
+ },
+ "prefix_test": {
+  "points": 400,
+  "mismatches": 0
+ }
+}

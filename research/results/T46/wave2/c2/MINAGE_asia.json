@@ -1,0 +1,52 @@
+{
+ "cell": "MINAGE_asia",
+ "config": "config/t31_asia.yaml",
+ "override": {
+  "fvg_inversion": "or",
+  "fvg_inversion_min_age_min": 10
+ },
+ "code_version": "v0.49.1+270e3c9",
+ "last_bar": "2026-10-01 19:47:00",
+ "setups_installed": 16526,
+ "setup_filtered": {
+  "fvg|not_in_fvg": 120115
+ },
+ "armed_by_source": {
+  "fvg": 1268,
+  "ifvg": 107,
+  "both": 10
+ },
+ "ALL": {
+  "n": 1103,
+  "wr": 54.4,
+  "gross": 90.8,
+  "net": 72.7,
+  "dd": 21.9,
+  "per": 0.0659,
+  "gper": 0.0823,
+  "r": 18.36,
+  "cut": 84
+ },
+ "IS": {
+  "n": 377,
+  "wr": 55.2,
+  "gross": 37.0,
+  "net": 30.3,
+  "dd": 12.9,
+  "per": 0.0804,
+  "gper": 0.0982,
+  "r": 16.21,
+  "cut": 31
+ },
+ "HO": {
+  "n": 726,
+  "wr": 54.0,
+  "gross": 53.8,
+  "net": 42.4,
+  "dd": 15.8,
+  "per": 0.0584,
+  "gper": 0.0741,
+  "r": 19.48,
+  "cut": 53
+ }
+}

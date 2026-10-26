@@ -1,0 +1,809 @@
+{
+ "off": {
+  "installed": 186,
+  "armed": 29,
+  "gate_source": {
+   "null": 29
+  },
+  "trades": 27,
+  "replica_checked": 0,
+  "replica_mismatches": 0,
+  "rows": []
+ },
+ "or": {
+  "installed": 240,
+  "armed": 41,
+  "gate_source": {
+   "fvg": 27,
+   "both": 2,
+   "ifvg": 12
+  },
+  "trades": 37,
+  "replica_checked": 14,
+  "replica_mismatches": 0,
+  "rows": [
+   {
+    "setup": "2024-01-08 08:14:00",
+    "side": "short",
+    "gate_source": "both",
+    "zone": [
+     16476.0,
+     16477.75
+    ],
+    "age_min": 6.0,
+    "S_c": 16476.25,
+    "fvg": [
+     16475.75,
+     16476.75,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-01-12 09:10:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     16964.25,
+     16966.75
+    ],
+    "age_min": 2.0,
+    "S_c": 16966.25,
+    "fvg": [
+     16966.5,
+     16971.0,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-02 05:59:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17607.75,
+     17610.0
+    ],
+    "age_min": 35.0,
+    "S_c": 17609.0,
+    "fvg": [
+     17614.0,
+     17616.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-02-05 07:47:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17721.75,
+     17724.75
+    ],
+    "age_min": 11.0,
+    "S_c": 17724.0,
+    "fvg": [
+     17726.5,
+     17727.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-02-21 06:55:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17524.5,
+     17527.75
+    ],
+    "age_min": 1.0,
+    "S_c": 17526.25,
+    "fvg": [
+     17523.0,
+     17525.25,
+     "up"
+    ],
+    "filled": false,
+    "outcome": null
+   },
+   {
+    "setup": "2024-02-27 05:05:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18014.0,
+     18016.25
+    ],
+    "age_min": 1.0,
+    "S_c": 18015.25,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-28 08:58:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     17933.75,
+     17942.75
+    ],
+    "age_min": 6.0,
+    "S_c": 17939.0,
+    "fvg": [
+     17932.75,
+     17935.75,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-04 02:48:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18352.25,
+     18354.75
+    ],
+    "age_min": 11.0,
+    "S_c": 18353.0,
+    "fvg": [
+     18354.25,
+     18355.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-06 08:09:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18073.75,
+     18077.5
+    ],
+    "age_min": 2.0,
+    "S_c": 18074.0,
+    "fvg": [
+     18075.0,
+     18076.0,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-03-08 09:06:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18361.5,
+     18364.0
+    ],
+    "age_min": 2.0,
+    "S_c": 18361.75,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-11 03:37:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18020.25,
+     18023.75
+    ],
+    "age_min": 3.0,
+    "S_c": 18020.25,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-03-22 08:28:00",
+    "side": "long",
+    "gate_source": "both",
+    "zone": [
+     18504.25,
+     18508.75
+    ],
+    "age_min": 9.0,
+    "S_c": 18505.5,
+    "fvg": [
+     18504.25,
+     18509.75,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-25 04:28:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18547.0,
+     18551.5
+    ],
+    "age_min": 7.0,
+    "S_c": 18550.0,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-28 06:23:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18488.5,
+     18491.25
+    ],
+    "age_min": 1.0,
+    "S_c": 18489.75,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   }
+  ]
+ },
+ "only": {
+  "installed": 72,
+  "armed": 14,
+  "gate_source": {
+   "ifvg": 14
+  },
+  "trades": 14,
+  "replica_checked": 14,
+  "replica_mismatches": 0,
+  "rows": [
+   {
+    "setup": "2024-01-08 08:14:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     16476.0,
+     16477.75
+    ],
+    "age_min": 6.0,
+    "S_c": 16476.25,
+    "fvg": [
+     16475.75,
+     16476.75,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-01-12 09:10:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     16964.25,
+     16966.75
+    ],
+    "age_min": 2.0,
+    "S_c": 16966.25,
+    "fvg": [
+     16966.5,
+     16971.0,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-02 05:59:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17607.75,
+     17610.0
+    ],
+    "age_min": 35.0,
+    "S_c": 17609.0,
+    "fvg": [
+     17614.0,
+     17616.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-02-05 07:47:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17721.75,
+     17724.75
+    ],
+    "age_min": 11.0,
+    "S_c": 17724.0,
+    "fvg": [
+     17726.5,
+     17727.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-02-21 06:55:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17524.5,
+     17527.75
+    ],
+    "age_min": 1.0,
+    "S_c": 17526.25,
+    "fvg": [
+     17523.0,
+     17525.25,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-27 05:05:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18014.0,
+     18016.25
+    ],
+    "age_min": 1.0,
+    "S_c": 18015.25,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-28 08:58:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     17933.75,
+     17942.75
+    ],
+    "age_min": 6.0,
+    "S_c": 17939.0,
+    "fvg": [
+     17932.75,
+     17935.75,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-04 02:48:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18352.25,
+     18354.75
+    ],
+    "age_min": 11.0,
+    "S_c": 18353.0,
+    "fvg": [
+     18354.25,
+     18355.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-06 08:09:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18073.75,
+     18077.5
+    ],
+    "age_min": 2.0,
+    "S_c": 18074.0,
+    "fvg": [
+     18075.0,
+     18076.0,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-03-08 09:06:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18361.5,
+     18364.0
+    ],
+    "age_min": 2.0,
+    "S_c": 18361.75,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-11 03:37:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18020.25,
+     18023.75
+    ],
+    "age_min": 3.0,
+    "S_c": 18020.25,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-03-22 08:28:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     18504.25,
+     18508.75
+    ],
+    "age_min": 9.0,
+    "S_c": 18505.5,
+    "fvg": [
+     18504.25,
+     18509.75,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-25 04:28:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18547.0,
+     18551.5
+    ],
+    "age_min": 7.0,
+    "S_c": 18550.0,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-28 06:23:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18488.5,
+     18491.25
+    ],
+    "age_min": 1.0,
+    "S_c": 18489.75,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   }
+  ]
+ },
+ "or_age120": {
+  "installed": 240,
+  "armed": 41,
+  "gate_source": {
+   "fvg": 27,
+   "both": 2,
+   "ifvg": 12
+  },
+  "trades": 37,
+  "replica_checked": 0,
+  "replica_mismatches": 0,
+  "rows": [
+   {
+    "setup": "2024-01-08 08:14:00",
+    "side": "short",
+    "gate_source": "both",
+    "zone": [
+     16476.0,
+     16477.75
+    ],
+    "age_min": 6.0,
+    "S_c": 16476.25,
+    "fvg": [
+     16475.75,
+     16476.75,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-01-12 09:10:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     16964.25,
+     16966.75
+    ],
+    "age_min": 2.0,
+    "S_c": 16966.25,
+    "fvg": [
+     16966.5,
+     16971.0,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-02 05:59:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17607.75,
+     17610.0
+    ],
+    "age_min": 35.0,
+    "S_c": 17609.0,
+    "fvg": [
+     17614.0,
+     17616.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-02-05 07:47:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17721.75,
+     17724.75
+    ],
+    "age_min": 11.0,
+    "S_c": 17724.0,
+    "fvg": [
+     17726.5,
+     17727.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-02-21 06:55:00",
+    "side": "long",
+    "gate_source": "ifvg",
+    "zone": [
+     17524.5,
+     17527.75
+    ],
+    "age_min": 1.0,
+    "S_c": 17526.25,
+    "fvg": [
+     17523.0,
+     17525.25,
+     "up"
+    ],
+    "filled": false,
+    "outcome": null
+   },
+   {
+    "setup": "2024-02-27 05:05:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18014.0,
+     18016.25
+    ],
+    "age_min": 1.0,
+    "S_c": 18015.25,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-02-28 08:58:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     17933.75,
+     17942.75
+    ],
+    "age_min": 6.0,
+    "S_c": 17939.0,
+    "fvg": [
+     17932.75,
+     17935.75,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-04 02:48:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18352.25,
+     18354.75
+    ],
+    "age_min": 11.0,
+    "S_c": 18353.0,
+    "fvg": [
+     18354.25,
+     18355.5,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-06 08:09:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18073.75,
+     18077.5
+    ],
+    "age_min": 2.0,
+    "S_c": 18074.0,
+    "fvg": [
+     18075.0,
+     18076.0,
+     "down"
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-03-08 09:06:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18361.5,
+     18364.0
+    ],
+    "age_min": 2.0,
+    "S_c": 18361.75,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-11 03:37:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18020.25,
+     18023.75
+    ],
+    "age_min": 3.0,
+    "S_c": 18020.25,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   },
+   {
+    "setup": "2024-03-22 08:28:00",
+    "side": "long",
+    "gate_source": "both",
+    "zone": [
+     18504.25,
+     18508.75
+    ],
+    "age_min": 9.0,
+    "S_c": 18505.5,
+    "fvg": [
+     18504.25,
+     18509.75,
+     "up"
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-25 04:28:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18547.0,
+     18551.5
+    ],
+    "age_min": 7.0,
+    "S_c": 18550.0,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "win"
+   },
+   {
+    "setup": "2024-03-28 06:23:00",
+    "side": "short",
+    "gate_source": "ifvg",
+    "zone": [
+     18488.5,
+     18491.25
+    ],
+    "age_min": 1.0,
+    "S_c": 18489.75,
+    "fvg": [
+     null,
+     null,
+     null
+    ],
+    "filled": true,
+    "outcome": "loss"
+   }
+  ]
+ }
+}

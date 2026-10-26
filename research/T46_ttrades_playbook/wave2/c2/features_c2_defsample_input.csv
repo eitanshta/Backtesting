@@ -1,0 +1,40 @@
+setup_dt,fill_dt,market,side,ifvg_age_min,is_ifvg,note
+2024-01-12 09:10:00,,LONDON,short,2.0,1,"zone [16964.25, 16966.75] (inverted gap, age 2.0 min), S.c 16966.25, live fvg [16966.5, 16971.0, 'down']"
+2024-02-02 05:59:00,,LONDON,long,35.0,1,"zone [17607.75, 17610.0] (inverted gap, age 35.0 min), S.c 17609.0, live fvg [17614.0, 17616.5, 'down']"
+2024-02-05 07:47:00,,LONDON,long,11.0,1,"zone [17721.75, 17724.75] (inverted gap, age 11.0 min), S.c 17724.0, live fvg [17726.5, 17727.5, 'down']"
+2024-02-21 06:55:00,,LONDON,long,1.0,1,"zone [17524.5, 17527.75] (inverted gap, age 1.0 min), S.c 17526.25, live fvg [17523.0, 17525.25, 'up']"
+2024-02-27 05:05:00,,LONDON,short,1.0,1,"zone [18014.0, 18016.25] (inverted gap, age 1.0 min), S.c 18015.25, live fvg [None, None, None]"
+2024-02-28 08:58:00,,LONDON,short,6.0,1,"zone [17933.75, 17942.75] (inverted gap, age 6.0 min), S.c 17939.0, live fvg [17932.75, 17935.75, 'up']"
+2024-03-04 02:48:00,,LONDON,short,11.0,1,"zone [18352.25, 18354.75] (inverted gap, age 11.0 min), S.c 18353.0, live fvg [18354.25, 18355.5, 'down']"
+2024-03-06 08:09:00,,LONDON,short,2.0,1,"zone [18073.75, 18077.5] (inverted gap, age 2.0 min), S.c 18074.0, live fvg [18075.0, 18076.0, 'down']"
+2024-03-08 09:06:00,,LONDON,short,2.0,1,"zone [18361.5, 18364.0] (inverted gap, age 2.0 min), S.c 18361.75, live fvg [None, None, None]"
+2024-03-11 03:37:00,,LONDON,short,3.0,1,"zone [18020.25, 18023.75] (inverted gap, age 3.0 min), S.c 18020.25, live fvg [None, None, None]"
+2024-03-25 04:28:00,,LONDON,short,7.0,1,"zone [18547.0, 18551.5] (inverted gap, age 7.0 min), S.c 18550.0, live fvg [None, None, None]"
+2024-03-28 06:23:00,,LONDON,short,1.0,1,"zone [18488.5, 18491.25] (inverted gap, age 1.0 min), S.c 18489.75, live fvg [None, None, None]"
+2024-01-03 08:02:00,2024-01-03 08:04:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-01-05 04:29:00,2024-01-05 09:12:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-01-08 08:14:00,2024-01-08 08:57:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-01-16 05:46:00,2024-01-16 06:02:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-01-17 03:23:00,2024-01-17 03:48:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-01-19 04:12:00,2024-01-19 04:47:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-01-26 09:22:00,2024-01-26 09:24:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-02-01 02:46:00,2024-02-01 03:00:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-02-02 07:10:00,2024-02-02 07:12:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-02-08 08:28:00,2024-02-08 08:31:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-02-12 07:21:00,2024-02-12 08:11:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-02-13 04:12:00,2024-02-13 04:20:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-02-13 08:41:00,2024-02-13 08:44:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-02-23 02:57:00,2024-02-23 08:11:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-02-28 08:35:00,2024-02-28 08:38:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-02-29 06:43:00,2024-02-29 07:07:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-03-01 07:41:00,2024-03-01 08:46:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-03-04 08:50:00,2024-03-04 08:55:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-03-05 03:52:00,2024-03-05 07:02:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-03-08 09:21:00,2024-03-08 09:25:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-03-12 08:43:00,2024-03-12 08:47:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-03-14 03:00:00,2024-03-14 03:02:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-03-18 04:33:00,2024-03-18 04:35:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-03-19 03:45:00,2024-03-19 04:06:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-03-19 09:00:00,2024-03-19 09:10:00,LONDON,short,0,0,S6 base setup (fvg gate)
+2024-03-22 08:14:00,2024-03-22 08:21:00,LONDON,long,0,0,S6 base setup (fvg gate)
+2024-03-22 08:28:00,2024-03-22 08:43:00,LONDON,long,0,0,S6 base setup (fvg gate)
