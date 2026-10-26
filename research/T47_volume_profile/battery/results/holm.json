@@ -1,0 +1,112 @@
+{
+ "m": 11,
+ "verdict_cells": [
+  {
+   "cell": "VP2-ASIA",
+   "p_ALL": 0.0845,
+   "holm_adj": 0.9295
+  },
+  {
+   "cell": "VP9-ASIA",
+   "p_ALL": 0.098,
+   "holm_adj": 0.98
+  },
+  {
+   "cell": "VP8-LONDON",
+   "p_ALL": 0.1989,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP4-LONDON",
+   "p_ALL": 0.2269,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP8-NEWYORK",
+   "p_ALL": 0.2494,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP9-NEWYORK",
+   "p_ALL": 0.4723,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP2-NEWYORK",
+   "p_ALL": 0.4853,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP8-ASIA",
+   "p_ALL": 0.5282,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP4-NEWYORK",
+   "p_ALL": 0.5502,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP2-LONDON",
+   "p_ALL": 0.6247,
+   "holm_adj": 1.0
+  },
+  {
+   "cell": "VP9-LONDON",
+   "p_ALL": 0.6642,
+   "holm_adj": 1.0
+  }
+ ],
+ "sign_rows": [
+  {
+   "cell": "VP7-ASIA",
+   "p_ALL": 0.3933,
+   "p_rev": 0.6072
+  },
+  {
+   "cell": "VP7-LONDON",
+   "p_ALL": 0.9745,
+   "p_rev": 0.026
+  },
+  {
+   "cell": "VP7-NEWYORK",
+   "p_ALL": 0.8131,
+   "p_rev": 0.1874
+  },
+  {
+   "cell": "VP6-ASIA",
+   "p_ALL": 0.8286,
+   "p_rev": 0.1719
+  },
+  {
+   "cell": "VP6-LONDON",
+   "p_ALL": 0.4633,
+   "p_rev": 0.5372
+  },
+  {
+   "cell": "VP6-NEWYORK",
+   "p_ALL": 0.6892,
+   "p_rev": 0.3113
+  },
+  {
+   "cell": "VP4-ASIA",
+   "p_ALL": 0.965,
+   "p_rev": 0.0355
+  },
+  {
+   "cell": "VP1-ASIA",
+   "p_ALL": 0.1379,
+   "p_rev": 0.8631
+  },
+  {
+   "cell": "VP1-LONDON",
+   "p_ALL": 0.981,
+   "p_rev": 0.02
+  },
+  {
+   "cell": "VP1-NEWYORK",
+   "p_ALL": 0.7882,
+   "p_rev": 0.2128
+  }
+ ]
+}

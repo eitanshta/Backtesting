@@ -1,0 +1,1064 @@
+{
+ "ASIA": {
+  "band30_reconstruction_mismatches": 0,
+  "ALL|shape D long": {
+   "n": 203,
+   "net": 33.47,
+   "R_per_t": 0.165,
+   "wr": 60.0
+  },
+  "ALL|shape D short": {
+   "n": 253,
+   "net": -1.12,
+   "R_per_t": -0.004,
+   "wr": 51.1
+  },
+  "ALL|shape P long": {
+   "n": 202,
+   "net": 15.16,
+   "R_per_t": 0.075,
+   "wr": 54.5
+  },
+  "ALL|shape P short": {
+   "n": 165,
+   "net": 3.46,
+   "R_per_t": 0.021,
+   "wr": 51.6
+  },
+  "ALL|shape b long": {
+   "n": 115,
+   "net": 14.91,
+   "R_per_t": 0.13,
+   "wr": 57.5
+  },
+  "ALL|shape b short": {
+   "n": 106,
+   "net": 6.37,
+   "R_per_t": 0.06,
+   "wr": 54.2
+  },
+  "ALL|pos decile 1": {
+   "n": 104,
+   "net": -0.36,
+   "R_per_t": -0.003,
+   "wr": 51.0
+  },
+  "ALL|pos decile 2": {
+   "n": 104,
+   "net": 23.36,
+   "R_per_t": 0.225,
+   "wr": 62.8
+  },
+  "ALL|pos decile 3": {
+   "n": 104,
+   "net": 8.66,
+   "R_per_t": 0.083,
+   "wr": 55.1
+  },
+  "ALL|pos decile 4": {
+   "n": 104,
+   "net": 8.58,
+   "R_per_t": 0.082,
+   "wr": 55.8
+  },
+  "ALL|pos decile 5": {
+   "n": 105,
+   "net": 21.08,
+   "R_per_t": 0.201,
+   "wr": 62.1
+  },
+  "ALL|pos decile 6": {
+   "n": 104,
+   "net": -7.71,
+   "R_per_t": -0.074,
+   "wr": 46.7
+  },
+  "ALL|pos decile 7": {
+   "n": 105,
+   "net": 3.15,
+   "R_per_t": 0.03,
+   "wr": 52.6
+  },
+  "ALL|pos decile 8": {
+   "n": 104,
+   "net": 3.76,
+   "R_per_t": 0.036,
+   "wr": 52.0
+  },
+  "ALL|pos decile 9": {
+   "n": 104,
+   "net": 15.7,
+   "R_per_t": 0.151,
+   "wr": 58.6
+  },
+  "ALL|pos decile 10": {
+   "n": 106,
+   "net": -3.97,
+   "R_per_t": -0.037,
+   "wr": 49.0
+  },
+  "ALL|band 20%": {
+   "flag_share": 0.682,
+   "G": -53.91
+  },
+  "ALL|band 30%": {
+   "flag_share": 0.563,
+   "G": -39.91
+  },
+  "ALL|band 40%": {
+   "flag_share": 0.43,
+   "G": -29.38
+  },
+  "ALL|band 50%": {
+   "flag_share": 0.308,
+   "G": -13.21
+  },
+  "ALL|dev4_vs_dev_disagree_share": 0.42,
+  "IS|shape D long": {
+   "n": 55,
+   "net": 8.81,
+   "R_per_t": 0.16,
+   "wr": 60.4
+  },
+  "IS|shape D short": {
+   "n": 90,
+   "net": -5.28,
+   "R_per_t": -0.059,
+   "wr": 48.8
+  },
+  "IS|shape P long": {
+   "n": 80,
+   "net": 8.28,
+   "R_per_t": 0.104,
+   "wr": 55.3
+  },
+  "IS|shape P short": {
+   "n": 57,
+   "net": 5.62,
+   "R_per_t": 0.099,
+   "wr": 55.8
+  },
+  "IS|shape b long": {
+   "n": 38,
+   "net": 10.97,
+   "R_per_t": 0.289,
+   "wr": 65.7
+  },
+  "IS|shape b short": {
+   "n": 37,
+   "net": 4.4,
+   "R_per_t": 0.119,
+   "wr": 57.1
+  },
+  "IS|pos decile 1": {
+   "n": 38,
+   "net": -0.31,
+   "R_per_t": -0.008,
+   "wr": 50.0
+  },
+  "IS|pos decile 2": {
+   "n": 32,
+   "net": 14.76,
+   "R_per_t": 0.461,
+   "wr": 75.9
+  },
+  "IS|pos decile 3": {
+   "n": 28,
+   "net": 5.88,
+   "R_per_t": 0.21,
+   "wr": 64.0
+  },
+  "IS|pos decile 4": {
+   "n": 42,
+   "net": 5.86,
+   "R_per_t": 0.139,
+   "wr": 59.0
+  },
+  "IS|pos decile 5": {
+   "n": 37,
+   "net": -1.07,
+   "R_per_t": -0.029,
+   "wr": 50.0
+  },
+  "IS|pos decile 6": {
+   "n": 29,
+   "net": -2.49,
+   "R_per_t": -0.086,
+   "wr": 46.2
+  },
+  "IS|pos decile 7": {
+   "n": 35,
+   "net": -1.62,
+   "R_per_t": -0.046,
+   "wr": 48.5
+  },
+  "IS|pos decile 8": {
+   "n": 36,
+   "net": 5.31,
+   "R_per_t": 0.147,
+   "wr": 57.1
+  },
+  "IS|pos decile 9": {
+   "n": 49,
+   "net": 5.95,
+   "R_per_t": 0.121,
+   "wr": 56.5
+  },
+  "IS|pos decile 10": {
+   "n": 31,
+   "net": 0.54,
+   "R_per_t": 0.017,
+   "wr": 51.9
+  },
+  "IS|band 20%": {
+   "flag_share": 0.686,
+   "G": -32.09
+  },
+  "IS|band 30%": {
+   "flag_share": 0.594,
+   "G": -29.27
+  },
+  "IS|band 40%": {
+   "flag_share": 0.473,
+   "G": -20.31
+  },
+  "IS|band 50%": {
+   "flag_share": 0.339,
+   "G": -7.78
+  },
+  "IS|dev4_vs_dev_disagree_share": 0.409,
+  "HO|shape D long": {
+   "n": 148,
+   "net": 24.65,
+   "R_per_t": 0.167,
+   "wr": 59.9
+  },
+  "HO|shape D short": {
+   "n": 163,
+   "net": 4.16,
+   "R_per_t": 0.026,
+   "wr": 52.4
+  },
+  "HO|shape P long": {
+   "n": 122,
+   "net": 6.87,
+   "R_per_t": 0.056,
+   "wr": 53.9
+  },
+  "HO|shape P short": {
+   "n": 108,
+   "net": -2.15,
+   "R_per_t": -0.02,
+   "wr": 49.5
+  },
+  "HO|shape b long": {
+   "n": 77,
+   "net": 3.95,
+   "R_per_t": 0.051,
+   "wr": 53.5
+  },
+  "HO|shape b short": {
+   "n": 69,
+   "net": 1.97,
+   "R_per_t": 0.029,
+   "wr": 52.5
+  },
+  "HO|pos decile 1": {
+   "n": 66,
+   "net": -0.06,
+   "R_per_t": -0.001,
+   "wr": 51.7
+  },
+  "HO|pos decile 2": {
+   "n": 72,
+   "net": 8.6,
+   "R_per_t": 0.119,
+   "wr": 56.9
+  },
+  "HO|pos decile 3": {
+   "n": 76,
+   "net": 2.77,
+   "R_per_t": 0.036,
+   "wr": 52.1
+  },
+  "HO|pos decile 4": {
+   "n": 62,
+   "net": 2.72,
+   "R_per_t": 0.044,
+   "wr": 53.6
+  },
+  "HO|pos decile 5": {
+   "n": 68,
+   "net": 22.15,
+   "R_per_t": 0.326,
+   "wr": 68.3
+  },
+  "HO|pos decile 6": {
+   "n": 75,
+   "net": -5.22,
+   "R_per_t": -0.07,
+   "wr": 47.0
+  },
+  "HO|pos decile 7": {
+   "n": 70,
+   "net": 4.77,
+   "R_per_t": 0.068,
+   "wr": 54.7
+  },
+  "HO|pos decile 8": {
+   "n": 68,
+   "net": -1.54,
+   "R_per_t": -0.023,
+   "wr": 49.3
+  },
+  "HO|pos decile 9": {
+   "n": 55,
+   "net": 9.75,
+   "R_per_t": 0.177,
+   "wr": 60.4
+  },
+  "HO|pos decile 10": {
+   "n": 75,
+   "net": -4.5,
+   "R_per_t": -0.06,
+   "wr": 47.8
+  },
+  "HO|band 20%": {
+   "flag_share": 0.68,
+   "G": -21.82
+  },
+  "HO|band 30%": {
+   "flag_share": 0.547,
+   "G": -10.64
+  },
+  "HO|band 40%": {
+   "flag_share": 0.408,
+   "G": -9.07
+  },
+  "HO|band 50%": {
+   "flag_share": 0.293,
+   "G": -5.42
+  },
+  "HO|dev4_vs_dev_disagree_share": 0.426
+ },
+ "LONDON": {
+  "band30_reconstruction_mismatches": 0,
+  "ALL|shape D long": {
+   "n": 209,
+   "net": -9.74,
+   "R_per_t": -0.047,
+   "wr": 48.8
+  },
+  "ALL|shape D short": {
+   "n": 219,
+   "net": 0.68,
+   "R_per_t": 0.003,
+   "wr": 51.0
+  },
+  "ALL|shape P long": {
+   "n": 208,
+   "net": 38.54,
+   "R_per_t": 0.185,
+   "wr": 61.1
+  },
+  "ALL|shape P short": {
+   "n": 184,
+   "net": 11.92,
+   "R_per_t": 0.065,
+   "wr": 54.6
+  },
+  "ALL|shape b long": {
+   "n": 117,
+   "net": -0.76,
+   "R_per_t": -0.007,
+   "wr": 50.0
+  },
+  "ALL|shape b short": {
+   "n": 116,
+   "net": 10.78,
+   "R_per_t": 0.093,
+   "wr": 56.1
+  },
+  "ALL|pos decile 1": {
+   "n": 105,
+   "net": 12.36,
+   "R_per_t": 0.118,
+   "wr": 57.1
+  },
+  "ALL|pos decile 2": {
+   "n": 105,
+   "net": -0.95,
+   "R_per_t": -0.009,
+   "wr": 50.0
+  },
+  "ALL|pos decile 3": {
+   "n": 105,
+   "net": 7.31,
+   "R_per_t": 0.07,
+   "wr": 54.4
+  },
+  "ALL|pos decile 4": {
+   "n": 105,
+   "net": -14.01,
+   "R_per_t": -0.133,
+   "wr": 44.0
+  },
+  "ALL|pos decile 5": {
+   "n": 106,
+   "net": 6.49,
+   "R_per_t": 0.061,
+   "wr": 54.5
+  },
+  "ALL|pos decile 6": {
+   "n": 105,
+   "net": -13.8,
+   "R_per_t": -0.131,
+   "wr": 44.0
+  },
+  "ALL|pos decile 7": {
+   "n": 105,
+   "net": 6.0,
+   "R_per_t": 0.057,
+   "wr": 54.5
+  },
+  "ALL|pos decile 8": {
+   "n": 105,
+   "net": 5.35,
+   "R_per_t": 0.051,
+   "wr": 54.0
+  },
+  "ALL|pos decile 9": {
+   "n": 105,
+   "net": 15.26,
+   "R_per_t": 0.145,
+   "wr": 58.6
+  },
+  "ALL|pos decile 10": {
+   "n": 107,
+   "net": 27.43,
+   "R_per_t": 0.256,
+   "wr": 64.7
+  },
+  "ALL|band 20%": {
+   "flag_share": 0.731,
+   "G": -66.47
+  },
+  "ALL|band 30%": {
+   "flag_share": 0.594,
+   "G": -60.49
+  },
+  "ALL|band 40%": {
+   "flag_share": 0.472,
+   "G": -57.79
+  },
+  "ALL|band 50%": {
+   "flag_share": 0.32,
+   "G": -57.01
+  },
+  "ALL|dev4_vs_dev_disagree_share": 0.313,
+  "ALL|VP7 flagged in T45 ru20": {
+   "n": 243,
+   "net": 46.75,
+   "R_per_t": 0.192,
+   "wr": 61.0
+  },
+  "ALL|VP7 flagged not in T45 ru20": {
+   "n": 382,
+   "net": 13.74,
+   "R_per_t": 0.036,
+   "wr": 53.2
+  },
+  "IS|shape D long": {
+   "n": 96,
+   "net": 10.36,
+   "R_per_t": 0.108,
+   "wr": 56.5
+  },
+  "IS|shape D short": {
+   "n": 102,
+   "net": 0.06,
+   "R_per_t": 0.001,
+   "wr": 50.5
+  },
+  "IS|shape P long": {
+   "n": 71,
+   "net": 3.29,
+   "R_per_t": 0.046,
+   "wr": 54.7
+  },
+  "IS|shape P short": {
+   "n": 81,
+   "net": 14.51,
+   "R_per_t": 0.179,
+   "wr": 60.5
+  },
+  "IS|shape b long": {
+   "n": 51,
+   "net": -2.97,
+   "R_per_t": -0.058,
+   "wr": 47.8
+  },
+  "IS|shape b short": {
+   "n": 55,
+   "net": 0.67,
+   "R_per_t": 0.012,
+   "wr": 52.0
+  },
+  "IS|pos decile 1": {
+   "n": 46,
+   "net": 0.53,
+   "R_per_t": 0.012,
+   "wr": 52.4
+  },
+  "IS|pos decile 2": {
+   "n": 50,
+   "net": -0.63,
+   "R_per_t": -0.013,
+   "wr": 50.0
+  },
+  "IS|pos decile 3": {
+   "n": 46,
+   "net": 5.25,
+   "R_per_t": 0.114,
+   "wr": 56.8
+  },
+  "IS|pos decile 4": {
+   "n": 51,
+   "net": 1.19,
+   "R_per_t": 0.023,
+   "wr": 52.1
+  },
+  "IS|pos decile 5": {
+   "n": 51,
+   "net": 8.04,
+   "R_per_t": 0.158,
+   "wr": 59.6
+  },
+  "IS|pos decile 6": {
+   "n": 45,
+   "net": -7.02,
+   "R_per_t": -0.156,
+   "wr": 41.5
+  },
+  "IS|pos decile 7": {
+   "n": 51,
+   "net": -1.21,
+   "R_per_t": -0.024,
+   "wr": 51.1
+  },
+  "IS|pos decile 8": {
+   "n": 32,
+   "net": 7.52,
+   "R_per_t": 0.235,
+   "wr": 62.5
+  },
+  "IS|pos decile 9": {
+   "n": 49,
+   "net": 7.27,
+   "R_per_t": 0.148,
+   "wr": 59.1
+  },
+  "IS|pos decile 10": {
+   "n": 35,
+   "net": 5.0,
+   "R_per_t": 0.143,
+   "wr": 59.4
+  },
+  "IS|band 20%": {
+   "flag_share": 0.711,
+   "G": -15.74
+  },
+  "IS|band 30%": {
+   "flag_share": 0.566,
+   "G": -15.51
+  },
+  "IS|band 40%": {
+   "flag_share": 0.43,
+   "G": -19.95
+  },
+  "IS|band 50%": {
+   "flag_share": 0.294,
+   "G": -14.77
+  },
+  "IS|dev4_vs_dev_disagree_share": 0.298,
+  "IS|VP7 flagged in T45 ru20": {
+   "n": 99,
+   "net": 16.71,
+   "R_per_t": 0.169,
+   "wr": 59.8
+  },
+  "IS|VP7 flagged not in T45 ru20": {
+   "n": 159,
+   "net": -1.2,
+   "R_per_t": -0.008,
+   "wr": 51.4
+  },
+  "HO|shape D long": {
+   "n": 113,
+   "net": -20.1,
+   "R_per_t": -0.178,
+   "wr": 42.3
+  },
+  "HO|shape D short": {
+   "n": 117,
+   "net": 0.62,
+   "R_per_t": 0.005,
+   "wr": 51.3
+  },
+  "HO|shape P long": {
+   "n": 137,
+   "net": 35.25,
+   "R_per_t": 0.257,
+   "wr": 64.2
+  },
+  "HO|shape P short": {
+   "n": 103,
+   "net": -2.59,
+   "R_per_t": -0.025,
+   "wr": 50.0
+  },
+  "HO|shape b long": {
+   "n": 66,
+   "net": 2.2,
+   "R_per_t": 0.033,
+   "wr": 51.6
+  },
+  "HO|shape b short": {
+   "n": 61,
+   "net": 10.11,
+   "R_per_t": 0.166,
+   "wr": 59.6
+  },
+  "HO|pos decile 1": {
+   "n": 59,
+   "net": 11.83,
+   "R_per_t": 0.201,
+   "wr": 60.7
+  },
+  "HO|pos decile 2": {
+   "n": 55,
+   "net": -0.32,
+   "R_per_t": -0.006,
+   "wr": 50.0
+  },
+  "HO|pos decile 3": {
+   "n": 59,
+   "net": 2.06,
+   "R_per_t": 0.035,
+   "wr": 52.5
+  },
+  "HO|pos decile 4": {
+   "n": 54,
+   "net": -15.19,
+   "R_per_t": -0.281,
+   "wr": 36.5
+  },
+  "HO|pos decile 5": {
+   "n": 55,
+   "net": -1.55,
+   "R_per_t": -0.028,
+   "wr": 50.0
+  },
+  "HO|pos decile 6": {
+   "n": 60,
+   "net": -6.79,
+   "R_per_t": -0.113,
+   "wr": 45.8
+  },
+  "HO|pos decile 7": {
+   "n": 54,
+   "net": 7.21,
+   "R_per_t": 0.134,
+   "wr": 57.4
+  },
+  "HO|pos decile 8": {
+   "n": 73,
+   "net": -2.17,
+   "R_per_t": -0.03,
+   "wr": 50.0
+  },
+  "HO|pos decile 9": {
+   "n": 56,
+   "net": 7.99,
+   "R_per_t": 0.143,
+   "wr": 58.2
+  },
+  "HO|pos decile 10": {
+   "n": 72,
+   "net": 22.43,
+   "R_per_t": 0.311,
+   "wr": 67.1
+  },
+  "HO|band 20%": {
+   "flag_share": 0.747,
+   "G": -50.73
+  },
+  "HO|band 30%": {
+   "flag_share": 0.615,
+   "G": -44.98
+  },
+  "HO|band 40%": {
+   "flag_share": 0.504,
+   "G": -37.84
+  },
+  "HO|band 50%": {
+   "flag_share": 0.34,
+   "G": -42.24
+  },
+  "HO|dev4_vs_dev_disagree_share": 0.325,
+  "HO|VP7 flagged in T45 ru20": {
+   "n": 144,
+   "net": 30.04,
+   "R_per_t": 0.209,
+   "wr": 61.8
+  },
+  "HO|VP7 flagged not in T45 ru20": {
+   "n": 223,
+   "net": 14.94,
+   "R_per_t": 0.067,
+   "wr": 54.4
+  }
+ },
+ "NEWYORK": {
+  "band30_reconstruction_mismatches": 0,
+  "ALL|shape D long": {
+   "n": 400,
+   "net": -9.52,
+   "R_per_t": -0.024,
+   "wr": 49.5
+  },
+  "ALL|shape D short": {
+   "n": 369,
+   "net": -25.86,
+   "R_per_t": -0.07,
+   "wr": 47.2
+  },
+  "ALL|shape P long": {
+   "n": 293,
+   "net": 12.87,
+   "R_per_t": 0.044,
+   "wr": 53.0
+  },
+  "ALL|shape P short": {
+   "n": 319,
+   "net": -13.18,
+   "R_per_t": -0.041,
+   "wr": 48.7
+  },
+  "ALL|shape b long": {
+   "n": 216,
+   "net": -18.24,
+   "R_per_t": -0.084,
+   "wr": 46.4
+  },
+  "ALL|shape b short": {
+   "n": 175,
+   "net": 15.52,
+   "R_per_t": 0.089,
+   "wr": 56.0
+  },
+  "ALL|pos decile 1": {
+   "n": 177,
+   "net": 0.74,
+   "R_per_t": 0.004,
+   "wr": 51.5
+  },
+  "ALL|pos decile 2": {
+   "n": 177,
+   "net": 0.12,
+   "R_per_t": 0.001,
+   "wr": 50.9
+  },
+  "ALL|pos decile 3": {
+   "n": 177,
+   "net": -33.65,
+   "R_per_t": -0.19,
+   "wr": 41.4
+  },
+  "ALL|pos decile 4": {
+   "n": 177,
+   "net": 19.41,
+   "R_per_t": 0.11,
+   "wr": 56.3
+  },
+  "ALL|pos decile 5": {
+   "n": 177,
+   "net": 10.69,
+   "R_per_t": 0.06,
+   "wr": 53.8
+  },
+  "ALL|pos decile 6": {
+   "n": 177,
+   "net": -17.76,
+   "R_per_t": -0.1,
+   "wr": 45.7
+  },
+  "ALL|pos decile 7": {
+   "n": 176,
+   "net": -6.67,
+   "R_per_t": -0.038,
+   "wr": 48.6
+  },
+  "ALL|pos decile 8": {
+   "n": 178,
+   "net": 6.27,
+   "R_per_t": 0.035,
+   "wr": 52.6
+  },
+  "ALL|pos decile 9": {
+   "n": 177,
+   "net": -21.78,
+   "R_per_t": -0.123,
+   "wr": 44.6
+  },
+  "ALL|pos decile 10": {
+   "n": 179,
+   "net": 4.2,
+   "R_per_t": 0.023,
+   "wr": 52.0
+  },
+  "ALL|band 20%": {
+   "flag_share": 0.716,
+   "G": 50.11
+  },
+  "ALL|band 30%": {
+   "flag_share": 0.566,
+   "G": 3.03
+  },
+  "ALL|band 40%": {
+   "flag_share": 0.441,
+   "G": 2.79
+  },
+  "ALL|band 50%": {
+   "flag_share": 0.314,
+   "G": 17.15
+  },
+  "ALL|dev4_vs_dev_disagree_share": 0.097,
+  "IS|shape D long": {
+   "n": 197,
+   "net": 0.07,
+   "R_per_t": 0.0,
+   "wr": 50.5
+  },
+  "IS|shape D short": {
+   "n": 177,
+   "net": -10.45,
+   "R_per_t": -0.059,
+   "wr": 48.0
+  },
+  "IS|shape P long": {
+   "n": 128,
+   "net": 2.49,
+   "R_per_t": 0.019,
+   "wr": 51.6
+  },
+  "IS|shape P short": {
+   "n": 148,
+   "net": 0.26,
+   "R_per_t": 0.002,
+   "wr": 51.0
+  },
+  "IS|shape b long": {
+   "n": 120,
+   "net": -15.55,
+   "R_per_t": -0.13,
+   "wr": 44.1
+  },
+  "IS|shape b short": {
+   "n": 83,
+   "net": -1.41,
+   "R_per_t": -0.017,
+   "wr": 50.6
+  },
+  "IS|pos decile 1": {
+   "n": 96,
+   "net": -4.29,
+   "R_per_t": -0.045,
+   "wr": 48.9
+  },
+  "IS|pos decile 2": {
+   "n": 88,
+   "net": -13.38,
+   "R_per_t": -0.152,
+   "wr": 43.2
+  },
+  "IS|pos decile 3": {
+   "n": 90,
+   "net": -7.78,
+   "R_per_t": -0.086,
+   "wr": 46.6
+  },
+  "IS|pos decile 4": {
+   "n": 88,
+   "net": 12.87,
+   "R_per_t": 0.146,
+   "wr": 58.0
+  },
+  "IS|pos decile 5": {
+   "n": 73,
+   "net": 5.04,
+   "R_per_t": 0.069,
+   "wr": 54.2
+  },
+  "IS|pos decile 6": {
+   "n": 89,
+   "net": -5.69,
+   "R_per_t": -0.064,
+   "wr": 47.7
+  },
+  "IS|pos decile 7": {
+   "n": 85,
+   "net": -4.48,
+   "R_per_t": -0.053,
+   "wr": 47.6
+  },
+  "IS|pos decile 8": {
+   "n": 82,
+   "net": -1.34,
+   "R_per_t": -0.016,
+   "wr": 50.0
+  },
+  "IS|pos decile 9": {
+   "n": 88,
+   "net": -11.56,
+   "R_per_t": -0.131,
+   "wr": 44.2
+  },
+  "IS|pos decile 10": {
+   "n": 74,
+   "net": 6.02,
+   "R_per_t": 0.081,
+   "wr": 54.9
+  },
+  "IS|band 20%": {
+   "flag_share": 0.725,
+   "G": 38.01
+  },
+  "IS|band 30%": {
+   "flag_share": 0.562,
+   "G": 14.21
+  },
+  "IS|band 40%": {
+   "flag_share": 0.442,
+   "G": 16.8
+  },
+  "IS|band 50%": {
+   "flag_share": 0.318,
+   "G": 15.04
+  },
+  "IS|dev4_vs_dev_disagree_share": 0.094,
+  "HO|shape D long": {
+   "n": 203,
+   "net": -9.59,
+   "R_per_t": -0.047,
+   "wr": 48.5
+  },
+  "HO|shape D short": {
+   "n": 192,
+   "net": -15.42,
+   "R_per_t": -0.08,
+   "wr": 46.5
+  },
+  "HO|shape P long": {
+   "n": 165,
+   "net": 10.38,
+   "R_per_t": 0.063,
+   "wr": 54.0
+  },
+  "HO|shape P short": {
+   "n": 171,
+   "net": -13.44,
+   "R_per_t": -0.079,
+   "wr": 46.8
+  },
+  "HO|shape b long": {
+   "n": 96,
+   "net": -2.69,
+   "R_per_t": -0.028,
+   "wr": 49.5
+  },
+  "HO|shape b short": {
+   "n": 92,
+   "net": 16.93,
+   "R_per_t": 0.184,
+   "wr": 60.7
+  },
+  "HO|pos decile 1": {
+   "n": 81,
+   "net": 5.03,
+   "R_per_t": 0.062,
+   "wr": 54.7
+  },
+  "HO|pos decile 2": {
+   "n": 89,
+   "net": 13.5,
+   "R_per_t": 0.152,
+   "wr": 58.6
+  },
+  "HO|pos decile 3": {
+   "n": 87,
+   "net": -25.87,
+   "R_per_t": -0.297,
+   "wr": 36.0
+  },
+  "HO|pos decile 4": {
+   "n": 89,
+   "net": 6.54,
+   "R_per_t": 0.074,
+   "wr": 54.7
+  },
+  "HO|pos decile 5": {
+   "n": 104,
+   "net": 5.65,
+   "R_per_t": 0.054,
+   "wr": 53.5
+  },
+  "HO|pos decile 6": {
+   "n": 88,
+   "net": -12.07,
+   "R_per_t": -0.137,
+   "wr": 43.7
+  },
+  "HO|pos decile 7": {
+   "n": 91,
+   "net": -2.19,
+   "R_per_t": -0.024,
+   "wr": 49.5
+  },
+  "HO|pos decile 8": {
+   "n": 96,
+   "net": 7.61,
+   "R_per_t": 0.079,
+   "wr": 54.7
+  },
+  "HO|pos decile 9": {
+   "n": 89,
+   "net": -10.22,
+   "R_per_t": -0.115,
+   "wr": 44.9
+  },
+  "HO|pos decile 10": {
+   "n": 105,
+   "net": -1.81,
+   "R_per_t": -0.017,
+   "wr": 50.0
+  },
+  "HO|band 20%": {
+   "flag_share": 0.707,
+   "G": 12.11
+  },
+  "HO|band 30%": {
+   "flag_share": 0.57,
+   "G": -11.18
+  },
+  "HO|band 40%": {
+   "flag_share": 0.44,
+   "G": -14.01
+  },
+  "HO|band 50%": {
+   "flag_share": 0.311,
+   "G": 2.11
+  },
+  "HO|dev4_vs_dev_disagree_share": 0.1
+ }
+}

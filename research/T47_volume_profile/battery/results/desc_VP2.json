@@ -1,0 +1,656 @@
+{
+ "ASIA": {
+  "ALL|strength <.3": {
+   "n": 7,
+   "net": 2.92,
+   "R_per_t": 0.416,
+   "wr": 71.4
+  },
+  "ALL|strength .3-.5": {
+   "n": 33,
+   "net": -3.66,
+   "R_per_t": -0.111,
+   "wr": 45.2
+  },
+  "ALL|strength .5-.7": {
+   "n": 32,
+   "net": 3.76,
+   "R_per_t": 0.118,
+   "wr": 57.1
+  },
+  "ALL|strength >=.7": {
+   "n": 165,
+   "net": -4.18,
+   "R_per_t": -0.025,
+   "wr": 49.4
+  },
+  "ALL|strength prior_poc": {
+   "n": 49,
+   "net": 2.41,
+   "R_per_t": 0.049,
+   "wr": 52.3
+  },
+  "ALL|kind prior_poc_only": {
+   "n": 44,
+   "net": -0.27,
+   "R_per_t": -0.006,
+   "wr": 50.0
+  },
+  "ALL|kind dev_hvn_first": {
+   "n": 237,
+   "net": -1.17,
+   "R_per_t": -0.005,
+   "wr": 50.5
+  },
+  "ALL|kind prior_poc_first+dev_hvn": {
+   "n": 5,
+   "net": 2.68,
+   "R_per_t": 0.537,
+   "wr": 75.0
+  },
+  "ALL|exit flagged TP": {
+   "n": 134,
+   "share": 0.469
+  },
+  "ALL|exit flagged SL": {
+   "n": 130,
+   "share": 0.455
+  },
+  "ALL|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "ALL|exit kept TP": {
+   "n": 392,
+   "share": 0.517
+  },
+  "ALL|exit kept SL": {
+   "n": 308,
+   "share": 0.406
+  },
+  "ALL|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "IS|strength <.3": {
+   "n": 3,
+   "net": 0.95,
+   "R_per_t": 0.317,
+   "wr": 66.7
+  },
+  "IS|strength .3-.5": {
+   "n": 7,
+   "net": 0.91,
+   "R_per_t": 0.13,
+   "wr": 57.1
+  },
+  "IS|strength .5-.7": {
+   "n": 12,
+   "net": 0.42,
+   "R_per_t": 0.035,
+   "wr": 54.5
+  },
+  "IS|strength >=.7": {
+   "n": 58,
+   "net": 8.68,
+   "R_per_t": 0.15,
+   "wr": 58.2
+  },
+  "IS|strength prior_poc": {
+   "n": 20,
+   "net": -6.4,
+   "R_per_t": -0.32,
+   "wr": 33.3
+  },
+  "IS|kind prior_poc_only": {
+   "n": 19,
+   "net": -7.39,
+   "R_per_t": -0.389,
+   "wr": 29.4
+  },
+  "IS|kind dev_hvn_first": {
+   "n": 80,
+   "net": 10.96,
+   "R_per_t": 0.137,
+   "wr": 57.9
+  },
+  "IS|kind prior_poc_first+dev_hvn": {
+   "n": 1,
+   "net": 0.99,
+   "R_per_t": 0.988,
+   "wr": 100.0
+  },
+  "IS|exit flagged TP": {
+   "n": 50,
+   "share": 0.5
+  },
+  "IS|exit flagged SL": {
+   "n": 44,
+   "share": 0.44
+  },
+  "IS|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "IS|exit kept TP": {
+   "n": 133,
+   "share": 0.518
+  },
+  "IS|exit kept SL": {
+   "n": 101,
+   "share": 0.393
+  },
+  "IS|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "HO|strength <.3": {
+   "n": 4,
+   "net": 1.97,
+   "R_per_t": 0.491,
+   "wr": 75.0
+  },
+  "HO|strength .3-.5": {
+   "n": 26,
+   "net": -4.58,
+   "R_per_t": -0.176,
+   "wr": 41.7
+  },
+  "HO|strength .5-.7": {
+   "n": 20,
+   "net": 3.35,
+   "R_per_t": 0.167,
+   "wr": 58.8
+  },
+  "HO|strength >=.7": {
+   "n": 107,
+   "net": -12.86,
+   "R_per_t": -0.12,
+   "wr": 44.4
+  },
+  "HO|strength prior_poc": {
+   "n": 29,
+   "net": 8.81,
+   "R_per_t": 0.304,
+   "wr": 65.4
+  },
+  "HO|kind prior_poc_only": {
+   "n": 25,
+   "net": 7.12,
+   "R_per_t": 0.285,
+   "wr": 65.2
+  },
+  "HO|kind dev_hvn_first": {
+   "n": 157,
+   "net": -12.13,
+   "R_per_t": -0.077,
+   "wr": 46.5
+  },
+  "HO|kind prior_poc_first+dev_hvn": {
+   "n": 4,
+   "net": 1.7,
+   "R_per_t": 0.424,
+   "wr": 66.7
+  },
+  "HO|exit flagged TP": {
+   "n": 84,
+   "share": 0.452
+  },
+  "HO|exit flagged SL": {
+   "n": 86,
+   "share": 0.462
+  },
+  "HO|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "HO|exit kept TP": {
+   "n": 259,
+   "share": 0.517
+  },
+  "HO|exit kept SL": {
+   "n": 207,
+   "share": 0.413
+  },
+  "HO|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  }
+ },
+ "LONDON": {
+  "ALL|strength <.3": {
+   "n": 3,
+   "net": -1.05,
+   "R_per_t": -0.351,
+   "wr": 33.3
+  },
+  "ALL|strength .3-.5": {
+   "n": 34,
+   "net": -1.62,
+   "R_per_t": -0.048,
+   "wr": 48.4
+  },
+  "ALL|strength .5-.7": {
+   "n": 39,
+   "net": 3.55,
+   "R_per_t": 0.091,
+   "wr": 55.6
+  },
+  "ALL|strength >=.7": {
+   "n": 232,
+   "net": 11.68,
+   "R_per_t": 0.05,
+   "wr": 54.2
+  },
+  "ALL|strength prior_poc": {
+   "n": 47,
+   "net": 8.78,
+   "R_per_t": 0.187,
+   "wr": 61.4
+  },
+  "ALL|kind prior_poc_only": {
+   "n": 39,
+   "net": 5.54,
+   "R_per_t": 0.142,
+   "wr": 59.5
+  },
+  "ALL|kind dev_hvn_first": {
+   "n": 308,
+   "net": 12.55,
+   "R_per_t": 0.041,
+   "wr": 53.5
+  },
+  "ALL|kind prior_poc_first+dev_hvn": {
+   "n": 8,
+   "net": 3.24,
+   "R_per_t": 0.405,
+   "wr": 71.4
+  },
+  "ALL|exit flagged TP": {
+   "n": 180,
+   "share": 0.507
+  },
+  "ALL|exit flagged SL": {
+   "n": 150,
+   "share": 0.423
+  },
+  "ALL|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "ALL|exit kept TP": {
+   "n": 356,
+   "share": 0.51
+  },
+  "ALL|exit kept SL": {
+   "n": 314,
+   "share": 0.45
+  },
+  "ALL|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "IS|strength <.3": {
+   "n": 1,
+   "net": 1.0,
+   "R_per_t": 0.996,
+   "wr": 100.0
+  },
+  "IS|strength .3-.5": {
+   "n": 17,
+   "net": 2.73,
+   "R_per_t": 0.161,
+   "wr": 58.8
+  },
+  "IS|strength .5-.7": {
+   "n": 15,
+   "net": -2.67,
+   "R_per_t": -0.178,
+   "wr": 38.5
+  },
+  "IS|strength >=.7": {
+   "n": 101,
+   "net": 1.68,
+   "R_per_t": 0.017,
+   "wr": 53.3
+  },
+  "IS|strength prior_poc": {
+   "n": 20,
+   "net": -1.9,
+   "R_per_t": -0.095,
+   "wr": 47.1
+  },
+  "IS|kind prior_poc_only": {
+   "n": 15,
+   "net": -2.16,
+   "R_per_t": -0.144,
+   "wr": 46.2
+  },
+  "IS|kind dev_hvn_first": {
+   "n": 134,
+   "net": 2.74,
+   "R_per_t": 0.02,
+   "wr": 52.9
+  },
+  "IS|kind prior_poc_first+dev_hvn": {
+   "n": 5,
+   "net": 0.26,
+   "R_per_t": 0.052,
+   "wr": 50.0
+  },
+  "IS|exit flagged TP": {
+   "n": 72,
+   "share": 0.468
+  },
+  "IS|exit flagged SL": {
+   "n": 66,
+   "share": 0.429
+  },
+  "IS|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "IS|exit kept TP": {
+   "n": 156,
+   "share": 0.517
+  },
+  "IS|exit kept SL": {
+   "n": 127,
+   "share": 0.421
+  },
+  "IS|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "HO|strength <.3": {
+   "n": 2,
+   "net": -2.05,
+   "R_per_t": -1.024,
+   "wr": 0.0
+  },
+  "HO|strength .3-.5": {
+   "n": 17,
+   "net": -4.36,
+   "R_per_t": -0.256,
+   "wr": 35.7
+  },
+  "HO|strength .5-.7": {
+   "n": 24,
+   "net": 6.21,
+   "R_per_t": 0.259,
+   "wr": 65.2
+  },
+  "HO|strength >=.7": {
+   "n": 131,
+   "net": 10.01,
+   "R_per_t": 0.076,
+   "wr": 54.8
+  },
+  "HO|strength prior_poc": {
+   "n": 27,
+   "net": 10.68,
+   "R_per_t": 0.396,
+   "wr": 70.4
+  },
+  "HO|kind prior_poc_only": {
+   "n": 24,
+   "net": 7.71,
+   "R_per_t": 0.321,
+   "wr": 66.7
+  },
+  "HO|kind dev_hvn_first": {
+   "n": 174,
+   "net": 9.81,
+   "R_per_t": 0.056,
+   "wr": 53.9
+  },
+  "HO|kind prior_poc_first+dev_hvn": {
+   "n": 3,
+   "net": 2.98,
+   "R_per_t": 0.992,
+   "wr": 100.0
+  },
+  "HO|exit flagged TP": {
+   "n": 108,
+   "share": 0.537
+  },
+  "HO|exit flagged SL": {
+   "n": 84,
+   "share": 0.418
+  },
+  "HO|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "HO|exit kept TP": {
+   "n": 200,
+   "share": 0.505
+  },
+  "HO|exit kept SL": {
+   "n": 187,
+   "share": 0.472
+  },
+  "HO|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  }
+ },
+ "NEWYORK": {
+  "ALL|strength <.3": {
+   "n": 4,
+   "net": -2.07,
+   "R_per_t": -0.518,
+   "wr": 25.0
+  },
+  "ALL|strength .3-.5": {
+   "n": 35,
+   "net": -1.44,
+   "R_per_t": -0.041,
+   "wr": 48.6
+  },
+  "ALL|strength .5-.7": {
+   "n": 68,
+   "net": 2.4,
+   "R_per_t": 0.035,
+   "wr": 52.2
+  },
+  "ALL|strength >=.7": {
+   "n": 333,
+   "net": -4.26,
+   "R_per_t": -0.013,
+   "wr": 50.2
+  },
+  "ALL|strength prior_poc": {
+   "n": 125,
+   "net": -7.1,
+   "R_per_t": -0.057,
+   "wr": 47.5
+  },
+  "ALL|kind prior_poc_only": {
+   "n": 79,
+   "net": -5.52,
+   "R_per_t": -0.07,
+   "wr": 46.8
+  },
+  "ALL|kind dev_hvn_first": {
+   "n": 440,
+   "net": -5.37,
+   "R_per_t": -0.012,
+   "wr": 50.1
+  },
+  "ALL|kind prior_poc_first+dev_hvn": {
+   "n": 46,
+   "net": -1.58,
+   "R_per_t": -0.034,
+   "wr": 48.9
+  },
+  "ALL|exit flagged TP": {
+   "n": 273,
+   "share": 0.483
+  },
+  "ALL|exit flagged SL": {
+   "n": 278,
+   "share": 0.492
+  },
+  "ALL|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "ALL|exit kept TP": {
+   "n": 588,
+   "share": 0.487
+  },
+  "ALL|exit kept SL": {
+   "n": 593,
+   "share": 0.491
+  },
+  "ALL|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "IS|strength <.3": {
+   "n": 1,
+   "net": -1.02,
+   "R_per_t": -1.024,
+   "wr": 0.0
+  },
+  "IS|strength .3-.5": {
+   "n": 15,
+   "net": -1.22,
+   "R_per_t": -0.081,
+   "wr": 46.7
+  },
+  "IS|strength .5-.7": {
+   "n": 37,
+   "net": -4.22,
+   "R_per_t": -0.114,
+   "wr": 44.4
+  },
+  "IS|strength >=.7": {
+   "n": 161,
+   "net": -0.88,
+   "R_per_t": -0.005,
+   "wr": 50.3
+  },
+  "IS|strength prior_poc": {
+   "n": 59,
+   "net": -11.91,
+   "R_per_t": -0.202,
+   "wr": 40.4
+  },
+  "IS|kind prior_poc_only": {
+   "n": 39,
+   "net": -6.59,
+   "R_per_t": -0.169,
+   "wr": 42.1
+  },
+  "IS|kind dev_hvn_first": {
+   "n": 214,
+   "net": -7.35,
+   "R_per_t": -0.034,
+   "wr": 48.8
+  },
+  "IS|kind prior_poc_first+dev_hvn": {
+   "n": 20,
+   "net": -5.32,
+   "R_per_t": -0.266,
+   "wr": 36.8
+  },
+  "IS|exit flagged TP": {
+   "n": 124,
+   "share": 0.454
+  },
+  "IS|exit flagged SL": {
+   "n": 140,
+   "share": 0.513
+  },
+  "IS|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "IS|exit kept TP": {
+   "n": 286,
+   "share": 0.493
+  },
+  "IS|exit kept SL": {
+   "n": 281,
+   "share": 0.484
+  },
+  "IS|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "HO|strength <.3": {
+   "n": 3,
+   "net": -1.05,
+   "R_per_t": -0.35,
+   "wr": 33.3
+  },
+  "HO|strength .3-.5": {
+   "n": 20,
+   "net": -0.21,
+   "R_per_t": -0.011,
+   "wr": 50.0
+  },
+  "HO|strength .5-.7": {
+   "n": 31,
+   "net": 6.62,
+   "R_per_t": 0.213,
+   "wr": 61.3
+  },
+  "HO|strength >=.7": {
+   "n": 172,
+   "net": -3.38,
+   "R_per_t": -0.02,
+   "wr": 50.0
+  },
+  "HO|strength prior_poc": {
+   "n": 66,
+   "net": 4.82,
+   "R_per_t": 0.073,
+   "wr": 53.8
+  },
+  "HO|kind prior_poc_only": {
+   "n": 40,
+   "net": 1.07,
+   "R_per_t": 0.027,
+   "wr": 51.3
+  },
+  "HO|kind dev_hvn_first": {
+   "n": 226,
+   "net": 1.98,
+   "R_per_t": 0.009,
+   "wr": 51.4
+  },
+  "HO|kind prior_poc_first+dev_hvn": {
+   "n": 26,
+   "net": 3.74,
+   "R_per_t": 0.144,
+   "wr": 57.7
+  },
+  "HO|exit flagged TP": {
+   "n": 149,
+   "share": 0.51
+  },
+  "HO|exit flagged SL": {
+   "n": 138,
+   "share": 0.473
+  },
+  "HO|exit flagged flatten": {
+   "n": 0,
+   "share": 0.0
+  },
+  "HO|exit kept TP": {
+   "n": 302,
+   "share": 0.482
+  },
+  "HO|exit kept SL": {
+   "n": 312,
+   "share": 0.498
+  },
+  "HO|exit kept flatten": {
+   "n": 0,
+   "share": 0.0
+  }
+ }
+}

@@ -1,0 +1,154 @@
+
+=== VP2
+ 0 2020-01-29 03:46 y | short line 9129.0 R 14.75 path (9114.25,9125.31) [strict]; nodes on path: none; all nodes [9028.5, 9098.5, 9107.5, 9138.5]
+ 0 2020-04-01 02:49 y | long line 7587.25 R 23.25 path (7593.06,7610.50) [strict]; nodes on path: none; all nodes [7555.25, 7677.75, 7726.75, 7848.25, 7881.75]
+ 1 2020-10-14 08:17 y | short line 12120.5 R 13.5 path (12107.00,12117.12) [strict]; nodes on path: 12111.5(pRTH.poc); all nodes [12058.0, 12111.5, 12140.75]
+ 0 2021-03-08 04:50 y | long line 12428.0 R 18.75 path (12432.69,12446.75) [strict]; nodes on path: none; all nodes [12425.25, 12428.0, 12478.75, 12544.5, 12644.25, 12660.5, 12668.75]
+ 1 2021-08-20 07:45 y | long line 14908.5 R 12.75 path (14911.69,14921.25) [strict]; nodes on path: 14916.5(devHVN s=1.00); all nodes [14762.75, 14916.5, 14964.5]
+ 1 2021-12-29 02:37 y | short line 16551.0 R 14.5 path (16536.50,16547.38) [strict]; nodes on path: 16539.25(devHVN s=1.00); all nodes [16486.75, 16539.25, 16548.25]
+ 0 2022-06-03 05:44 y | long line 12815.0 R 15.75 path (12818.94,12830.75) [strict]; nodes on path: none; all nodes [12638.5, 12837.0, 12848.5, 12897.0, 12923.0]
+ 1 2022-10-24 07:17 y | short line 11375.0 R 47.5 path (11327.50,11363.12) [strict]; nodes on path: 11355.0(pRTH.poc), 11332.25(devHVN s=0.50); all nodes [11016.25, 11302.5, 11332.25, 11355.0, 11371.75, 11403.25, 11485.75]
+ 0 2022-12-01 06:15 y | long line 12015.5 R 14.5 path (12019.12,12030.00) [strict]; nodes on path: none; all nodes [11534.75, 11561.0, 12050.0, 12063.5]
+ 1 2024-06-21 06:35 y | short line 19989.0 R 39.5 path (19949.50,19979.12) [strict]; nodes on path: 19975.0(devHVN s=0.79); all nodes [19975.0, 20008.75, 20037.0, 20041.5, 20059.25, 20324.0]
+ 0 2024-10-22 08:51 y | short line 20370.0 R 14.75 path (20355.25,20366.31) [strict]; nodes on path: none; all nodes [20394.75, 20419.25, 20470.0, 20476.5]
+ 1 2025-03-18 07:13 y | short line 19753.0 R 25.5 path (19727.50,19746.62) [strict]; nodes on path: 19742.75(devHVN s=0.73); all nodes [19604.75, 19693.5, 19742.75, 19761.5, 19804.25, 19848.5]
+ 0 2025-03-19 03:32 y | long line 19520.75 R 24.5 path (19526.88,19545.25) [strict]; nodes on path: none; all nodes [19500.75, 19511.75, 19563.5, 19804.0]
+ 0 2025-04-16 03:32 y | short line 18564.75 R 13.25 path (18551.50,18561.44) [strict]; nodes on path: none; all nodes [18533.0, 18584.5, 18690.0, 18715.75, 18904.75, 18967.75]
+ 1 2025-04-22 06:51 y | long line 18094.0 R 13.5 path (18097.38,18107.50) [strict]; nodes on path: 18102.75(pON.poc); all nodes [17908.25, 17918.75, 17998.5, 18096.5, 18102.75]
+ 1 2025-06-13 04:10 y | short line 21641.25 R 18.0 path (21623.25,21636.75) [strict]; nodes on path: 21632.5(devHVN s=0.44); all nodes [21553.5, 21602.5, 21632.5, 21836.5, 21874.25, 21922.25]
+ 0 2025-08-26 03:43 y | long line 23458.75 R 19.0 path (23463.50,23477.75) [strict]; nodes on path: none; all nodes [23451.75, 23494.25, 23550.75]
+ 1 2026-01-12 05:20 y | short line 25697.25 R 12.75 path (25684.50,25694.06) [strict]; nodes on path: 25692.75(devHVN s=0.73); all nodes [25677.0, 25680.0, 25692.75, 25744.75, 25779.0, 25866.0, 25904.0, 25956.75]
+ 0 2026-06-03 06:12 y | short line 30748.25 R 19.0 path (30729.25,30743.50) [strict]; nodes on path: none; all nodes [30537.5, 30674.75, 30680.0, 30715.75]
+ 1 2026-07-14 07:45 y | short line 29617.75 R 43.75 path (29574.00,29606.81) [strict]; nodes on path: 29596.25(devHVN s=1.00); all nodes [29390.0, 29432.75, 29500.0, 29596.25, 29619.5, 29743.5]
+
+=== VP7
+ 0 2020-02-04 02:25 y | dev range [9073.0,9197.5] POC 9149.0 pos 0.610 shape30 D; long
+ 0 2020-04-09 09:00 y | dev range [8101.75,8277.75] POC 8174.75 pos 0.415 shape30 D; short
+ 1 2020-10-16 03:51 y | dev range [11825.5,11941.5] POC 11914.0 pos 0.763 shape30 P; short
+ 0 2021-02-19 02:55 y | dev range [13550.0,13656.25] POC 13616.25 pos 0.624 shape30 D; short
+ 1 2021-12-02 02:37 y | dev range [15867.5,15989.5] POC 15951.5 pos 0.689 shape30 P; short
+ 1 2022-02-03 03:13 y | dev range [14751.5,14870.0] POC 14784.0 pos 0.274 shape30 b; short
+ 1 2022-09-28 06:18 y | dev range [11141.5,11392.5] POC 11216.5 pos 0.299 shape30 b; long
+ 0 2023-06-09 06:50 y | dev range [14460.25,14520.5] POC 14493.75 pos 0.556 shape30 D; long
+ 1 2023-07-06 03:03 y | dev range [15268.25,15366.0] POC 15290.25 pos 0.225 shape30 b; long
+ 0 2024-01-19 04:12 y | dev range [17107.25,17214.0] POC 17155.25 pos 0.450 shape30 D; short
+ 0 2024-06-18 09:07 y | dev range [19886.75,19996.5] POC 19929.5 pos 0.390 shape30 D; long
+ 1 2025-04-03 02:04 y | dev range [18819.0,19150.25] POC 19104.5 pos 0.862 shape30 P; long
+ 0 2025-06-02 03:39 y | dev range [21163.0,21348.5] POC 21231.0 pos 0.367 shape30 D; short
+ 1 2025-11-04 07:59 y | dev range [25645.0,26104.5] POC 25767.5 pos 0.267 shape30 b; long
+ 1 2025-12-19 08:03 y | dev range [25209.75,25393.5] POC 25371.5 pos 0.880 shape30 P; long
+ 1 2026-03-03 06:37 y | dev range [24370.0,25011.0] POC 24463.0 pos 0.145 shape30 b; short
+ 0 2026-06-05 04:08 y | dev range [30052.25,30422.0] POC 30188.0 pos 0.367 shape30 D; short
+ 0 2026-06-25 03:08 y | dev range [29924.5,30168.5] POC 30067.75 pos 0.587 shape30 D; short
+ 1 2026-07-06 06:47 y | dev range [29683.0,30011.25] POC 29789.5 pos 0.324 shape30 b; short
+ 0 2026-09-30 05:18 y | dev range [30539.75,30737.0] POC 30666.25 pos 0.641 shape30 D; long
+
+=== VP8
+ 0 2020-02-28 02:03 y | pRTH VAH 8722.5 VAL 8582.75; last 120 closes: above 0 below 120; short (flag short n_above >= 60)
+ 0 2020-04-16 05:49 y | pRTH VAH 8593.5 VAL 8515.5; last 120 closes: above 120 below 0; long (flag long n_below >= 60)
+ 1 2020-09-24 05:38 y | pRTH VAH 11161.0 VAL 10889.5; last 120 closes: above 0 below 120; long (flag long n_below >= 60)
+ 1 2021-03-17 08:03 y | pRTH VAH 13292.5 VAL 13181.5; last 120 closes: above 0 below 120; long (flag long n_below >= 60)
+ 0 2021-03-30 06:49 y | pRTH VAH 12941.5 VAL 12835.0; last 120 closes: above 0 below 0; short (flag short n_above >= 60)
+ 1 2021-07-08 08:51 y | pRTH VAH 14843.25 VAL 14781.75; last 120 closes: above 0 below 120; long (flag long n_below >= 60)
+ 0 2022-07-06 05:13 y | pRTH VAH 11664.25 VAL 11389.25; last 120 closes: above 120 below 0; long (flag long n_below >= 60)
+ 1 2022-09-20 07:58 y | pRTH VAH 11953.75 VAL 11872.0; last 120 closes: above 100 below 0; short (flag short n_above >= 60)
+ 0 2023-01-05 09:10 y | pRTH VAH 11048.25 VAL 10940.75; last 120 closes: above 0 below 37; long (flag long n_below >= 60)
+ 1 2024-04-03 03:10 y | pRTH VAH 18281.25 VAL 18213.25; last 120 closes: above 80 below 0; short (flag short n_above >= 60)
+ 0 2024-11-18 07:56 y | pRTH VAH 20586.25 VAL 20407.5; last 120 closes: above 3 below 0; long (flag long n_below >= 60)
+ 1 2025-02-25 05:54 y | pRTH VAH 21645.75 VAL 21498.25; last 120 closes: above 0 below 120; long (flag long n_below >= 60)
+ 0 2025-04-03 05:06 y | pRTH VAH 19746.0 VAL 19486.0; last 120 closes: above 0 below 120; short (flag short n_above >= 60)
+ 1 2025-04-03 09:13 y | pRTH VAH 19746.0 VAL 19486.0; last 120 closes: above 0 below 120; long (flag long n_below >= 60)
+ 0 2025-04-29 08:10 y | pRTH VAH 19577.5 VAL 19346.75; last 120 closes: above 0 below 0; long (flag long n_below >= 60)
+ 1 2025-05-12 07:49 y | pRTH VAH 20167.5 VAL 20088.75; last 120 closes: above 120 below 0; short (flag short n_above >= 60)
+ 0 2025-10-13 07:02 y | pRTH VAH 25388.0 VAL 24680.0; last 120 closes: above 0 below 0; long (flag long n_below >= 60)
+ 1 2025-11-14 08:58 y | pRTH VAH 25289.5 VAL 25012.75; last 120 closes: above 0 below 120; long (flag long n_below >= 60)
+ 1 2026-05-06 02:52 y | pRTH VAH 28150.25 VAL 28059.25; last 120 closes: above 120 below 0; short (flag short n_above >= 60)
+ 0 2026-07-01 06:48 y | pRTH VAH 30594.0 VAL 30356.75; last 120 closes: above 0 below 25; short (flag short n_above >= 60)
+
+=== VP9
+ 0 2020-02-04 02:25 y | long line 9179.75; pRTH POC 9131.0 (above); dev POC 9149.0 (above)
+ 0 2020-04-02 08:46 y | short line 7466.0; pRTH POC 7523.0 (below); dev POC 7533.25 (below)
+ 1 2020-09-21 05:57 y | long line 10749.0; pRTH POC 10908.75 (below); dev POC 10910.0 (below)
+ 1 2021-03-17 08:03 y | long line 12990.5; pRTH POC 13277.0 (below); dev POC 13121.0 (below)
+ 0 2021-03-30 06:49 y | short line 12853.0; pRTH POC 12862.75 (below); dev POC 12928.0 (below)
+ 1 2021-07-15 07:14 y | long line 14903.5; pRTH POC 14918.5 (below); dev POC 14922.0 (below)
+ 0 2022-07-01 09:08 y | short line 11486.5; pRTH POC 11549.75 (below); dev POC 11489.0 (below)
+ 1 2022-10-03 03:55 y | long line 10995.0; pRTH POC 11227.75 (below); dev POC 10998.25 (below)
+ 1 2024-10-15 02:00 y | long line 20609.25; pRTH POC 20633.25 (below); dev POC 20628.75 (below)
+ 0 2024-11-22 03:02 y | short line 20813.75; pRTH POC 20839.5 (below); dev POC 20784.75 (above)
+ 0 2025-01-21 02:51 y | long line 21635.0; pRTH POC 21701.75 (below); dev POC 21597.5 (above)
+ 1 2025-03-13 08:27 y | long line 19510.0; pRTH POC 19619.5 (below); dev POC 19608.75 (below)
+ 0 2025-05-06 03:00 y | short line 19952.0; pRTH POC 20126.0 (below); dev POC 19957.75 (below)
+ 1 2025-09-17 07:25 y | long line 24272.75; pRTH POC 24296.5 (below); dev POC 24278.5 (below)
+ 0 2025-10-08 07:59 y | long line 25089.75; pRTH POC 25037.5 (above); dev POC 25089.0 (above)
+ 0 2025-11-19 07:02 y | long line 24701.5; pRTH POC 24721.25 (below); dev POC 24604.25 (above)
+ 1 2026-07-30 04:45 y | long line 27501.5; pRTH POC 27559.75 (below); dev POC 27510.25 (below)
+ 1 2026-08-04 02:00 y | short line 29070.5; pRTH POC 28914.25 (above); dev POC 28946.25 (above)
+ 0 2026-08-04 03:20 y | long line 29080.5; pRTH POC 28914.25 (above); dev POC 28946.25 (above)
+ 1 2026-09-16 07:37 y | short line 29389.75; pRTH POC 29242.25 (above); dev POC 29368.0 (above)
+
+=== VP4
+ 0 2020-02-27 08:07 y | long line 8717.25 - dev POC 8777.5 = -60.25; dev VA [8741.5,8834.25]
+ 0 2020-05-13 06:51 y | short line 9137.75 - dev POC 9118.5 = +19.25; dev VA [9042.0,9126.5]
+ 1 2020-09-04 03:30 y | long line 11741.0 - dev POC 11642.5 = +98.50; dev VA [11618.0,11688.0]
+ 0 2021-03-26 04:50 y | long line 12824.25 - dev POC 12825.75 = -1.50; dev VA [12781.5,12840.5]
+ 1 2021-03-26 09:03 y | short line 12748.0 - dev POC 12825.75 = -77.75; dev VA [12745.25,12878.5]
+ 1 2021-05-12 08:45 y | short line 13186.5 - dev POC 13295.0 = -108.50; dev VA [13234.0,13339.25]
+ 1 2022-06-14 05:55 y | long line 11393.75 - dev POC 11382.0 = +11.75; dev VA [11324.75,11443.75]
+ 0 2022-09-21 03:31 y | long line 11925.25 - dev POC 11933.5 = -8.25; dev VA [11905.75,11949.25]
+ 1 2024-07-22 03:59 y | long line 19825.75 - dev POC 19791.75 = +34.00; dev VA [19765.0,19825.25]
+ 1 2025-01-07 03:00 y | short line 21721.5 - dev POC 21723.0 = -1.50; dev VA [21685.25,21761.5]
+ 0 2025-02-20 04:38 y | short line 22183.25 - dev POC 22180.0 = +3.25; dev VA [22151.0,22191.0]
+ 0 2025-03-19 03:32 y | long line 19520.75 - dev POC 19563.25 = -42.50; dev VA [19513.75,19583.0]
+ 1 2025-05-09 03:21 y | long line 20179.75 - dev POC 20177.25 = +2.50; dev VA [20144.75,20198.5]
+ 0 2025-06-23 02:39 y | short line 21811.5 - dev POC 21762.75 = +48.75; dev VA [21710.0,21772.0]
+ 0 2025-11-21 08:47 y | short line 24259.75 - dev POC 24184.25 = +75.50; dev VA [24071.5,24238.0]
+ 0 2026-01-15 09:06 y | short line 25909.75 - dev POC 25599.5 = +310.25; dev VA [25562.5,25826.25]
+ 1 2026-06-09 08:47 y | long line 29681.0 - dev POC 29672.0 = +9.00; dev VA [29466.75,29730.25]
+ 1 2026-06-15 08:53 y | long line 30262.0 - dev POC 30251.25 = +10.75; dev VA [30132.0,30314.5]
+ 1 2026-07-31 02:38 y | short line 28500.0 - dev POC 28564.5 = -64.50; dev VA [28421.25,28600.0]
+ 0 2026-09-22 02:32 y | long line 30788.75 - dev POC 30879.5 = -90.75; dev VA [30820.0,30901.75]
+
+=== VP6
+ 0 2020-02-27 08:07 y | long line 8717.25; vwap 8773.57 sd 38.04; z -1.481 (flag long z>-1)
+ 0 2020-04-23 09:00 y | short line 8688.0; vwap 8632.57 sd 24.01; z +2.309 (flag short z<+1)
+ 1 2020-09-29 06:58 y | short line 11370.75; vwap 11395.10 sd 30.14; z -0.808 (flag short z<+1)
+ 0 2021-03-12 05:59 y | long line 12831.25; vwap 12945.64 sd 92.91; z -1.231 (flag long z>-1)
+ 1 2021-07-08 08:51 y | long line 14608.0; vwap 14666.83 sd 76.46; z -0.769 (flag long z>-1)
+ 1 2021-11-23 07:24 y | short line 16349.5; vwap 16336.00 sd 31.43; z +0.430 (flag short z<+1)
+ 0 2022-07-06 05:13 y | long line 11771.75; vwap 11806.75 sd 30.75; z -1.138 (flag long z>-1)
+ 1 2022-09-23 08:45 y | short line 11406.25; vwap 11476.13 sd 65.21; z -1.072 (flag short z<+1)
+ 0 2023-02-02 04:58 y | short line 12588.0; vwap 12546.03 sd 28.09; z +1.494 (flag short z<+1)
+ 1 2024-07-22 03:59 y | long line 19825.75; vwap 19785.87 sd 26.40; z +1.510 (flag long z>-1)
+ 0 2024-10-23 06:04 y | long line 20476.25; vwap 20507.80 sd 13.50; z -2.336 (flag long z>-1)
+ 1 2025-03-26 03:16 y | short line 20472.5; vwap 20497.26 sd 21.88; z -1.131 (flag short z<+1)
+ 0 2025-04-23 07:15 y | short line 18923.75; vwap 18759.67 sd 72.04; z +2.278 (flag short z<+1)
+ 1 2025-04-23 08:00 y | long line 18873.5; vwap 18770.57 sd 77.98; z +1.320 (flag long z>-1)
+ 0 2025-05-16 07:44 y | short line 21464.25; vwap 21418.03 sd 34.62; z +1.335 (flag short z<+1)
+ 1 2025-06-24 03:57 y | long line 22295.25; vwap 22259.93 sd 60.36; z +0.585 (flag long z>-1)
+ 0 2025-10-21 03:36 y | long line 25286.0; vwap 25315.60 sd 27.07; z -1.094 (flag long z>-1)
+ 1 2026-02-05 02:10 y | short line 25069.25; vwap 25041.13 sd 58.03; z +0.485 (flag short z<+1)
+ 1 2026-07-01 06:48 y | short line 30385.5; vwap 30432.61 sd 66.20; z -0.712 (flag short z<+1)
+ 0 2026-07-16 03:03 y | long line 29651.25; vwap 29694.50 sd 38.51; z -1.123 (flag long z>-1)
+
+=== VP1
+ 0 2020-03-26 07:54 y | line 7356.5; levels within 2pt: none (n=0)
+ 1 2020-10-14 08:17 y | line 12120.5; levels within 2pt: prth.vah=12119.25 (n=1)
+ 0 2020-11-11 07:28 y | line 11755.75; levels within 2pt: none (n=0)
+ 1 2021-05-06 07:00 y | line 13520.5; levels within 2pt: dev.poc=13519.25 (n=1)
+ 1 2021-10-27 03:58 y | line 15571.5; levels within 2pt: pon.val=15573.0 (n=1)
+ 0 2022-03-09 02:20 y | line 13351.25; levels within 2pt: none (n=0)
+ 1 2022-09-01 09:15 y | line 12189.5; levels within 2pt: dev.vah=12189.75 (n=1)
+ 0 2023-11-14 08:44 y | line 15794.25; levels within 2pt: none (n=0)
+ 1 2024-03-04 08:50 y | line 18338.75; levels within 2pt: prth.poc=18340.25, dev.poc=18340.25 (n=2)
+ 0 2024-06-03 08:09 y | line 18687.25; levels within 2pt: none (n=0)
+ 1 2024-07-25 05:34 y | line 19185.25; levels within 2pt: prth.val=19186.25, dev.val=19185.5 (n=2)
+ 1 2024-09-13 05:44 y | line 19467.0; levels within 2pt: dev.vah=19465.0 (n=1)
+ 0 2024-11-22 05:25 y | line 20727.25; levels within 2pt: none (n=0)
+ 1 2024-12-26 08:43 y | line 21948.25; levels within 2pt: dev.poc=21948.5 (n=1)
+ 0 2025-08-26 03:43 y | line 23458.75; levels within 2pt: none (n=0)
+ 1 2025-09-29 07:24 y | line 24871.75; levels within 2pt: pw.vah=24870.25 (n=1)
+ 0 2026-05-29 06:52 y | line 30344.0; levels within 2pt: none (n=0)
+ 0 2026-06-29 02:53 y | line 29644.25; levels within 2pt: none (n=0)
+ 1 2026-07-27 02:38 y | line 28704.0; levels within 2pt: pon.vah=28702.0 (n=1)
+ 0 2026-08-25 03:47 y | line 29245.25; levels within 2pt: none (n=0)

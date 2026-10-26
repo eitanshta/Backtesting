@@ -1,0 +1,66 @@
+{
+ "trades": "research/T45_range_used/runs/OFF_asia.csv",
+ "flagged_from": "research/T47_volume_profile/battery/flags/VP4_ASIA.csv",
+ "reps": 300,
+ "draws": 2000,
+ "seed": 1,
+ "markets": {
+  "ASIA": {
+   "k_by_half": {
+    "IS": 193,
+    "HO": 370
+   },
+   "mde": {
+    "IS": {
+     "n": 357,
+     "k": 193,
+     "sd_trade": 0.9683,
+     "sd_gain": 9.13,
+     "mde_total": 22.7,
+     "mde_per_trade": 0.2561,
+     "mde_wr_pts": 12.8
+    },
+    "HO": {
+     "n": 687,
+     "k": 370,
+     "sd_trade": 0.9721,
+     "sd_gain": 12.71,
+     "mde_total": 31.61,
+     "mde_per_trade": 0.1851,
+     "mde_wr_pts": 9.3
+    },
+    "ALL": {
+     "n": 1044,
+     "k": 563,
+     "sd_trade": 0.9705,
+     "sd_gain": 15.65,
+     "mde_total": 38.92,
+     "mde_per_trade": 0.15,
+     "mde_wr_pts": 7.5
+    }
+   },
+   "positive_control": [
+    {
+     "shift": 0.0,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": -1.21,
+     "det_null_all": 0.05,
+     "det_stage2_null": 0.003,
+     "det_full": 0.0
+    },
+    {
+     "shift": 0.15,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": 37.7,
+     "det_null_all": 0.8,
+     "det_stage2_null": 0.42,
+     "det_full": 0.42
+    }
+   ],
+   "full_rule_mde_per_trade": 0.2273,
+   "full_rule_mde_total": 59.0
+  }
+ }
+}

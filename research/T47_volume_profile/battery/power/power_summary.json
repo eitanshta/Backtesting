@@ -1,0 +1,1274 @@
+{
+ "VP2_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 100,
+    "sd_trade": 0.9683,
+    "sd_gain": 8.23,
+    "mde_total": 20.46,
+    "mde_per_trade": 0.2842,
+    "mde_wr_pts": 14.2
+   },
+   "HO": {
+    "n": 687,
+    "k": 186,
+    "sd_trade": 0.9721,
+    "sd_gain": 11.33,
+    "mde_total": 28.17,
+    "mde_per_trade": 0.2077,
+    "mde_wr_pts": 10.4
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 286,
+    "sd_trade": 0.9705,
+    "sd_gain": 14.0,
+    "mde_total": 34.82,
+    "mde_per_trade": 0.1677,
+    "mde_wr_pts": 8.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.14,
+   "det_null_all": 0.057,
+   "det_stage2_null": 0.003,
+   "det_full": 0.003
+  },
+  "planted": {
+   "shift": 0.1677,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 34.68,
+   "det_null_all": 0.787,
+   "det_stage2_null": 0.44,
+   "det_full": 0.44
+  },
+  "full_rule_gap": 0.2515,
+  "full_rule_G": 52.2,
+  "share": 0.2739,
+  "label": "underpowered"
+ },
+ "VP2_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 154,
+    "sd_trade": 0.9736,
+    "sd_gain": 9.84,
+    "mde_total": 24.47,
+    "mde_per_trade": 0.24,
+    "mde_wr_pts": 12.0
+   },
+   "HO": {
+    "n": 597,
+    "k": 201,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.49,
+    "mde_total": 28.56,
+    "mde_per_trade": 0.2142,
+    "mde_wr_pts": 10.7
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 355,
+    "sd_trade": 0.9847,
+    "sd_gain": 15.13,
+    "mde_total": 37.61,
+    "mde_per_trade": 0.1598,
+    "mde_wr_pts": 8.0
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.6,
+   "det_null_all": 0.047,
+   "det_stage2_null": 0.007,
+   "det_full": 0.003
+  },
+  "planted": {
+   "shift": 0.1598,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 37.01,
+   "det_null_all": 0.78,
+   "det_stage2_null": 0.463,
+   "det_full": 0.463
+  },
+  "full_rule_gap": 0.2422,
+  "full_rule_G": 57.0,
+  "share": 0.3371,
+  "label": "underpowered"
+ },
+ "VP2_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 273,
+    "sd_trade": 0.995,
+    "sd_gain": 13.56,
+    "mde_total": 33.73,
+    "mde_per_trade": 0.1817,
+    "mde_wr_pts": 9.1
+   },
+   "HO": {
+    "n": 919,
+    "k": 292,
+    "sd_trade": 0.9985,
+    "sd_gain": 14.1,
+    "mde_total": 35.06,
+    "mde_per_trade": 0.176,
+    "mde_wr_pts": 8.8
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 565,
+    "sd_trade": 0.9966,
+    "sd_gain": 19.57,
+    "mde_total": 48.65,
+    "mde_per_trade": 0.1264,
+    "mde_wr_pts": 6.3
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -1.05,
+   "det_null_all": 0.043,
+   "det_stage2_null": 0.007,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.1264,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 47.59,
+   "det_null_all": 0.76,
+   "det_stage2_null": 0.413,
+   "det_full": 0.02
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.3188,
+  "label": "underpowered"
+ },
+ "VP7_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 212,
+    "sd_trade": 0.9683,
+    "sd_gain": 9.0,
+    "mde_total": 22.37,
+    "mde_per_trade": 0.2598,
+    "mde_wr_pts": 13.0
+   },
+   "HO": {
+    "n": 687,
+    "k": 376,
+    "sd_trade": 0.9721,
+    "sd_gain": 12.69,
+    "mde_total": 31.56,
+    "mde_per_trade": 0.1854,
+    "mde_wr_pts": 9.3
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 588,
+    "sd_trade": 0.9705,
+    "sd_gain": 15.56,
+    "mde_total": 38.69,
+    "mde_per_trade": 0.1509,
+    "mde_wr_pts": 7.5
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.25,
+   "det_null_all": 0.07,
+   "det_stage2_null": 0.027,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.1509,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 38.43,
+   "det_null_all": 0.803,
+   "det_stage2_null": 0.393,
+   "det_full": 0.393
+  },
+  "full_rule_gap": 0.2311,
+  "full_rule_G": 59.2,
+  "share": 0.5632,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP7_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 258,
+    "sd_trade": 0.9736,
+    "sd_gain": 10.32,
+    "mde_total": 25.65,
+    "mde_per_trade": 0.229,
+    "mde_wr_pts": 11.4
+   },
+   "HO": {
+    "n": 597,
+    "k": 367,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.83,
+    "mde_total": 29.41,
+    "mde_per_trade": 0.208,
+    "mde_wr_pts": 10.4
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 625,
+    "sd_trade": 0.9847,
+    "sd_gain": 15.69,
+    "mde_total": 39.02,
+    "mde_per_trade": 0.154,
+    "mde_wr_pts": 7.7
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.27,
+   "det_null_all": 0.04,
+   "det_stage2_null": 0.01,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.154,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 38.75,
+   "det_null_all": 0.827,
+   "det_stage2_null": 0.457,
+   "det_full": 0.457
+  },
+  "full_rule_gap": 0.2166,
+  "full_rule_G": 54.9,
+  "share": 0.5935,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP7_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 479,
+    "sd_trade": 0.995,
+    "sd_gain": 14.43,
+    "mde_total": 35.87,
+    "mde_per_trade": 0.1708,
+    "mde_wr_pts": 8.5
+   },
+   "HO": {
+    "n": 919,
+    "k": 524,
+    "sd_trade": 0.9985,
+    "sd_gain": 14.99,
+    "mde_total": 37.28,
+    "mde_per_trade": 0.1655,
+    "mde_wr_pts": 8.3
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 1003,
+    "sd_trade": 0.9966,
+    "sd_gain": 20.81,
+    "mde_total": 51.74,
+    "mde_per_trade": 0.1189,
+    "mde_wr_pts": 5.9
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.44,
+   "det_null_all": 0.04,
+   "det_stage2_null": 0.007,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.1189,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 51.31,
+   "det_null_all": 0.79,
+   "det_stage2_null": 0.457,
+   "det_full": 0.053
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.566,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP8_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 99,
+    "sd_trade": 0.9683,
+    "sd_gain": 8.2,
+    "mde_total": 20.39,
+    "mde_per_trade": 0.285,
+    "mde_wr_pts": 14.3
+   },
+   "HO": {
+    "n": 687,
+    "k": 187,
+    "sd_trade": 0.9721,
+    "sd_gain": 11.35,
+    "mde_total": 28.22,
+    "mde_per_trade": 0.2074,
+    "mde_wr_pts": 10.4
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 286,
+    "sd_trade": 0.9705,
+    "sd_gain": 14.0,
+    "mde_total": 34.82,
+    "mde_per_trade": 0.1677,
+    "mde_wr_pts": 8.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -1.19,
+   "det_null_all": 0.023,
+   "det_stage2_null": 0.01,
+   "det_full": 0.01
+  },
+  "planted": {
+   "shift": 0.1677,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 33.64,
+   "det_null_all": 0.733,
+   "det_stage2_null": 0.44,
+   "det_full": 0.44
+  },
+  "full_rule_gap": 0.2568,
+  "full_rule_G": 53.3,
+  "share": 0.2739,
+  "label": "underpowered"
+ },
+ "VP8_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 163,
+    "sd_trade": 0.9736,
+    "sd_gain": 9.97,
+    "mde_total": 24.8,
+    "mde_per_trade": 0.2368,
+    "mde_wr_pts": 11.8
+   },
+   "HO": {
+    "n": 597,
+    "k": 221,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.74,
+    "mde_total": 29.18,
+    "mde_per_trade": 0.2096,
+    "mde_wr_pts": 10.5
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 384,
+    "sd_trade": 0.9847,
+    "sd_gain": 15.4,
+    "mde_total": 38.3,
+    "mde_per_trade": 0.157,
+    "mde_wr_pts": 7.9
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.61,
+   "det_null_all": 0.037,
+   "det_stage2_null": 0.007,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.157,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 37.68,
+   "det_null_all": 0.78,
+   "det_stage2_null": 0.473,
+   "det_full": 0.473
+  },
+  "full_rule_gap": 0.2281,
+  "full_rule_G": 55.6,
+  "share": 0.3647,
+  "label": "underpowered"
+ },
+ "VP8_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 352,
+    "sd_trade": 0.995,
+    "sd_gain": 14.31,
+    "mde_total": 35.59,
+    "mde_per_trade": 0.1722,
+    "mde_wr_pts": 8.6
+   },
+   "HO": {
+    "n": 919,
+    "k": 356,
+    "sd_trade": 0.9985,
+    "sd_gain": 14.75,
+    "mde_total": 36.69,
+    "mde_per_trade": 0.1682,
+    "mde_wr_pts": 8.4
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 708,
+    "sd_trade": 0.9966,
+    "sd_gain": 20.56,
+    "mde_total": 51.12,
+    "mde_per_trade": 0.1203,
+    "mde_wr_pts": 6.0
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.99,
+   "det_null_all": 0.03,
+   "det_stage2_null": 0.0,
+   "det_full": 0.0
+  },
+  "planted": {
+   "shift": 0.1203,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 50.12,
+   "det_null_all": 0.77,
+   "det_stage2_null": 0.46,
+   "det_full": 0.03
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.3995,
+  "label": "underpowered"
+ },
+ "VP9_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 92,
+    "sd_trade": 0.9683,
+    "sd_gain": 8.01,
+    "mde_total": 19.92,
+    "mde_per_trade": 0.2918,
+    "mde_wr_pts": 14.6
+   },
+   "HO": {
+    "n": 687,
+    "k": 195,
+    "sd_trade": 0.9721,
+    "sd_gain": 11.5,
+    "mde_total": 28.59,
+    "mde_per_trade": 0.2047,
+    "mde_wr_pts": 10.2
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 287,
+    "sd_trade": 0.9705,
+    "sd_gain": 14.01,
+    "mde_total": 34.84,
+    "mde_per_trade": 0.1676,
+    "mde_wr_pts": 8.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 0.29,
+   "det_null_all": 0.057,
+   "det_stage2_null": 0.007,
+   "det_full": 0.003
+  },
+  "planted": {
+   "shift": 0.1676,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 35.15,
+   "det_null_all": 0.787,
+   "det_stage2_null": 0.453,
+   "det_full": 0.453
+  },
+  "full_rule_gap": 0.2514,
+  "full_rule_G": 52.3,
+  "share": 0.2749,
+  "label": "underpowered"
+ },
+ "VP9_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 165,
+    "sd_trade": 0.9736,
+    "sd_gain": 10.0,
+    "mde_total": 24.87,
+    "mde_per_trade": 0.2362,
+    "mde_wr_pts": 11.8
+   },
+   "HO": {
+    "n": 597,
+    "k": 248,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.98,
+    "mde_total": 29.78,
+    "mde_per_trade": 0.2054,
+    "mde_wr_pts": 10.3
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 413,
+    "sd_trade": 0.9847,
+    "sd_gain": 15.6,
+    "mde_total": 38.8,
+    "mde_per_trade": 0.155,
+    "mde_wr_pts": 7.8
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.41,
+   "det_null_all": 0.053,
+   "det_stage2_null": 0.007,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.155,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 38.38,
+   "det_null_all": 0.8,
+   "det_stage2_null": 0.437,
+   "det_full": 0.437
+  },
+  "full_rule_gap": 0.2325,
+  "full_rule_G": 58.2,
+  "share": 0.3922,
+  "label": "underpowered"
+ },
+ "VP9_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 343,
+    "sd_trade": 0.995,
+    "sd_gain": 14.26,
+    "mde_total": 35.45,
+    "mde_per_trade": 0.1729,
+    "mde_wr_pts": 8.6
+   },
+   "HO": {
+    "n": 919,
+    "k": 352,
+    "sd_trade": 0.9985,
+    "sd_gain": 14.72,
+    "mde_total": 36.61,
+    "mde_per_trade": 0.1686,
+    "mde_wr_pts": 8.4
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 695,
+    "sd_trade": 0.9966,
+    "sd_gain": 20.5,
+    "mde_total": 50.96,
+    "mde_per_trade": 0.1207,
+    "mde_wr_pts": 6.0
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 2.33,
+   "det_null_all": 0.063,
+   "det_stage2_null": 0.02,
+   "det_full": 0.02
+  },
+  "planted": {
+   "shift": 0.1207,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 53.29,
+   "det_null_all": 0.823,
+   "det_stage2_null": 0.503,
+   "det_full": 0.053
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.3922,
+  "label": "underpowered"
+ },
+ "VP4_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 193,
+    "sd_trade": 0.9683,
+    "sd_gain": 9.13,
+    "mde_total": 22.7,
+    "mde_per_trade": 0.2561,
+    "mde_wr_pts": 12.8
+   },
+   "HO": {
+    "n": 687,
+    "k": 370,
+    "sd_trade": 0.9721,
+    "sd_gain": 12.71,
+    "mde_total": 31.61,
+    "mde_per_trade": 0.1851,
+    "mde_wr_pts": 9.3
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 563,
+    "sd_trade": 0.9705,
+    "sd_gain": 15.65,
+    "mde_total": 38.92,
+    "mde_per_trade": 0.15,
+    "mde_wr_pts": 7.5
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -1.21,
+   "det_null_all": 0.05,
+   "det_stage2_null": 0.003,
+   "det_full": 0.0
+  },
+  "planted": {
+   "shift": 0.15,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 37.7,
+   "det_null_all": 0.8,
+   "det_stage2_null": 0.42,
+   "det_full": 0.42
+  },
+  "full_rule_gap": 0.2273,
+  "full_rule_G": 59.0,
+  "share": 0.5393,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP4_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 182,
+    "sd_trade": 0.9736,
+    "sd_gain": 10.19,
+    "mde_total": 25.34,
+    "mde_per_trade": 0.2317,
+    "mde_wr_pts": 11.6
+   },
+   "HO": {
+    "n": 597,
+    "k": 245,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.96,
+    "mde_total": 29.73,
+    "mde_per_trade": 0.2058,
+    "mde_wr_pts": 10.3
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 427,
+    "sd_trade": 0.9847,
+    "sd_gain": 15.71,
+    "mde_total": 39.06,
+    "mde_per_trade": 0.1539,
+    "mde_wr_pts": 7.7
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -2.13,
+   "det_null_all": 0.063,
+   "det_stage2_null": 0.003,
+   "det_full": 0.003
+  },
+  "planted": {
+   "shift": 0.1539,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 36.93,
+   "det_null_all": 0.74,
+   "det_stage2_null": 0.397,
+   "det_full": 0.397
+  },
+  "full_rule_gap": 0.2333,
+  "full_rule_G": 59.2,
+  "share": 0.4055,
+  "label": "underpowered"
+ },
+ "VP4_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 349,
+    "sd_trade": 0.995,
+    "sd_gain": 14.3,
+    "mde_total": 35.55,
+    "mde_per_trade": 0.1724,
+    "mde_wr_pts": 8.6
+   },
+   "HO": {
+    "n": 919,
+    "k": 372,
+    "sd_trade": 0.9985,
+    "sd_gain": 14.87,
+    "mde_total": 36.97,
+    "mde_per_trade": 0.1669,
+    "mde_wr_pts": 8.3
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 721,
+    "sd_trade": 0.9966,
+    "sd_gain": 20.63,
+    "mde_total": 51.28,
+    "mde_per_trade": 0.1199,
+    "mde_wr_pts": 6.0
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -2.42,
+   "det_null_all": 0.027,
+   "det_stage2_null": 0.003,
+   "det_full": 0.003
+  },
+  "planted": {
+   "shift": 0.1199,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 48.85,
+   "det_null_all": 0.743,
+   "det_stage2_null": 0.44,
+   "det_full": 0.023
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.4069,
+  "label": "underpowered"
+ },
+ "VP6_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 270,
+    "sd_trade": 0.9683,
+    "sd_gain": 7.87,
+    "mde_total": 19.56,
+    "mde_per_trade": 0.2972,
+    "mde_wr_pts": 14.9
+   },
+   "HO": {
+    "n": 687,
+    "k": 503,
+    "sd_trade": 0.9721,
+    "sd_gain": 11.29,
+    "mde_total": 28.08,
+    "mde_per_trade": 0.2084,
+    "mde_wr_pts": 10.4
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 773,
+    "sd_trade": 0.9705,
+    "sd_gain": 13.76,
+    "mde_total": 34.22,
+    "mde_per_trade": 0.1706,
+    "mde_wr_pts": 8.5
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.38,
+   "det_null_all": 0.047,
+   "det_stage2_null": 0.017,
+   "det_full": 0.0
+  },
+  "planted": {
+   "shift": 0.1706,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 33.83,
+   "det_null_all": 0.8,
+   "det_stage2_null": 0.467,
+   "det_full": 0.467
+  },
+  "full_rule_gap": 0.2532,
+  "full_rule_G": 50.8,
+  "share": 0.7404,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP6_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 310,
+    "sd_trade": 0.9736,
+    "sd_gain": 9.71,
+    "mde_total": 24.14,
+    "mde_per_trade": 0.2433,
+    "mde_wr_pts": 12.2
+   },
+   "HO": {
+    "n": 597,
+    "k": 405,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.35,
+    "mde_total": 28.23,
+    "mde_per_trade": 0.2167,
+    "mde_wr_pts": 10.8
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 715,
+    "sd_trade": 0.9847,
+    "sd_gain": 14.94,
+    "mde_total": 37.15,
+    "mde_per_trade": 0.1618,
+    "mde_wr_pts": 8.1
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.5,
+   "det_null_all": 0.057,
+   "det_stage2_null": 0.013,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.1618,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 36.63,
+   "det_null_all": 0.777,
+   "det_stage2_null": 0.43,
+   "det_full": 0.43
+  },
+  "full_rule_gap": 0.2301,
+  "full_rule_G": 52.8,
+  "share": 0.679,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP6_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 573,
+    "sd_trade": 0.995,
+    "sd_gain": 13.65,
+    "mde_total": 33.95,
+    "mde_per_trade": 0.1805,
+    "mde_wr_pts": 9.0
+   },
+   "HO": {
+    "n": 919,
+    "k": 673,
+    "sd_trade": 0.9985,
+    "sd_gain": 13.41,
+    "mde_total": 33.34,
+    "mde_per_trade": 0.1851,
+    "mde_wr_pts": 9.3
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 1246,
+    "sd_trade": 0.9966,
+    "sd_gain": 19.14,
+    "mde_total": 47.59,
+    "mde_per_trade": 0.1292,
+    "mde_wr_pts": 6.5
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -0.39,
+   "det_null_all": 0.027,
+   "det_stage2_null": 0.01,
+   "det_full": 0.01
+  },
+  "planted": {
+   "shift": 0.1292,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 47.19,
+   "det_null_all": 0.827,
+   "det_stage2_null": 0.453,
+   "det_full": 0.07
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.7032,
+  "label": "underpowered / SIGN ROW (share>=50%)"
+ },
+ "VP2_n05_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 90,
+    "sd_trade": 0.9683,
+    "sd_gain": 7.96,
+    "mde_total": 19.78,
+    "mde_per_trade": 0.2939,
+    "mde_wr_pts": 14.7
+   },
+   "HO": {
+    "n": 687,
+    "k": 157,
+    "sd_trade": 0.9721,
+    "sd_gain": 10.71,
+    "mde_total": 26.62,
+    "mde_per_trade": 0.2198,
+    "mde_wr_pts": 11.0
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 247,
+    "sd_trade": 0.9705,
+    "sd_gain": 13.34,
+    "mde_total": 33.17,
+    "mde_per_trade": 0.176,
+    "mde_wr_pts": 8.8
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -1.02,
+   "det_null_all": 0.04,
+   "det_stage2_null": 0.013,
+   "det_full": 0.013
+  },
+  "planted": {
+   "shift": 0.176,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 32.14,
+   "det_null_all": 0.723,
+   "det_stage2_null": 0.4,
+   "det_full": 0.4
+  },
+  "full_rule_gap": 0.2695,
+  "full_rule_G": 50.8,
+  "share": 0.2366,
+  "label": "underpowered"
+ },
+ "VP2_n05_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 136,
+    "sd_trade": 0.9736,
+    "sd_gain": 9.52,
+    "mde_total": 23.68,
+    "mde_per_trade": 0.2481,
+    "mde_wr_pts": 12.4
+   },
+   "HO": {
+    "n": 597,
+    "k": 183,
+    "sd_trade": 0.9939,
+    "sd_gain": 11.21,
+    "mde_total": 27.86,
+    "mde_per_trade": 0.2196,
+    "mde_wr_pts": 11.0
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 319,
+    "sd_trade": 0.9847,
+    "sd_gain": 14.7,
+    "mde_total": 36.56,
+    "mde_per_trade": 0.1644,
+    "mde_wr_pts": 8.2
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -1.07,
+   "det_null_all": 0.053,
+   "det_stage2_null": 0.007,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.1644,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 35.48,
+   "det_null_all": 0.753,
+   "det_stage2_null": 0.43,
+   "det_full": 0.43
+  },
+  "full_rule_gap": 0.2415,
+  "full_rule_G": 53.7,
+  "share": 0.3029,
+  "label": "underpowered"
+ },
+ "VP2_n05_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 257,
+    "sd_trade": 0.995,
+    "sd_gain": 13.34,
+    "mde_total": 33.17,
+    "mde_per_trade": 0.1847,
+    "mde_wr_pts": 9.2
+   },
+   "HO": {
+    "n": 919,
+    "k": 271,
+    "sd_trade": 0.9985,
+    "sd_gain": 13.81,
+    "mde_total": 34.34,
+    "mde_per_trade": 0.1797,
+    "mde_wr_pts": 9.0
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 528,
+    "sd_trade": 0.9966,
+    "sd_gain": 19.2,
+    "mde_total": 47.75,
+    "mde_per_trade": 0.1288,
+    "mde_wr_pts": 6.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": -2.3,
+   "det_null_all": 0.05,
+   "det_stage2_null": 0.0,
+   "det_full": 0.0
+  },
+  "planted": {
+   "shift": 0.1288,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 45.44,
+   "det_null_all": 0.737,
+   "det_stage2_null": 0.403,
+   "det_full": 0.013
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.298,
+  "label": "underpowered"
+ },
+ "VP7_d_ASIA": {
+  "mde": {
+   "IS": {
+    "n": 357,
+    "k": 95,
+    "sd_trade": 0.9683,
+    "sd_gain": 8.1,
+    "mde_total": 20.13,
+    "mde_per_trade": 0.2888,
+    "mde_wr_pts": 14.4
+   },
+   "HO": {
+    "n": 687,
+    "k": 185,
+    "sd_trade": 0.9721,
+    "sd_gain": 11.31,
+    "mde_total": 28.12,
+    "mde_per_trade": 0.2081,
+    "mde_wr_pts": 10.4
+   },
+   "ALL": {
+    "n": 1044,
+    "k": 280,
+    "sd_trade": 0.9705,
+    "sd_gain": 13.91,
+    "mde_total": 34.59,
+    "mde_per_trade": 0.1688,
+    "mde_wr_pts": 8.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 1.08,
+   "det_null_all": 0.047,
+   "det_stage2_null": 0.007,
+   "det_full": 0.007
+  },
+  "planted": {
+   "shift": 0.1688,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 35.66,
+   "det_null_all": 0.823,
+   "det_stage2_null": 0.447,
+   "det_full": 0.443
+  },
+  "full_rule_gap": 0.2506,
+  "full_rule_G": 51.3,
+  "share": 0.2682,
+  "label": "underpowered"
+ },
+ "VP7_d_LONDON": {
+  "mde": {
+   "IS": {
+    "n": 456,
+    "k": 132,
+    "sd_trade": 0.9736,
+    "sd_gain": 9.44,
+    "mde_total": 23.47,
+    "mde_per_trade": 0.2502,
+    "mde_wr_pts": 12.5
+   },
+   "HO": {
+    "n": 597,
+    "k": 169,
+    "sd_trade": 0.9939,
+    "sd_gain": 10.95,
+    "mde_total": 27.23,
+    "mde_per_trade": 0.2247,
+    "mde_wr_pts": 11.2
+   },
+   "ALL": {
+    "n": 1053,
+    "k": 301,
+    "sd_trade": 0.9847,
+    "sd_gain": 14.46,
+    "mde_total": 35.95,
+    "mde_per_trade": 0.1672,
+    "mde_wr_pts": 8.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 0.08,
+   "det_null_all": 0.053,
+   "det_stage2_null": 0.013,
+   "det_full": 0.013
+  },
+  "planted": {
+   "shift": 0.1672,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 36.02,
+   "det_null_all": 0.813,
+   "det_stage2_null": 0.5,
+   "det_full": 0.5
+  },
+  "full_rule_gap": 0.2482,
+  "full_rule_G": 53.4,
+  "share": 0.2858,
+  "label": "underpowered"
+ },
+ "VP7_d_NEWYORK": {
+  "mde": {
+   "IS": {
+    "n": 853,
+    "k": 268,
+    "sd_trade": 0.995,
+    "sd_gain": 13.5,
+    "mde_total": 33.56,
+    "mde_per_trade": 0.1826,
+    "mde_wr_pts": 9.1
+   },
+   "HO": {
+    "n": 919,
+    "k": 267,
+    "sd_trade": 0.9985,
+    "sd_gain": 13.75,
+    "mde_total": 34.19,
+    "mde_per_trade": 0.1805,
+    "mde_wr_pts": 9.0
+   },
+   "ALL": {
+    "n": 1772,
+    "k": 535,
+    "sd_trade": 0.9966,
+    "sd_gain": 19.27,
+    "mde_total": 47.91,
+    "mde_per_trade": 0.1284,
+    "mde_wr_pts": 6.4
+   }
+  },
+  "shift0": {
+   "shift": 0.0,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 0.93,
+   "det_null_all": 0.05,
+   "det_stage2_null": 0.017,
+   "det_full": 0.017
+  },
+  "planted": {
+   "shift": 0.1284,
+   "flip": 0.0,
+   "reps": 300,
+   "mean_excess_G": 48.85,
+   "det_null_all": 0.807,
+   "det_stage2_null": 0.473,
+   "det_full": 0.03
+  },
+  "full_rule_gap": null,
+  "full_rule_G": null,
+  "share": 0.3019,
+  "label": "underpowered"
+ }
+}

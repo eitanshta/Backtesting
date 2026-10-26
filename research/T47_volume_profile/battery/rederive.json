@@ -1,0 +1,93 @@
+{
+ "trades_rederived": 129,
+ "profiles_per_trade": "dev, pRTH, pON, pW (uniform) + dev, pRTH POC (hlc3) + vwap/sd",
+ "max_abs_diff": {
+  "dev_poc": 0.0,
+  "dev_vah": 0.0,
+  "dev_val": 0.0,
+  "dev_high": 0.0,
+  "dev_low": 0.0,
+  "prth_poc": 0.0,
+  "prth_vah": 0.0,
+  "prth_val": 0.0,
+  "pon_poc": 0.0,
+  "pon_vah": 10.75,
+  "pon_val": 1.25,
+  "pw_poc": 0.0,
+  "pw_vah": 0.0,
+  "pw_val": 0.0,
+  "h_dev_poc": 0.0,
+  "h_prth_poc": 0.0,
+  "vwap": 4.3655745685100555e-11,
+  "vsd": 1.4210854715202004e-13,
+  "n_bars_dev": 0.0
+ },
+ "level_mismatches_gt_1e6": [
+  [
+   "VP7",
+   "2025-11-04 07:59:00",
+   "pon_vah",
+   10.75
+  ],
+  [
+   "VP7",
+   "2025-11-04 07:59:00",
+   "pon_val",
+   1.25
+  ]
+ ],
+ "n_level_mismatches": 2,
+ "per_entry": {
+  "VP2": {
+   "trades": 20,
+   "max_abs_level_diff": 0.0,
+   "matched": 20,
+   "flagged_n": 0
+  },
+  "VP7": {
+   "trades": 20,
+   "max_abs_level_diff": 10.75,
+   "matched": 20,
+   "flagged_n": 0
+  },
+  "VP8": {
+   "trades": 20,
+   "max_abs_level_diff": 0.0,
+   "matched": 20,
+   "flagged_n": 0
+  },
+  "VP9": {
+   "trades": 20,
+   "max_abs_level_diff": 0.0,
+   "matched": 20,
+   "flagged_n": 0
+  },
+  "VP4": {
+   "trades": 20,
+   "max_abs_level_diff": 0.0,
+   "matched": 20,
+   "flagged_n": 0
+  },
+  "VP6": {
+   "trades": 20,
+   "max_abs_level_diff": 0.0,
+   "matched": 20,
+   "flagged_n": 0
+  },
+  "VP1": {
+   "trades": 20,
+   "max_abs_level_diff": 0.0,
+   "matched": 20,
+   "flagged_n": 0
+  }
+ },
+ "review_tally": {
+  "VP2": "20/20",
+  "VP7": "20/20",
+  "VP8": "20/20",
+  "VP9": "20/20",
+  "VP4": "20/20",
+  "VP6": "20/20",
+  "VP1": "20/20"
+ }
+}

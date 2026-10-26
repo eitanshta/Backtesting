@@ -1,0 +1,21 @@
+{
+ "points": 400,
+ "by_kind": {
+  "ASIA": 100,
+  "LONDON": 100,
+  "NEWYORK": 100,
+  "RANDOM": 100
+ },
+ "fields_per_point": 102,
+ "value_checks": 41450,
+ "mismatches": {},
+ "n_mismatches": 0,
+ "examples": {},
+ "max_abs_diff": 0.0,
+ "csv_vs_full_mismatches": {},
+ "window_end_violations": 0,
+ "window_examples": [],
+ "rolls_used": "rolls[rolls.index <= S] (roll calendar as known data, PREREG \u00a71.1)",
+ "seed": 47,
+ "seconds": 17.2
+}

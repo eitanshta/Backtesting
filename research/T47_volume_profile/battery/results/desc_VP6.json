@@ -1,0 +1,809 @@
+{
+ "ASIA": {
+  "ALL|z <-2 long": {
+   "n": 15,
+   "net": 2.82,
+   "R_per_t": 0.188,
+   "wr": 60.0
+  },
+  "ALL|z <-2 short": {
+   "n": 27,
+   "net": 0.11,
+   "R_per_t": 0.004,
+   "wr": 50.0
+  },
+  "ALL|z -2..-1 long": {
+   "n": 131,
+   "net": 14.79,
+   "R_per_t": 0.113,
+   "wr": 57.1
+  },
+  "ALL|z -2..-1 short": {
+   "n": 133,
+   "net": 20.11,
+   "R_per_t": 0.151,
+   "wr": 58.9
+  },
+  "ALL|z -1..0 long": {
+   "n": 104,
+   "net": 12.48,
+   "R_per_t": 0.12,
+   "wr": 56.7
+  },
+  "ALL|z -1..0 short": {
+   "n": 125,
+   "net": 7.87,
+   "R_per_t": 0.063,
+   "wr": 54.3
+  },
+  "ALL|z 0..1 long": {
+   "n": 119,
+   "net": 20.63,
+   "R_per_t": 0.173,
+   "wr": 60.0
+  },
+  "ALL|z 0..1 short": {
+   "n": 114,
+   "net": -8.3,
+   "R_per_t": -0.073,
+   "wr": 47.1
+  },
+  "ALL|z 1..2 long": {
+   "n": 129,
+   "net": 12.34,
+   "R_per_t": 0.096,
+   "wr": 56.2
+  },
+  "ALL|z 1..2 short": {
+   "n": 117,
+   "net": -10.74,
+   "R_per_t": -0.092,
+   "wr": 46.3
+  },
+  "ALL|z >2 long": {
+   "n": 22,
+   "net": 0.48,
+   "R_per_t": 0.022,
+   "wr": 50.0
+  },
+  "ALL|z >2 short": {
+   "n": 8,
+   "net": -0.34,
+   "R_per_t": -0.042,
+   "wr": 50.0
+  },
+  "ALL|kept (beyond 1sd fade side) long": {
+   "n": 146,
+   "net": 17.61,
+   "R_per_t": 0.121,
+   "wr": 57.5
+  },
+  "ALL|kept (beyond 1sd fade side) short": {
+   "n": 125,
+   "net": -11.08,
+   "R_per_t": -0.089,
+   "wr": 46.5
+  },
+  "ALL|VP6 in A4": {
+   "n": 523,
+   "net": 67.45,
+   "R_per_t": 0.129,
+   "wr": 57.8
+  },
+  "ALL|VP6 not in A4": {
+   "n": 250,
+   "net": -1.73,
+   "R_per_t": -0.007,
+   "wr": 50.2
+  },
+  "ALL|Jaccard VP6 vs VP4": 0.704,
+  "IS|z <-2 long": {
+   "n": 6,
+   "net": 1.93,
+   "R_per_t": 0.322,
+   "wr": 66.7
+  },
+  "IS|z <-2 short": {
+   "n": 13,
+   "net": -1.24,
+   "R_per_t": -0.095,
+   "wr": 46.2
+  },
+  "IS|z -2..-1 long": {
+   "n": 43,
+   "net": 0.37,
+   "R_per_t": 0.009,
+   "wr": 51.3
+  },
+  "IS|z -2..-1 short": {
+   "n": 43,
+   "net": 5.51,
+   "R_per_t": 0.128,
+   "wr": 57.9
+  },
+  "IS|z -1..0 long": {
+   "n": 41,
+   "net": 8.46,
+   "R_per_t": 0.206,
+   "wr": 62.2
+  },
+  "IS|z -1..0 short": {
+   "n": 46,
+   "net": -0.14,
+   "R_per_t": -0.003,
+   "wr": 51.2
+  },
+  "IS|z 0..1 long": {
+   "n": 40,
+   "net": 12.09,
+   "R_per_t": 0.302,
+   "wr": 66.7
+  },
+  "IS|z 0..1 short": {
+   "n": 44,
+   "net": 6.55,
+   "R_per_t": 0.149,
+   "wr": 60.0
+  },
+  "IS|z 1..2 long": {
+   "n": 34,
+   "net": 4.46,
+   "R_per_t": 0.131,
+   "wr": 57.6
+  },
+  "IS|z 1..2 short": {
+   "n": 37,
+   "net": -6.94,
+   "R_per_t": -0.187,
+   "wr": 41.2
+  },
+  "IS|z >2 long": {
+   "n": 9,
+   "net": 0.75,
+   "R_per_t": 0.084,
+   "wr": 50.0
+  },
+  "IS|z >2 short": {
+   "n": 1,
+   "net": 1.0,
+   "R_per_t": 0.996,
+   "wr": 100.0
+  },
+  "IS|kept (beyond 1sd fade side) long": {
+   "n": 49,
+   "net": 2.3,
+   "R_per_t": 0.047,
+   "wr": 53.3
+  },
+  "IS|kept (beyond 1sd fade side) short": {
+   "n": 38,
+   "net": -5.94,
+   "R_per_t": -0.156,
+   "wr": 42.9
+  },
+  "IS|VP6 in A4": {
+   "n": 179,
+   "net": 28.33,
+   "R_per_t": 0.158,
+   "wr": 59.3
+  },
+  "IS|VP6 not in A4": {
+   "n": 91,
+   "net": 8.11,
+   "R_per_t": 0.089,
+   "wr": 55.8
+  },
+  "IS|Jaccard VP6 vs VP4": 0.702,
+  "HO|z <-2 long": {
+   "n": 9,
+   "net": 0.88,
+   "R_per_t": 0.098,
+   "wr": 55.6
+  },
+  "HO|z <-2 short": {
+   "n": 14,
+   "net": 1.35,
+   "R_per_t": 0.097,
+   "wr": 53.8
+  },
+  "HO|z -2..-1 long": {
+   "n": 88,
+   "net": 14.43,
+   "R_per_t": 0.164,
+   "wr": 60.0
+  },
+  "HO|z -2..-1 short": {
+   "n": 90,
+   "net": 14.6,
+   "R_per_t": 0.162,
+   "wr": 59.3
+  },
+  "HO|z -1..0 long": {
+   "n": 63,
+   "net": 4.02,
+   "R_per_t": 0.064,
+   "wr": 53.3
+  },
+  "HO|z -1..0 short": {
+   "n": 79,
+   "net": 8.01,
+   "R_per_t": 0.101,
+   "wr": 56.2
+  },
+  "HO|z 0..1 long": {
+   "n": 79,
+   "net": 8.53,
+   "R_per_t": 0.108,
+   "wr": 56.8
+  },
+  "HO|z 0..1 short": {
+   "n": 70,
+   "net": -14.85,
+   "R_per_t": -0.212,
+   "wr": 38.7
+  },
+  "HO|z 1..2 long": {
+   "n": 95,
+   "net": 7.88,
+   "R_per_t": 0.083,
+   "wr": 55.7
+  },
+  "HO|z 1..2 short": {
+   "n": 80,
+   "net": -3.8,
+   "R_per_t": -0.048,
+   "wr": 48.6
+  },
+  "HO|z >2 long": {
+   "n": 13,
+   "net": -0.27,
+   "R_per_t": -0.021,
+   "wr": 50.0
+  },
+  "HO|z >2 short": {
+   "n": 7,
+   "net": -1.34,
+   "R_per_t": -0.191,
+   "wr": 40.0
+  },
+  "HO|kept (beyond 1sd fade side) long": {
+   "n": 97,
+   "net": 15.31,
+   "R_per_t": 0.158,
+   "wr": 59.6
+  },
+  "HO|kept (beyond 1sd fade side) short": {
+   "n": 87,
+   "net": -5.14,
+   "R_per_t": -0.059,
+   "wr": 48.1
+  },
+  "HO|VP6 in A4": {
+   "n": 344,
+   "net": 39.11,
+   "R_per_t": 0.114,
+   "wr": 57.1
+  },
+  "HO|VP6 not in A4": {
+   "n": 159,
+   "net": -9.84,
+   "R_per_t": -0.062,
+   "wr": 47.0
+  },
+  "HO|Jaccard VP6 vs VP4": 0.705
+ },
+ "LONDON": {
+  "ALL|z <-2 long": {
+   "n": 11,
+   "net": 0.84,
+   "R_per_t": 0.076,
+   "wr": 54.5
+  },
+  "ALL|z <-2 short": {
+   "n": 6,
+   "net": -2.14,
+   "R_per_t": -0.356,
+   "wr": 25.0
+  },
+  "ALL|z -2..-1 long": {
+   "n": 160,
+   "net": -0.24,
+   "R_per_t": -0.001,
+   "wr": 50.6
+  },
+  "ALL|z -2..-1 short": {
+   "n": 73,
+   "net": 8.99,
+   "R_per_t": 0.123,
+   "wr": 57.7
+  },
+  "ALL|z -1..0 long": {
+   "n": 150,
+   "net": 13.68,
+   "R_per_t": 0.091,
+   "wr": 55.3
+  },
+  "ALL|z -1..0 short": {
+   "n": 134,
+   "net": 3.11,
+   "R_per_t": 0.023,
+   "wr": 52.4
+  },
+  "ALL|z 0..1 long": {
+   "n": 123,
+   "net": 2.13,
+   "R_per_t": 0.017,
+   "wr": 53.0
+  },
+  "ALL|z 0..1 short": {
+   "n": 139,
+   "net": -3.91,
+   "R_per_t": -0.028,
+   "wr": 49.6
+  },
+  "ALL|z 1..2 long": {
+   "n": 79,
+   "net": 12.81,
+   "R_per_t": 0.162,
+   "wr": 59.7
+  },
+  "ALL|z 1..2 short": {
+   "n": 154,
+   "net": 24.78,
+   "R_per_t": 0.161,
+   "wr": 59.3
+  },
+  "ALL|z >2 long": {
+   "n": 11,
+   "net": -1.17,
+   "R_per_t": -0.107,
+   "wr": 45.5
+  },
+  "ALL|z >2 short": {
+   "n": 13,
+   "net": -7.44,
+   "R_per_t": -0.572,
+   "wr": 16.7
+  },
+  "ALL|kept (beyond 1sd fade side) long": {
+   "n": 171,
+   "net": 0.6,
+   "R_per_t": 0.004,
+   "wr": 50.9
+  },
+  "ALL|kept (beyond 1sd fade side) short": {
+   "n": 167,
+   "net": 17.34,
+   "R_per_t": 0.104,
+   "wr": 56.1
+  },
+  "ALL|Jaccard VP6 vs VP4": 0.58,
+  "IS|z <-2 long": {
+   "n": 6,
+   "net": -0.09,
+   "R_per_t": -0.014,
+   "wr": 50.0
+  },
+  "IS|z <-2 short": {
+   "n": 5,
+   "net": -1.11,
+   "R_per_t": -0.223,
+   "wr": 33.3
+  },
+  "IS|z -2..-1 long": {
+   "n": 69,
+   "net": 4.28,
+   "R_per_t": 0.062,
+   "wr": 53.8
+  },
+  "IS|z -2..-1 short": {
+   "n": 34,
+   "net": 3.5,
+   "R_per_t": 0.103,
+   "wr": 55.9
+  },
+  "IS|z -1..0 long": {
+   "n": 60,
+   "net": 7.52,
+   "R_per_t": 0.125,
+   "wr": 57.4
+  },
+  "IS|z -1..0 short": {
+   "n": 60,
+   "net": 2.09,
+   "R_per_t": 0.035,
+   "wr": 52.7
+  },
+  "IS|z 0..1 long": {
+   "n": 48,
+   "net": -4.42,
+   "R_per_t": -0.092,
+   "wr": 47.7
+  },
+  "IS|z 0..1 short": {
+   "n": 68,
+   "net": -1.81,
+   "R_per_t": -0.027,
+   "wr": 50.0
+  },
+  "IS|z 1..2 long": {
+   "n": 30,
+   "net": 0.45,
+   "R_per_t": 0.015,
+   "wr": 53.6
+  },
+  "IS|z 1..2 short": {
+   "n": 65,
+   "net": 16.88,
+   "R_per_t": 0.26,
+   "wr": 65.0
+  },
+  "IS|z >2 long": {
+   "n": 5,
+   "net": 2.94,
+   "R_per_t": 0.587,
+   "wr": 80.0
+  },
+  "IS|z >2 short": {
+   "n": 6,
+   "net": -4.3,
+   "R_per_t": -0.716,
+   "wr": 0.0
+  },
+  "IS|kept (beyond 1sd fade side) long": {
+   "n": 75,
+   "net": 4.19,
+   "R_per_t": 0.056,
+   "wr": 53.5
+  },
+  "IS|kept (beyond 1sd fade side) short": {
+   "n": 71,
+   "net": 12.58,
+   "R_per_t": 0.177,
+   "wr": 60.0
+  },
+  "IS|Jaccard VP6 vs VP4": 0.572,
+  "HO|z <-2 long": {
+   "n": 5,
+   "net": 0.92,
+   "R_per_t": 0.185,
+   "wr": 60.0
+  },
+  "HO|z <-2 short": {
+   "n": 1,
+   "net": -1.02,
+   "R_per_t": -1.023,
+   "wr": 0.0
+  },
+  "HO|z -2..-1 long": {
+   "n": 91,
+   "net": -4.52,
+   "R_per_t": -0.05,
+   "wr": 48.4
+  },
+  "HO|z -2..-1 short": {
+   "n": 39,
+   "net": 5.49,
+   "R_per_t": 0.141,
+   "wr": 59.5
+  },
+  "HO|z -1..0 long": {
+   "n": 90,
+   "net": 6.15,
+   "R_per_t": 0.068,
+   "wr": 54.0
+  },
+  "HO|z -1..0 short": {
+   "n": 74,
+   "net": 1.02,
+   "R_per_t": 0.014,
+   "wr": 52.2
+  },
+  "HO|z 0..1 long": {
+   "n": 75,
+   "net": 6.55,
+   "R_per_t": 0.087,
+   "wr": 56.3
+  },
+  "HO|z 0..1 short": {
+   "n": 71,
+   "net": -2.1,
+   "R_per_t": -0.03,
+   "wr": 49.3
+  },
+  "HO|z 1..2 long": {
+   "n": 49,
+   "net": 12.35,
+   "R_per_t": 0.252,
+   "wr": 63.3
+  },
+  "HO|z 1..2 short": {
+   "n": 89,
+   "net": 7.9,
+   "R_per_t": 0.089,
+   "wr": 55.3
+  },
+  "HO|z >2 long": {
+   "n": 6,
+   "net": -4.11,
+   "R_per_t": -0.685,
+   "wr": 16.7
+  },
+  "HO|z >2 short": {
+   "n": 7,
+   "net": -3.14,
+   "R_per_t": -0.449,
+   "wr": 28.6
+  },
+  "HO|kept (beyond 1sd fade side) long": {
+   "n": 96,
+   "net": -3.59,
+   "R_per_t": -0.037,
+   "wr": 49.0
+  },
+  "HO|kept (beyond 1sd fade side) short": {
+   "n": 96,
+   "net": 4.76,
+   "R_per_t": 0.05,
+   "wr": 53.3
+  },
+  "HO|Jaccard VP6 vs VP4": 0.585
+ },
+ "NEWYORK": {
+  "ALL|z <-2 long": {
+   "n": 14,
+   "net": 5.88,
+   "R_per_t": 0.42,
+   "wr": 71.4
+  },
+  "ALL|z <-2 short": {
+   "n": 7,
+   "net": 0.91,
+   "R_per_t": 0.131,
+   "wr": 57.1
+  },
+  "ALL|z -2..-1 long": {
+   "n": 249,
+   "net": -30.66,
+   "R_per_t": -0.123,
+   "wr": 44.2
+  },
+  "ALL|z -2..-1 short": {
+   "n": 81,
+   "net": 9.61,
+   "R_per_t": 0.119,
+   "wr": 57.1
+  },
+  "ALL|z -1..0 long": {
+   "n": 272,
+   "net": -11.71,
+   "R_per_t": -0.043,
+   "wr": 48.7
+  },
+  "ALL|z -1..0 short": {
+   "n": 221,
+   "net": -5.28,
+   "R_per_t": -0.024,
+   "wr": 49.8
+  },
+  "ALL|z 0..1 long": {
+   "n": 249,
+   "net": 20.01,
+   "R_per_t": 0.08,
+   "wr": 54.7
+  },
+  "ALL|z 0..1 short": {
+   "n": 291,
+   "net": -32.3,
+   "R_per_t": -0.111,
+   "wr": 45.3
+  },
+  "ALL|z 1..2 long": {
+   "n": 116,
+   "net": 4.72,
+   "R_per_t": 0.041,
+   "wr": 53.1
+  },
+  "ALL|z 1..2 short": {
+   "n": 253,
+   "net": 1.05,
+   "R_per_t": 0.004,
+   "wr": 51.0
+  },
+  "ALL|z >2 long": {
+   "n": 9,
+   "net": -3.13,
+   "R_per_t": -0.348,
+   "wr": 33.3
+  },
+  "ALL|z >2 short": {
+   "n": 10,
+   "net": 2.48,
+   "R_per_t": 0.248,
+   "wr": 66.7
+  },
+  "ALL|kept (beyond 1sd fade side) long": {
+   "n": 263,
+   "net": -24.79,
+   "R_per_t": -0.094,
+   "wr": 45.7
+  },
+  "ALL|kept (beyond 1sd fade side) short": {
+   "n": 263,
+   "net": 3.53,
+   "R_per_t": 0.013,
+   "wr": 51.6
+  },
+  "ALL|Jaccard VP6 vs VP4": 0.554,
+  "IS|z <-2 long": {
+   "n": 6,
+   "net": 1.95,
+   "R_per_t": 0.325,
+   "wr": 66.7
+  },
+  "IS|z <-2 short": {
+   "n": 2,
+   "net": -0.02,
+   "R_per_t": -0.011,
+   "wr": 50.0
+  },
+  "IS|z -2..-1 long": {
+   "n": 133,
+   "net": -19.53,
+   "R_per_t": -0.147,
+   "wr": 43.1
+  },
+  "IS|z -2..-1 short": {
+   "n": 49,
+   "net": 4.41,
+   "R_per_t": 0.09,
+   "wr": 56.5
+  },
+  "IS|z -1..0 long": {
+   "n": 142,
+   "net": -13.04,
+   "R_per_t": -0.092,
+   "wr": 46.0
+  },
+  "IS|z -1..0 short": {
+   "n": 99,
+   "net": 4.51,
+   "R_per_t": 0.046,
+   "wr": 53.1
+  },
+  "IS|z 0..1 long": {
+   "n": 101,
+   "net": 18.19,
+   "R_per_t": 0.18,
+   "wr": 59.6
+  },
+  "IS|z 0..1 short": {
+   "n": 117,
+   "net": -20.96,
+   "R_per_t": -0.179,
+   "wr": 42.1
+  },
+  "IS|z 1..2 long": {
+   "n": 59,
+   "net": 1.51,
+   "R_per_t": 0.026,
+   "wr": 51.7
+  },
+  "IS|z 1..2 short": {
+   "n": 136,
+   "net": 0.92,
+   "R_per_t": 0.007,
+   "wr": 51.1
+  },
+  "IS|z >2 long": {
+   "n": 4,
+   "net": -2.07,
+   "R_per_t": -0.517,
+   "wr": 25.0
+  },
+  "IS|z >2 short": {
+   "n": 5,
+   "net": -0.46,
+   "R_per_t": -0.091,
+   "wr": 50.0
+  },
+  "IS|kept (beyond 1sd fade side) long": {
+   "n": 139,
+   "net": -17.58,
+   "R_per_t": -0.126,
+   "wr": 44.1
+  },
+  "IS|kept (beyond 1sd fade side) short": {
+   "n": 141,
+   "net": 0.46,
+   "R_per_t": 0.003,
+   "wr": 51.1
+  },
+  "IS|Jaccard VP6 vs VP4": 0.584,
+  "HO|z <-2 long": {
+   "n": 8,
+   "net": 3.93,
+   "R_per_t": 0.491,
+   "wr": 75.0
+  },
+  "HO|z <-2 short": {
+   "n": 5,
+   "net": 0.94,
+   "R_per_t": 0.187,
+   "wr": 60.0
+  },
+  "HO|z -2..-1 long": {
+   "n": 116,
+   "net": -11.13,
+   "R_per_t": -0.096,
+   "wr": 45.5
+  },
+  "HO|z -2..-1 short": {
+   "n": 32,
+   "net": 5.2,
+   "R_per_t": 0.163,
+   "wr": 58.1
+  },
+  "HO|z -1..0 long": {
+   "n": 130,
+   "net": 1.33,
+   "R_per_t": 0.01,
+   "wr": 51.6
+  },
+  "HO|z -1..0 short": {
+   "n": 122,
+   "net": -9.79,
+   "R_per_t": -0.08,
+   "wr": 47.1
+  },
+  "HO|z 0..1 long": {
+   "n": 148,
+   "net": 1.82,
+   "R_per_t": 0.012,
+   "wr": 51.4
+  },
+  "HO|z 0..1 short": {
+   "n": 174,
+   "net": -11.34,
+   "R_per_t": -0.065,
+   "wr": 47.4
+  },
+  "HO|z 1..2 long": {
+   "n": 57,
+   "net": 3.21,
+   "R_per_t": 0.056,
+   "wr": 54.5
+  },
+  "HO|z 1..2 short": {
+   "n": 117,
+   "net": 0.13,
+   "R_per_t": 0.001,
+   "wr": 50.9
+  },
+  "HO|z >2 long": {
+   "n": 5,
+   "net": -1.06,
+   "R_per_t": -0.213,
+   "wr": 40.0
+  },
+  "HO|z >2 short": {
+   "n": 5,
+   "net": 2.93,
+   "R_per_t": 0.587,
+   "wr": 80.0
+  },
+  "HO|kept (beyond 1sd fade side) long": {
+   "n": 124,
+   "net": -7.21,
+   "R_per_t": -0.058,
+   "wr": 47.5
+  },
+  "HO|kept (beyond 1sd fade side) short": {
+   "n": 122,
+   "net": 3.07,
+   "R_per_t": 0.025,
+   "wr": 52.1
+  },
+  "HO|Jaccard VP6 vs VP4": 0.528
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "VP12_ASIA": {
+  "any_rows": 49,
+  "level_hits": 49,
+  "never_touched_before": 0,
+  "last_touch_at_S_minus_1": 29,
+  "last_touch_within_3_bars": 46,
+  "bars_since_first_touch_p10_p50_p90": [
+   7.600000000000001,
+   126.0,
+   224.80000000000007
+  ]
+ },
+ "VP12_LONDON": {
+  "any_rows": 38,
+  "level_hits": 39,
+  "never_touched_before": 0,
+  "last_touch_at_S_minus_1": 28,
+  "last_touch_within_3_bars": 35,
+  "bars_since_first_touch_p10_p50_p90": [
+   55.400000000000006,
+   478.0,
+   731.2
+  ]
+ },
+ "VP12_NEWYORK": {
+  "any_rows": 92,
+  "level_hits": 94,
+  "never_touched_before": 0,
+  "last_touch_at_S_minus_1": 64,
+  "last_touch_within_3_bars": 83,
+  "bars_since_first_touch_p10_p50_p90": [
+   80.2,
+   494.5,
+   1080.0
+  ]
+ },
+ "VP14_NEWYORK": {
+  "any_rows": 50,
+  "level_hits": 50,
+  "never_touched_before": 0,
+  "last_touch_at_S_minus_1": 40,
+  "last_touch_within_3_bars": 48,
+  "bars_since_first_touch_p10_p50_p90": [
+   38.0,
+   129.0,
+   312.4
+  ]
+ },
+ "VP12_NEWYORK_noc2": {
+  "any_rows": 331,
+  "level_hits": 338,
+  "never_touched_before": 0,
+  "last_touch_at_S_minus_1": 239,
+  "last_touch_within_3_bars": 307,
+  "bars_since_first_touch_p10_p50_p90": [
+   37.7,
+   593.0,
+   1081.0
+  ]
+ },
+ "VP14_NEWYORK_noc2": {
+  "any_rows": 194,
+  "level_hits": 194,
+  "never_touched_before": 0,
+  "last_touch_at_S_minus_1": 143,
+  "last_touch_within_3_bars": 178,
+  "bars_since_first_touch_p10_p50_p90": [
+   31.0,
+   111.0,
+   306.70000000000005
+  ]
+ }
+}

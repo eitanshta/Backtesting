@@ -1,0 +1,128 @@
+{
+ "market": "ASIA",
+ "trades": "research/T45_range_used/runs/OFF_asia.csv",
+ "flags": "research/T47_volume_profile/battery/flags/VP12_any_ASIA.csv",
+ "n": 1044,
+ "base": {
+  "ALL": 72.25,
+  "IS": 32.81,
+  "HO": 39.45
+ },
+ "primary": {
+  "ALL": {
+   "n": 1044,
+   "n_flag": 49,
+   "flag_net": 11.17,
+   "flag_wr": 63.6,
+   "gain": -11.17,
+   "base": 72.25,
+   "on": 61.09,
+   "kept_wr": 54.1,
+   "base_wr": 54.6,
+   "flag_R_per_t": 0.2279,
+   "kept_R_per_t": 0.0614,
+   "long": {
+    "n_flag": 22,
+    "flag_net": 6.14,
+    "flag_wr": 68.4,
+    "kept_n": 498,
+    "kept_net": 57.4,
+    "kept_wr": 56.8
+   },
+   "short": {
+    "n_flag": 27,
+    "flag_net": 5.02,
+    "flag_wr": 60.0,
+    "kept_n": 497,
+    "kept_net": 3.69,
+    "kept_wr": 51.4
+   }
+  },
+  "IS": {
+   "n": 357,
+   "n_flag": 23,
+   "flag_net": 7.6,
+   "flag_wr": 68.2,
+   "gain": -7.6,
+   "base": 32.81,
+   "on": 25.2,
+   "kept_wr": 54.9,
+   "base_wr": 55.8,
+   "flag_R_per_t": 0.3306,
+   "kept_R_per_t": 0.0755,
+   "long": {
+    "n_flag": 10,
+    "flag_net": 5.88,
+    "flag_wr": 80.0,
+    "kept_n": 163,
+    "kept_net": 22.19,
+    "kept_wr": 57.7
+   },
+   "short": {
+    "n_flag": 13,
+    "flag_net": 1.73,
+    "flag_wr": 58.3,
+    "kept_n": 171,
+    "kept_net": 3.01,
+    "kept_wr": 52.2
+   }
+  },
+  "HO": {
+   "n": 687,
+   "n_flag": 26,
+   "flag_net": 3.56,
+   "flag_wr": 59.1,
+   "gain": -3.56,
+   "base": 39.45,
+   "on": 35.89,
+   "kept_wr": 53.7,
+   "base_wr": 53.9,
+   "flag_R_per_t": 0.137,
+   "kept_R_per_t": 0.0543,
+   "long": {
+    "n_flag": 12,
+    "flag_net": 0.27,
+    "flag_wr": 55.6,
+    "kept_n": 335,
+    "kept_net": 35.2,
+    "kept_wr": 56.4
+   },
+   "short": {
+    "n_flag": 14,
+    "flag_net": 3.3,
+    "flag_wr": 61.5,
+    "kept_n": 326,
+    "kept_net": 0.68,
+    "kept_wr": 51.0
+   }
+  },
+  "years": {
+   "2020": 1.16,
+   "2021": -7.92,
+   "2022": -1.88,
+   "2023": 0.04,
+   "2024": -1.77,
+   "2025": -1.95,
+   "2026": 1.15
+  },
+  "years_ok": 3,
+  "kept_gross_per_t": 0.0777,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.8786,
+   "IS": 0.8846,
+   "HO": 0.6647
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.1219,
+   "IS": 0.1159,
+   "HO": 0.3358
+  },
+  "null_mean_strat": {
+   "ALL": -3.46,
+   "IS": -2.09,
+   "HO": -1.37
+  },
+  "stage2": false
+ }
+}

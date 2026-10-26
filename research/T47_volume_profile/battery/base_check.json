@@ -1,0 +1,64 @@
+{
+ "head": "cc3a91c",
+ "git_status_porcelain_src_scripts_config": [],
+ "git_diff_8d45338_HEAD_src_scripts_config": [
+  "scripts/README.md",
+  "scripts/backtest_hybrid.py",
+  "scripts/backtest_sim.py",
+  "scripts/definition_sample.py",
+  "scripts/paper_sim.py",
+  "scripts/power_check.py",
+  "src/sim_engine.py",
+  "src/state_machine.py",
+  "src/version.py",
+  "src/volume_profile.py"
+ ],
+ "deviation": "WO1 step 0.1 expected only 4 research files in the diff and step 0.2 an Asia engine re-run; HEAD is now cc3a91c = v0.48.0 (T46.B1 line_mode, default OFF) so engine files appear in the diff (expected). Per the executor brief the engine was NOT re-run: identity is cited from the T46 Wave-2 OFF runs at this HEAD (clean stamp), compared byte-for-byte with cmp/filecmp to research/T45_range_used/runs.",
+ "markets": {
+  "asia": {
+   "wave2_run": "research/T46_ttrades_playbook/wave2/runs/OFF_asia.csv",
+   "stamp": "v0.48.0+cc3a91c",
+   "config": "config/t31_asia.yaml",
+   "identical": true,
+   "n": 1044,
+   "n_json": 1044,
+   "last_bar": "2026-10-01 19:47:00"
+  },
+  "london": {
+   "wave2_run": "research/T46_ttrades_playbook/wave2/runs/OFF_london.csv",
+   "stamp": "v0.48.0+cc3a91c",
+   "config": "config/t31_london.yaml",
+   "identical": true,
+   "n": 1053,
+   "n_json": 1053,
+   "last_bar": "2026-10-01 19:47:00"
+  },
+  "ny_c2": {
+   "wave2_run": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_c2.csv",
+   "stamp": "v0.48.0+cc3a91c",
+   "config": "config/t31_ny_c2.yaml",
+   "identical": true,
+   "n": 1772,
+   "n_json": 1772,
+   "last_bar": "2026-10-01 19:47:00"
+  },
+  "ny_noc2": {
+   "wave2_run": "research/T46_ttrades_playbook/wave2/runs/OFF_ny_noc2.csv",
+   "stamp": "v0.48.0+cc3a91c",
+   "config": "config/t31_ny_noc2.yaml",
+   "identical": true,
+   "n": 6450,
+   "n_json": 6450,
+   "last_bar": "2026-10-01 19:47:00"
+  }
+ },
+ "stamp": "v0.48.0+cc3a91c",
+ "identical": true,
+ "n": {
+  "asia": 1044,
+  "london": 1053,
+  "ny_c2": 1772,
+  "ny_noc2": 6450
+ },
+ "last_bar": "2026-10-01 19:47:00"
+}

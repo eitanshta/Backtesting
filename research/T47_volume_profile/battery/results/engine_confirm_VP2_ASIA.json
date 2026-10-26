@@ -1,0 +1,12 @@
+{
+ "booked_n": 758,
+ "booked_net": 71.01,
+ "booked_equals_base_minus_flagged": true,
+ "phantom_n": 286,
+ "phantom_net": 1.24,
+ "phantoms_equal_flagged": true,
+ "rescore_flag_n": 286,
+ "rescore_flag_net": 1.24,
+ "engine_code_diff_vs_dbf0872": "scripts/backtest_hybrid.py |   5 +\n scripts/backtest_sim.py    |   5 +\n scripts/paper_sim.py       |   5 +\n src/sim_engine.py          |   8 +\n src/state_machine.py       | 293 ++++++++++++++++++++++-----------\n src/version.py             |  16 +-\n src/volume_profile.py      | 391 +++++++++++++++++++++++++++++++++++++++++++++\n 7 files changed, 629 insertions(+), 94 deletions(-)",
+ "tracked_dirty": ""
+}

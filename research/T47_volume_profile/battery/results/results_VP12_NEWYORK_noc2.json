@@ -1,0 +1,128 @@
+{
+ "market": "NEWYORK_noc2",
+ "trades": "research/T45_range_used/runs/OFF_ny_noc2.csv",
+ "flags": "research/T47_volume_profile/battery/flags/VP12_any_NEWYORK_noc2.csv",
+ "n": 6450,
+ "base": {
+  "ALL": -261.02,
+  "IS": -133.37,
+  "HO": -127.65
+ },
+ "primary": {
+  "ALL": {
+   "n": 6450,
+   "n_flag": 331,
+   "flag_net": -14.67,
+   "flag_wr": 48.8,
+   "gain": 14.67,
+   "base": -261.02,
+   "on": -246.35,
+   "kept_wr": 48.6,
+   "base_wr": 48.6,
+   "flag_R_per_t": -0.0443,
+   "kept_R_per_t": -0.0403,
+   "long": {
+    "n_flag": 159,
+    "flag_net": 1.16,
+    "flag_wr": 51.3,
+    "kept_n": 3071,
+    "kept_net": -187.38,
+    "kept_wr": 47.5
+   },
+   "short": {
+    "n_flag": 172,
+    "flag_net": -15.83,
+    "flag_wr": 46.4,
+    "kept_n": 3048,
+    "kept_net": -58.97,
+    "kept_wr": 49.7
+   }
+  },
+  "IS": {
+   "n": 3097,
+   "n_flag": 167,
+   "flag_net": 2.26,
+   "flag_wr": 51.9,
+   "gain": -2.26,
+   "base": -133.37,
+   "on": -135.63,
+   "kept_wr": 48.3,
+   "base_wr": 48.5,
+   "flag_R_per_t": 0.0135,
+   "kept_R_per_t": -0.0463,
+   "long": {
+    "n_flag": 77,
+    "flag_net": -0.31,
+    "flag_wr": 51.4,
+    "kept_n": 1497,
+    "kept_net": -84.39,
+    "kept_wr": 47.7
+   },
+   "short": {
+    "n_flag": 90,
+    "flag_net": 2.57,
+    "flag_wr": 52.3,
+    "kept_n": 1433,
+    "kept_net": -51.24,
+    "kept_wr": 49.0
+   }
+  },
+  "HO": {
+   "n": 3353,
+   "n_flag": 164,
+   "flag_net": -16.92,
+   "flag_wr": 45.6,
+   "gain": 16.92,
+   "base": -127.65,
+   "on": -110.73,
+   "kept_wr": 48.9,
+   "base_wr": 48.8,
+   "flag_R_per_t": -0.1032,
+   "kept_R_per_t": -0.0347,
+   "long": {
+    "n_flag": 82,
+    "flag_net": 1.48,
+    "flag_wr": 51.2,
+    "kept_n": 1574,
+    "kept_net": -102.99,
+    "kept_wr": 47.4
+   },
+   "short": {
+    "n_flag": 82,
+    "flag_net": -18.4,
+    "flag_wr": 40.0,
+    "kept_n": 1615,
+    "kept_net": -7.74,
+    "kept_wr": 50.4
+   }
+  },
+  "years": {
+   "2020": -9.47,
+   "2021": 1.79,
+   "2022": 9.09,
+   "2023": 2.17,
+   "2024": 6.48,
+   "2025": 1.76,
+   "2026": 2.84
+  },
+  "years_ok": 6,
+  "kept_gross_per_t": -0.0259,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.4498,
+   "IS": 0.7551,
+   "HO": 0.1899
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.5507,
+   "IS": 0.2454,
+   "HO": 0.8106
+  },
+  "null_mean_strat": {
+   "ALL": 12.69,
+   "IS": 6.55,
+   "HO": 6.14
+  },
+  "stage2": false
+ }
+}

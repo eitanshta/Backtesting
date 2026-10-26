@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-03-26 07:54:00,2020-03-26 07:59:00,LONDON,short,vp1_n2,0,,0,y,line 7356.5; levels within 2pt: none (n=0)
+2020-10-14 08:17:00,2020-10-14 08:28:00,LONDON,short,vp1_n2,1,,1,y,line 12120.5; levels within 2pt: prth.vah=12119.25 (n=1)
+2020-11-11 07:28:00,2020-11-11 07:40:00,LONDON,long,vp1_n2,0,,0,y,line 11755.75; levels within 2pt: none (n=0)
+2021-05-06 07:00:00,2021-05-06 07:03:00,LONDON,long,vp1_n2,1,,1,y,line 13520.5; levels within 2pt: dev.poc=13519.25 (n=1)
+2021-10-27 03:58:00,2021-10-27 04:18:00,LONDON,short,vp1_n2,1,,1,y,line 15571.5; levels within 2pt: pon.val=15573.0 (n=1)
+2022-03-09 02:20:00,2022-03-09 02:22:00,LONDON,short,vp1_n2,0,,0,y,line 13351.25; levels within 2pt: none (n=0)
+2022-09-01 09:15:00,2022-09-01 09:18:00,LONDON,long,vp1_n2,1,,1,y,line 12189.5; levels within 2pt: dev.vah=12189.75 (n=1)
+2023-11-14 08:44:00,2023-11-14 08:46:00,LONDON,long,vp1_n2,0,,0,y,line 15794.25; levels within 2pt: none (n=0)
+2024-03-04 08:50:00,2024-03-04 08:55:00,LONDON,long,vp1_n2,2,,1,y,"line 18338.75; levels within 2pt: prth.poc=18340.25, dev.poc=18340.25 (n=2)"
+2024-06-03 08:09:00,2024-06-03 08:40:00,LONDON,short,vp1_n2,0,,0,y,line 18687.25; levels within 2pt: none (n=0)
+2024-07-25 05:34:00,2024-07-25 07:06:00,LONDON,short,vp1_n2,2,,1,y,"line 19185.25; levels within 2pt: prth.val=19186.25, dev.val=19185.5 (n=2)"
+2024-09-13 05:44:00,2024-09-13 06:05:00,LONDON,short,vp1_n2,1,,1,y,line 19467.0; levels within 2pt: dev.vah=19465.0 (n=1)
+2024-11-22 05:25:00,2024-11-22 05:27:00,LONDON,long,vp1_n2,0,,0,y,line 20727.25; levels within 2pt: none (n=0)
+2024-12-26 08:43:00,2024-12-26 08:45:00,LONDON,long,vp1_n2,1,,1,y,line 21948.25; levels within 2pt: dev.poc=21948.5 (n=1)
+2025-08-26 03:43:00,2025-08-26 04:06:00,LONDON,long,vp1_n2,0,,0,y,line 23458.75; levels within 2pt: none (n=0)
+2025-09-29 07:24:00,2025-09-29 07:51:00,LONDON,long,vp1_n2,1,,1,y,line 24871.75; levels within 2pt: pw.vah=24870.25 (n=1)
+2026-05-29 06:52:00,2026-05-29 07:28:00,LONDON,long,vp1_n2,0,,0,y,line 30344.0; levels within 2pt: none (n=0)
+2026-06-29 02:53:00,2026-06-29 03:22:00,LONDON,short,vp1_n2,0,,0,y,line 29644.25; levels within 2pt: none (n=0)
+2026-07-27 02:38:00,2026-07-27 02:40:00,LONDON,short,vp1_n2,1,,1,y,line 28704.0; levels within 2pt: pon.vah=28702.0 (n=1)
+2026-08-25 03:47:00,2026-08-25 04:00:00,LONDON,short,vp1_n2,0,,0,y,line 29245.25; levels within 2pt: none (n=0)

@@ -1,0 +1,9 @@
+
+== NEWYORK  flagged per half {'IS': 268, 'HO': 267}
+           n    k   SD/t noiseSD(G)    MDE G  gap R/t ~WR pts
+  ALL   1772  535  0.997       19.3    +47.9   +0.128     6.4
+  IS     853  268  0.995       13.5    +33.6   +0.183     9.1
+  HO     919  267  0.999       13.8    +34.2   +0.180     9.0
+  positive control [shift +0.000 R/t] G above null mean +0.9 over 300 reps: p_ALL<=.05 5% | stage-2 null 2% | full rule 2%
+  positive control [shift +0.128 R/t] G above null mean +48.9 over 300 reps: p_ALL<=.05 81% | stage-2 null 47% | full rule 3%
+  full-rule MDE (80 % detection): > search ceiling

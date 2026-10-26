@@ -1,0 +1,23 @@
+{
+ "ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "examples": []
+ },
+ "LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "examples": []
+ },
+ "NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "examples": []
+ },
+ "NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "examples": []
+ },
+ "rule": "entry == S.low (short) / S.high (long), exact float equality"
+}

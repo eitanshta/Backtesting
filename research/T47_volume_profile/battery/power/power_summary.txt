@@ -1,0 +1,85 @@
+cell               h       n     k  share   sdG  MDE_G    gap  WRpt | shift0 pALL full@0 | fullMDE gap      G | label
+VP2_ASIA           ALL  1044   286  0.274  14.0  +34.8 +0.168   8.4 |       0.057  0.003 |      +0.252  +52.2 | underpowered
+VP2_ASIA           IS    357   100  0.280   8.2  +20.5 +0.284  14.2 
+VP2_ASIA           HO    687   186  0.271  11.3  +28.2 +0.208  10.4 
+VP2_LONDON         ALL  1053   355  0.337  15.1  +37.6 +0.160   8.0 |       0.047  0.003 |      +0.242  +57.0 | underpowered
+VP2_LONDON         IS    456   154  0.338   9.8  +24.5 +0.240  12.0 
+VP2_LONDON         HO    597   201  0.337  11.5  +28.6 +0.214  10.7 
+VP2_NEWYORK        ALL  1772   565  0.319  19.6  +48.6 +0.126   6.3 |       0.043  0.007 |    >ceiling        | underpowered
+VP2_NEWYORK        IS    853   273  0.320  13.6  +33.7 +0.182   9.1 
+VP2_NEWYORK        HO    919   292  0.318  14.1  +35.1 +0.176   8.8 
+VP7_ASIA           ALL  1044   588  0.563  15.6  +38.7 +0.151   7.5 |       0.070  0.007 |      +0.231  +59.2 | underpowered / SIGN ROW (share>=50%)
+VP7_ASIA           IS    357   212  0.594   9.0  +22.4 +0.260  13.0 
+VP7_ASIA           HO    687   376  0.547  12.7  +31.6 +0.185   9.3 
+VP7_LONDON         ALL  1053   625  0.594  15.7  +39.0 +0.154   7.7 |       0.040  0.007 |      +0.217  +54.9 | underpowered / SIGN ROW (share>=50%)
+VP7_LONDON         IS    456   258  0.566  10.3  +25.6 +0.229  11.4 
+VP7_LONDON         HO    597   367  0.615  11.8  +29.4 +0.208  10.4 
+VP7_NEWYORK        ALL  1772  1003  0.566  20.8  +51.7 +0.119   5.9 |       0.040  0.007 |    >ceiling        | underpowered / SIGN ROW (share>=50%)
+VP7_NEWYORK        IS    853   479  0.562  14.4  +35.9 +0.171   8.5 
+VP7_NEWYORK        HO    919   524  0.570  15.0  +37.3 +0.166   8.3 
+VP8_ASIA           ALL  1044   286  0.274  14.0  +34.8 +0.168   8.4 |       0.023  0.010 |      +0.257  +53.3 | underpowered
+VP8_ASIA           IS    357    99  0.277   8.2  +20.4 +0.285  14.3 
+VP8_ASIA           HO    687   187  0.272  11.3  +28.2 +0.207  10.4 
+VP8_LONDON         ALL  1053   384  0.365  15.4  +38.3 +0.157   7.9 |       0.037  0.007 |      +0.228  +55.6 | underpowered
+VP8_LONDON         IS    456   163  0.357  10.0  +24.8 +0.237  11.8 
+VP8_LONDON         HO    597   221  0.370  11.7  +29.2 +0.210  10.5 
+VP8_NEWYORK        ALL  1772   708  0.400  20.6  +51.1 +0.120   6.0 |       0.030  0.000 |    >ceiling        | underpowered
+VP8_NEWYORK        IS    853   352  0.413  14.3  +35.6 +0.172   8.6 
+VP8_NEWYORK        HO    919   356  0.387  14.8  +36.7 +0.168   8.4 
+VP9_ASIA           ALL  1044   287  0.275  14.0  +34.8 +0.168   8.4 |       0.057  0.003 |      +0.251  +52.3 | underpowered
+VP9_ASIA           IS    357    92  0.258   8.0  +19.9 +0.292  14.6 
+VP9_ASIA           HO    687   195  0.284  11.5  +28.6 +0.205  10.2 
+VP9_LONDON         ALL  1053   413  0.392  15.6  +38.8 +0.155   7.8 |       0.053  0.007 |      +0.233  +58.2 | underpowered
+VP9_LONDON         IS    456   165  0.362  10.0  +24.9 +0.236  11.8 
+VP9_LONDON         HO    597   248  0.415  12.0  +29.8 +0.205  10.3 
+VP9_NEWYORK        ALL  1772   695  0.392  20.5  +51.0 +0.121   6.0 |       0.063  0.020 |    >ceiling        | underpowered
+VP9_NEWYORK        IS    853   343  0.402  14.3  +35.5 +0.173   8.6 
+VP9_NEWYORK        HO    919   352  0.383  14.7  +36.6 +0.169   8.4 
+VP4_ASIA           ALL  1044   563  0.539  15.7  +38.9 +0.150   7.5 |       0.050  0.000 |      +0.227  +59.0 | underpowered / SIGN ROW (share>=50%)
+VP4_ASIA           IS    357   193  0.541   9.1  +22.7 +0.256  12.8 
+VP4_ASIA           HO    687   370  0.539  12.7  +31.6 +0.185   9.3 
+VP4_LONDON         ALL  1053   427  0.406  15.7  +39.1 +0.154   7.7 |       0.063  0.003 |      +0.233  +59.2 | underpowered
+VP4_LONDON         IS    456   182  0.399  10.2  +25.3 +0.232  11.6 
+VP4_LONDON         HO    597   245  0.410  12.0  +29.7 +0.206  10.3 
+VP4_NEWYORK        ALL  1772   721  0.407  20.6  +51.3 +0.120   6.0 |       0.027  0.003 |    >ceiling        | underpowered
+VP4_NEWYORK        IS    853   349  0.409  14.3  +35.5 +0.172   8.6 
+VP4_NEWYORK        HO    919   372  0.405  14.9  +37.0 +0.167   8.3 
+VP6_ASIA           ALL  1044   773  0.740  13.8  +34.2 +0.171   8.5 |       0.047  0.000 |      +0.253  +50.8 | underpowered / SIGN ROW (share>=50%)
+VP6_ASIA           IS    357   270  0.756   7.9  +19.6 +0.297  14.9 
+VP6_ASIA           HO    687   503  0.732  11.3  +28.1 +0.208  10.4 
+VP6_LONDON         ALL  1053   715  0.679  14.9  +37.1 +0.162   8.1 |       0.057  0.007 |      +0.230  +52.8 | underpowered / SIGN ROW (share>=50%)
+VP6_LONDON         IS    456   310  0.680   9.7  +24.1 +0.243  12.2 
+VP6_LONDON         HO    597   405  0.678  11.3  +28.2 +0.217  10.8 
+VP6_NEWYORK        ALL  1772  1246  0.703  19.1  +47.6 +0.129   6.5 |       0.027  0.010 |    >ceiling        | underpowered / SIGN ROW (share>=50%)
+VP6_NEWYORK        IS    853   573  0.672  13.7  +34.0 +0.180   9.0 
+VP6_NEWYORK        HO    919   673  0.732  13.4  +33.3 +0.185   9.3 
+VP2_n05_ASIA       ALL  1044   247  0.237  13.3  +33.2 +0.176   8.8 |       0.040  0.013 |      +0.270  +50.8 | underpowered
+VP2_n05_ASIA       IS    357    90  0.252   8.0  +19.8 +0.294  14.7 
+VP2_n05_ASIA       HO    687   157  0.229  10.7  +26.6 +0.220  11.0 
+VP2_n05_LONDON     ALL  1053   319  0.303  14.7  +36.6 +0.164   8.2 |       0.053  0.007 |      +0.241  +53.7 | underpowered
+VP2_n05_LONDON     IS    456   136  0.298   9.5  +23.7 +0.248  12.4 
+VP2_n05_LONDON     HO    597   183  0.307  11.2  +27.9 +0.220  11.0 
+VP2_n05_NEWYORK    ALL  1772   528  0.298  19.2  +47.8 +0.129   6.4 |       0.050  0.000 |    >ceiling        | underpowered
+VP2_n05_NEWYORK    IS    853   257  0.301  13.3  +33.2 +0.185   9.2 
+VP2_n05_NEWYORK    HO    919   271  0.295  13.8  +34.3 +0.180   9.0 
+VP7_d_ASIA         ALL  1044   280  0.268  13.9  +34.6 +0.169   8.4 |       0.047  0.007 |      +0.251  +51.3 | underpowered
+VP7_d_ASIA         IS    357    95  0.266   8.1  +20.1 +0.289  14.4 
+VP7_d_ASIA         HO    687   185  0.269  11.3  +28.1 +0.208  10.4 
+VP7_d_LONDON       ALL  1053   301  0.286  14.5  +36.0 +0.167   8.4 |       0.053  0.013 |      +0.248  +53.4 | underpowered
+VP7_d_LONDON       IS    456   132  0.289   9.4  +23.5 +0.250  12.5 
+VP7_d_LONDON       HO    597   169  0.283  10.9  +27.2 +0.225  11.2 
+VP7_d_NEWYORK      ALL  1772   535  0.302  19.3  +47.9 +0.128   6.4 |       0.050  0.017 |    >ceiling        | underpowered
+VP7_d_NEWYORK      IS    853   268  0.314  13.5  +33.6 +0.183   9.1 
+VP7_d_NEWYORK      HO    919   267  0.291  13.8  +34.2 +0.180   9.0 
+power_VP12_any_frac_ASIA         ALL n 1044 k 49 MDE G 16.51 gap 0.3536 WR 17.7 | IS k 17 gap 0.5992 | HO k 32 gap 0.4379
+power_VP12_any_frac_LONDON       ALL n 1053 k 38 MDE G 14.84 gap 0.4052 WR 20.3 | IS k 16 gap 0.6168 | HO k 22 gap 0.5373
+power_VP12_any_frac_NEWYORK      ALL n 1772 k 92 MDE G 23.16 gap 0.2655 WR 13.3 | IS k 44 gap 0.3832 | HO k 48 gap 0.3683
+power_VP12_any_frac_NEWYORK_noc2 ALL n 6450 k 331 MDE G 43.99 gap 0.1401 WR 7.0 | IS k 159 gap 0.2018 | HO k 172 gap 0.1946
+power_VP12_keep_frac_ASIA        ALL n 1044 k 0 MDE G 0.0 gap inf WR inf | IS k 0 gap inf | HO k 0 gap inf
+power_VP12_keep_frac_LONDON      ALL n 1053 k 0 MDE G 0.0 gap inf WR inf | IS k 0 gap inf | HO k 0 gap inf
+power_VP12_keep_frac_NEWYORK     ALL n 1772 k 0 MDE G 0.0 gap inf WR inf | IS k 0 gap inf | HO k 0 gap inf
+power_VP12_keep_frac_NEWYORK_noc2 ALL n 6450 k 0 MDE G 0.0 gap inf WR inf | IS k 0 gap inf | HO k 0 gap inf
+power_VP14_any_frac_NEWYORK      ALL n 1772 k 50 MDE G 17.29 gap 0.3558 WR 17.8 | IS k 24 gap 0.5126 | HO k 26 gap 0.4942
+power_VP14_any_frac_NEWYORK_noc2 ALL n 6450 k 194 MDE G 34.05 gap 0.181 WR 9.0 | IS k 93 gap 0.2609 | HO k 101 gap 0.2512
+power_VP14_keep_frac_NEWYORK     ALL n 1772 k 0 MDE G 0.0 gap inf WR inf | IS k 0 gap inf | HO k 0 gap inf
+power_VP14_keep_frac_NEWYORK_noc2 ALL n 6450 k 0 MDE G 0.0 gap inf WR inf | IS k 0 gap inf | HO k 0 gap inf

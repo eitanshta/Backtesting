@@ -1,0 +1,863 @@
+{
+ "ASIA": {
+  "ALL|state above_accepted long": {
+   "n": 123,
+   "net": 13.74,
+   "R_per_t": 0.112,
+   "wr": 57.5
+  },
+  "ALL|state above_accepted short": {
+   "n": 120,
+   "net": 5.35,
+   "R_per_t": 0.045,
+   "wr": 53.5
+  },
+  "ALL|state below_accepted long": {
+   "n": 166,
+   "net": 18.33,
+   "R_per_t": 0.11,
+   "wr": 56.8
+  },
+  "ALL|state below_accepted short": {
+   "n": 173,
+   "net": -3.17,
+   "R_per_t": -0.018,
+   "wr": 50.6
+  },
+  "ALL|state inside_or_mixed long": {
+   "n": 231,
+   "net": 31.47,
+   "R_per_t": 0.136,
+   "wr": 57.5
+  },
+  "ALL|state inside_or_mixed short": {
+   "n": 231,
+   "net": 6.53,
+   "R_per_t": 0.028,
+   "wr": 51.9
+  },
+  "ALL|n_side strictly between 0 and 120 share": 0.211,
+  "ALL|flagged n_side>=100": {
+   "n": 232,
+   "net": 18.07,
+   "R_per_t": 0.078,
+   "wr": 55.0
+  },
+  "ALL|flagged n_side 60-99": {
+   "n": 54,
+   "net": 5.62,
+   "R_per_t": 0.104,
+   "wr": 56.9
+  },
+  "ALL|mins since first close outside pRTH VA none": {
+   "n": 163,
+   "net": 1.51,
+   "R_per_t": 0.009,
+   "wr": 51.0
+  },
+  "ALL|mins since first close outside pRTH VA <60": {
+   "n": 54,
+   "net": 9.88,
+   "R_per_t": 0.183,
+   "wr": 60.0
+  },
+  "ALL|mins since first close outside pRTH VA 60-180": {
+   "n": 367,
+   "net": 47.34,
+   "R_per_t": 0.129,
+   "wr": 57.5
+  },
+  "ALL|mins since first close outside pRTH VA 180-480": {
+   "n": 460,
+   "net": 13.53,
+   "R_per_t": 0.029,
+   "wr": 52.7
+  },
+  "ALL|mins since first close outside pRTH VA >480": {
+   "n": 0,
+   "net": 0,
+   "R_per_t": 0.0,
+   "wr": null
+  },
+  "ALL|VP8 and VP7": {
+   "n": 167,
+   "net": 7.49,
+   "R_per_t": 0.045,
+   "wr": 52.9
+  },
+  "ALL|VP8 only": {
+   "n": 119,
+   "net": 16.19,
+   "R_per_t": 0.136,
+   "wr": 58.9
+  },
+  "IS|state above_accepted long": {
+   "n": 44,
+   "net": 8.13,
+   "R_per_t": 0.185,
+   "wr": 61.0
+  },
+  "IS|state above_accepted short": {
+   "n": 40,
+   "net": -3.4,
+   "R_per_t": -0.085,
+   "wr": 46.2
+  },
+  "IS|state below_accepted long": {
+   "n": 59,
+   "net": 8.22,
+   "R_per_t": 0.139,
+   "wr": 57.4
+  },
+  "IS|state below_accepted short": {
+   "n": 67,
+   "net": 7.33,
+   "R_per_t": 0.109,
+   "wr": 58.1
+  },
+  "IS|state inside_or_mixed long": {
+   "n": 70,
+   "net": 11.72,
+   "R_per_t": 0.167,
+   "wr": 59.4
+  },
+  "IS|state inside_or_mixed short": {
+   "n": 77,
+   "net": 0.81,
+   "R_per_t": 0.011,
+   "wr": 51.5
+  },
+  "IS|n_side strictly between 0 and 120 share": 0.188,
+  "IS|flagged n_side>=100": {
+   "n": 87,
+   "net": -1.03,
+   "R_per_t": -0.012,
+   "wr": 49.4
+  },
+  "IS|flagged n_side 60-99": {
+   "n": 12,
+   "net": 5.85,
+   "R_per_t": 0.487,
+   "wr": 75.0
+  },
+  "IS|mins since first close outside pRTH VA none": {
+   "n": 58,
+   "net": -1.87,
+   "R_per_t": -0.032,
+   "wr": 48.1
+  },
+  "IS|mins since first close outside pRTH VA <60": {
+   "n": 19,
+   "net": 6.75,
+   "R_per_t": 0.355,
+   "wr": 68.4
+  },
+  "IS|mins since first close outside pRTH VA 60-180": {
+   "n": 120,
+   "net": 30.01,
+   "R_per_t": 0.25,
+   "wr": 64.3
+  },
+  "IS|mins since first close outside pRTH VA 180-480": {
+   "n": 160,
+   "net": -2.09,
+   "R_per_t": -0.013,
+   "wr": 50.0
+  },
+  "IS|mins since first close outside pRTH VA >480": {
+   "n": 0,
+   "net": 0,
+   "R_per_t": 0.0,
+   "wr": null
+  },
+  "IS|VP8 and VP7": {
+   "n": 64,
+   "net": 7.04,
+   "R_per_t": 0.11,
+   "wr": 55.0
+  },
+  "IS|VP8 only": {
+   "n": 35,
+   "net": -2.22,
+   "R_per_t": -0.064,
+   "wr": 48.5
+  },
+  "HO|state above_accepted long": {
+   "n": 79,
+   "net": 5.61,
+   "R_per_t": 0.071,
+   "wr": 55.6
+  },
+  "HO|state above_accepted short": {
+   "n": 80,
+   "net": 8.76,
+   "R_per_t": 0.109,
+   "wr": 57.3
+  },
+  "HO|state below_accepted long": {
+   "n": 107,
+   "net": 10.11,
+   "R_per_t": 0.095,
+   "wr": 56.4
+  },
+  "HO|state below_accepted short": {
+   "n": 106,
+   "net": -10.5,
+   "R_per_t": -0.099,
+   "wr": 45.9
+  },
+  "HO|state inside_or_mixed long": {
+   "n": 161,
+   "net": 19.75,
+   "R_per_t": 0.123,
+   "wr": 56.7
+  },
+  "HO|state inside_or_mixed short": {
+   "n": 154,
+   "net": 5.72,
+   "R_per_t": 0.037,
+   "wr": 52.1
+  },
+  "HO|n_side strictly between 0 and 120 share": 0.223,
+  "HO|flagged n_side>=100": {
+   "n": 145,
+   "net": 19.1,
+   "R_per_t": 0.132,
+   "wr": 58.4
+  },
+  "HO|flagged n_side 60-99": {
+   "n": 42,
+   "net": -0.23,
+   "R_per_t": -0.006,
+   "wr": 51.3
+  },
+  "HO|mins since first close outside pRTH VA none": {
+   "n": 105,
+   "net": 3.38,
+   "R_per_t": 0.032,
+   "wr": 52.6
+  },
+  "HO|mins since first close outside pRTH VA <60": {
+   "n": 35,
+   "net": 3.13,
+   "R_per_t": 0.089,
+   "wr": 54.8
+  },
+  "HO|mins since first close outside pRTH VA 60-180": {
+   "n": 247,
+   "net": 17.33,
+   "R_per_t": 0.07,
+   "wr": 54.2
+  },
+  "HO|mins since first close outside pRTH VA 180-480": {
+   "n": 300,
+   "net": 15.61,
+   "R_per_t": 0.052,
+   "wr": 54.1
+  },
+  "HO|mins since first close outside pRTH VA >480": {
+   "n": 0,
+   "net": 0,
+   "R_per_t": 0.0,
+   "wr": null
+  },
+  "HO|VP8 and VP7": {
+   "n": 103,
+   "net": 0.45,
+   "R_per_t": 0.004,
+   "wr": 51.5
+  },
+  "HO|VP8 only": {
+   "n": 84,
+   "net": 18.42,
+   "R_per_t": 0.219,
+   "wr": 63.3
+  }
+ },
+ "LONDON": {
+  "ALL|state above_accepted long": {
+   "n": 141,
+   "net": 18.71,
+   "R_per_t": 0.133,
+   "wr": 58.2
+  },
+  "ALL|state above_accepted short": {
+   "n": 175,
+   "net": -1.22,
+   "R_per_t": -0.007,
+   "wr": 50.9
+  },
+  "ALL|state below_accepted long": {
+   "n": 209,
+   "net": 7.3,
+   "R_per_t": 0.035,
+   "wr": 52.5
+  },
+  "ALL|state below_accepted short": {
+   "n": 155,
+   "net": 26.12,
+   "R_per_t": 0.169,
+   "wr": 59.9
+  },
+  "ALL|state inside_or_mixed long": {
+   "n": 184,
+   "net": 2.02,
+   "R_per_t": 0.011,
+   "wr": 52.0
+  },
+  "ALL|state inside_or_mixed short": {
+   "n": 189,
+   "net": -1.52,
+   "R_per_t": -0.008,
+   "wr": 50.3
+  },
+  "ALL|n_side strictly between 0 and 120 share": 0.183,
+  "ALL|flagged n_side>=100": {
+   "n": 329,
+   "net": -5.28,
+   "R_per_t": -0.016,
+   "wr": 50.3
+  },
+  "ALL|flagged n_side 60-99": {
+   "n": 55,
+   "net": 11.36,
+   "R_per_t": 0.207,
+   "wr": 60.4
+  },
+  "ALL|mins since first close outside pRTH VA none": {
+   "n": 86,
+   "net": -7.74,
+   "R_per_t": -0.09,
+   "wr": 46.4
+  },
+  "ALL|mins since first close outside pRTH VA <60": {
+   "n": 17,
+   "net": -1.32,
+   "R_per_t": -0.077,
+   "wr": 47.1
+  },
+  "ALL|mins since first close outside pRTH VA 60-180": {
+   "n": 38,
+   "net": -6.71,
+   "R_per_t": -0.177,
+   "wr": 42.1
+  },
+  "ALL|mins since first close outside pRTH VA 180-480": {
+   "n": 133,
+   "net": 17.41,
+   "R_per_t": 0.131,
+   "wr": 57.8
+  },
+  "ALL|mins since first close outside pRTH VA >480": {
+   "n": 779,
+   "net": 49.78,
+   "R_per_t": 0.064,
+   "wr": 54.4
+  },
+  "ALL|VP8 in T45 ru20": {
+   "n": 148,
+   "net": 19.05,
+   "R_per_t": 0.129,
+   "wr": 57.0
+  },
+  "ALL|VP8 not in T45 ru20": {
+   "n": 236,
+   "net": -12.97,
+   "R_per_t": -0.055,
+   "wr": 48.4
+  },
+  "ALL|VP8 and VP7": {
+   "n": 233,
+   "net": 13.83,
+   "R_per_t": 0.059,
+   "wr": 54.2
+  },
+  "ALL|VP8 only": {
+   "n": 151,
+   "net": -7.75,
+   "R_per_t": -0.051,
+   "wr": 48.3
+  },
+  "IS|state above_accepted long": {
+   "n": 53,
+   "net": 1.06,
+   "R_per_t": 0.02,
+   "wr": 52.1
+  },
+  "IS|state above_accepted short": {
+   "n": 80,
+   "net": 2.08,
+   "R_per_t": 0.026,
+   "wr": 52.9
+  },
+  "IS|state below_accepted long": {
+   "n": 83,
+   "net": 5.79,
+   "R_per_t": 0.07,
+   "wr": 54.5
+  },
+  "IS|state below_accepted short": {
+   "n": 78,
+   "net": 9.69,
+   "R_per_t": 0.124,
+   "wr": 57.5
+  },
+  "IS|state inside_or_mixed long": {
+   "n": 82,
+   "net": 3.84,
+   "R_per_t": 0.047,
+   "wr": 54.5
+  },
+  "IS|state inside_or_mixed short": {
+   "n": 80,
+   "net": 3.48,
+   "R_per_t": 0.043,
+   "wr": 52.6
+  },
+  "IS|n_side strictly between 0 and 120 share": 0.167,
+  "IS|flagged n_side>=100": {
+   "n": 145,
+   "net": 2.97,
+   "R_per_t": 0.02,
+   "wr": 52.7
+  },
+  "IS|flagged n_side 60-99": {
+   "n": 18,
+   "net": 4.9,
+   "R_per_t": 0.272,
+   "wr": 62.5
+  },
+  "IS|mins since first close outside pRTH VA none": {
+   "n": 38,
+   "net": -4.64,
+   "R_per_t": -0.122,
+   "wr": 44.7
+  },
+  "IS|mins since first close outside pRTH VA <60": {
+   "n": 5,
+   "net": 2.94,
+   "R_per_t": 0.588,
+   "wr": 80.0
+  },
+  "IS|mins since first close outside pRTH VA 60-180": {
+   "n": 19,
+   "net": -9.4,
+   "R_per_t": -0.495,
+   "wr": 26.3
+  },
+  "IS|mins since first close outside pRTH VA 180-480": {
+   "n": 60,
+   "net": 6.07,
+   "R_per_t": 0.101,
+   "wr": 56.1
+  },
+  "IS|mins since first close outside pRTH VA >480": {
+   "n": 334,
+   "net": 30.97,
+   "R_per_t": 0.093,
+   "wr": 56.3
+  },
+  "IS|VP8 in T45 ru20": {
+   "n": 61,
+   "net": 7.88,
+   "R_per_t": 0.129,
+   "wr": 56.9
+  },
+  "IS|VP8 not in T45 ru20": {
+   "n": 102,
+   "net": -0.01,
+   "R_per_t": -0.0,
+   "wr": 51.7
+  },
+  "IS|VP8 and VP7": {
+   "n": 92,
+   "net": 2.49,
+   "R_per_t": 0.027,
+   "wr": 53.1
+  },
+  "IS|VP8 only": {
+   "n": 71,
+   "net": 5.37,
+   "R_per_t": 0.076,
+   "wr": 54.5
+  },
+  "HO|state above_accepted long": {
+   "n": 88,
+   "net": 17.66,
+   "R_per_t": 0.201,
+   "wr": 61.6
+  },
+  "HO|state above_accepted short": {
+   "n": 95,
+   "net": -3.3,
+   "R_per_t": -0.035,
+   "wr": 49.4
+  },
+  "HO|state below_accepted long": {
+   "n": 126,
+   "net": 1.52,
+   "R_per_t": 0.012,
+   "wr": 51.2
+  },
+  "HO|state below_accepted short": {
+   "n": 77,
+   "net": 16.44,
+   "R_per_t": 0.213,
+   "wr": 62.2
+  },
+  "HO|state inside_or_mixed long": {
+   "n": 102,
+   "net": -1.82,
+   "R_per_t": -0.018,
+   "wr": 50.0
+  },
+  "HO|state inside_or_mixed short": {
+   "n": 109,
+   "net": -4.99,
+   "R_per_t": -0.046,
+   "wr": 48.6
+  },
+  "HO|n_side strictly between 0 and 120 share": 0.196,
+  "HO|flagged n_side>=100": {
+   "n": 184,
+   "net": -8.25,
+   "R_per_t": -0.045,
+   "wr": 48.6
+  },
+  "HO|flagged n_side 60-99": {
+   "n": 37,
+   "net": 6.47,
+   "R_per_t": 0.175,
+   "wr": 59.5
+  },
+  "HO|mins since first close outside pRTH VA none": {
+   "n": 48,
+   "net": -3.1,
+   "R_per_t": -0.065,
+   "wr": 47.8
+  },
+  "HO|mins since first close outside pRTH VA <60": {
+   "n": 12,
+   "net": -4.25,
+   "R_per_t": -0.355,
+   "wr": 33.3
+  },
+  "HO|mins since first close outside pRTH VA 60-180": {
+   "n": 19,
+   "net": 2.69,
+   "R_per_t": 0.142,
+   "wr": 57.9
+  },
+  "HO|mins since first close outside pRTH VA 180-480": {
+   "n": 73,
+   "net": 11.35,
+   "R_per_t": 0.155,
+   "wr": 59.2
+  },
+  "HO|mins since first close outside pRTH VA >480": {
+   "n": 445,
+   "net": 18.81,
+   "R_per_t": 0.042,
+   "wr": 53.1
+  },
+  "HO|VP8 in T45 ru20": {
+   "n": 87,
+   "net": 11.17,
+   "R_per_t": 0.128,
+   "wr": 57.1
+  },
+  "HO|VP8 not in T45 ru20": {
+   "n": 134,
+   "net": -12.95,
+   "R_per_t": -0.097,
+   "wr": 46.2
+  },
+  "HO|VP8 and VP7": {
+   "n": 141,
+   "net": 11.34,
+   "R_per_t": 0.08,
+   "wr": 54.8
+  },
+  "HO|VP8 only": {
+   "n": 80,
+   "net": -13.12,
+   "R_per_t": -0.164,
+   "wr": 43.0
+  }
+ },
+ "NEWYORK": {
+  "ALL|state above_accepted long": {
+   "n": 285,
+   "net": 6.58,
+   "R_per_t": 0.023,
+   "wr": 52.0
+  },
+  "ALL|state above_accepted short": {
+   "n": 348,
+   "net": -13.1,
+   "R_per_t": -0.038,
+   "wr": 49.1
+  },
+  "ALL|state below_accepted long": {
+   "n": 360,
+   "net": -16.53,
+   "R_per_t": -0.046,
+   "wr": 48.3
+  },
+  "ALL|state below_accepted short": {
+   "n": 264,
+   "net": -1.71,
+   "R_per_t": -0.006,
+   "wr": 50.8
+  },
+  "ALL|state inside_or_mixed long": {
+   "n": 264,
+   "net": -4.95,
+   "R_per_t": -0.019,
+   "wr": 49.8
+  },
+  "ALL|state inside_or_mixed short": {
+   "n": 251,
+   "net": -8.71,
+   "R_per_t": -0.035,
+   "wr": 48.8
+  },
+  "ALL|n_side strictly between 0 and 120 share": 0.273,
+  "ALL|flagged n_side>=100": {
+   "n": 586,
+   "net": -11.76,
+   "R_per_t": -0.02,
+   "wr": 49.9
+  },
+  "ALL|flagged n_side 60-99": {
+   "n": 122,
+   "net": -17.88,
+   "R_per_t": -0.147,
+   "wr": 42.7
+  },
+  "ALL|mins since first close outside pRTH VA none": {
+   "n": 26,
+   "net": -8.41,
+   "R_per_t": -0.323,
+   "wr": 34.6
+  },
+  "ALL|mins since first close outside pRTH VA <60": {
+   "n": 10,
+   "net": -0.11,
+   "R_per_t": -0.011,
+   "wr": 50.0
+  },
+  "ALL|mins since first close outside pRTH VA 60-180": {
+   "n": 38,
+   "net": -10.57,
+   "R_per_t": -0.278,
+   "wr": 36.8
+  },
+  "ALL|mins since first close outside pRTH VA 180-480": {
+   "n": 131,
+   "net": -2.56,
+   "R_per_t": -0.02,
+   "wr": 50.0
+  },
+  "ALL|mins since first close outside pRTH VA >480": {
+   "n": 1567,
+   "net": -16.76,
+   "R_per_t": -0.011,
+   "wr": 50.3
+  },
+  "ALL|VP8 and VP7": {
+   "n": 449,
+   "net": -25.37,
+   "R_per_t": -0.057,
+   "wr": 47.9
+  },
+  "ALL|VP8 only": {
+   "n": 259,
+   "net": -4.26,
+   "R_per_t": -0.016,
+   "wr": 50.0
+  },
+  "IS|state above_accepted long": {
+   "n": 141,
+   "net": 8.75,
+   "R_per_t": 0.062,
+   "wr": 53.6
+  },
+  "IS|state above_accepted short": {
+   "n": 174,
+   "net": -5.87,
+   "R_per_t": -0.034,
+   "wr": 49.4
+  },
+  "IS|state below_accepted long": {
+   "n": 178,
+   "net": -13.94,
+   "R_per_t": -0.078,
+   "wr": 46.5
+  },
+  "IS|state below_accepted short": {
+   "n": 113,
+   "net": 0.33,
+   "R_per_t": 0.003,
+   "wr": 51.4
+  },
+  "IS|state inside_or_mixed long": {
+   "n": 126,
+   "net": -7.8,
+   "R_per_t": -0.062,
+   "wr": 47.6
+  },
+  "IS|state inside_or_mixed short": {
+   "n": 121,
+   "net": -6.06,
+   "R_per_t": -0.05,
+   "wr": 48.3
+  },
+  "IS|n_side strictly between 0 and 120 share": 0.273,
+  "IS|flagged n_side>=100": {
+   "n": 303,
+   "net": -10.1,
+   "R_per_t": -0.033,
+   "wr": 49.1
+  },
+  "IS|flagged n_side 60-99": {
+   "n": 49,
+   "net": -9.71,
+   "R_per_t": -0.198,
+   "wr": 40.4
+  },
+  "IS|mins since first close outside pRTH VA none": {
+   "n": 11,
+   "net": -3.16,
+   "R_per_t": -0.287,
+   "wr": 36.4
+  },
+  "IS|mins since first close outside pRTH VA <60": {
+   "n": 3,
+   "net": -1.04,
+   "R_per_t": -0.347,
+   "wr": 33.3
+  },
+  "IS|mins since first close outside pRTH VA 60-180": {
+   "n": 15,
+   "net": -3.26,
+   "R_per_t": -0.217,
+   "wr": 40.0
+  },
+  "IS|mins since first close outside pRTH VA 180-480": {
+   "n": 54,
+   "net": -5.52,
+   "R_per_t": -0.102,
+   "wr": 45.3
+  },
+  "IS|mins since first close outside pRTH VA >480": {
+   "n": 770,
+   "net": -11.6,
+   "R_per_t": -0.015,
+   "wr": 50.1
+  },
+  "IS|VP8 and VP7": {
+   "n": 219,
+   "net": -15.58,
+   "R_per_t": -0.071,
+   "wr": 47.2
+  },
+  "IS|VP8 only": {
+   "n": 133,
+   "net": -4.22,
+   "R_per_t": -0.032,
+   "wr": 49.2
+  },
+  "HO|state above_accepted long": {
+   "n": 144,
+   "net": -2.17,
+   "R_per_t": -0.015,
+   "wr": 50.4
+  },
+  "HO|state above_accepted short": {
+   "n": 174,
+   "net": -7.23,
+   "R_per_t": -0.042,
+   "wr": 48.8
+  },
+  "HO|state below_accepted long": {
+   "n": 182,
+   "net": -2.6,
+   "R_per_t": -0.014,
+   "wr": 50.0
+  },
+  "HO|state below_accepted short": {
+   "n": 151,
+   "net": -2.05,
+   "R_per_t": -0.014,
+   "wr": 50.3
+  },
+  "HO|state inside_or_mixed long": {
+   "n": 138,
+   "net": 2.85,
+   "R_per_t": 0.021,
+   "wr": 51.8
+  },
+  "HO|state inside_or_mixed short": {
+   "n": 130,
+   "net": -2.65,
+   "R_per_t": -0.02,
+   "wr": 49.2
+  },
+  "HO|n_side strictly between 0 and 120 share": 0.273,
+  "HO|flagged n_side>=100": {
+   "n": 283,
+   "net": -1.66,
+   "R_per_t": -0.006,
+   "wr": 50.7
+  },
+  "HO|flagged n_side 60-99": {
+   "n": 73,
+   "net": -8.17,
+   "R_per_t": -0.112,
+   "wr": 44.3
+  },
+  "HO|mins since first close outside pRTH VA none": {
+   "n": 15,
+   "net": -5.25,
+   "R_per_t": -0.35,
+   "wr": 33.3
+  },
+  "HO|mins since first close outside pRTH VA <60": {
+   "n": 7,
+   "net": 0.93,
+   "R_per_t": 0.132,
+   "wr": 57.1
+  },
+  "HO|mins since first close outside pRTH VA 60-180": {
+   "n": 23,
+   "net": -7.31,
+   "R_per_t": -0.318,
+   "wr": 34.8
+  },
+  "HO|mins since first close outside pRTH VA 180-480": {
+   "n": 77,
+   "net": 2.96,
+   "R_per_t": 0.038,
+   "wr": 53.3
+  },
+  "HO|mins since first close outside pRTH VA >480": {
+   "n": 797,
+   "net": -5.16,
+   "R_per_t": -0.006,
+   "wr": 50.4
+  },
+  "HO|VP8 and VP7": {
+   "n": 230,
+   "net": -9.79,
+   "R_per_t": -0.043,
+   "wr": 48.7
+  },
+  "HO|VP8 only": {
+   "n": 126,
+   "net": -0.04,
+   "R_per_t": -0.0,
+   "wr": 50.8
+  }
+ }
+}

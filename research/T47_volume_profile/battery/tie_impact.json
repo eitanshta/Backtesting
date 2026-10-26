@@ -1,0 +1,54 @@
+{
+ "tol_rel": 1e-09,
+ "markets": {
+  "ASIA": {
+   "n": 1044,
+   "setups_with_any_change": 2,
+   "changed_level_or_feature_fields": {
+    "pon_vah": 2,
+    "pon_val": 2
+   },
+   "flag_changes": {}
+  },
+  "LONDON": {
+   "n": 1053,
+   "setups_with_any_change": 5,
+   "changed_level_or_feature_fields": {
+    "pon_vah": 5,
+    "pon_val": 5
+   },
+   "flag_changes": {}
+  },
+  "NEWYORK": {
+   "n": 1772,
+   "setups_with_any_change": 1,
+   "changed_level_or_feature_fields": {
+    "pon_vah": 1,
+    "pon_val": 1,
+    "vp8_on_below": 1
+   },
+   "flag_changes": {}
+  },
+  "NEWYORK_noc2": {
+   "n": 6450,
+   "setups_with_any_change": 18,
+   "changed_level_or_feature_fields": {
+    "pon_vah": 18,
+    "pon_val": 13,
+    "vp8_on_above": 5,
+    "vp8_on_below": 3
+   },
+   "flag_changes": {
+    "vp2_a__flag": {
+     "0->1": 1,
+     "1->0": 0
+    }
+   }
+  }
+ },
+ "patched_vs_exact_bruteforce": {
+  "level_comparisons": 2240,
+  "max_abs_diff": 0.0
+ },
+ "seconds": 119.6
+}

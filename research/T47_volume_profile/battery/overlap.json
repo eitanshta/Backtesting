@@ -1,0 +1,188 @@
+{
+ "VP4_ASIA_vs_A4_ASIA": {
+  "n1": 563,
+  "n2": 542,
+  "inter": 412,
+  "jaccard": 0.5945,
+  "expected_inter_if_indep": 292.3,
+  "N": 1044
+ },
+ "VP6_ASIA_vs_A4_ASIA": {
+  "n1": 773,
+  "n2": 542,
+  "inter": 523,
+  "jaccard": 0.6604,
+  "expected_inter_if_indep": 401.3,
+  "N": 1044
+ },
+ "VP9_ASIA_vs_A4_ASIA": {
+  "n1": 287,
+  "n2": 542,
+  "inter": 42,
+  "jaccard": 0.0534,
+  "expected_inter_if_indep": 149.0,
+  "N": 1044
+ },
+ "VP4_vs_VP9_ASIA": {
+  "n1": 563,
+  "n2": 287,
+  "inter": 0,
+  "jaccard": 0.0,
+  "expected_inter_if_indep": 154.8,
+  "N": 1044
+ },
+ "VP2_vs_VP3_ASIA": {
+  "n1": 286,
+  "n2": 98,
+  "inter": 52,
+  "jaccard": 0.1566,
+  "expected_inter_if_indep": 26.8,
+  "N": 1044
+ },
+ "VP2_vs_VP2_f_ASIA": {
+  "n1": 286,
+  "n2": 260,
+  "inter": 222,
+  "jaccard": 0.6852,
+  "expected_inter_if_indep": 71.2,
+  "N": 1044
+ },
+ "VP7_vs_VP8_ASIA": {
+  "n1": 588,
+  "n2": 286,
+  "inter": 167,
+  "jaccard": 0.2362,
+  "expected_inter_if_indep": 161.1,
+  "N": 1044
+ },
+ "VP4_vs_VP9_LONDON": {
+  "n1": 427,
+  "n2": 413,
+  "inter": 0,
+  "jaccard": 0.0,
+  "expected_inter_if_indep": 167.5,
+  "N": 1053
+ },
+ "VP2_vs_VP3_LONDON": {
+  "n1": 355,
+  "n2": 103,
+  "inter": 56,
+  "jaccard": 0.1393,
+  "expected_inter_if_indep": 34.7,
+  "N": 1053
+ },
+ "VP2_vs_VP2_f_LONDON": {
+  "n1": 355,
+  "n2": 321,
+  "inter": 276,
+  "jaccard": 0.69,
+  "expected_inter_if_indep": 108.2,
+  "N": 1053
+ },
+ "VP7_vs_VP8_LONDON": {
+  "n1": 625,
+  "n2": 384,
+  "inter": 233,
+  "jaccard": 0.3003,
+  "expected_inter_if_indep": 227.9,
+  "N": 1053
+ },
+ "VP4_vs_VP9_NEWYORK": {
+  "n1": 721,
+  "n2": 695,
+  "inter": 0,
+  "jaccard": 0.0,
+  "expected_inter_if_indep": 282.8,
+  "N": 1772
+ },
+ "VP2_vs_VP3_NEWYORK": {
+  "n1": 565,
+  "n2": 160,
+  "inter": 77,
+  "jaccard": 0.1188,
+  "expected_inter_if_indep": 51.0,
+  "N": 1772
+ },
+ "VP2_vs_VP2_f_NEWYORK": {
+  "n1": 565,
+  "n2": 465,
+  "inter": 382,
+  "jaccard": 0.5895,
+  "expected_inter_if_indep": 148.3,
+  "N": 1772
+ },
+ "VP7_vs_VP8_NEWYORK": {
+  "n1": 1003,
+  "n2": 708,
+  "inter": 449,
+  "jaccard": 0.3558,
+  "expected_inter_if_indep": 400.7,
+  "N": 1772
+ },
+ "VP4_vs_VP9_NEWYORK_noc2": {
+  "n1": 3519,
+  "n2": 1914,
+  "inter": 0,
+  "jaccard": 0.0,
+  "expected_inter_if_indep": 1044.2,
+  "N": 6450
+ },
+ "VP2_vs_VP3_NEWYORK_noc2": {
+  "n1": 1662,
+  "n2": 479,
+  "inter": 249,
+  "jaccard": 0.1316,
+  "expected_inter_if_indep": 123.4,
+  "N": 6450
+ },
+ "VP2_vs_VP2_f_NEWYORK_noc2": {
+  "n1": 1662,
+  "n2": 1332,
+  "inter": 1095,
+  "jaccard": 0.5766,
+  "expected_inter_if_indep": 343.2,
+  "N": 6450
+ },
+ "VP7_vs_VP8_NEWYORK_noc2": {
+  "n1": 3619,
+  "n2": 2256,
+  "inter": 1356,
+  "jaccard": 0.3001,
+  "expected_inter_if_indep": 1265.8,
+  "N": 6450
+ },
+ "_T44_rel_q67_not_in_base": 0,
+ "VP7_LONDON_vs_T44_rel_q67": {
+  "n1": 625,
+  "n2": 333,
+  "inter": 200,
+  "jaccard": 0.2639,
+  "expected_inter_if_indep": 197.6,
+  "N": 1053
+ },
+ "VP8_LONDON_vs_T44_rel_q67": {
+  "n1": 384,
+  "n2": 333,
+  "inter": 135,
+  "jaccard": 0.232,
+  "expected_inter_if_indep": 121.4,
+  "N": 1053
+ },
+ "_T45_ru20_not_in_base": 0,
+ "VP7_LONDON_vs_T45_ru20": {
+  "n1": 625,
+  "n2": 339,
+  "inter": 243,
+  "jaccard": 0.337,
+  "expected_inter_if_indep": 201.2,
+  "N": 1053
+ },
+ "VP8_LONDON_vs_T45_ru20": {
+  "n1": 384,
+  "n2": 339,
+  "inter": 148,
+  "jaccard": 0.2574,
+  "expected_inter_if_indep": 123.6,
+  "N": 1053
+ }
+}

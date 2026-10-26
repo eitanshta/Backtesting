@@ -1,0 +1,2 @@
+last bar loaded: 2026-10-01 19:47:00
+[v0.49.1+f6b745b] cell T47_vp9_london {'filter_action': 'phantom', 'ext_flags_file': 'research/T47_volume_profile/battery/flags/VP9_LONDON.csv'}: 640t WR 53.3 net +25.4 IS +1.4 HO +24.0 gates {'fvg': 254276, 'htf_c2': 21714} | phantoms 413t net +26.1

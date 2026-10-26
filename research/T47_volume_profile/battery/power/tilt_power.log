@@ -1,0 +1,20 @@
+ASIA 0.0 {'full': 0.015, 'p_all': 0.06, 'null_rule': 0.015, 'stage1': 0.2} 3s
+ASIA 0.1 {'full': 0.135, 'p_all': 0.375, 'null_rule': 0.135, 'stage1': 0.66} 5s
+ASIA 0.2 {'full': 0.42, 'p_all': 0.78, 'null_rule': 0.42, 'stage1': 0.9} 8s
+ASIA 0.3 {'full': 0.76, 'p_all': 0.97, 'null_rule': 0.76, 'stage1': 0.96} 10s
+ASIA delta80 0.3203
+LONDON 0.0 {'full': 0.025, 'p_all': 0.07, 'null_rule': 0.025, 'stage1': 0.195} 23s
+LONDON 0.1 {'full': 0.095, 'p_all': 0.315, 'null_rule': 0.095, 'stage1': 0.635} 25s
+LONDON 0.2 {'full': 0.385, 'p_all': 0.72, 'null_rule': 0.385, 'stage1': 0.875} 28s
+LONDON 0.3 {'full': 0.75, 'p_all': 0.975, 'null_rule': 0.755, 'stage1': 0.975} 30s
+LONDON delta80 0.3047
+NEWYORK 0.0 {'full': 0.025, 'p_all': 0.07, 'null_rule': 0.025, 'stage1': 0.29} 45s
+NEWYORK 0.1 {'full': 0.125, 'p_all': 0.385, 'null_rule': 0.125, 'stage1': 0.65} 50s
+NEWYORK 0.2 {'full': 0.61, 'p_all': 0.905, 'null_rule': 0.61, 'stage1': 0.97} 54s
+NEWYORK 0.3 {'full': 0.95, 'p_all': 1.0, 'null_rule': 0.95, 'stage1': 1.0} 59s
+NEWYORK delta80 0.2578
+NEWYORK_noc2 0.0 {'full': 0.005, 'p_all': 0.04, 'null_rule': 0.005, 'stage1': 0.215} 99s
+NEWYORK_noc2 0.1 {'full': 0.47, 'p_all': 0.815, 'null_rule': 0.47, 'stage1': 0.895} 122s
+NEWYORK_noc2 0.2 {'full': 0.985, 'p_all': 1.0, 'null_rule': 0.985, 'stage1': 1.0} 147s
+NEWYORK_noc2 0.3 {'full': 1.0, 'p_all': 1.0, 'null_rule': 1.0, 'stage1': 1.0} 173s
+NEWYORK_noc2 delta80 0.1484
