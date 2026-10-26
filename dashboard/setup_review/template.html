@@ -69,11 +69,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
 .step:hover { background: rgba(255, 255, 255, 0.04); }
 .step.on { background: rgba(247, 147, 26, 0.12); }
 .step + .step::before { content: ""; position: absolute; left: 17px; top: -8px; height: 16px; width: 2px; background: rgba(255, 255, 255, 0.14); }
-.sw { display: inline-block; flex: none; box-sizing: border-box; width: 16px; height: 22px; }
-.sw.border { border: 2px solid var(--dot); border-radius: 5px; box-shadow: 0 0 8px color-mix(in srgb, var(--dot) 40%, transparent); }
-.sw.box { height: 14px; margin-block: 4px; border: 1px solid var(--dot); border-radius: 3px; background: color-mix(in srgb, var(--dot) 30%, transparent); }
-.sw.level { width: 18px; height: 0; margin-block: 11px; border-top: 2px dashed var(--dot); }
-.step .sw { justify-self: center; }
+.step .b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--num); font-size: 11px; color: var(--ground); background: var(--dot); box-shadow: 0 0 10px color-mix(in srgb, var(--dot) 55%, transparent); }
 .step h4 { margin: 0; font-size: 14px; font-weight: 600; }
 .step p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--soft); }
 .step .d { font-family: var(--num); font-size: 12px; color: var(--mute); white-space: nowrap; padding-top: 2px; }
@@ -115,10 +111,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
   background: rgba(7, 8, 14, 0.78); border: 1px solid var(--edge); color: var(--soft); backdrop-filter: blur(6px); }
 .evchip:hover { border-color: var(--edge-2); color: var(--ink); }
 .evchip.on { border-color: var(--dot); color: var(--ink); background: color-mix(in srgb, var(--dot) 18%, rgba(7, 8, 14, 0.85)); }
-.evchip { padding-left: 12px; }
-.evchip .sw { height: 16px; }
-.evchip .sw.box { height: 11px; margin-block: 0; }
-.evchip .sw.level { margin-block: 0; }
+.evchip .b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-family: var(--num); font-size: 10.5px; color: var(--ground); background: var(--dot); }
 .evchip em { font-style: normal; font-family: var(--num); font-size: 11px; color: var(--faint); }
 .evnav { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--edge-2); background: rgba(7, 8, 14, 0.78); font-size: 14px; }
 .evnav:hover { background: rgba(255, 255, 255, 0.08); }
@@ -204,7 +197,6 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-h
             <span><i class="kb" style="background:rgba(61,245,167,.35)"></i>Target zone</span>
             <span><i class="kb" style="background:rgba(255,77,109,.35)"></i>Stop zone</span>
             <span><i class="k" style="background:#A99BFF"></i>Tagged in a comment</span>
-            <span><i class="kb" style="border:2px solid #F7931A;background:none;height:12px;width:9px"></i>Event candle · colours in the Events list</span>
             <span style="color:var(--faint)">Scroll or pinch to zoom · swipe or drag to pan · F to fit</span>
           </div>
           <div class="hbtns">
@@ -247,10 +239,7 @@ const META = DATA.meta || {};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = { ink: css('--ink'), soft: css('--soft'), mute: css('--mute'), faint: css('--faint'), accent: css('--accent'), accentHi: css('--accent-hi'),
   win: css('--win'), loss: css('--loss'), lossInk: css('--loss-ink'), story: css('--story'), up: css('--candle-up'), dn: css('--candle-dn'), dnEdge: css('--candle-dn-edge') };
-const EV_COLOR = { c2: C.story, fvg: C.story, swept: '#7FB2FF', setup: C.accent, line: C.ink, trigger: '#FFD166', swing: '#FF7AC8', fill: '#5CE1E6', exit: null };
-// how each event is drawn: an outline around its candle, the gap box, or a level line
-const EV_MARK = { c2: 'level', fvg: 'box', line: 'level', swept: 'border', setup: 'border', trigger: 'border', swing: 'border', fill: 'border', exit: 'border' };
-const swatch = e => `<span class="sw ${EV_MARK[e.k]}" style="--dot:${e.color}" aria-hidden="true"></span>`;
+const EV_COLOR = { c2: C.story, fvg: C.story, swept: C.mute, setup: C.accent, line: C.ink, trigger: C.accentHi, swing: C.lossInk, fill: C.ink, exit: null };
 const EV_ORDER = ['c2', 'fvg', 'swept', 'setup', 'line', 'trigger', 'swing', 'fill', 'exit'];
 const MKT = { ASIA: 'Asia', LONDON: 'London', NEWYORK: 'New York' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -296,7 +285,7 @@ function renderPanel() {
     <div class="sec">Events <em>click one to find it on the chart</em></div>
     <div class="steps" id="steps">${s.steps.map(e => `
       <button class="step${evCur === e.n - 1 ? ' on' : ''}" data-i="${e.i}" data-k="${e.n - 1}" style="--dot:${e.color}">
-        ${swatch(e)}
+        <span class="b">${e.n}</span>
         <span><h4>${esc(e.label)}</h4><p>${esc(e.text)}</p></span>
         <span class="d">${e.i2 != null && e.k !== 'fvg' ? hm(e.t) + '–' + hm(e.t2) : hm(e.t)}</span>
       </button>`).join('')}</div>
@@ -463,18 +452,16 @@ function draw() {
     ctx.fillStyle = up ? C.up : C.dn; ctx.fillRect(cx - cw / 2, top, cw, hgt);
     if (!up && cw > 3) { ctx.strokeStyle = C.dnEdge; ctx.lineWidth = 1; ctx.strokeRect(cx - cw / 2 + 0.5, top + 0.5, cw - 1, Math.max(0, hgt - 1)); }
   }
-  // event candles: a coloured outline per event (nested when a candle carries several); the Events list is the key
-  const focusEv = evCur >= 0 ? s.steps[evCur] : null, rings = new Map();
-  for (const e of s.steps) if (EV_MARK[e.k] === 'border' && e.i != null && e.i >= i0 - 1 && e.i <= i1 + 1) (rings.get(e.i) || rings.set(e.i, []).get(e.i)).push(e);
-  for (const [i, list] of rings) {
-    const [, , h, l] = s.candles[i], cx = x(i), half = Math.max(cw / 2, 2);
-    list.forEach((e, j) => {
-      const g = 3 + j * 3.5, on = e === focusEv;
-      ctx.strokeStyle = e.color; ctx.lineWidth = on ? 2.5 : 1.5;
-      if (on) { ctx.shadowColor = e.color; ctx.shadowBlur = 14; }
-      roundRect(cx - half - g, y(h) - g, 2 * (half + g), Math.max(4, y(l) - y(h)) + 2 * g, Math.min(6, half + g)); ctx.stroke();
-      ctx.shadowBlur = 0;
-    });
+  // event markers: numbered, stacked per candle; the Events list names them
+  const stack = new Map(), focusEv = evCur >= 0 ? s.steps[evCur] : null;
+  for (const e of s.steps) {
+    if (e.i == null || e.i < i0 - 1 || e.i > i1 + 1) continue;
+    const cdl = s.candles[e.i], above = e.k === 'fvg' || e.k === 'c2' ? s.side === 'short' : (e.px ?? cdl[4]) >= (cdl[2] + cdl[3]) / 2;
+    const key = e.i + (above ? 'a' : 'b'), k = stack.get(key) || 0; stack.set(key, k + 1);
+    const cx = x(e.i), cy = above ? y(cdl[2]) - 16 - k * 24 : y(cdl[3]) + 16 + k * 24, on = e === focusEv;
+    ctx.beginPath(); ctx.arc(cx, cy, on ? 11 : 9.5, 0, Math.PI * 2); ctx.fillStyle = e.color; ctx.shadowColor = e.color; ctx.shadowBlur = on ? 18 : 10; ctx.fill(); ctx.shadowBlur = 0;
+    if (on) { ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = '#07080E'; ctx.font = mono(10.5, 500); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.n, cx, cy + 0.5);
   }
   // crosshair
   if (hoverIdx != null && !drag?.moved) {
@@ -555,7 +542,7 @@ const evbar = document.getElementById('evbar');
 function renderEvbar() {
   const s = SETUPS[cur];
   evbar.innerHTML = `<button class="evnav" id="evprev" aria-label="Previous event">↑</button><div class="evlist">${s.steps.map((e, k) =>
-    `<button class="evchip${k === evCur ? ' on' : ''}" data-k="${k}" style="--dot:${e.color}">${swatch(e)}${esc(e.label)}<em>${hm(e.t)}</em></button>`).join('')}</div>
+    `<button class="evchip${k === evCur ? ' on' : ''}" data-k="${k}" style="--dot:${e.color}"><span class="b">${e.n}</span>${esc(e.label)}<em>${hm(e.t)}</em></button>`).join('')}</div>
     <button class="evnav" id="evnext" aria-label="Next event">↓</button>`;
   evbar.querySelectorAll('.evchip').forEach(b => b.onclick = () => focusEvent(+b.dataset.k));
   document.getElementById('evprev').onclick = () => focusEvent(evCur < 0 ? s.steps.length - 1 : evCur - 1);
@@ -596,7 +583,7 @@ cv.addEventListener('pointermove', e => {
   const i = idxAt(mx); hoverIdx = i; hoverY = my; draw();
   if (i == null || e.pointerType === 'touch') { tip.hidden = true; return; }
   const s = SETUPS[cur], [t, o, h, l, c] = s.candles[i], evs = s.steps.filter(x => x.i === i);
-  tip.innerHTML = `<span class="m">${day(t)} · ${hm(t)} ET</span><span class="num">O ${px(o)} · H ${px(h)}<br>L ${px(l)} · C ${px(c)}</span>${evs.map(x => `<span class="ev">${esc(x.label)}</span>`).join('')}`;
+  tip.innerHTML = `<span class="m">${day(t)} · ${hm(t)} ET</span><span class="num">O ${px(o)} · H ${px(h)}<br>L ${px(l)} · C ${px(c)}</span>${evs.map(x => `<span class="ev">${x.n}. ${esc(x.label)}</span>`).join('')}`;
   tip.hidden = false;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = (mx + 16 + tw > W - PAD.r ? mx - tw - 16 : mx + 16) + 'px'; tip.style.top = Math.min(H - PAD.b - th, Math.max(PAD.t, my + 16)) + 'px';
