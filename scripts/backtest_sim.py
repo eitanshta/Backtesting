@@ -31,6 +31,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
+from src.state_machine import VP_COLS, vp_vals
 from src import perf
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.version import code_version
@@ -129,6 +130,10 @@ def run(bars, cfg, **override):
         fvg_inversion_max_age_min=st.get("fvg_inversion_max_age_min", 240),
         fvg_inversion_side=st.get("fvg_inversion_side", "directional"),
         fvg_inversion_min_age_min=st.get("fvg_inversion_min_age_min", 0),   # T46.C2 (v0.49.1)
+        vp_tp_mode=st.get("vp_tp_mode", "off"),   # T47.VP10 (v0.50.0): off | record | node
+        vp_tp_min_r=st.get("vp_tp_min_r", 0.7),
+        vp_tp_max_r=st.get("vp_tp_max_r", 2.0),
+        vp_tp_cands=st.get("vp_tp_cands", "all"),
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -210,7 +215,8 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
             f.write(json.dumps(e, default=str) + "\n")
     cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r", "exit_ts_et", "exit_px",
             "outcome", "exit_kind", "rr", "cum_r", "bars_held", "vol24", "setup_dt",
-            "breakout_dt", "stop_dt"]   # identical schema to paper_sim's live trades.csv
+            "breakout_dt", "stop_dt",
+            *VP_COLS]   # identical schema to paper_sim's live trades.csv (v0.50.0: + VP_COLS)
     with (d / "trades.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -219,7 +225,7 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
                         t.get("exit_dt"), t["exit_px"], t["outcome"], t["exit_kind"],
                         round(t["rr"], 3), t.get("cum_r"), t.get("bars_held"),
                         t.get("vol24"), t.get("setup_dt"), t.get("breakout_dt"),
-                        t.get("stop_dt")])
+                        t.get("stop_dt"), *vp_vals(t)])
     ph = phantoms_of(events)
     if ph:          # T37: phantoms get their own file; trades.csv keeps its schema
         with (d / "phantoms.csv").open("w", newline="") as f:

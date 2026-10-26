@@ -125,6 +125,10 @@ def build_engine(cfg, *, liq: bool | None = None):
         fvg_inversion_max_age_min=st.get("fvg_inversion_max_age_min", 240),
         fvg_inversion_side=st.get("fvg_inversion_side", "directional"),
         fvg_inversion_min_age_min=st.get("fvg_inversion_min_age_min", 0),   # T46.C2 (v0.49.1)
+        vp_tp_mode=st.get("vp_tp_mode", "off"),   # T47.VP10 (v0.50.0): off | record | node
+        vp_tp_min_r=st.get("vp_tp_min_r", 0.7),
+        vp_tp_max_r=st.get("vp_tp_max_r", 2.0),
+        vp_tp_cands=st.get("vp_tp_cands", "all"),
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -205,6 +209,7 @@ def write_trades(path: Path, trades):
         "outcome", "exit_kind", "rr", "bars_held", "vol24", "setup_dt",
         "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
         "fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "ema2_dist", "liq_swept", "liq_level", "liq_sweep_age",
+        "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand",   # T47.VP10 (v0.50.0)
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

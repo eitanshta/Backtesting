@@ -7,6 +7,18 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.50.0 T47.VP10 build, default OFF (S6 and the anchor unchanged): vp_tp_mode off | record | node with
+         vp_tp_min_r 0.7 / vp_tp_max_r 2.0 / vp_tp_cands all | poc | prior. At the FILL (entry_stop for
+         swing_entry, _entry_plan's other fill-time stop paths) the developing volume profile of the
+         current Globex day (completed bars >= 18:00, build_profile, NOT roll-adjusted) gives candidates
+         strictly beyond the line in the trade's direction: dev POC + near edges of dev HVNs ("all"), POC
+         only ("poc"), or the prior-RTH VAH/POC/VAL ("prior"); node -> tp = the nearest candidate within
+         [min_r, max_r] x R, else the default target; record -> tp unchanged. vp_tp_src / vp_tp_px /
+         vp_tp_r / vp_cand_r / vp_n_cand recorded on the setup and the trade; appended to trades.csv in
+         backtest_sim AND paper_sim (paper_sim moves an old-schema trades.csv aside) and to backtest_hybrid's
+         trades.csv; t27_c1 --trades-out appends them only when vp_tp_mode is on. Wired in backtest_sim,
+         backtest_hybrid, paper_sim (RULE 2); paper_sim logs how far the warm-up primes `recent` vs the
+         current Globex day's 18:00. The T36 shadow ledger and the provisional break-bar stop do not use it.
   0.49.1 T46.C2 cousin: fvg_inversion_min_age_min (default 0 = v0.49.0) — an inverted zone gates only once it is
          at least that many minutes old. Wired in backtest_sim, backtest_hybrid, paper_sim (RULE 2).
   0.49.0 T46.C2 build, default OFF (S6 and the anchor unchanged): fvg_inversion off | or | only — a gap first
@@ -855,7 +867,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.49.1"
+STRATEGY_VERSION = "0.50.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

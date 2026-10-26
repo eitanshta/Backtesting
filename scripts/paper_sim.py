@@ -35,7 +35,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.sim_engine import PaperSimEngine
-from src.state_machine import reject_msg
+from src.state_machine import reject_msg, VP_COLS, vp_vals
 from src.version import code_version
 
 from ib_async import IB, ContFuture
@@ -133,6 +133,10 @@ class PaperSim:
             fvg_inversion_max_age_min=cfg["strategy"].get("fvg_inversion_max_age_min", 240),
             fvg_inversion_side=cfg["strategy"].get("fvg_inversion_side", "directional"),
             fvg_inversion_min_age_min=cfg["strategy"].get("fvg_inversion_min_age_min", 0),   # T46.C2 (v0.49.1)
+            vp_tp_mode=cfg["strategy"].get("vp_tp_mode", "off"),   # T47.VP10 (v0.50.0); needs the
+            vp_tp_min_r=cfg["strategy"].get("vp_tp_min_r", 0.7),   # warm-up to reach the previous
+            vp_tp_max_r=cfg["strategy"].get("vp_tp_max_r", 2.0),   # 18:00 (logged at start-up)
+            vp_tp_cands=cfg["strategy"].get("vp_tp_cands", "all"),
             htf_c2_tf_min=cfg["strategy"].get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
             htf_c2_filter=cfg["strategy"].get("htf_c2_filter", False),
             htf_c2_windows=cfg["strategy"].get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -183,13 +187,21 @@ class PaperSim:
         logdir.mkdir(parents=True, exist_ok=True)
         self.events_path = logdir / f"events-{datetime.now(ET):%Y%m%d}.jsonl"
         self.trades_path = logdir / "trades.csv"
+        cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r",
+                "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
+                "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
+                "stop_dt", *VP_COLS]   # schema kept identical to backtest_sim's trades.csv
+        if self.trades_path.exists():
+            with self.trades_path.open() as f:
+                head = f.readline().strip()
+            if head != ",".join(cols):
+                # v0.50.0 added VP_COLS: never append rows of a new schema under an old header —
+                # the old file is kept intact under a dated name and a fresh one is started.
+                self.trades_path.rename(self.trades_path.with_name(
+                    f"trades.oldschema-{datetime.now(ET):%Y%m%d-%H%M%S}.csv"))
         if not self.trades_path.exists():
             with self.trades_path.open("w", newline="") as f:
-                csv.writer(f).writerow(
-                    ["fill_ts_et", "side", "entry", "stop", "tp", "r",
-                     "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
-                     "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
-                     "stop_dt"])   # schema kept identical to backtest_sim's trades.csv
+                csv.writer(f).writerow(cols)
         # Per-session bars in load_bars() schema, so scripts/analyze_missed.py can
         # walk the tree of replaced/skipped opportunities for THIS exact session.
         self.bars_path = logdir / f"bars-{datetime.now(ET):%Y%m%d}.csv"
@@ -278,7 +290,7 @@ class PaperSim:
                 [t["fill_dt"], t["side"], t["entry"], t["stop"], t["tp"], t["r"],
                  t["exit_dt"], t["exit_px"], t["outcome"], t["exit_kind"],
                  round(t["rr"], 3), round(e.realized_r, 3), t["bars_held"],
-                 t["vol24"], t["setup_dt"], t["breakout_dt"], t.get("stop_dt")])
+                 t["vol24"], t["setup_dt"], t["breakout_dt"], t.get("stop_dt"), *vp_vals(t)])
 
     # ---------------------------------------------------------- session window
     def in_window(self, dt_et: datetime) -> bool:
@@ -343,6 +355,19 @@ class PaperSim:
         for b in warm:
             self.engine.on_bar(b, warmup=True)
         self.last_bar_dt = warm[-1].dt if warm else None
+        # T47.VP10 (v0.50.0): the developing volume profile (vp_tp_mode) is built from the
+        # machine's `recent` bars since the current Globex day's 18:00 — state how deep the
+        # priming reaches. IB "2 D" with useRTH=False = the last two Globex sessions, so a
+        # start inside a session reaches its 18:00; a start in the 17:00-18:00 halt primes the
+        # two completed sessions and tonight's profile then builds from live bars from 18:00.
+        if warm:
+            from src.volume_profile import globex_day_start
+            need = globex_day_start(warm[-1].dt + timedelta(minutes=1))
+            rec = self.engine.sm.recent
+            self.log("startup", f"recent primed with {len(rec)} bars ({rec[0].dt} -> {rec[-1].dt}); "
+                     f"current Globex day opens {need}: "
+                     f"{'COVERED' if rec[0].dt <= need else 'NOT covered - dev profile truncated'}"
+                     f" (vp_tp_mode={self.cfg['strategy'].get('vp_tp_mode', 'off')})")
         self.log("startup", f"warmed up on {len(warm)} bars "
                  f"(last {self.last_bar_dt}); "
                  f"machine={self.engine.sm.state[0] if self.engine.sm.state else 'None'}; "

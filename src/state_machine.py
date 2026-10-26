@@ -217,6 +217,17 @@ REJECT_REASONS = {
 }
 
 
+# T47.VP10 (v0.50.0): the target-at-a-volume-node record carried on setups / trades and written as
+# the last trades.csv columns by backtest_sim AND paper_sim (RULE 2); empty unless vp_tp_mode is on.
+VP_COLS = ("vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand")
+
+
+def vp_vals(t) -> list:
+    """The VP_COLS values of a trade dict, the distances in R rounded to 4 dp."""
+    return [round(t[k], 4) if k in ("vp_tp_r", "vp_cand_r") and t.get(k) is not None else t.get(k)
+            for k in VP_COLS]
+
+
 def reject_msg(side, r, reason) -> str:
     """One line describing WHY a setup was declined, naming the actual rule."""
     try:
@@ -297,6 +308,8 @@ class SweepStateMachine:
                  line_mode: str = "setup_extreme",
                  fvg_inversion: str = "off", fvg_inversion_max_age_min: int = 240,
                  fvg_inversion_side: str = "directional", fvg_inversion_min_age_min: int = 0,
+                 vp_tp_mode: str = "off", vp_tp_min_r: float = 0.7, vp_tp_max_r: float = 2.0,
+                 vp_tp_cands: str = "all",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -367,7 +380,9 @@ class SweepStateMachine:
         self.setup_flow_min = int(setup_flow_min)
         self.flow = None
         if setup_flow_source != "off":
-            self.flow = ShadowLedger(stop_fn=self.entry_stop, floor_fn=self._floor,
+            # vp=False: the ledger keeps its 1R resolution even when vp_tp_mode is on (T47.VP10)
+            self.flow = ShadowLedger(stop_fn=lambda st, bars: self.entry_stop(st, bars, vp=False),
+                                     floor_fn=self._floor,
                                      max_hold_bars=max_hold_bars, same_bar_tp=same_bar_tp,
                                      keep_min=max(300, 2 * self.setup_flow_window_min))
         # T34 (v0.45.0): iccisd_ltf_fvg "ltf" (default, the K1-5m rule: the N-minute setup candle
@@ -658,6 +673,45 @@ class SweepStateMachine:
         # v0.49.1: an inverted zone gates only once it is at least this many minutes old
         # (0 = no minimum, the v0.49.0 behaviour).
         self.fvg_inversion_min_age_min = fvg_inversion_min_age_min
+        # vp_tp_mode (T47.VP10, v0.50.0): the TARGET at a volume-profile level, decided at the
+        # FILL (PREREG_E §E.1). At the fill, once line / stop / R are known, the developing
+        # profile is built from the completed bars handed to entry_stop / _entry_plan whose dt
+        # is >= 18:00 of the current Globex day (volume_profile.globex_day_start of the entry
+        # candle's first possible minute = bars[-1].dt + 1 min; nothing from the entry candle),
+        # with build_profile (uniform alloc, tick rows, VA 70 % tv). NOT roll-adjusted (the
+        # engine has no roll calendar). Candidates, counted only when STRICTLY beyond the line
+        # in the trade's direction (short: p < line), duplicates merged:
+        #   vp_tp_cands "all"   (default): the dev POC + the NEAR edge of every dev HVN
+        #                       (Profile.hvns(), sigma 2 / prominence .15 / edge .5; near edge =
+        #                       upper_edge for a short, lower_edge for a long)
+        #               "poc"  : the dev POC only
+        #               "prior": the prior-RTH (09:30-15:59) VAH / POC / VAL built from the same
+        #                        bars; none when that slice is not fully inside the bars handed in
+        #   "off"    (default): nothing computed, tp = _tp (every prior result).
+        #   "record": tp = _tp unchanged; the would-be choice is recorded on the setup / trade.
+        #   "node"  : tp = the NEAREST candidate p with vp_tp_min_r*R <= |p - line| <= vp_tp_max_r*R,
+        #             none in that band -> the _tp default (the S6 1R target).
+        # Recorded (record and node): vp_tp_src node | 1R (candidates, none in band) | none (no
+        # candidate at all, e.g. no bar of the Globex day yet); vp_tp_px / vp_tp_r = the (would-be)
+        # target price and its distance in R; vp_cand_r = the nearest candidate's distance in R
+        # (even outside the band); vp_n_cand. Hooked where R is final at the fill: entry_stop
+        # (swing_entry, every entry mode) and _entry_plan's other stop paths (sweep_close /
+        # sweep_mid / trigger_close fills). With break_retest and a stop fixed at the BREAK
+        # (extreme / wick / swing / protected_*) the target is set at the break, not the fill,
+        # so that combination is refused. The provisional break-bar entry_stop call and the T36
+        # shadow ledger do not compute it (the ledger keeps its 1R definition).
+        # LIVE: paper_sim must prime `recent` back to the previous 18:00 (its 2-day warm-up does;
+        # it logs the depth at start-up), else the live developing profile is truncated.
+        assert vp_tp_mode in ("off", "record", "node"), vp_tp_mode
+        assert vp_tp_cands in ("all", "poc", "prior"), vp_tp_cands
+        assert 0 < vp_tp_min_r <= vp_tp_max_r, (vp_tp_min_r, vp_tp_max_r)
+        assert vp_tp_mode == "off" or stop_mode == "swing_entry" \
+            or entry_mode in ("sweep_close", "sweep_mid", "trigger_close"), \
+            "vp_tp_mode needs a stop decided at the fill (stop_mode swing_entry, or a sweep/trigger_close entry)"
+        self.vp_tp_mode = vp_tp_mode
+        self.vp_tp_min_r = float(vp_tp_min_r)
+        self.vp_tp_max_r = float(vp_tp_max_r)
+        self.vp_tp_cands = vp_tp_cands
         self.inv_res = None          # {"lo","hi","inv_dt","kind"} — gates shorts
         self.inv_sup = None          # gates longs
         # Liquidity-sweep tracker (trader's indicator); owned here so backtest, tick
@@ -1197,7 +1251,7 @@ class SweepStateMachine:
         elif self.stop_mode == "swing_entry":
             # PROVISIONAL: the real stop is resolved at the touch (entry_stop).
             # Same scan, anchored at the break bar, so `armed` has numbers.
-            pv = self.entry_stop(st, list(self.recent))
+            pv = self.entry_stop(st, list(self.recent), vp=False)
             sw = (pv["stop"], pv["stop_dt"]) if pv is not None else None
         elif self.stop_mode not in ("protected_swing", "protected_body"):
             sw = None
@@ -1311,7 +1365,10 @@ class SweepStateMachine:
                 tp = self._tp(line, r, "long")
             if not (r > 0):
                 return None              # filled already beyond the swing
-            return {"stop": stop, "r": r, "tp": tp, "stop_dt": st.get("prot_swing_dt")}
+            plan = {"stop": stop, "r": r, "tp": tp, "stop_dt": st.get("prot_swing_dt")}
+            if self.vp_tp_mode != "off":         # T47.VP10 (v0.50.0)
+                plan.update(self._vp_target(line, r, st["side"], bars))
+            return plan
         buf = (self.wick_stop_ticks if self.stop_mode == "wick" else 1) * self.tick
         if st["side"] == "long":
             stop = st["setup_wick"] - buf
@@ -1321,7 +1378,10 @@ class SweepStateMachine:
             stop = st["setup_wick"] + buf
             r = stop - line
             tp = self._tp(line, r, "short")
-        return {"stop": stop, "r": r, "tp": tp, "stop_dt": st["setup_dt"]}
+        plan = {"stop": stop, "r": r, "tp": tp, "stop_dt": st["setup_dt"]}
+        if self.vp_tp_mode != "off" and r > 0:   # T47.VP10 (v0.50.0)
+            plan.update(self._vp_target(line, r, st["side"], bars))
+        return plan
 
     # ------------------------------------------------------------------
     def _overext_ok(self, st) -> bool:
@@ -1923,7 +1983,7 @@ class SweepStateMachine:
         return out
 
     # ------------------------------------------------------------------
-    def entry_stop(self, st, bars):
+    def entry_stop(self, st, bars, vp: bool = True):
         """stop_mode="swing_entry": the trader's stop, decided at the ENTRY.
 
         `bars` = completed bars, oldest..newest, the newest being the LAST
@@ -1939,6 +1999,10 @@ class SweepStateMachine:
 
         Shared by PaperSimEngine (bar touch) and HybridTickEngine (tick touch),
         which both hand in the bars before the entry bar — RULE 2.
+
+        vp (T47.VP10, v0.50.0): with vp_tp_mode on, the target is re-decided here by
+        _vp_target (the fill); vp=False for the provisional break-bar call and the T36
+        shadow ledger.
         """
         n = len(bars)
         if n < 3:
@@ -1950,10 +2014,102 @@ class SweepStateMachine:
                 if c.h > lft.h and c.h > rgt.h and c.h > line:
                     stop = c.h + buf
                     r = stop - line
-                    return {"stop": stop, "r": r, "tp": self._tp(line, r, "short"), "stop_dt": c.dt}
+                    res = {"stop": stop, "r": r, "tp": self._tp(line, r, "short"), "stop_dt": c.dt}
+                    if vp and self.vp_tp_mode != "off":
+                        res.update(self._vp_target(line, r, "short", bars))
+                    return res
             else:
                 if c.l < lft.l and c.l < rgt.l and c.l < line:
                     stop = c.l - buf
                     r = line - stop
-                    return {"stop": stop, "r": r, "tp": self._tp(line, r, "long"), "stop_dt": c.dt}
+                    res = {"stop": stop, "r": r, "tp": self._tp(line, r, "long"), "stop_dt": c.dt}
+                    if vp and self.vp_tp_mode != "off":
+                        res.update(self._vp_target(line, r, "long", bars))
+                    return res
         return None
+
+    # ------------------------------------------------------------------ T47.VP10 (v0.50.0)
+    @staticmethod
+    def vp_profile(bars, tick: float = 0.25):
+        """volume_profile.build_profile of a list of completed bars (.dt .h .l .c, volume .v;
+        a bar without .v counts 0). None when empty / no volume."""
+        if not bars:
+            return None
+        import pandas as pd
+        from src.volume_profile import build_profile
+        df = pd.DataFrame({"high": [b.h for b in bars], "low": [b.l for b in bars],
+                           "close": [b.c for b in bars],
+                           "volume": [float(getattr(b, "v", 0.0) or 0.0) for b in bars]},
+                          index=pd.DatetimeIndex([b.dt for b in bars]))
+        return build_profile(df, tick=tick)
+
+    @staticmethod
+    def vp_dev_bars(bars):
+        """The bars of the current Globex day (dt >= its 18:00). The day is that of the entry
+        candle's first possible minute, bars[-1].dt + 1 min (bars = completed bars before it)."""
+        if not bars:
+            return []
+        from src.volume_profile import globex_day_start
+        start = globex_day_start(bars[-1].dt + timedelta(minutes=1))
+        i = len(bars)
+        while i > 0 and bars[i - 1].dt >= start:
+            i -= 1
+        return list(bars[i:])
+
+    @staticmethod
+    def vp_prior_rth_bars(bars):
+        """The prior cash session's 09:30-15:59 bars (the most recent one completed by the entry
+        candle's first possible minute; days with < 60 such bars are skipped as in
+        volume_profile.window). None when the slice is not fully inside `bars`."""
+        if not bars:
+            return None
+        from datetime import datetime as _dtm, time as _t
+        t = bars[-1].dt + timedelta(minutes=1)
+        d = t.date() if t.time() >= _t(16, 0) else t.date() - timedelta(days=1)
+        for _ in range(10):
+            s, e = _dtm.combine(d, _t(9, 30)), _dtm.combine(d, _t(16, 0))
+            if bars[0].dt > s:
+                return None                    # the buffer does not reach this session's open
+            sl = [b for b in bars if s <= b.dt < e]
+            if len(sl) >= 60:
+                return sl
+            d -= timedelta(days=1)
+        return None
+
+    def vp_candidates(self, line, side, bars):
+        """(dev profile, sorted candidate prices strictly beyond the line in the trade's direction)
+        for vp_tp_cands. The profile returned is the dev one (None for "prior")."""
+        prof = self.vp_profile(self.vp_dev_bars(bars), self.tick) if self.vp_tp_cands != "prior" else None
+        raw = []
+        if self.vp_tp_cands == "prior":
+            sl = self.vp_prior_rth_bars(bars)
+            pr = self.vp_profile(sl, self.tick) if sl else None
+            if pr is not None:
+                raw = [pr.vah, pr.poc, pr.val]
+        elif prof is not None:
+            raw = [prof.poc]
+            if self.vp_tp_cands == "all":
+                raw += [(n.upper_edge if side == "short" else n.lower_edge) for n in prof.hvns()]
+        beyond = sorted({p for p in raw if (p < line if side == "short" else p > line)},
+                        key=lambda p: abs(p - line))
+        return prof, beyond
+
+    def _vp_target(self, line, r, side, bars) -> dict:
+        """T47.VP10 at the fill: {tp, vp_tp_src, vp_tp_px, vp_tp_r, vp_cand_r, vp_n_cand}.
+        node -> tp = the nearest candidate inside [min_r, max_r] x R; record -> tp unchanged."""
+        default = self._tp(line, r, side)
+        _, cands = self.vp_candidates(line, side, bars)
+        lo, hi = self.vp_tp_min_r * r - 1e-9, self.vp_tp_max_r * r + 1e-9
+        inband = [p for p in cands if lo <= abs(p - line) <= hi]
+        if not cands:
+            src, px = "none", default
+        elif inband:
+            src, px = "node", inband[0]
+        else:
+            src, px = "1R", default
+        out = {"vp_tp_src": src, "vp_tp_px": px,
+               "vp_tp_r": (abs(px - line) / r) if r > 0 and abs(px) != float("inf") else None,
+               "vp_cand_r": (abs(cands[0] - line) / r) if cands and r > 0 else None,
+               "vp_n_cand": len(cands)}
+        out["tp"] = px if self.vp_tp_mode == "node" else default
+        return out
