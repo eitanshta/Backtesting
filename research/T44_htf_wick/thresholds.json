@@ -1,0 +1,202 @@
+{
+ "definition": "run at the setup candle close; rel = run / vol24",
+ "thresholds": {
+  "ASIA": {
+   "rel_q67": 2.7188,
+   "rel_q75": 3.6072,
+   "pts_q67": 23.75,
+   "pts_q75": 30.75
+  },
+  "LONDON": {
+   "rel_q67": 3.5743,
+   "rel_q75": 3.9459,
+   "pts_q67": 27.8333,
+   "pts_q75": 31.8125
+  },
+  "NEWYORK": {
+   "rel_q67": 6.2611,
+   "rel_q75": 7.2508,
+   "pts_q67": 44.0,
+   "pts_q75": 51.75
+  },
+  "NEWYORK_noc2": {
+   "rel_q67": 5.6172,
+   "rel_q75": 6.8668,
+   "pts_q67": 40.0,
+   "pts_q75": 50.0
+  }
+ },
+ "dist": {
+  "ASIA": {
+   "rel_IS": [
+    0.238,
+    0.659,
+    1.756,
+    2.743,
+    3.607,
+    5.743
+   ],
+   "rel_HO": [
+    0.27,
+    0.728,
+    1.764,
+    2.822,
+    3.544,
+    6.213
+   ],
+   "pts_IS": [
+    1.75,
+    5.75,
+    14.5,
+    23.88,
+    30.75,
+    51.55
+   ],
+   "pts_HO": [
+    2.75,
+    8.25,
+    20.5,
+    34.06,
+    43.875,
+    74.0
+   ],
+   "zero_share_IS": 0.011
+  },
+  "LONDON": {
+   "rel_IS": [
+    1.01,
+    1.711,
+    2.732,
+    3.632,
+    3.946,
+    5.445
+   ],
+   "rel_HO": [
+    0.889,
+    1.675,
+    2.661,
+    3.47,
+    3.974,
+    6.35
+   ],
+   "pts_IS": [
+    7.5,
+    12.188,
+    20.25,
+    28.0,
+    31.812,
+    48.875
+   ],
+   "pts_HO": [
+    8.0,
+    13.5,
+    25.25,
+    34.5,
+    40.5,
+    62.45
+   ],
+   "zero_share_IS": 0.0
+  },
+  "NEWYORK": {
+   "rel_IS": [
+    1.733,
+    2.883,
+    4.617,
+    6.288,
+    7.251,
+    10.607
+   ],
+   "rel_HO": [
+    1.517,
+    2.707,
+    4.568,
+    6.276,
+    7.31,
+    10.479
+   ],
+   "pts_IS": [
+    11.0,
+    19.0,
+    32.0,
+    44.25,
+    51.75,
+    76.1
+   ],
+   "pts_HO": [
+    13.0,
+    21.5,
+    35.75,
+    50.5,
+    59.75,
+    91.55
+   ],
+   "zero_share_IS": 0.0
+  },
+  "NEWYORK_noc2": {
+   "rel_IS": [
+    0.63,
+    1.693,
+    3.723,
+    5.657,
+    6.867,
+    11.401
+   ],
+   "rel_HO": [
+    0.509,
+    1.359,
+    3.222,
+    5.175,
+    6.441,
+    10.391
+   ],
+   "pts_IS": [
+    4.0,
+    11.75,
+    26.0,
+    40.0,
+    50.0,
+    85.0
+   ],
+   "pts_HO": [
+    4.25,
+    11.25,
+    26.75,
+    43.25,
+    54.5,
+    93.75
+   ],
+   "zero_share_IS": 0.009
+  }
+ },
+ "leak_test": {
+  "ASIA": {
+   "n": 1044,
+   "prefix_mismatch": 0,
+   "vec_vs_local_max_abs_pts": 0.0,
+   "vec_vs_local_max_abs_rel": 0.0,
+   "nan_rel": 0
+  },
+  "LONDON": {
+   "n": 1053,
+   "prefix_mismatch": 0,
+   "vec_vs_local_max_abs_pts": 0.0,
+   "vec_vs_local_max_abs_rel": 0.0,
+   "nan_rel": 0
+  },
+  "NEWYORK": {
+   "n": 1772,
+   "prefix_mismatch": 0,
+   "vec_vs_local_max_abs_pts": 0.0,
+   "vec_vs_local_max_abs_rel": 0.0,
+   "nan_rel": 0
+  },
+  "NEWYORK_noc2": {
+   "n": 6450,
+   "prefix_mismatch": 0,
+   "vec_vs_local_max_abs_pts": 0.0,
+   "vec_vs_local_max_abs_rel": 0.0,
+   "nan_rel": 0
+  },
+  "vectorised_prefix_equal": true
+ }
+}
