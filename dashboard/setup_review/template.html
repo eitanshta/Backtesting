@@ -1,0 +1,576 @@
+<title>Setup Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the night-sky trading desk of Hypothesis Oracle. The selected setup on the left as a scrolling column
+   (result, the numbered events of the setup, the comment thread); the board on the right: the setup's 1-minute
+   candles with every event drawn on them; a track-record strip and a strip of setup cards below.
+   One deliberate dark look. */
+:root {
+  --ground: #07080E; --glass-2: rgba(255, 255, 255, 0.045);
+  --edge: rgba(255, 255, 255, 0.09); --edge-2: rgba(255, 255, 255, 0.16);
+  --ink: #F2EEE6; --soft: #D3CFD9; --mute: #A9ADBD; --faint: #7A7F94;
+  --accent: #F7931A; --accent-hi: #FFB347; --win: #3DF5A7; --loss: #FF4D6D; --loss-ink: #FF7A90; --story: #A99BFF;
+  --candle-up: #E9E5DD; --candle-dn: #4E5268; --candle-dn-edge: #8A8FA6;
+  --display: "Unbounded", "Geist", system-ui, sans-serif;
+  --ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { min-height: 100%; }
+body { margin: 0; color: var(--ink); font: 15px/1.5 var(--ui); background-color: var(--ground);
+  background-image: radial-gradient(1100px 620px at 80% 12%, rgba(247, 147, 26, 0.10), rgba(247, 147, 26, 0) 70%),
+    radial-gradient(900px 700px at 6% 96%, rgba(98, 84, 255, 0.12), rgba(98, 84, 255, 0) 70%);
+  background-attachment: fixed; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+.c-win { color: var(--win); } .c-loss { color: var(--loss-ink); }
+
+.app { display: flex; flex-direction: column; gap: 14px; padding-block: 18px 26px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.main { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.rightcol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* left panel */
+.panel { border-radius: 30px; min-width: 0; overflow: hidden; display: flex; flex-direction: column;
+  background: linear-gradient(160deg, rgba(36, 31, 56, 0.92), rgba(15, 16, 25, 0.95)); border: 1px solid var(--edge);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: sticky; top: 18px; height: calc(100vh - 36px); min-height: 560px; }
+.pbrand { padding: 18px 24px 14px; border-bottom: 1px solid var(--edge); }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.orb { width: 22px; height: 22px; border-radius: 50%; flex: none; background: radial-gradient(circle at 34% 30%, #FFF1DC, #FFB347 30%, #F7931A 60%, #7A3E00);
+  box-shadow: 0 0 18px rgba(247, 147, 26, 0.7); animation: orb 4s ease-in-out infinite; }
+@keyframes orb { 50% { box-shadow: 0 0 30px rgba(247, 147, 26, 0.95); } }
+.brand b { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+.brand span { color: var(--mute); font-size: 14px; }
+.pscroll { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 24px 30px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; scrollbar-color: #2E3044 transparent; }
+.statusline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.status { font-family: var(--num); font-size: 11px; letter-spacing: 0.12em; padding: 5px 11px; border-radius: 999px; color: var(--ground); text-transform: uppercase; }
+.status.win { background: var(--win); } .status.loss { background: var(--loss); }
+.meta { font-size: 13px; color: var(--mute); }
+.headline { margin: 0; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.27; letter-spacing: -0.015em; text-wrap: balance; }
+.widget { border-radius: 22px; padding: 16px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--edge); display: grid; gap: 12px; }
+.bigr { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bigr b { font-family: var(--num); font-weight: 500; font-size: 30px; letter-spacing: -0.02em; }
+.bigr span { font-size: 13px; color: var(--mute); text-align: right; }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+.kv div { display: grid; gap: 2px; min-width: 0; }
+.kv small { font-family: var(--num); font-size: 10px; letter-spacing: .14em; color: var(--faint); text-transform: uppercase; }
+.kv span { font-family: var(--num); font-size: 13px; font-variant-numeric: tabular-nums; }
+.sec { font-family: var(--num); font-size: 10.5px; letter-spacing: .2em; color: var(--mute); padding-top: 14px; border-top: 1px solid var(--edge); text-transform: uppercase; display: flex; justify-content: space-between; gap: 10px; }
+.sec em { font-style: normal; letter-spacing: .06em; color: var(--faint); text-transform: none; font-family: var(--ui); font-size: 12px; }
+
+/* events */
+.steps { display: grid; }
+.step { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 6px; margin: 0 -6px; font-size: 14px; position: relative; text-align: left; border-radius: 12px; }
+.step:hover { background: rgba(255, 255, 255, 0.04); }
+.step.on { background: rgba(247, 147, 26, 0.12); }
+.step + .step::before { content: ""; position: absolute; left: 17px; top: -8px; height: 16px; width: 2px; background: rgba(255, 255, 255, 0.14); }
+.step .b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--num); font-size: 11px; color: var(--ground); background: var(--dot); box-shadow: 0 0 10px color-mix(in srgb, var(--dot) 55%, transparent); }
+.step h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.step p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--soft); }
+.step .d { font-family: var(--num); font-size: 12px; color: var(--mute); white-space: nowrap; padding-top: 2px; }
+
+/* comments */
+.thread { display: grid; gap: 12px; }
+.cmt { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+.av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ground); background: var(--story); }
+.cmt .who { font-size: 13px; color: var(--mute); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.cmt .who b { color: var(--ink); font-weight: 600; }
+.cmt .who button { margin-left: auto; font-size: 12px; color: var(--faint); }
+.cmt .who button:hover { color: var(--loss-ink); }
+.cmt .body { font-size: 14.5px; line-height: 1.6; color: #E2DED8; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--num); font-size: 11.5px; padding: 1px 8px; border-radius: 999px; vertical-align: 1px;
+  color: var(--ink); background: rgba(169, 155, 255, 0.16); border: 1px solid rgba(169, 155, 255, 0.5); white-space: nowrap; }
+.tag:hover, .tag.on { background: rgba(169, 155, 255, 0.32); }
+.tag i { font-style: normal; color: var(--story); font-family: var(--ui); font-size: 11.5px; }
+.empty { font-size: 13.5px; color: var(--faint); margin: 0; }
+.composer { display: grid; gap: 8px; }
+.composer textarea { width: 100%; box-sizing: border-box; min-height: 84px; resize: vertical; border-radius: 16px; padding: 11px 13px; font: 14.5px/1.5 var(--ui);
+  color: var(--ink); background: rgba(7, 8, 14, 0.55); border: 1px solid var(--edge-2); }
+.composer textarea::placeholder { color: var(--faint); }
+.crow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.crow .hint { font-size: 12.5px; color: var(--faint); }
+.post { min-height: 38px; padding: 0 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ground); background: linear-gradient(180deg, #FFC56B, #F7931A); }
+.post:disabled { opacity: .45; cursor: default; }
+.note { font-size: 12.5px; color: var(--faint); margin: 0; }
+
+/* board */
+.board { position: relative; border-radius: 30px; overflow: hidden; border: 1px solid var(--edge); height: var(--stage-h);
+  background-color: #0A0B14; background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.3px), radial-gradient(700px 420px at 72% 30%, rgba(247, 147, 26, 0.07), rgba(247, 147, 26, 0) 70%);
+  background-size: 22px 22px, 100% 100%; }
+.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+.hud { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; pointer-events: none; }
+.legend { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 9px 14px; border-radius: 999px; background: rgba(7, 8, 14, 0.72); border: 1px solid var(--edge); font-size: 12px; color: var(--mute); backdrop-filter: blur(6px); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.k { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.kb { width: 12px; height: 8px; border-radius: 2px; display: inline-block; }
+.hbtns { display: flex; gap: 8px; pointer-events: auto; }
+.zoom { display: flex; border-radius: 999px; overflow: hidden; border: 1px solid var(--edge-2); background: rgba(7, 8, 14, 0.72); backdrop-filter: blur(6px); }
+.zoom button { min-width: 40px; min-height: 40px; padding: 0 12px; font-size: 16px; line-height: 1; }
+.zoom button + button { border-left: 1px solid var(--edge-2); }
+.zoom button:hover { background: rgba(255, 255, 255, 0.06); }
+.tip { position: absolute; pointer-events: none; max-width: 280px; padding: 10px 12px; border-radius: 14px; background: rgba(12, 13, 22, 0.95); border: 1px solid var(--edge-2); font-size: 13px; z-index: 4; }
+.tip .m { display: block; font-family: var(--num); font-size: 11.5px; color: var(--mute); margin-bottom: 3px; }
+.tip .ev { display: block; color: var(--accent-hi); font-size: 12.5px; margin-top: 3px; }
+.selbar { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+  padding: 8px 8px 8px 16px; border-radius: 999px; background: rgba(7, 8, 14, 0.8); border: 1px solid var(--edge); backdrop-filter: blur(6px); font-size: 13px; color: var(--mute); }
+.selbar b { color: var(--ink); font-weight: 500; }
+.selbar .hot { min-height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--ground); background: linear-gradient(180deg, #FFC56B, #F7931A); }
+.selbar .hot:disabled { opacity: .4; cursor: default; }
+
+/* record + cards */
+.record { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 22px; align-items: center; padding: 14px 20px; border-radius: 24px;
+  background: linear-gradient(120deg, rgba(36, 31, 56, 0.7), rgba(15, 16, 25, 0.7)); border: 1px solid var(--edge); }
+.record h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
+.beads { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.bead { width: 14px; height: 14px; border-radius: 50%; transition: transform .2s; }
+.bead:hover { transform: scale(1.35); }
+.bead.on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--soft); }
+.facts b { color: var(--ink); font-weight: 600; }
+.strip { display: grid; gap: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tab { padding: 8px 16px; min-height: 40px; border-radius: 999px; border: 1px solid var(--edge); background: var(--glass-2); font-size: 14px; color: var(--mute); }
+.tab[aria-pressed="true"] { color: var(--ground); background: var(--ink); border-color: var(--ink); font-weight: 600; }
+.tabs .hint { margin-left: auto; font-size: 13px; color: var(--faint); }
+.cards { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #2A2D3E transparent; }
+.card { flex: 0 0 220px; scroll-snap-align: start; text-align: left; padding: 14px 16px; border-radius: 22px; background: var(--glass-2); border: 1px solid var(--edge);
+  display: flex; flex-direction: column; gap: 6px; transition: transform .25s, border-color .25s, background .25s; }
+.card:hover { transform: translateY(-3px); border-color: var(--edge-2); }
+.card.on { background: linear-gradient(160deg, rgba(247, 147, 26, 0.2), rgba(34, 30, 52, 0.9)); border-color: rgba(255, 179, 71, 0.8); }
+.card .m { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute); }
+.card .t { font-size: 14px; line-height: 1.35; }
+.card .g { font-family: var(--num); font-size: 11.5px; margin-top: auto; display: flex; justify-content: space-between; gap: 8px; }
+.card .g span { color: var(--faint); }
+.foot { font-size: 12px; color: var(--faint); margin: 0; }
+
+.app { --stage-h: clamp(520px, calc(100vh - 300px), 820px); }
+@media (max-width: 1020px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; height: auto; min-height: 0; max-height: none; }
+  .main .rightcol { order: -1; }
+  .board { height: 62vh; min-height: 420px; }
+  .brand span { display: none; }
+}
+@media (max-width: 560px) {
+  .app { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .record { grid-template-columns: minmax(0, 1fr); }
+  .pscroll { padding: 20px 16px 26px; }
+  .panel, .board { border-radius: 24px; }
+  .legend { display: none; }
+  .headline { font-size: 19px; }
+  .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .selbar { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="app">
+  <div class="main">
+    <section class="panel" aria-live="polite">
+      <div class="pbrand"><div class="brand"><span class="orb" aria-hidden="true"></span><b>Setup Review</b><span>S6 trades, candle by candle</span></div></div>
+      <div class="pscroll" id="panel"></div>
+    </section>
+    <div class="rightcol">
+      <section class="board" id="board" aria-label="One-minute NQ candles of the selected setup with its events marked">
+        <canvas id="cv"></canvas>
+        <div class="hud">
+          <div class="legend">
+            <span><i class="kb" style="background:rgba(169,155,255,.45)"></i>Fair-value gap</span>
+            <span><i class="kb" style="background:rgba(61,245,167,.35)"></i>Target zone</span>
+            <span><i class="kb" style="background:rgba(255,77,109,.35)"></i>Stop zone</span>
+            <span><i class="k" style="background:#A99BFF"></i>Tagged in a comment</span>
+            <span style="color:var(--faint)">Scroll to zoom · drag to move · click a candle to select it</span>
+          </div>
+          <div class="hbtns">
+            <div class="zoom">
+              <button id="zin" aria-label="Zoom in">+</button>
+              <button id="zout" aria-label="Zoom out">−</button>
+              <button id="zfit" aria-label="Fit the whole setup" style="font-size:13px;font-weight:600">Fit</button>
+            </div>
+          </div>
+        </div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="selbar" id="selbar"></div>
+      </section>
+
+      <section class="record" aria-label="Sample">
+        <h2>Sample</h2>
+        <div class="beads" id="beads"></div>
+        <div class="facts" id="facts"></div>
+      </section>
+
+      <section class="strip" aria-label="Setups">
+        <div class="tabs" id="tabs"></div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <p class="foot" id="foot"></p>
+    </div>
+  </div>
+</div>
+
+<script id="data" type="application/json">/*__DATA__*/{}</script>
+<script>
+(() => {
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SETUPS = DATA.setups || [];
+const META = DATA.meta || {};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ink: css('--ink'), soft: css('--soft'), mute: css('--mute'), faint: css('--faint'), accent: css('--accent'), accentHi: css('--accent-hi'),
+  win: css('--win'), loss: css('--loss'), lossInk: css('--loss-ink'), story: css('--story'), up: css('--candle-up'), dn: css('--candle-dn'), dnEdge: css('--candle-dn-edge') };
+const EV_COLOR = { c2: C.story, fvg: C.story, swept: C.mute, setup: C.accent, line: C.ink, trigger: C.accentHi, swing: C.lossInk, fill: C.ink, exit: null };
+const EV_ORDER = ['c2', 'fvg', 'swept', 'setup', 'line', 'trigger', 'swing', 'fill', 'exit'];
+const MKT = { ASIA: 'Asia', LONDON: 'London', NEWYORK: 'New York' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hm = t => t.slice(11, 16);
+const day = t => new Date(t.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtR = r => r == null ? '–' : (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(2) + 'R';
+const px = v => v.toFixed(2);
+
+let cur = 0, filter = 'all', selIdx = null, hoverIdx = null, view = null;
+let comments = [], db = null, user = null, uid = null, canWrite = false, names = {};
+
+// ---------- per-setup derived data ----------
+for (const s of SETUPS) {
+  s.idx = new Map(s.candles.map((c, i) => [c[0], i]));
+  s.byHm = new Map(s.candles.map((c, i) => [hm(c[0]), i]));
+  s.events.forEach(e => { e.i = s.idx.get(e.t); if (e.t2) e.i2 = s.idx.get(e.t2); });
+  s.steps = s.events.slice().sort((a, b) => (a.i - b.i) || (EV_ORDER.indexOf(a.k) - EV_ORDER.indexOf(b.k)));
+  s.steps.forEach((e, n) => { e.n = n + 1; e.color = e.k === 'exit' ? (s.outcome === 'win' ? C.win : C.loss) : EV_COLOR[e.k]; });
+  s.title = `${s.side === 'long' ? 'Long' : 'Short'} in ${MKT[s.market]}, ${s.exit_kind === 'TP' ? 'target hit' : s.exit_kind === 'SL' ? 'stopped out' : 'closed'} after ${s.bars_held} min`;
+}
+const ev = (s, k) => s.events.find(e => e.k === k);
+
+// ---------- panel ----------
+const panel = document.getElementById('panel');
+function renderPanel() {
+  const s = SETUPS[cur]; if (!s) { panel.innerHTML = '<p class="empty">No setups in the data file.</p>'; return; }
+  const exit = ev(s, 'exit');
+  panel.innerHTML = `
+    <div class="statusline"><span class="status ${s.outcome}">${s.outcome === 'win' ? 'Win' : 'Loss'}</span>
+      <span class="meta">${MKT[s.market]} · ${s.side} · ${day(s.fill_dt)} · fill ${hm(s.fill_dt)} ET</span></div>
+    <h1 class="headline">${esc(s.title)}</h1>
+    <div class="widget">
+      <div class="bigr"><b class="${s.outcome === 'win' ? 'c-win' : 'c-loss'}">${fmtR(s.net_r)}</b><span>net after costs<br>${fmtR(s.rr)} before</span></div>
+      <div class="kv">
+        <div><small>Entry</small><span>${px(s.entry)}</span></div>
+        <div><small>Stop</small><span>${px(s.stop)}</span></div>
+        <div><small>Target</small><span>${px(s.tp)}</span></div>
+        <div><small>Exit</small><span>${px(s.exit_px)}</span></div>
+        <div><small>Risk</small><span>${s.r.toFixed(2)} pt</span></div>
+        <div><small>In trade</small><span>${s.bars_held} min</span></div>
+      </div>
+    </div>
+    <div class="sec">Events <em>click one to find it on the chart</em></div>
+    <div class="steps" id="steps">${s.steps.map(e => `
+      <button class="step${selIdx === e.i ? ' on' : ''}" data-i="${e.i}" style="--dot:${e.color}">
+        <span class="b">${e.n}</span>
+        <span><h4>${esc(e.label)}</h4><p>${esc(e.text)}</p></span>
+        <span class="d">${e.i2 != null && e.k !== 'fvg' ? hm(e.t) + '–' + hm(e.t2) : hm(e.t)}</span>
+      </button>`).join('')}</div>
+    <div class="sec">Comments <em id="ccount"></em></div>
+    <div class="thread" id="thread"></div>
+    <div class="composer" id="composer"></div>`;
+  panel.querySelectorAll('.step').forEach(b => b.onclick = () => selectCandle(+b.dataset.i, true));
+  renderComposer(); renderThread();
+}
+
+// ---------- comments ----------
+const TAG_RE = /@(\d{2}:\d{2})/g;
+function bodyHtml(s, text) {
+  return esc(text).replace(TAG_RE, (m, t) => {
+    const i = s.byHm.get(t); if (i == null) return m;
+    const e = s.steps.filter(x => x.i === i).map(x => x.label)[0];
+    return `<button class="tag" data-i="${i}" title="Show this candle">${t}${e ? ` <i>${esc(e)}</i>` : ''}</button>`;
+  });
+}
+function initials(n) { return (n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase(); }
+function renderThread() {
+  const s = SETUPS[cur], el = document.getElementById('thread'); if (!el) return;
+  const list = comments.filter(c => c.setup === s.id).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  document.getElementById('ccount').textContent = list.length ? `${list.length} on this setup` : '';
+  if (!db) { el.innerHTML = '<p class="empty">Comments load here when the page is open in Claude and you are signed in.</p>'; return; }
+  if (!list.length) { el.innerHTML = '<p class="empty">No comments on this setup yet. Write the first one below; click a candle on the chart to tag it.</p>'; return; }
+  el.innerHTML = list.map(c => {
+    const name = names[c.author] || 'Someone';
+    const when = c.at ? new Date(c.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    return `<div class="cmt"><span class="av" style="background:${c.authorColor || 'var(--story)'}">${esc(initials(name))}</span>
+      <div><div class="who"><b>${esc(name)}</b><span>${esc(when)}</span>${c.author === uid ? `<button data-del="${esc(c.id)}">Delete</button>` : ''}</div>
+      <div class="body">${bodyHtml(s, c.text || '')}</div></div></div>`;
+  }).join('');
+  el.querySelectorAll('.tag').forEach(b => b.onclick = () => selectCandle(+b.dataset.i, true));
+  el.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    b.disabled = true; try { await db.collection('comments').doc(b.dataset.del).delete(); } catch (e) { b.disabled = false; }
+  });
+}
+let draft = {};
+try { draft = JSON.parse(localStorage.getItem('sr-drafts') || '{}'); } catch (e) { draft = {}; }
+function saveDraft(id, v) { draft[id] = v; try { localStorage.setItem('sr-drafts', JSON.stringify(draft)); } catch (e) {} }
+function renderComposer() {
+  const el = document.getElementById('composer'), s = SETUPS[cur]; if (!el) return;
+  if (!db) { el.innerHTML = ''; return; }
+  if (!canWrite) { el.innerHTML = '<p class="note">You can read comments on this page but not add them.</p>'; return; }
+  el.innerHTML = `<textarea id="cmt-text" placeholder="What do you see in this setup? Click a candle, then “Tag in comment”, or type @HH:MM." aria-label="Comment on this setup"></textarea>
+    <div class="crow"><span class="hint" id="cmt-hint">Tags look like @07:45 and link to that candle.</span><button class="post" id="cmt-post">Post comment</button></div>`;
+  const ta = document.getElementById('cmt-text'), btn = document.getElementById('cmt-post');
+  ta.value = draft[s.id] || '';
+  const sync = () => { btn.disabled = !ta.value.trim(); saveDraft(s.id, ta.value); };
+  ta.oninput = sync; sync();
+  btn.onclick = async () => {
+    const text = ta.value.trim(); if (!text) return;
+    const tags = [...new Set([...text.matchAll(TAG_RE)].map(m => s.byHm.get(m[1])).filter(i => i != null))]
+      .map(i => ({ t: s.candles[i][0], label: (s.steps.find(x => x.i === i) || {}).label || null }));
+    btn.disabled = true; document.getElementById('cmt-hint').textContent = 'Posting…';
+    try {
+      await db.collection('comments').add({ setup: s.id, text, tags, author: uid, at: new Date().toISOString() });
+      ta.value = ''; saveDraft(s.id, ''); document.getElementById('cmt-hint').textContent = 'Posted.';
+    } catch (e) {
+      if (e && e.code === 'invalid_argument') { canWrite = false; renderComposer(); return; }
+      document.getElementById('cmt-hint').textContent = 'Could not post. Check your connection and try again.';
+    }
+    sync();
+  };
+}
+function insertTag(i) {
+  const ta = document.getElementById('cmt-text'); if (!ta) return;
+  const tok = '@' + hm(SETUPS[cur].candles[i][0]);
+  const at = ta.selectionStart ?? ta.value.length, pre = ta.value.slice(0, at), post = ta.value.slice(at);
+  const add = (pre && !/\s$/.test(pre) ? ' ' : '') + tok + ' ';
+  ta.value = pre + add + post; ta.focus(); ta.selectionStart = ta.selectionEnd = (pre + add).length;
+  ta.dispatchEvent(new Event('input'));
+}
+function taggedSet(s) {
+  const set = new Set();
+  for (const c of comments) if (c.setup === s.id) for (const m of String(c.text || '').matchAll(TAG_RE)) { const i = s.byHm.get(m[1]); if (i != null) set.add(i); }
+  return set;
+}
+
+// ---------- chart ----------
+const board = document.getElementById('board'), cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
+const PAD = { l: 14, r: 74, t: 70, b: 92 };
+let W = 0, H = 0, geo = null;
+function fit() { const s = SETUPS[cur]; view = { a: -1, b: s.candles.length + 3 }; }
+function resize() {
+  const r = board.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
+}
+function draw() {
+  const s = SETUPS[cur]; if (!s || !W) return;
+  ctx.clearRect(0, 0, W, H);
+  const pw = W - PAD.l - PAD.r, ph = H - PAD.t - PAD.b, span = view.b - view.a, bw = pw / span;
+  const x = i => PAD.l + (i - view.a + 0.5) * bw;
+  const i0 = Math.max(0, Math.floor(view.a)), i1 = Math.min(s.candles.length - 1, Math.ceil(view.b));
+  let lo = Infinity, hi = -Infinity;
+  for (let i = i0; i <= i1; i++) { lo = Math.min(lo, s.candles[i][3]); hi = Math.max(hi, s.candles[i][2]); }
+  const fi = ev(s, 'fill').i, xi = ev(s, 'exit').i;
+  if (fi <= i1 && xi >= i0) { lo = Math.min(lo, s.stop, s.tp); hi = Math.max(hi, s.stop, s.tp); }
+  if (!isFinite(lo)) { lo = s.stop; hi = s.tp; }
+  const padY = (hi - lo) * 0.08 || 2; lo -= padY; hi += padY;
+  const y = v => PAD.t + (hi - v) / (hi - lo) * ph;
+  geo = { x, y, bw, i0, i1, lo, hi };
+
+  // grid + price axis
+  ctx.font = '10.5px "Martian Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle';
+  const step = niceStep((hi - lo) / 6);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PAD.l, y(v)); ctx.lineTo(W - PAD.r, y(v)); ctx.stroke();
+    ctx.fillStyle = C.faint; ctx.textAlign = 'left'; ctx.fillText(v.toFixed(step < 1 ? 2 : 0), W - PAD.r + 10, y(v));
+  }
+  // time axis
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const every = [1, 2, 5, 10, 15, 30, 60].find(n => n * bw >= 64) || 120;
+  for (let i = i0; i <= i1; i++) {
+    const m = +s.candles[i][0].slice(14, 16) + 60 * +s.candles[i][0].slice(11, 13);
+    if (m % every) continue;
+    ctx.fillStyle = C.faint; ctx.fillText(hm(s.candles[i][0]), x(i), H - PAD.b + 10);
+  }
+
+  ctx.save(); ctx.beginPath(); ctx.rect(PAD.l, PAD.t - 40, pw, ph + 80); ctx.clip();
+  // trade zones
+  const zx0 = x(fi) - bw / 2, zx1 = x(xi) + bw / 2;
+  ctx.fillStyle = 'rgba(61,245,167,0.10)'; ctx.fillRect(zx0, Math.min(y(s.entry), y(s.tp)), zx1 - zx0, Math.abs(y(s.tp) - y(s.entry)));
+  ctx.fillStyle = 'rgba(255,77,109,0.10)'; ctx.fillRect(zx0, Math.min(y(s.entry), y(s.stop)), zx1 - zx0, Math.abs(y(s.stop) - y(s.entry)));
+  hline(s.tp, zx0, zx1, 'rgba(61,245,167,0.8)', []); hline(s.stop, zx0, zx1, 'rgba(255,77,109,0.8)', []);
+  // fvg box
+  const g = ev(s, 'fvg');
+  if (g) {
+    const gx0 = x(g.i) - bw / 2, gx1 = x(Math.max(ev(s, 'setup').i, g.i2)) + bw / 2;
+    ctx.fillStyle = 'rgba(169,155,255,0.20)'; ctx.fillRect(gx0, y(g.hi), gx1 - gx0, Math.max(2, y(g.lo) - y(g.hi)));
+    ctx.strokeStyle = 'rgba(169,155,255,0.7)'; ctx.lineWidth = 1; ctx.strokeRect(gx0, y(g.hi), gx1 - gx0, Math.max(2, y(g.lo) - y(g.hi)));
+  }
+  // hourly sweep level
+  const c2 = ev(s, 'c2');
+  if (c2) hline(c2.px, x(Math.max(0, c2.i ?? 0)) - bw / 2, x(ev(s, 'setup').i) + bw / 2, C.story, [6, 4], 'prev hour ' + (s.side === 'short' ? 'high' : 'low'));
+  // the line, setup → fill
+  hline(s.entry, x(ev(s, 'setup').i) - bw / 2, zx1, 'rgba(242,238,230,0.75)', [4, 4]);
+
+  // selection + hover bands
+  if (selIdx != null) { ctx.fillStyle = 'rgba(247,147,26,0.13)'; ctx.fillRect(x(selIdx) - Math.max(bw, 6) / 2, PAD.t - 40, Math.max(bw, 6), ph + 80); }
+  if (hoverIdx != null && hoverIdx !== selIdx) { ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x(hoverIdx), PAD.t - 40); ctx.lineTo(x(hoverIdx), PAD.t + ph + 40); ctx.stroke(); ctx.setLineDash([]); }
+
+  // candles
+  const cw = Math.max(1, Math.min(bw * 0.68, 18));
+  for (let i = i0; i <= i1; i++) {
+    const [, o, h, l, c] = s.candles[i], up = c >= o, cx = x(i);
+    ctx.strokeStyle = up ? C.up : C.dnEdge; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(Math.round(cx) + 0.5, y(h)); ctx.lineTo(Math.round(cx) + 0.5, y(l)); ctx.stroke();
+    const top = y(Math.max(o, c)), hgt = Math.max(1, Math.abs(y(o) - y(c)));
+    ctx.fillStyle = up ? C.up : C.dn; ctx.fillRect(cx - cw / 2, top, cw, hgt);
+    if (!up && cw > 3) { ctx.strokeStyle = C.dnEdge; ctx.strokeRect(cx - cw / 2 + 0.5, top + 0.5, cw - 1, Math.max(0, hgt - 1)); }
+  }
+  // event markers (stacked per candle, above or below)
+  const stack = new Map();
+  for (const e of s.steps) {
+    if (e.i == null || e.i < i0 - 1 || e.i > i1 + 1) continue;
+    const cdl = s.candles[e.i], above = e.k === 'fvg' || e.k === 'c2' ? s.side === 'short' : (e.px ?? cdl[4]) >= (cdl[2] + cdl[3]) / 2;
+    const key = e.i + (above ? 'a' : 'b'), k = stack.get(key) || 0; stack.set(key, k + 1);
+    const cy = above ? y(cdl[2]) - 14 - k * 22 : y(cdl[3]) + 14 + k * 22;
+    ctx.beginPath(); ctx.arc(x(e.i), cy, 9, 0, Math.PI * 2); ctx.fillStyle = e.color; ctx.shadowColor = e.color; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#07080E'; ctx.font = '500 10.5px "Martian Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.n, x(e.i), cy + 0.5);
+  }
+  ctx.restore();
+  // right-edge price labels
+  priceTag(s.tp, 'rgba(61,245,167,0.95)', 'TP'); priceTag(s.stop, 'rgba(255,77,109,0.95)', 'SL'); priceTag(s.entry, C.ink, 'EN');
+  // tagged candles: dots under the time axis
+  for (const i of taggedSet(s)) if (i >= i0 && i <= i1) { ctx.beginPath(); ctx.arc(x(i), H - PAD.b + 30, 4, 0, Math.PI * 2); ctx.fillStyle = C.story; ctx.fill(); }
+
+  function hline(v, x0, x1, color, dash, label) {
+    ctx.strokeStyle = color; ctx.lineWidth = 1.25; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, y(v)); ctx.lineTo(x1, y(v)); ctx.stroke(); ctx.setLineDash([]);
+    if (label) { ctx.fillStyle = color; ctx.font = '10.5px "Martian Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(label, x0 + 4, y(v) - 3); }
+  }
+  function priceTag(v, color, t) {
+    if (v < lo || v > hi) return;
+    const ty = y(v); ctx.fillStyle = color; roundRect(W - PAD.r + 4, ty - 9, PAD.r - 8, 18, 9); ctx.fill();
+    ctx.fillStyle = '#07080E'; ctx.font = '500 10px "Martian Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t + ' ' + v.toFixed(0), W - PAD.r + 4 + (PAD.r - 8) / 2, ty + 0.5);
+  }
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
+function idxAt(mx) { if (!geo) return null; const s = SETUPS[cur]; const i = Math.round(view.a + (mx - PAD.l) / geo.bw - 0.5); return i >= 0 && i < s.candles.length ? i : null; }
+
+function selectCandle(i, reveal) {
+  selIdx = i; const s = SETUPS[cur];
+  if (reveal && (i < view.a + 2 || i > view.b - 2)) { const span = view.b - view.a; view.a = i - span / 2; view.b = i + span / 2; }
+  renderSelbar(); draw();
+  document.querySelectorAll('.step').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  document.querySelectorAll('#thread .tag').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+}
+const selbar = document.getElementById('selbar');
+function renderSelbar() {
+  const s = SETUPS[cur];
+  if (selIdx == null) { selbar.innerHTML = `<span>Click any candle to select it, then tag it in a comment.</span><button class="hot" disabled>Tag in comment</button>`; return; }
+  const [t, o, h, l, c] = s.candles[selIdx], evs = s.steps.filter(e => e.i === selIdx).map(e => e.label).join(', ');
+  selbar.innerHTML = `<span class="num"><b>${hm(t)}</b> · O ${px(o)} H ${px(h)} L ${px(l)} C ${px(c)}${evs ? ` · <span style="color:var(--accent-hi);font-family:var(--ui)">${esc(evs)}</span>` : ''}</span>
+    <button class="hot" id="tagbtn"${canWrite && db ? '' : ' disabled'}>Tag in comment</button>`;
+  const b = document.getElementById('tagbtn'); if (b) b.onclick = () => insertTag(selIdx);
+}
+
+// pointer: drag to pan, click to select, wheel to zoom
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, a: view.a, b: view.b, moved: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (drag) {
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true;
+    if (drag.moved) { const d = dx / geo.bw; view.a = drag.a - d; view.b = drag.b - d; tip.hidden = true; draw(); return; }
+  }
+  const i = idxAt(mx); if (i !== hoverIdx) { hoverIdx = i; draw(); }
+  if (i == null) { tip.hidden = true; return; }
+  const s = SETUPS[cur], [t, o, h, l, c] = s.candles[i], evs = s.steps.filter(x => x.i === i);
+  tip.innerHTML = `<span class="m">${day(t)} · ${hm(t)} ET</span><span class="num">O ${px(o)} · H ${px(h)}<br>L ${px(l)} · C ${px(c)}</span>${evs.map(x => `<span class="ev">${x.n}. ${esc(x.label)}</span>`).join('')}`;
+  tip.hidden = false;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.min(W - tw - 10, Math.max(10, mx + 16)) + 'px'; tip.style.top = Math.min(H - th - 70, Math.max(70, my + 16)) + 'px';
+});
+cv.addEventListener('pointerup', e => {
+  const r = cv.getBoundingClientRect();
+  if (drag && !drag.moved) { const i = idxAt(e.clientX - r.left); if (i != null) selectCandle(i); }
+  drag = null;
+});
+cv.addEventListener('pointerleave', () => { tip.hidden = true; hoverIdx = null; draw(); });
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left;
+  zoomAt(mx, e.deltaY > 0 ? 1.15 : 1 / 1.15);
+}, { passive: false });
+cv.addEventListener('dblclick', () => { fit(); draw(); });
+function zoomAt(mx, f) {
+  const span = view.b - view.a, n = SETUPS[cur].candles.length, ns = Math.min(n + 20, Math.max(12, span * f));
+  const at = view.a + (mx - PAD.l) / geo.bw, k = (at - view.a) / span;
+  view.a = at - ns * k; view.b = view.a + ns; draw();
+}
+document.getElementById('zin').onclick = () => zoomAt(PAD.l + (W - PAD.l - PAD.r) / 2, 1 / 1.4);
+document.getElementById('zout').onclick = () => zoomAt(PAD.l + (W - PAD.l - PAD.r) / 2, 1.4);
+document.getElementById('zfit').onclick = () => { fit(); draw(); };
+
+// ---------- record, tabs, cards ----------
+const FILTERS = [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses'], ['ASIA', 'Asia'], ['LONDON', 'London']];
+const keep = s => filter === 'all' || s.outcome === filter || s.market === filter;
+function renderStrip() {
+  const counts = {}; for (const c of comments) counts[c.setup] = (counts[c.setup] || 0) + 1;
+  document.getElementById('tabs').innerHTML = FILTERS.map(([k, l]) => `<button class="tab" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('') +
+    `<span class="hint">← → to step through setups</span>`;
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { filter = b.dataset.f; renderStrip(); });
+  document.getElementById('cards').innerHTML = SETUPS.map((s, i) => keep(s) ? `
+    <button class="card${i === cur ? ' on' : ''}" data-i="${i}">
+      <span class="m"><i class="k" style="background:${s.outcome === 'win' ? C.win : C.loss};box-shadow:0 0 8px ${s.outcome === 'win' ? C.win : C.loss}"></i>${MKT[s.market]} · ${day(s.fill_dt)}</span>
+      <span class="t">${esc(s.title)}</span>
+      <span class="g"><b class="${s.outcome === 'win' ? 'c-win' : 'c-loss'}">${fmtR(s.net_r)}</b><span>${counts[s.id] ? counts[s.id] + ' comment' + (counts[s.id] > 1 ? 's' : '') : 'no comments'}</span></span>
+    </button>` : '').join('');
+  document.querySelectorAll('.card').forEach(b => b.onclick = () => choose(+b.dataset.i));
+  document.getElementById('beads').innerHTML = SETUPS.map((s, i) => `<button class="bead${i === cur ? ' on' : ''}" data-i="${i}" title="${esc(s.title)} · ${day(s.fill_dt)}"
+    style="background:${s.outcome === 'win' ? C.win : C.loss};box-shadow:0 0 8px ${s.outcome === 'win' ? 'rgba(61,245,167,.5)' : 'rgba(255,77,109,.5)'}" aria-label="${esc(s.title)}"></button>`).join('');
+  document.querySelectorAll('.bead').forEach(b => b.onclick = () => choose(+b.dataset.i));
+}
+function renderFacts() {
+  const w = SETUPS.filter(s => s.outcome === 'win').length, by = m => SETUPS.filter(s => s.market === m).length;
+  document.getElementById('facts').innerHTML = `<span><b>${w}</b> wins · <b>${SETUPS.length - w}</b> losses</span>
+    <span><b>${by('ASIA')}</b> Asia · <b>${by('LONDON')}</b> London</span>
+    <span>Picked at random from S6 trades, ${META.pick_from ? META.pick_from.slice(0, 7) : ''} → ${META.window ? META.window[1].slice(0, 7) : ''}</span>`;
+  document.getElementById('foot').textContent = `Strategy S6 (${META.config || 'config/current.yaml'}), code ${META.code_version || ''}, built ${META.built ? META.built.slice(0, 10) : ''}. ` +
+    `NQ 1-minute bars, times in ET. The sample is split evenly between wins and losses for review, so its total says nothing about performance. ` +
+    `The fair-value gap is recomputed from the bars; every other event comes from the engine.`;
+}
+function choose(i) {
+  cur = i; selIdx = null; hoverIdx = null; fit(); renderPanel(); renderSelbar(); renderStrip(); draw();
+  document.querySelector('.card.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  try { history.replaceState(null, '', '#' + SETUPS[i].id); } catch (e) {}
+}
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea, input')) return;
+  const vis = SETUPS.map((s, i) => keep(s) ? i : -1).filter(i => i >= 0), p = vis.indexOf(cur);
+  if (e.key === 'ArrowRight' && vis.length) choose(vis[(p + 1) % vis.length]);
+  if (e.key === 'ArrowLeft' && vis.length) choose(vis[(p - 1 + vis.length) % vis.length]);
+});
+
+// ---------- boot ----------
+const fromHash = SETUPS.findIndex(s => '#' + s.id === location.hash);
+cur = fromHash >= 0 ? fromHash : 0;
+fit(); renderFacts(); renderPanel(); renderSelbar(); renderStrip();
+new ResizeObserver(resize).observe(board);
+document.fonts && document.fonts.ready.then(draw);
+
+(async () => {
+  try {
+    [db, user] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null]);
+  } catch (e) { db = null; }
+  if (!db) { renderPanel(); return; }
+  try { uid = user ? await user.id() : null; } catch (e) { uid = null; }
+  let w = null; try { w = user ? await user.can('data.write') : null; } catch (e) { w = null; }
+  canWrite = w !== false && !!uid;
+  renderPanel(); renderSelbar();
+  db.collection('comments').onSnapshot(async snap => {
+    comments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const ids = [...new Set(comments.map(c => c.author).filter(Boolean))];
+    if (user && ids.length) {
+      try { const ps = await user.profiles(ids); for (const id of ids) { names[id] = (ps[id] && ps[id].name) || 'Someone'; } for (const c of comments) c.authorColor = ps[c.author]?.color; } catch (e) {}
+    }
+    renderThread(); renderStrip(); draw();
+  }, () => {});
+})();
+})();
+</script>
