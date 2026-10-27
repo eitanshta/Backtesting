@@ -230,3 +230,56 @@ def test_s6_keys_not_consulted(bars):
 
 def test_min_bars_huge_gives_zero_trades(bars):
     assert _run(bars, vp_bal_min_bars=100000).trades == []
+
+
+# ----------------------------------------------------------------- v0.51.1 (PREREG_E §E.2 ruling 1)
+def test_close_through_the_level_places_nothing_on_that_side():
+    bars = balanced() + [B(TN, 100.0, 131.0, 99.0, 131.0, 0.001)]      # closes AT the range high (>= VAH)
+    sm = _sm(vp_bal_min_bars=NB + 1, min_r_pts=1.0)                     # first evaluation = that bar; floor off
+    feed(sm, bars)
+    prof = sm.vpb_profile(bars)
+    assert bars[-1].c >= prof.vah
+    assert sm._vpb_orders["short"] is None and sm._vpb_orders["long"] is not None
+    assert sm.vpb_stats["outside_short"] == 1
+
+
+def test_resting_order_cancelled_when_value_moves_below_the_close():
+    sm = _sm()
+    feed(sm, balanced())
+    ev = []
+    for i in range(3):                                                  # volume builds at 107: VAH falls
+        ev += sm.on_bar(B(TN + timedelta(minutes=i), 107, 107.5, 106.5, 107.5, 3000.0), True)
+    assert any(e["type"] == "vpb_cancel" and e["reason"] == "outside" and e["side"] == "short" for e in ev)
+    assert not any(e["type"] == "touch" and e["side"] == "short" for e in ev)
+
+
+def test_inside_close_then_touch_fills_at_the_level():
+    sm = _sm()
+    feed(sm, balanced())
+    o = sm._vpb_orders["short"]
+    ev = sm.on_bar(B(TN, 100.0, o["line"] + 0.25, 99.0, 100.0), True)
+    t = [e for e in ev if e["type"] == "touch"][0]
+    assert t["line"] == o["line"] and t["vpb_gap_fill"] == 0 and t["vpb_gap_pts"] == 0.0 and t["r"] == o["r"]
+
+
+def test_gap_through_open_fills_at_the_open_with_r_recomputed():
+    for target in ("edge", "1r"):
+        sm = _sm(vp_bal_target=target, min_r_pts=1.0)
+        feed(sm, balanced())
+        o = sm._vpb_orders["short"]
+        op = o["line"] + 2.0
+        ev = sm.on_bar(B(TN, op, op + 1.0, op - 1.0, op), True)
+        t = [e for e in ev if e["type"] == "touch"][0]
+        assert t["line"] == op and t["vpb_gap_fill"] == 1 and t["vpb_gap_pts"] == 2.0
+        assert t["stop"] == o["stop"] and t["r"] == o["stop"] - op
+        assert t["tp"] == (o["tp"] if target == "edge" else op - t["r"])
+
+
+def test_gap_fill_below_the_floor_is_rejected():
+    sm = _sm()                                                          # floor 12; short R at the level 14.25
+    feed(sm, balanced())
+    o = sm._vpb_orders["short"]
+    op = o["stop"] - 5.0                                                # actual R 5 < 12
+    ev = sm.on_bar(B(TN, op, op + 1.0, op - 1.0, op), True)
+    assert not any(e["type"] == "touch" for e in ev)
+    assert any(e["type"] == "vpb_reject_floor_gap" for e in ev) and sm.vpb_stats["reject_floor_gap"] == 1

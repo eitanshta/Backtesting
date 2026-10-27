@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.51.1 T47.VP13 PATCH (PREREG_E §E.2 mechanics ruling 1): vp_balance places / refreshes a side only while
+         the bar's close is strictly inside value for it (short c < VAH, long c > VAL, and on the near side of
+         its own level for the shift cousins), else not placed / cancelled (vpb_cancel reason outside); fill
+         at the level when the fill bar opens inside it, else at the OPEN (vpb_gap_fill, vpb_gap_pts) with R and
+         a 1r target recomputed from the actual fill, the R floor on the actual R (else vpb_reject_floor_gap);
+         stop and an edge target unchanged. vpb_gap_fill / vpb_gap_pts appended to VPB_COLS (trades.csv).
   0.51.0 T47.VP13 build, default OFF (S6 and the anchor unchanged): strategy_mode vp_balance — a standalone
          Asia balance-fade family (PREREG_E §E.2). Per in-session bar while the book is flat, the developing
          Globex-day profile (>= vp_bal_min_bars 120 bars, not roll-adjusted) with shape D (vp_bal_band 0.30)
@@ -880,7 +886,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.51.0"
+STRATEGY_VERSION = "0.51.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

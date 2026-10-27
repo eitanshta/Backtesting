@@ -221,7 +221,8 @@ REJECT_REASONS = {
 # the last trades.csv columns by backtest_sim AND paper_sim (RULE 2); empty unless vp_tp_mode is on.
 VP_COLS = ("vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand")
 # T47.VP13 (v0.51.0): the balance-fade record (strategy_mode vp_balance); empty otherwise.
-VPB_COLS = ("vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo", "vpb_n_bars", "vpb_orders_night")
+VPB_COLS = ("vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo", "vpb_n_bars", "vpb_orders_night",
+            "vpb_gap_fill", "vpb_gap_pts")
 
 
 def vp_vals(t, cols=VP_COLS + VPB_COLS) -> list:
@@ -737,6 +738,12 @@ class SweepStateMachine:
         # PaperSimEngine's fill-bar check (same_bar_tp), exits, window flatten and hold cap are the
         # existing code; the other side is cancelled. Flatness comes from the engine (ext_flat /
         # ext_just_closed, set by PaperSimEngine before each bar; the machine alone = always flat).
+        # v0.51.1 (PREREG_E §E.2 mechanics ruling 1): a side rests only while the bar's close is strictly
+        # inside value for it (short c < VAH, long c > VAL; and on the near side of its own level, which
+        # matters only for the shift cousins), else it is not placed / is cancelled (reason "outside");
+        # the fill price is the level when the fill bar opens inside it, else the OPEN (vpb_gap_fill,
+        # vpb_gap_pts), with R (floor on the actual R; else "vpb_reject_floor_gap") and a 1r target
+        # recomputed from the actual fill; the stop and an edge target stay where they were placed.
         # Every S6 setup key (sweep_mode, fvg_*, htf_c2_*, stop_mode, entry_mode, line, swing ...) is
         # NOT consulted: on_bar branches out before any of it. Recorded on the trade: vpb_shape_pos,
         # vpb_vah, vpb_val, vpb_rng_hi, vpb_rng_lo, vpb_n_bars, vpb_orders_night. Live: needs `recent`
@@ -2037,8 +2044,6 @@ class SweepStateMachine:
         return out
 
     # ------------------------------------------------------------------ T47.VP13 (v0.51.0)
-    VPB_KEYS = ("vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo", "vpb_n_bars",
-                "vpb_orders_night")
 
     def _vpb_dev(self, bar):
         """The completed bars of the current Globex day up to `bar` (the E.1 anchor: the day of the
@@ -2138,12 +2143,33 @@ class SweepStateMachine:
                 N["both_touch"] += 1
                 ev.append({"type": "vpb_both_touch", "dt": bar.dt, "short": s["line"], "long": l["line"]})
             elif hs or hl:
-                o = s if hs else l
-                N["fills"] += 1
-                ev.append({"type": "touch", "dt": bar.dt, "bar": bar, **o,
-                           "vpb_orders_night": self._vpb_n_place})
-                self._vpb_orders = None
-                filled = True
+                o = dict(s if hs else l)
+                # v0.51.1 (PREREG_E §E.2 ruling 1): the level when the fill bar opens inside it, else
+                # the OPEN (gap through); stop kept, R / target recomputed from the actual fill price
+                # and the R floor applied to the actual R.
+                gap_through = (bar.o >= o["line"]) if hs else (bar.o <= o["line"])
+                if gap_through:
+                    px = bar.o
+                    r = (o["stop"] - px) if hs else (px - o["stop"])
+                    o.update(vpb_gap_fill=1, vpb_gap_pts=abs(px - o["line"]), line=px, r=r)
+                    if self.vp_bal_target == "1r":
+                        o["tp"] = (px - r) if hs else (px + r)
+                else:
+                    o.update(vpb_gap_fill=0, vpb_gap_pts=0.0)
+                ok_tp = (o["tp"] < o["line"]) if hs else (o["tp"] > o["line"])
+                if not (o["r"] > 0) or o["r"] < self._floor() or not ok_tp:
+                    S["reject_floor_gap"] += 1
+                    ev.append({"type": "vpb_reject_floor_gap", "dt": bar.dt, "side": o["side"], "line": o["line"],
+                               "r": o["r"], "gap_pts": o["vpb_gap_pts"]})
+                    self._vpb_orders = None                # the order traded (gapped through): consumed
+                else:
+                    if gap_through:
+                        S["gap_fill"] += 1
+                    N["fills"] += 1
+                    ev.append({"type": "touch", "dt": bar.dt, "bar": bar, **o,
+                               "vpb_orders_night": self._vpb_n_place})
+                    self._vpb_orders = None
+                    filled = True
         if filled or not self.ext_flat:
             if self._vpb_orders is not None:
                 ev.append({"type": "vpb_cancel", "dt": bar.dt, "reason": "in_position"})
@@ -2162,8 +2188,35 @@ class SweepStateMachine:
             self._vpb_orders = None
             return ev
         old = self._vpb_orders
+        # v0.51.1 (ruling 1): a side rests only while the close is strictly INSIDE value for it and on the
+        # near side of its own order level (short: c < VAH and c < line; long: c > VAL and c > line —
+        # identical at shift 0); otherwise it is not placed and a resting order on it is cancelled.
+        c = bar.c
+
+        def inside(side, line):
+            return (c < info["vah"] and c < line) if side == "short" else (c > info["val"] and c > line)
         if self.vp_bal_orders == "frozen" and old is not None:
-            return ev                                   # frozen: keep the first levels
+            kept = {}
+            for side in ("short", "long"):
+                p = old.get(side)
+                if p is not None and not inside(side, p["line"]):
+                    S[f"outside_{side}"] += 1
+                    ev.append({"type": "vpb_cancel", "dt": bar.dt, "reason": "outside", "side": side})
+                    p = None
+                kept[side] = p
+            self._vpb_orders = kept if any(kept.values()) else None
+            return ev                                   # frozen: keep the first levels (minus outside sides)
+        for side in ("short", "long"):
+            o = new[side]
+            if o is not None and not inside(side, o["line"]):
+                S[f"outside_{side}"] += 1
+                new[side] = None
+                if (old or {}).get(side) is not None:
+                    ev.append({"type": "vpb_cancel", "dt": bar.dt, "reason": "outside", "side": side})
+                    old = {**old, side: None}
+        if not any(new.values()):
+            self._vpb_orders = None
+            return ev
         out = {}
         for side in ("short", "long"):
             o, p = new[side], (old or {}).get(side)
