@@ -42,8 +42,26 @@ Every test could only detect a large effect (≈ 11-13 win-rate points), so "did
 
 - The ideas in the source's own roles: VP10 (target = the POC / next node), VP11 (stop behind a node), VP13
   (stand-alone Asia balance fade), first-tap entries AT the level. These need engine work.
-  **Status overnight:** see the section below (updated as the work progresses).
+  **Status overnight:** see "Wave E" below.
 - VP15 (absorption / delta) needs tick data — blocked.
 
 Files: `KNOWLEDGE_BASE.md`, `TEST_IDEAS.md`, `battery/PREREG.md` + `battery/VERDICTS.md` (full verdicts), commits
 a6eb598 (the other session's work), fb9e49c, e6f724e, 8f230a3.
+
+## Wave E — the ideas in their own roles (engine work, overnight)
+
+**VP10 — take profit at the night's volume shelf instead of 1R** (engine option `vp_tp_mode`, v0.50.0, default OFF;
+works live too — paper_sim computes the same profile from its own bars). These were the first properly powered tests
+of the night (they change every trade's exit, so even a ~20R effect was detectable).
+- **Asia: did not pass**, but the closest call of the whole night: **+10.8R over six years, positive in both halves**,
+  drawdown no worse. It fails two guards: the gain comes from a handful of big winners (the 1-2R targets), and a
+  *random* target at the same distances does nearly as well (p .06). The cousins show why — the gain grows with the
+  target *distance*, not with the volume level itself. Next step if you want it: a plain "1.25R / 1.5R target in
+  Asia" control test with the same null.
+- **London: did not pass** — loses with any target farther than 1R (−21R), as earlier tests found.
+- **New York: did not pass** — still negative.
+- One new London sign in the source's direction: setups with a volume shelf less than half an R ahead are weak
+  (+18R if skipped, mostly in the holdout) — a lead to re-test on fresh data, not a rule.
+
+**VP13 — stand-alone Asia balance fade** (limit at the night's value-area edge when the profile is balanced):
+pre-registered and being built (v0.51.0). **VP11** (stop behind a node) and the first-tap entry follow, one at a time.
