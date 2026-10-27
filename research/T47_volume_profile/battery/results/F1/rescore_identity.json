@@ -1,0 +1,26 @@
+{
+ "ASIA": {
+  "n": 1044,
+  "mismatches_no_exit": 0,
+  "first": [],
+  "max_abs_net_rr_diff": 0.0001000000000000445
+ },
+ "LONDON": {
+  "n": 1053,
+  "mismatches_no_exit": 0,
+  "first": [],
+  "max_abs_net_rr_diff": 0.00010000000000010001
+ },
+ "NEWYORK": {
+  "n": 1772,
+  "mismatches_no_exit": 0,
+  "first": [],
+  "max_abs_net_rr_diff": 0.00010000000000010001
+ },
+ "NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches_no_exit": 0,
+  "first": [],
+  "max_abs_net_rr_diff": 0.00010000000000010001
+ }
+}
