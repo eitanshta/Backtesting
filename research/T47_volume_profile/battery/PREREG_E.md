@@ -208,9 +208,36 @@ Only E.1 is fully pre-registered here; E.2-E.4 are outlined and will be complete
   re-derived by the brute-force histogram; orders-per-night and fills-per-night distributions; share of bars with
   shape = D in the window; R distribution and floor hits; both-sides-touched counts; `default` identity; `vp_balance`
   with `vp_bal_min_bars` huge → zero trades (sanity); the frozen vs refresh order-count difference.
-- **Power statement [slot].** From the level null's two shifted runs and the primary's per-trade SD: analytic MDE
-  = 2.49 × SD(net)/√n per half (no draw-based null exists for a family); labelled against the 27R yardstick.
-- **Definition slot [slot].** 20 fills, by code, on the user's behalf; TradingView visual check not done.
+- **Mechanics ruling 1 (2026-10-27, after WO#11, before any outcome) — the as-written fill rule mis-models a resting
+  limit and is CORRECTED.** 84.3 % of the family's fills (4,161 of 4,934; cousins 81-90 %) were "marketable": the close
+  of the bar before the fill was already at or through the level, because a level refreshed from the developing
+  profile lands BEHIND price as volume builds toward it (e.g. 2020-04-30: sell at VAH 8838.5 while the fill bar traded
+  8856.5-8859.5). A resting limit cannot be there; the booked price and R are fiction, and the object traded was
+  mostly "price already outside value", the opposite of a fade into the edge. This is a definition bug caught by the
+  mechanics check, not an outcome; the WO#11 build's fills are discarded (never a cell). **Corrected rule (step 3/4
+  amendment, PATCH v0.51.1):** a side's order is placed or refreshed at the close of bar b only if that close is
+  strictly INSIDE value for that side (short: `c_b < VAH_b`; long: `c_b > VAL_b`); otherwise the side is not placed
+  (an existing order on that side is cancelled). A fill on bar b+1 then always comes from a limit that rested while
+  price was inside value. Fill price: the level when the fill bar opens inside; **when the fill bar OPENS beyond the
+  level (gap through), fill = the open** (pessimistic; counted as `vpb_gap_fill`). The alternative "treat a marketable
+  order as a next-open market entry" is rejected: it turns the setup into an acceptance/breakout entry, the opposite of
+  the source's fade. The corrected rule must leave 0 marketable fills (WO#12 verifies) and yields a new definition
+  sample, new counts and a new power statement before the family runs.
+- **Disclosure ruling 2.** The executor's first counts script printed the full exit-kind mix (TP / SL counts) of the
+  as-written family runs; the executor saw them, stripped them, and neither the coordinating session nor the manager
+  did. Exit-kind counts of a ~1:1 family approximate its win rate = a partial outcome look. Ruling: the look is
+  recorded here; it does NOT compromise the corrected E.2 because the corrected rule removes ~84 % of those fills and
+  re-prices the rest (a different trade set); the correction above was specified by the manager from the mechanics
+  numbers alone. Safeguards from now on: gate orders may count exit kinds only as {flatten, max_hold, other} (target
+  and stop merged into "other"); the executor who saw the mix proposes no further E.2 definition choices; the verdict's
+  definition status carries this note.
+- **Power statement [slot, WO#12].** Per-trade MDE = 2.49 × SD(net)/√n (R/t) and total MDE = 2.49 × SD(net) × √n (R)
+  per half, SD from the S6 Asia list as the proxy (.968 IS / .972 HO); filled from the corrected rule's counts.
+  (As-written counts, discarded: n 2,210 IS / 2,724 HO → total MDE 113 / 126R — a family with thousands of 1:1 trades
+  needs a huge total to be seen; the corrected rule's n will be far smaller.)
+- **Definition slot.** WO#11 (as-written rule): 20/20 by the rule as written, exact-Fraction re-derivation max |diff| 0 —
+  but most fill bars sat far beyond the level (the mechanics issue) → the rule is corrected (ruling 1) and the sample
+  is re-drawn after the patch [slot, WO#12]. TradingView visual check not done.
 - **Not tried (declared now).** The POC range fade (setup F: fade repeatedly until the first loss); a size tilt by range
   thinness (the source: "bigger size, small stop" in thin ranges); a 16:00 anchor; a Tokyo-open (20:00) first-tap
   wording; S6 + the family in two slots.
