@@ -383,9 +383,28 @@ Only E.1 is fully pre-registered here; E.2-E.4 are outlined and will be complete
   sanity (no level fills twice in a day); counts per market × half (levels per day, orders, fills, n, side split, gap
   fills, VA-width distribution for (s), exit kinds only as {flatten, max_hold, other}); S6 overlap (nights both fire;
   family fills inside an S6 position).
-- **Power statement [slot].** Per-trade MDE 2.49 × SD/√n and total 2.49 × SD × √n per half (SD from the market's S6
-  list); labelled against an S6-sized edge as E.2.
-- **Definition slot [slot].** 20 fills, by code, on the user's behalf; TradingView not done.
+- **Power statement.** Filled 2026-10-27 (WO#16; SD = the market's S6 per-trade net; per-trade MDE / total MDE,
+  IS | HO): P Asia .178 / 32.6 | .183 / 32.1 (n 183 / 176); London .133 / 44.2 | .134 / 45.8 (332 / 342); NY .102 / 59.9 |
+  .104 / 59.2 (585 / 567); cousins and shifts within ±.01 of their market's P (addpoc lower: .135 / .106 / .084).
+  n ≥ 20 per half everywhere → judgeable on count. **Label: underpowered for an S6-sized edge in every market** (the
+  family can see ≥ .10-.18 R/t ≈ 5-9 WR pts per half; S6 earns +.05-.07 R/t); a non-pass is uninformative below that,
+  a pass stands.
+- **Definition slot.** Filled 2026-10-27: 20 P fills pooled across the three markets (seed 1,
+  `defsample/definition_sample_VP12E.csv`), level and VA width re-derived (max |diff| 0), untouched before the fill,
+  close inside, nearest live level, fill bar touched, NY ≥ 10:00, R = 12, 1R target → **20/20 by code on the user's
+  behalf; TradingView not done.** Marketable fills 0 in all 18 runs; no level filled twice in a day.
+- **Ruling 4 (2026-10-27, after WO#16, before any family net R).** Deviation 2 — `vp_lvl_touch_pts` not built, touch
+  tolerance 0: **accepted and made the definition** (§E.4 choice "touch = wick through the level" already said the
+  level IS the order price; a tolerance would have been a second parameter). Deviation 3 — the NY window starts inside
+  RTH so its touched set runs from 09:30 and "touched before the window" is 0 by construction, orders from the 09:59
+  close: accepted (the source's "first tap after the open"). Deviations 1, 4-8 accepted (naming, shift semantics on
+  the shifted price with targets on the unshifted profile, both-touch via the touched set, None levels, NY overlap vs
+  S6 NY-c2). Counts: P Asia 359 trades (4 levels/day, 42 % already touched before 20:00 — Asia fades mostly the
+  prior-RTH VAH/VAL: 243 of 359), London 674, NY 1,152 (the source's own NY object has the most trades); fills per day
+  mostly 0-1; the va_half stop cousin has R p50 45-49 pt (VA widths ≈ 97 pt — a very wide stop, declared), the POC
+  target cousin's target sits 3.5-3.8R away (p50) — both cousins are far from the primary's 12-pt / 1R geometry, so
+  their sign is read loosely (a different trade, not a neighbour). S6 overlap tiny (3-18 fills inside an S6 position).
+  Ruling: E.4 proceeds to the runs; verdict cells Asia, London; NY verdict only if net-positive in both halves.
 - **Not tried (declared now).** The broken-level retest from the other side (setup C); the stacked-level A-rank fade
   (setup A: ≥ 3 overlapping levels — Wave-L VP1 found n ≥ 2 on 1-2 % of S6 lines; as a standalone family it would need
   its own count check); value-migration retests (setup H); the prior-week levels (needs more than `recent`).
