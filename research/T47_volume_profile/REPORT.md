@@ -63,5 +63,12 @@ of the night (they change every trade's exit, so even a ~20R effect was detectab
 - One new London sign in the source's direction: setups with a volume shelf less than half an R ahead are weak
   (+18R if skipped, mostly in the holdout) — a lead to re-test on fresh data, not a rule.
 
-**VP13 — stand-alone Asia balance fade** (limit at the night's value-area edge when the profile is balanced):
-pre-registered and being built (v0.51.0). **VP11** (stop behind a node) and the first-tap entry follow, one at a time.
+**VP13 — the source's own Asia setup, as a stand-alone strategy** (when tonight's profile is balanced: sell the top
+of value, buy the bottom, stop outside the range, target the other side; engine family `vp_balance`, v0.51.x):
+- **Did not pass — clearly negative:** 1,692 trades, 40 % win rate, **−39R** (−7 / −32 by half); every variant
+  (frozen orders, 1R target, wider balance band) also negative; London version −69R. The value-area edge itself
+  carries no edge — moving the entry inward or outward only trades win rate for distance.
+- A mechanics check caught that the first version booked impossible fills (84 % of the "limit" fills were at prices
+  already traded through). It was corrected before any result was looked at; the numbers above are the corrected ones.
+
+**VP11** (stop behind a node instead of the swing stop) is being built now (v0.52.0); the first-tap entry follows.
