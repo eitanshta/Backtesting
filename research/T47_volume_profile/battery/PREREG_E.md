@@ -301,9 +301,33 @@ Only E.1 is fully pre-registered here; E.2-E.4 are outlined and will be complete
   stop_node, R_node, ratio, would-be decision) re-derived by the brute-force histogram; firing counts per market ×
   half (node / swing / none; ratio histogram < .5 / .5-1 / 1-1.5 / 1.5-2 / > 2; floor rejections under `node`); OFF /
   `record` identities; `node` with `vp_stop_cap_r 0` → identity (no node stop can satisfy R_node ≤ 0).
-- **Power statement [slot].** From the random stop-distance null: SD of the pooled net per market × half → MDE G
-  = 2.49 × SD vs 27R.
-- **Definition slot [slot].** 20 fills, by code, on the user's behalf; TradingView not done.
+- **Power statement.** Filled 2026-10-27 (WO#14, random stop-ratio null, 1,000 draws, seed 1; mean / SD / MDE G
+  = 2.49 × SD): Asia ALL 55.95 / 15.97 / 39.8R, IS 25.54 / 9.20 / 22.9R, HO 30.42 / 13.07 / 32.5R; London ALL 23.22 /
+  15.84 / 39.4R, IS 27.2R, HO 30.4R; NY-c2 ALL 52.4R; NY-noc2 95.0R. **Label: underpowered in every market on the
+  pooled rule (MDE > 27R; the IS halves alone are inside the yardstick)**; the slot effect makes the engine MDE larger.
+  Note the null's MEAN sits well below OFF (Asia 55.9 vs 72.3, London 23.2 vs 51.4): a random re-placement of the stop
+  at the node ratios — which includes dropping the sub-12-pt draws — costs S6 ~16-28R by itself; the null therefore
+  measures the node against "any stop at those distances", with the floor drop inside both arms.
+- **Definition slot.** Filled 2026-10-27: 20 `record` fills (5 node-tighter / 5 node-wider / 5 cap-kept / 5 none, Asia +
+  London, seed 1), exact-Fraction + pure-Python peak/edge search: max |diff| 0 on POC, HVN count, peaks, edges →
+  **20/20 by code on the user's behalf; TradingView not done.** Engine self-consistency 0 mismatches in all four
+  markets; engine vs roll-adjusted `Levels` outer edge equal on 100 % of non-roll fills (roll fills 62-80 %, listed).
+  3 of the 5 tighter sample fills would be floor-rejected — the floor is a large part of what the rule does (ruling 3).
+- **Ruling 3 (2026-10-27, after WO#14, before any node number) — floor placement and the filter component.** S6 enforces
+  `min_r_pts` only at the ARM on the provisional swing stop; the fill-time swing stop is not re-checked (S6 itself
+  carries 10 Asia / 20 London fills with R_sw < 12). The build applies the floor to R_node at the fill (as
+  pre-registered: "R_node < 12 → rejected"), which drops **~1/6 of each market's S6 trades** (Asia 174 of which 170 had
+  R_sw ≥ 12; London 183/179; NY-c2 210/205). VP11 as built is therefore a stop change PLUS a tight-node veto. Ruling:
+  (i) deviation 1 is accepted as the pre-registered primary (the source's sandbag has no floor, ours does — S6's floor
+  is a friction rule, kept); (ii) **a new cousin (c) is pre-registered and built as PATCH v0.52.1: `vp_stop_floor:
+  reject | fallback` — under `fallback` a node stop below 12 pt is not taken and the trade keeps the SWING stop** (the
+  pure stop-change arm, no veto); (iii) the verdict decomposes ON − OFF into the dropped trades' OFF net (the veto
+  part), the ΔR of the stop-changed shared trades (the stop part) and the slot effect; (iv) **the PASS requires cousin
+  (c) to agree in sign with the primary in both halves** — a gain carried by the veto alone is "a tight-node veto"
+  (Wave-L VP3's object, which did not pass) and is reported as such, not as a stop result. Deviation 2 (vp_stop_px
+  recorded under the cap) accepted. Null conventions accepted: tick-rounded stops, drawn stop < 12 → the trade is
+  dropped (mirrors the primary), ratio multiset over every would-be node trade, non-assigned trades keep swing + 1R;
+  for cousin (c) the null is re-run with drawn stops < 12 falling back to the swing stop (mirrors (c)).
 - **Not tried (declared now).** The stop behind the PRIOR-RTH value edge; a stop that trails the developing node edge;
   "exit early when price reclaims the dev POC against the trade" (the source's reason-dies exit — a separate exit
   entry if ever wanted); node stops on the balance-fade family (E.2 did not pass).
