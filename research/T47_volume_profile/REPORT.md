@@ -71,4 +71,10 @@ of value, buy the bottom, stop outside the range, target the other side; engine 
 - A mechanics check caught that the first version booked impossible fills (84 % of the "limit" fills were at prices
   already traded through). It was corrected before any result was looked at; the numbers above are the corrected ones.
 
-**VP11** (stop behind a node instead of the swing stop) is being built now (v0.52.0); the first-tap entry follows.
+**VP11** (stop behind a node instead of the swing stop): built and checked (v0.52.0). With the option off, S6 is
+reproduced exactly in every market, and 20 sample trades were re-checked by independent code (20/20).
+- One design point surfaced: a node stop closer than 12 pt has to be refused at the fill. That alone would drop
+  about 1 in 6 S6 trades, so a second version (v0.52.1) keeps the swing stop on those trades instead. It counts
+  as a pass only if both versions agree.
+- The test can only detect a gain of about 40R per market over six years.
+- The test runs are in progress. The first-tap entry is next.
