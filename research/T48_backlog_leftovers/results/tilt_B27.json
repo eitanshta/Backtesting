@@ -1,0 +1,96 @@
+{
+ "LONDON": {
+  "mean_size_raw": 1.0019,
+  "n": {
+   "1.5": 528,
+   "0.5": 524,
+   "1.0": 1
+  },
+  "ALL": {
+   "base": 51.43,
+   "tilt_norm": 77.48,
+   "gain": 26.05,
+   "t37_ref": 77.5,
+   "diff": -0.02,
+   "within_0.1": true
+  },
+  "IS": {
+   "base": 25.93,
+   "tilt_norm": 31.98,
+   "gain": 6.06,
+   "t37_ref": 32.0,
+   "diff": -0.02,
+   "within_0.1": true
+  },
+  "HO": {
+   "base": 25.5,
+   "tilt_norm": 45.5,
+   "gain": 20.0,
+   "t37_ref": 45.5,
+   "diff": -0.0,
+   "within_0.1": true
+  }
+ },
+ "NEWYORK": {
+  "mean_size_raw": 1.01862,
+  "n": {
+   "1.5": 919,
+   "0.5": 853
+  },
+  "ALL": {
+   "base": -38.42,
+   "tilt_norm": 13.17,
+   "gain": 51.58,
+   "t37_ref": 13.2,
+   "diff": -0.03,
+   "within_0.1": true
+  },
+  "IS": {
+   "base": -24.58,
+   "tilt_norm": -6.14,
+   "gain": 18.44,
+   "t37_ref": -6.1,
+   "diff": -0.04,
+   "within_0.1": true
+  },
+  "HO": {
+   "base": -13.83,
+   "tilt_norm": 19.31,
+   "gain": 33.14,
+   "t37_ref": 19.3,
+   "diff": 0.01,
+   "within_0.1": true
+  }
+ },
+ "ASIA": {
+  "mean_size_raw": 1.03257,
+  "n": {
+   "1.5": 556,
+   "0.5": 488
+  },
+  "ALL": {
+   "base": 72.25,
+   "tilt_norm": 62.04,
+   "gain": -10.21,
+   "t37_ref": 62.0,
+   "diff": 0.04,
+   "within_0.1": true
+  },
+  "IS": {
+   "base": 32.81,
+   "tilt_norm": 27.72,
+   "gain": -5.08,
+   "t37_ref": 27.7,
+   "diff": 0.02,
+   "within_0.1": true
+  },
+  "HO": {
+   "base": 39.45,
+   "tilt_norm": 34.32,
+   "gain": -5.13,
+   "t37_ref": 34.3,
+   "diff": 0.02,
+   "within_0.1": true
+  }
+ }
+}

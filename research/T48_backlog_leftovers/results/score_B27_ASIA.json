@@ -1,0 +1,543 @@
+{
+ "market": "ASIA",
+ "trades": "../T45_range_used/runs/OFF_asia.csv",
+ "flags": "flags/B27_against20_ASIA.csv",
+ "n": 1044,
+ "base": {
+  "ALL": 72.25,
+  "IS": 32.81,
+  "HO": 39.45
+ },
+ "primary": {
+  "ALL": {
+   "n": 1044,
+   "n_flag": 488,
+   "flag_net": 44.32,
+   "flag_wr": 55.4,
+   "gain": -44.32,
+   "base": 72.25,
+   "on": 27.93,
+   "kept_wr": 53.8,
+   "base_wr": 54.6,
+   "flag_R_per_t": 0.0908,
+   "kept_R_per_t": 0.0502,
+   "long": {
+    "n_flag": 279,
+    "flag_net": 44.01,
+    "flag_wr": 58.7,
+    "kept_n": 241,
+    "kept_net": 19.53,
+    "kept_wr": 55.4
+   },
+   "short": {
+    "n_flag": 209,
+    "flag_net": 0.31,
+    "flag_wr": 50.8,
+    "kept_n": 315,
+    "kept_net": 8.41,
+    "kept_wr": 52.6
+   }
+  },
+  "IS": {
+   "n": 357,
+   "n_flag": 158,
+   "flag_net": 20.58,
+   "flag_wr": 57.7,
+   "gain": -20.58,
+   "base": 32.81,
+   "on": 12.22,
+   "kept_wr": 54.2,
+   "base_wr": 55.8,
+   "flag_R_per_t": 0.1303,
+   "kept_R_per_t": 0.0614,
+   "long": {
+    "n_flag": 117,
+    "flag_net": 25.59,
+    "flag_wr": 62.2,
+    "kept_n": 56,
+    "kept_net": 2.48,
+    "kept_wr": 52.1
+   },
+   "short": {
+    "n_flag": 41,
+    "flag_net": -5.01,
+    "flag_wr": 44.7,
+    "kept_n": 143,
+    "kept_net": 9.74,
+    "kept_wr": 55.0
+   }
+  },
+  "HO": {
+   "n": 687,
+   "n_flag": 330,
+   "flag_net": 23.74,
+   "flag_wr": 54.3,
+   "gain": -23.74,
+   "base": 39.45,
+   "on": 15.71,
+   "kept_wr": 53.6,
+   "base_wr": 53.9,
+   "flag_R_per_t": 0.0719,
+   "kept_R_per_t": 0.044,
+   "long": {
+    "n_flag": 162,
+    "flag_net": 18.42,
+    "flag_wr": 56.3,
+    "kept_n": 185,
+    "kept_net": 17.05,
+    "kept_wr": 56.4
+   },
+   "short": {
+    "n_flag": 168,
+    "flag_net": 5.31,
+    "flag_wr": 52.2,
+    "kept_n": 172,
+    "kept_net": -1.34,
+    "kept_wr": 50.6
+   }
+  },
+  "years": {
+   "2020": -8.46,
+   "2021": -6.79,
+   "2022": -5.94,
+   "2023": 3.29,
+   "2024": -6.64,
+   "2025": -0.77,
+   "2026": -19.02
+  },
+  "years_ok": 1,
+  "kept_gross_per_t": 0.0667,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.6417,
+   "IS": 0.5347,
+   "HO": 0.6537
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.3588,
+   "IS": 0.4658,
+   "HO": 0.3468
+  },
+  "null_mean_strat": {
+   "ALL": -38.59,
+   "IS": -20.1,
+   "HO": -18.49
+  },
+  "p_unstrat": {
+   "ALL": 0.7616,
+   "IS": 0.7471,
+   "HO": 0.6602
+  },
+  "p_reverse_posthoc_unstrat": {
+   "ALL": 0.2389,
+   "IS": 0.2534,
+   "HO": 0.3403
+  },
+  "null_mean_unstrat": {
+   "ALL": -33.39,
+   "IS": -14.77,
+   "HO": -18.61
+  },
+  "stage2": false
+ },
+ "cousin": {
+  "ALL": {
+   "n": 1044,
+   "n_flag": 514,
+   "flag_net": 56.74,
+   "flag_wr": 56.3,
+   "gain": -56.74,
+   "base": 72.25,
+   "on": 15.51,
+   "kept_wr": 52.8,
+   "base_wr": 54.6,
+   "flag_R_per_t": 0.1104,
+   "kept_R_per_t": 0.0293,
+   "long": {
+    "n_flag": 293,
+    "flag_net": 40.67,
+    "flag_wr": 57.7,
+    "kept_n": 227,
+    "kept_net": 22.87,
+    "kept_wr": 56.7
+   },
+   "short": {
+    "n_flag": 221,
+    "flag_net": 16.08,
+    "flag_wr": 54.4,
+    "kept_n": 303,
+    "kept_net": -7.36,
+    "kept_wr": 50.0
+   }
+  },
+  "IS": {
+   "n": 357,
+   "n_flag": 170,
+   "flag_net": 14.71,
+   "flag_wr": 55.0,
+   "gain": -14.71,
+   "base": 32.81,
+   "on": 18.1,
+   "kept_wr": 56.5,
+   "base_wr": 55.8,
+   "flag_R_per_t": 0.0865,
+   "kept_R_per_t": 0.0968,
+   "long": {
+    "n_flag": 106,
+    "flag_net": 22.24,
+    "flag_wr": 61.0,
+    "kept_n": 67,
+    "kept_net": 5.83,
+    "kept_wr": 55.9
+   },
+   "short": {
+    "n_flag": 64,
+    "flag_net": -7.53,
+    "flag_wr": 45.0,
+    "kept_n": 120,
+    "kept_net": 12.27,
+    "kept_wr": 56.9
+   }
+  },
+  "HO": {
+   "n": 687,
+   "n_flag": 344,
+   "flag_net": 42.04,
+   "flag_wr": 57.0,
+   "gain": -42.04,
+   "base": 39.45,
+   "on": -2.59,
+   "kept_wr": 50.8,
+   "base_wr": 53.9,
+   "flag_R_per_t": 0.1222,
+   "kept_R_per_t": -0.0075,
+   "long": {
+    "n_flag": 187,
+    "flag_net": 18.43,
+    "flag_wr": 55.9,
+    "kept_n": 160,
+    "kept_net": 17.04,
+    "kept_wr": 56.9
+   },
+   "short": {
+    "n_flag": 157,
+    "flag_net": 23.6,
+    "flag_wr": 58.3,
+    "kept_n": 183,
+    "kept_net": -19.63,
+    "kept_wr": 45.6
+   }
+  },
+  "years": {
+   "2020": -0.98,
+   "2021": -3.75,
+   "2022": -10.57,
+   "2023": 2.1,
+   "2024": -4.47,
+   "2025": -7.93,
+   "2026": -31.14
+  },
+  "years_ok": 1,
+  "kept_gross_per_t": 0.0458,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.8621,
+   "IS": 0.3088,
+   "HO": 0.951
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.1384,
+   "IS": 0.6917,
+   "HO": 0.0495
+  },
+  "null_mean_strat": {
+   "ALL": -40.07,
+   "IS": -19.13,
+   "HO": -20.94
+  },
+  "p_unstrat": {
+   "ALL": 0.919,
+   "IS": 0.4393,
+   "HO": 0.9675
+  },
+  "p_reverse_posthoc_unstrat": {
+   "ALL": 0.0815,
+   "IS": 0.5612,
+   "HO": 0.033
+  },
+  "null_mean_unstrat": {
+   "ALL": -35.38,
+   "IS": -16.0,
+   "HO": -19.38
+  },
+  "stage2": false
+ },
+ "cousin_ok": false,
+ "PASS": false,
+ "report": {
+  "against_short": {
+   "ALL": {
+    "n": 1044,
+    "n_flag": 209,
+    "flag_net": 0.31,
+    "flag_wr": 50.8,
+    "gain": -0.31,
+    "base": 72.25,
+    "on": 71.95,
+    "kept_wr": 55.5,
+    "base_wr": 54.6,
+    "flag_R_per_t": 0.0015,
+    "kept_R_per_t": 0.0862,
+    "long": {
+     "n_flag": 0,
+     "flag_net": 0,
+     "flag_wr": null,
+     "kept_n": 520,
+     "kept_net": 63.54,
+     "kept_wr": 57.3
+    },
+    "short": {
+     "n_flag": 209,
+     "flag_net": 0.31,
+     "flag_wr": 50.8,
+     "kept_n": 315,
+     "kept_net": 8.41,
+     "kept_wr": 52.6
+    }
+   },
+   "IS": {
+    "n": 357,
+    "n_flag": 41,
+    "flag_net": -5.01,
+    "flag_wr": 44.7,
+    "gain": 5.01,
+    "base": 32.81,
+    "on": 37.81,
+    "kept_wr": 57.2,
+    "base_wr": 55.8,
+    "flag_R_per_t": -0.1221,
+    "kept_R_per_t": 0.1197,
+    "long": {
+     "n_flag": 0,
+     "flag_net": 0,
+     "flag_wr": null,
+     "kept_n": 173,
+     "kept_net": 28.07,
+     "kept_wr": 59.1
+    },
+    "short": {
+     "n_flag": 41,
+     "flag_net": -5.01,
+     "flag_wr": 44.7,
+     "kept_n": 143,
+     "kept_net": 9.74,
+     "kept_wr": 55.0
+    }
+   },
+   "HO": {
+    "n": 687,
+    "n_flag": 168,
+    "flag_net": 5.31,
+    "flag_wr": 52.2,
+    "gain": -5.31,
+    "base": 39.45,
+    "on": 34.13,
+    "kept_wr": 54.5,
+    "base_wr": 53.9,
+    "flag_R_per_t": 0.0316,
+    "kept_R_per_t": 0.0658,
+    "long": {
+     "n_flag": 0,
+     "flag_net": 0,
+     "flag_wr": null,
+     "kept_n": 347,
+     "kept_net": 35.47,
+     "kept_wr": 56.3
+    },
+    "short": {
+     "n_flag": 168,
+     "flag_net": 5.31,
+     "flag_wr": 52.2,
+     "kept_n": 172,
+     "kept_net": -1.34,
+     "kept_wr": 50.6
+    }
+   },
+   "years": {
+    "2020": 3.48,
+    "2021": 1.24,
+    "2022": -0.73,
+    "2023": 2.64,
+    "2024": -4.59,
+    "2025": -0.14,
+    "2026": -2.21
+   },
+   "years_ok": 4,
+   "kept_gross_per_t": 0.1021,
+   "stage1": false,
+   "p_strat": {
+    "ALL": 0.3833,
+    "IS": 0.1354,
+    "HO": 0.6487
+   },
+   "p_reverse_posthoc_strat": {
+    "ALL": 0.6172,
+    "IS": 0.8651,
+    "HO": 0.3518
+   },
+   "null_mean_strat": {
+    "ALL": -3.14,
+    "IS": -1.08,
+    "HO": -2.05
+   },
+   "p_unstrat": {
+    "ALL": 0.1524,
+    "IS": 0.057,
+    "HO": 0.3713
+   },
+   "p_reverse_posthoc_unstrat": {
+    "ALL": 0.8481,
+    "IS": 0.9435,
+    "HO": 0.6292
+   },
+   "null_mean_unstrat": {
+    "ALL": -13.12,
+    "IS": -3.86,
+    "HO": -9.26
+   },
+   "stage2": false
+  },
+  "against_long": {
+   "ALL": {
+    "n": 1044,
+    "n_flag": 279,
+    "flag_net": 44.01,
+    "flag_wr": 58.7,
+    "gain": -44.01,
+    "base": 72.25,
+    "on": 28.24,
+    "kept_wr": 52.9,
+    "base_wr": 54.6,
+    "flag_R_per_t": 0.1578,
+    "kept_R_per_t": 0.0369,
+    "long": {
+     "n_flag": 279,
+     "flag_net": 44.01,
+     "flag_wr": 58.7,
+     "kept_n": 241,
+     "kept_net": 19.53,
+     "kept_wr": 55.4
+    },
+    "short": {
+     "n_flag": 0,
+     "flag_net": 0,
+     "flag_wr": null,
+     "kept_n": 524,
+     "kept_net": 8.71,
+     "kept_wr": 51.9
+    }
+   },
+   "IS": {
+    "n": 357,
+    "n_flag": 117,
+    "flag_net": 25.59,
+    "flag_wr": 62.2,
+    "gain": -25.59,
+    "base": 32.81,
+    "on": 7.22,
+    "kept_wr": 52.5,
+    "base_wr": 55.8,
+    "flag_R_per_t": 0.2187,
+    "kept_R_per_t": 0.0301,
+    "long": {
+     "n_flag": 117,
+     "flag_net": 25.59,
+     "flag_wr": 62.2,
+     "kept_n": 56,
+     "kept_net": 2.48,
+     "kept_wr": 52.1
+    },
+    "short": {
+     "n_flag": 0,
+     "flag_net": 0,
+     "flag_wr": null,
+     "kept_n": 184,
+     "kept_net": 4.74,
+     "kept_wr": 52.7
+    }
+   },
+   "HO": {
+    "n": 687,
+    "n_flag": 162,
+    "flag_net": 18.42,
+    "flag_wr": 56.3,
+    "gain": -18.42,
+    "base": 39.45,
+    "on": 21.02,
+    "kept_wr": 53.1,
+    "base_wr": 53.9,
+    "flag_R_per_t": 0.1137,
+    "kept_R_per_t": 0.04,
+    "long": {
+     "n_flag": 162,
+     "flag_net": 18.42,
+     "flag_wr": 56.3,
+     "kept_n": 185,
+     "kept_net": 17.05,
+     "kept_wr": 56.4
+    },
+    "short": {
+     "n_flag": 0,
+     "flag_net": 0,
+     "flag_wr": null,
+     "kept_n": 340,
+     "kept_net": 3.98,
+     "kept_wr": 51.4
+    }
+   },
+   "years": {
+    "2020": -11.93,
+    "2021": -8.03,
+    "2022": -5.21,
+    "2023": 0.65,
+    "2024": -2.06,
+    "2025": -0.63,
+    "2026": -16.81
+   },
+   "years_ok": 1,
+   "kept_gross_per_t": 0.0537,
+   "stage1": false,
+   "p_strat": {
+    "ALL": 0.8021,
+    "IS": 0.8591,
+    "HO": 0.6047
+   },
+   "p_reverse_posthoc_strat": {
+    "ALL": 0.1984,
+    "IS": 0.1414,
+    "HO": 0.3958
+   },
+   "null_mean_strat": {
+    "ALL": -35.38,
+    "IS": -19.07,
+    "HO": -16.31
+   },
+   "p_unstrat": {
+    "ALL": 0.9505,
+    "IS": 0.949,
+    "HO": 0.8026
+   },
+   "p_reverse_posthoc_unstrat": {
+    "ALL": 0.05,
+    "IS": 0.0515,
+    "HO": 0.1979
+   },
+   "null_mean_unstrat": {
+    "ALL": -19.98,
+    "IS": -11.0,
+    "HO": -8.98
+   },
+   "stage2": false
+  }
+ }
+}
