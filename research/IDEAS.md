@@ -2304,3 +2304,9 @@ qualifying setups; 19,269 on raw sweeps) — a base-rate monitor for the forward
 |---|---|---|
 | **T47 L** | TEST_IDEAS VP1-VP14 as overlays on S6 (VP2, VP7, VP8, VP9, VP4, VP6 phantoms; VP1 size tilt; VP3/VP5 cousins; VP12/VP14 slices). Fable manager, side-stratified null, hlc3 + fixed-point cousins, 6 engine confirmations. | **0 PASS** (11 cells + 10 sign rows; Holm min .93). VP12/VP14 empty by construction. London reverse sign (VP7 rev .026, VP1 .02); Asia P/D reversed (VP4 rev .036 = P31); NY VP5 extremes keep set +0.8 / +12.1 (p .12). E-stage VP10/VP11/VP13 not run. |
 | **T47 E** | Wave E, engine, ideas in their own roles: E.1 VP10 node target (v0.50.0), E.2 VP13 Asia balance fade (v0.51.x), E.3 VP11 node stop (v0.52.x, + floor-fallback cousin), E.4 first-tap entry at prior VAH/VAL (v0.53.0). P2-X / random-target, random-stop and level-shift nulls. | **0 PASS** (11 cells). E.1 Asia +10.8R both halves but tail-carried, null p .061; E.2 −39R WR 40 (84 % marketable-fill bug caught at the mechanics gate, PATCH v0.51.1); E.3 Asia +6.5R = 2026 + floor veto, London −40R; E.4 −19 / −75 / −94R, inward shift beats the edge. Leads P39-P42. |
+
+## T48 — Backlog leftovers (2026-10-27, v0.53.0, phantom re-scores) → `research/T48_backlog_leftovers/`
+
+| sweep | scope | outcome |
+|---|---|---|
+| **T48** | B27 drift veto (London + NY), B29 London opex-week shorts, B33 floor-relative stop cap max(18, 2·vol24) at the fill (the backlog's max(12, …) is vacuous). Fable manager, side-stratified null, engine phantom identity. | **1 full pass, unconfirmed: B33-NY** (ON +23.1 / +24.7 vs −24.6 / −13.8, p .0005 / .007 / .016, 7/7 yrs) — mostly an absolute 18-pt cap; kept set = 12-18-pt stops (needs ticks); lead P44, reserve only. B27-NY stage-1 pass, IS p .103 (P43). B27-London, B29, B33 Asia/London DID NOT PASS. 0 adoptions. |
