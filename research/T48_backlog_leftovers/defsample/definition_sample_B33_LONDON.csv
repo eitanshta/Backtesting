@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-01-29 03:46:00,2020-01-29 04:18:00,LONDON,short,r,14.75,,0,y,vol24=2.9 cap18=18.00 ratio=5.09 r=14.75 vol_indep_fillbar=2.905 vol_indep_barbefore=2.904
+2020-04-02 08:46:00,2020-04-02 08:48:00,LONDON,short,r,13.0,,0,y,vol24=7.6 cap18=18.00 ratio=1.71 r=13.0 vol_indep_fillbar=7.600 vol_indep_barbefore=7.593
+2021-01-13 07:51:00,2021-01-13 08:34:00,LONDON,long,r,23.75,,1,y,vol24=4.72 cap18=18.00 ratio=5.03 r=23.75 vol_indep_fillbar=4.717 vol_indep_barbefore=4.714
+2021-02-19 05:44:00,2021-02-19 06:23:00,LONDON,short,r,13.75,,0,y,vol24=5.31 cap18=18.00 ratio=2.59 r=13.75 vol_indep_fillbar=5.307 vol_indep_barbefore=5.308
+2022-01-06 07:41:00,2022-01-06 08:11:00,LONDON,long,r,21.75,,1,y,vol24=9.22 cap18=18.44 ratio=2.36 r=21.75 vol_indep_fillbar=9.225 vol_indep_barbefore=9.223
+2022-02-18 08:57:00,2022-02-18 09:12:00,LONDON,short,r,19.75,,1,y,vol24=7.64 cap18=18.00 ratio=2.59 r=19.75 vol_indep_fillbar=7.639 vol_indep_barbefore=7.638
+2022-09-22 07:00:00,2022-09-22 07:02:00,LONDON,short,r,29.0,,1,y,vol24=8.73 cap18=18.00 ratio=3.32 r=29.0 vol_indep_fillbar=8.733 vol_indep_barbefore=8.726
+2022-10-10 06:05:00,2022-10-10 07:23:00,LONDON,short,r,14.5,,0,y,vol24=7.86 cap18=18.00 ratio=1.84 r=14.5 vol_indep_fillbar=7.857 vol_indep_barbefore=7.857
+2023-03-24 08:40:00,2023-03-24 08:47:00,LONDON,long,r,20.0,,1,y,vol24=7.24 cap18=18.00 ratio=2.76 r=20.0 vol_indep_fillbar=7.245 vol_indep_barbefore=7.242
+2024-06-07 07:01:00,2024-06-07 07:33:00,LONDON,long,r,13.25,,0,y,vol24=4.36 cap18=18.00 ratio=3.04 r=13.25 vol_indep_fillbar=4.359 vol_indep_barbefore=4.358
+2024-10-22 08:51:00,2024-10-22 09:10:00,LONDON,short,r,14.75,,0,y,vol24=6.1 cap18=18.00 ratio=2.42 r=14.75 vol_indep_fillbar=6.105 vol_indep_barbefore=6.101
+2024-12-24 08:22:00,2024-12-24 08:37:00,LONDON,short,r,13.5,,0,y,vol24=7.76 cap18=18.00 ratio=1.74 r=13.5 vol_indep_fillbar=7.759 vol_indep_barbefore=7.763
+2025-04-07 03:24:00,2025-04-07 03:40:00,LONDON,long,r,70.5,,1,y,vol24=33.58 cap18=67.16 ratio=2.10 r=70.5 vol_indep_fillbar=33.579 vol_indep_barbefore=33.558
+2025-04-14 02:16:00,2025-04-14 03:01:00,LONDON,long,r,21.75,,0,y,vol24=23.01 cap18=46.02 ratio=0.95 r=21.75 vol_indep_fillbar=23.007 vol_indep_barbefore=23.010
+2025-11-06 02:30:00,2025-11-06 04:07:00,LONDON,long,r,34.5,,1,y,vol24=9.42 cap18=18.84 ratio=3.66 r=34.5 vol_indep_fillbar=9.420 vol_indep_barbefore=9.423
+2026-02-06 02:35:00,2026-02-06 03:11:00,LONDON,long,r,90.5,,1,y,vol24=19.27 cap18=38.54 ratio=4.70 r=90.5 vol_indep_fillbar=19.266 vol_indep_barbefore=19.261
+2026-02-20 08:20:00,2026-02-20 08:28:00,LONDON,short,r,15.0,,0,y,vol24=9.92 cap18=19.84 ratio=1.51 r=15.0 vol_indep_fillbar=9.920 vol_indep_barbefore=9.924
+2026-03-23 02:28:00,2026-03-23 04:33:00,LONDON,long,r,47.5,,1,y,vol24=14.71 cap18=29.42 ratio=3.23 r=47.5 vol_indep_fillbar=14.706 vol_indep_barbefore=14.708
+2026-07-17 02:50:00,2026-07-17 02:53:00,LONDON,long,r,16.25,,0,y,vol24=15.88 cap18=31.76 ratio=1.02 r=16.25 vol_indep_fillbar=15.876 vol_indep_barbefore=15.865
+2026-09-03 03:35:00,2026-09-03 03:52:00,LONDON,short,r,47.25,,1,y,vol24=9.69 cap18=19.38 ratio=4.88 r=47.25 vol_indep_fillbar=9.689 vol_indep_barbefore=9.680

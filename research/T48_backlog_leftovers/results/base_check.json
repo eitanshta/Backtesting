@@ -1,0 +1,49 @@
+{
+ "head": "1587e77",
+ "head_subject": "docs: T48 backlog leftovers (B27 drift veto, B29 London opex shorts, B33 floor-relative cap) \u2014 PREREG + WO#1 (manager)",
+ "porcelain_src_scripts_config": "",
+ "strategy_version": "0.53.0",
+ "code_version_now": "v0.53.0+1587e77",
+ "identity_ny_c2": {
+  "cell": "T48_base_ny_c2",
+  "config": "config/t31_ny_c2.yaml",
+  "stamp": "v0.53.0+1587e77",
+  "dirty": false,
+  "last_bar": "2026-10-01 19:47:00",
+  "trades": 1772,
+  "byte_identical": true,
+  "reference": "research/T45_range_used/runs/OFF_ny_c2.csv"
+ },
+ "t37_vs_t45_same_trades": {
+  "T37/C_tilts/OFF_asia vs T45/OFF_asia": {
+   "n_t37": 1044,
+   "n_t45": 1044,
+   "differing_rows": 0
+  },
+  "T37/C_tilts/OFF_london vs T45/OFF_london": {
+   "n_t37": 1053,
+   "n_t45": 1053,
+   "differing_rows": 0
+  },
+  "T37/C_tilts/OFF_ny vs T45/OFF_ny_c2": {
+   "n_t37": 1772,
+   "n_t45": 1772,
+   "differing_rows": 0
+  },
+  "T37/A_stopcap/OFF_asia vs T45/OFF_asia": {
+   "n_t37": 1044,
+   "n_t45": 1044,
+   "differing_rows": 0
+  },
+  "T37/A_stopcap/OFF_london vs T45/OFF_london": {
+   "n_t37": 1053,
+   "n_t45": 1053,
+   "differing_rows": 0
+  },
+  "T37/A_stopcap/OFF_ny vs T45/OFF_ny_c2": {
+   "n_t37": 1772,
+   "n_t45": 1772,
+   "differing_rows": 0
+  }
+ }
+}

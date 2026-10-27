@@ -1,0 +1,9 @@
+
+== LONDON  flagged per half {'IS': 132, 'HO': 165}
+           n    k   SD/t noiseSD(G)    MDE G  gap R/t ~WR pts
+  ALL   1053  297  0.985       14.4    +35.8   +0.168     8.4
+  IS     456  132  0.974        9.4    +23.5   +0.250    12.5
+  HO     597  165  0.994       10.9    +27.0   +0.226    11.3
+  positive control [shift +0.000 R/t] G above null mean -0.9 over 300 reps: p_ALL<=.05 4% | stage-2 null 1% | full rule 1%
+  positive control [shift +0.168 R/t] G above null mean +34.9 over 300 reps: p_ALL<=.05 77% | stage-2 null 48% | full rule 47%
+  full-rule MDE (80 % detection): gap +0.244 R/t = G +52.0R above the null mean (~12.2 WR pts)

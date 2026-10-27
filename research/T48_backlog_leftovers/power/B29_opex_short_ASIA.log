@@ -1,0 +1,9 @@
+
+== ASIA  flagged per half {'IS': 31, 'HO': 80}
+           n    k   SD/t noiseSD(G)    MDE G  gap R/t ~WR pts
+  ALL   1044  111  0.971        9.7    +24.0   +0.243    12.1
+  IS     357   31  0.968        5.2    +12.8   +0.453    22.7
+  HO     687   80  0.972        8.2    +20.3   +0.288    14.4
+  positive control [shift +0.000 R/t] G above null mean -0.1 over 300 reps: p_ALL<=.05 5% | stage-2 null 1% | full rule 1%
+  positive control [shift +0.243 R/t] G above null mean +23.9 over 300 reps: p_ALL<=.05 79% | stage-2 null 39% | full rule 39%
+  full-rule MDE (80 % detection): gap +0.387 R/t = G +38.3R above the null mean (~19.4 WR pts)

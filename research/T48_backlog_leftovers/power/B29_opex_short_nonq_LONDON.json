@@ -1,0 +1,66 @@
+{
+ "trades": "research/T45_range_used/runs/OFF_london.csv",
+ "flagged_from": "research/T48_backlog_leftovers/flags/B29_opex_short_nonq_LONDON.csv",
+ "reps": 300,
+ "draws": 2000,
+ "seed": 1,
+ "markets": {
+  "LONDON": {
+   "k_by_half": {
+    "IS": 35,
+    "HO": 45
+   },
+   "mde": {
+    "IS": {
+     "n": 456,
+     "k": 35,
+     "sd_trade": 0.9736,
+     "sd_gain": 5.54,
+     "mde_total": 13.78,
+     "mde_per_trade": 0.4263,
+     "mde_wr_pts": 21.3
+    },
+    "HO": {
+     "n": 597,
+     "k": 45,
+     "sd_trade": 0.9939,
+     "sd_gain": 6.42,
+     "mde_total": 15.95,
+     "mde_per_trade": 0.3834,
+     "mde_wr_pts": 19.2
+    },
+    "ALL": {
+     "n": 1053,
+     "k": 80,
+     "sd_trade": 0.9847,
+     "sd_gain": 8.48,
+     "mde_total": 21.08,
+     "mde_per_trade": 0.2852,
+     "mde_wr_pts": 14.3
+    }
+   },
+   "positive_control": [
+    {
+     "shift": 0.0,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": -0.44,
+     "det_null_all": 0.04,
+     "det_stage2_null": 0.003,
+     "det_full": 0.003
+    },
+    {
+     "shift": 0.2852,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": 20.64,
+     "det_null_all": 0.78,
+     "det_stage2_null": 0.44,
+     "det_full": 0.44
+    }
+   ],
+   "full_rule_mde_per_trade": 0.4233,
+   "full_rule_mde_total": 31.3
+  }
+ }
+}

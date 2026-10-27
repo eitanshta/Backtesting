@@ -1,0 +1,21 @@
+setup_dt,fill_dt,market,side,feature,value,threshold,flagged,matches_idea,note
+2020-03-17 20:11:00,2020-03-17 20:34:00,ASIA,short,r,17.75,,0,y,vol24=20.79 cap18=41.58 ratio=0.85 r=17.75 vol_indep_fillbar=20.790 vol_indep_barbefore=20.790
+2020-10-22 20:34:00,2020-10-22 20:59:00,ASIA,long,r,15.0,,0,y,vol24=6.19 cap18=18.00 ratio=2.42 r=15.0 vol_indep_fillbar=6.192 vol_indep_barbefore=6.200
+2020-11-03 22:20:00,2020-11-03 22:24:00,ASIA,short,r,32.75,,1,y,vol24=8.33 cap18=18.00 ratio=3.93 r=32.75 vol_indep_fillbar=8.332 vol_indep_barbefore=8.304
+2022-01-10 20:42:00,2022-01-10 21:08:00,ASIA,long,r,27.0,,1,y,vol24=9.56 cap18=19.12 ratio=2.82 r=27.0 vol_indep_fillbar=9.557 vol_indep_barbefore=9.557
+2022-02-23 21:03:00,2022-02-23 21:16:00,ASIA,long,r,29.5,,1,y,vol24=9.86 cap18=19.72 ratio=2.99 r=29.5 vol_indep_fillbar=9.859 vol_indep_barbefore=9.856
+2022-03-01 21:06:00,2022-03-01 21:19:00,ASIA,short,r,12.5,,0,y,vol24=11.11 cap18=22.22 ratio=1.13 r=12.5 vol_indep_fillbar=11.111 vol_indep_barbefore=11.102
+2025-01-20 20:24:00,2025-01-20 20:28:00,ASIA,long,r,41.25,,1,y,vol24=7.29 cap18=18.00 ratio=5.66 r=41.25 vol_indep_fillbar=7.295 vol_indep_barbefore=7.276
+2025-02-23 20:57:00,2025-02-23 21:00:00,ASIA,short,r,17.0,,0,y,vol24=7.32 cap18=18.00 ratio=2.32 r=17.0 vol_indep_fillbar=7.323 vol_indep_barbefore=7.322
+2025-04-08 22:59:00,2025-04-08 23:03:00,ASIA,long,r,27.75,,0,y,vol24=24.72 cap18=49.44 ratio=1.12 r=27.75 vol_indep_fillbar=24.720 vol_indep_barbefore=24.718
+2025-06-29 22:22:00,2025-06-29 22:34:00,ASIA,long,r,12.5,,0,y,vol24=5.86 cap18=18.00 ratio=2.13 r=12.5 vol_indep_fillbar=5.857 vol_indep_barbefore=5.857
+2025-11-10 21:22:00,2025-11-10 21:36:00,ASIA,long,r,25.0,,1,y,vol24=8.13 cap18=18.00 ratio=3.08 r=25.0 vol_indep_fillbar=8.129 vol_indep_barbefore=8.125
+2026-03-12 20:38:00,2026-03-12 20:40:00,ASIA,short,r,14.75,,0,y,vol24=11.96 cap18=23.92 ratio=1.23 r=14.75 vol_indep_fillbar=11.955 vol_indep_barbefore=11.958
+2026-03-18 21:21:00,2026-03-18 22:02:00,ASIA,short,r,49.5,,1,y,vol24=9.54 cap18=19.08 ratio=5.19 r=49.5 vol_indep_fillbar=9.539 vol_indep_barbefore=9.529
+2026-05-03 20:15:00,2026-05-03 20:31:00,ASIA,short,r,19.25,,1,y,vol24=8.43 cap18=18.00 ratio=2.28 r=19.25 vol_indep_fillbar=8.431 vol_indep_barbefore=8.421
+2026-05-11 20:28:00,2026-05-11 20:30:00,ASIA,long,r,26.75,,1,y,vol24=9.69 cap18=19.38 ratio=2.76 r=26.75 vol_indep_fillbar=9.688 vol_indep_barbefore=9.684
+2026-07-05 22:55:00,2026-07-05 23:00:00,ASIA,long,r,27.5,,1,y,vol24=10.25 cap18=20.50 ratio=2.68 r=27.5 vol_indep_fillbar=10.253 vol_indep_barbefore=10.250
+2026-07-22 21:05:00,2026-07-22 21:07:00,ASIA,short,r,15.0,,0,y,vol24=12.46 cap18=24.92 ratio=1.20 r=15.0 vol_indep_fillbar=12.461 vol_indep_barbefore=12.466
+2026-08-04 20:28:00,2026-08-04 20:40:00,ASIA,short,r,24.0,,0,y,vol24=12.33 cap18=24.66 ratio=1.95 r=24.0 vol_indep_fillbar=12.330 vol_indep_barbefore=12.327
+2026-09-14 21:09:00,2026-09-14 21:31:00,ASIA,short,r,15.0,,0,y,vol24=9.29 cap18=18.58 ratio=1.61 r=15.0 vol_indep_fillbar=9.291 vol_indep_barbefore=9.294
+2026-09-16 20:15:00,2026-09-16 20:21:00,ASIA,long,r,30.0,,1,y,vol24=10.4 cap18=20.80 ratio=2.88 r=30.0 vol_indep_fillbar=10.402 vol_indep_barbefore=10.396

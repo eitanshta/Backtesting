@@ -1,0 +1,50 @@
+{
+ "ASIA": {
+  "PH_k200_n": 340,
+  "PH_k200_in_base_list": 340,
+  "flag12": {
+   "n1_t48": 317,
+   "n2_t37": 340,
+   "intersection": 317,
+   "jaccard": 0.9324
+  },
+  "flag18": {
+   "n1_t48": 170,
+   "n2_t37": 340,
+   "intersection": 170,
+   "jaccard": 0.5
+  }
+ },
+ "LONDON": {
+  "PH_k200_n": 562,
+  "PH_k200_in_base_list": 562,
+  "flag12": {
+   "n1_t48": 538,
+   "n2_t37": 562,
+   "intersection": 537,
+   "jaccard": 0.9538
+  },
+  "flag18": {
+   "n1_t48": 297,
+   "n2_t37": 562,
+   "intersection": 296,
+   "jaccard": 0.5258
+  }
+ },
+ "NEWYORK": {
+  "PH_k200_n": 1364,
+  "PH_k200_in_base_list": 1364,
+  "flag12": {
+   "n1_t48": 1321,
+   "n2_t37": 1364,
+   "intersection": 1315,
+   "jaccard": 0.9599
+  },
+  "flag18": {
+   "n1_t48": 870,
+   "n2_t37": 1364,
+   "intersection": 868,
+   "jaccard": 0.6354
+  }
+ }
+}

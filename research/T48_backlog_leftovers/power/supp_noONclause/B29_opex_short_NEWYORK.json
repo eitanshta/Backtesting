@@ -1,0 +1,65 @@
+{
+ "trades": "/private/tmp/claude-501/-Users-eitanshtainkort-Documents-Backtesting/8f1e0341-ba23-4cc3-8c4a-13b68db2adbf/scratchpad/t48/OFF_ny_c2_noON.csv",
+ "flagged_from": "research/T48_backlog_leftovers/flags/B29_opex_short_LONDON.csv",
+ "reps": 300,
+ "draws": 2000,
+ "seed": 1,
+ "markets": {
+  "NYnoON": {
+   "k_by_half": {
+    "IS": 102,
+    "HO": 96
+   },
+   "mde": {
+    "IS": {
+     "n": 853,
+     "k": 102,
+     "sd_trade": 0.995,
+     "sd_gain": 9.43,
+     "mde_total": 23.46,
+     "mde_per_trade": 0.2612,
+     "mde_wr_pts": 13.1
+    },
+    "HO": {
+     "n": 919,
+     "k": 96,
+     "sd_trade": 0.9985,
+     "sd_gain": 9.26,
+     "mde_total": 23.03,
+     "mde_per_trade": 0.2679,
+     "mde_wr_pts": 13.4
+    },
+    "ALL": {
+     "n": 1772,
+     "k": 198,
+     "sd_trade": 0.9966,
+     "sd_gain": 13.22,
+     "mde_total": 32.88,
+     "mde_per_trade": 0.187,
+     "mde_wr_pts": 9.4
+    }
+   },
+   "positive_control": [
+    {
+     "shift": 0.0,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": 0.54,
+     "det_null_all": 0.047,
+     "det_stage2_null": 0.017,
+     "det_full": 0.017
+    },
+    {
+     "shift": 0.187,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": 33.41,
+     "det_null_all": 0.81,
+     "det_stage2_null": 0.45,
+     "det_full": 0.17
+    }
+   ],
+   "full_rule_mde_per_trade": null
+  }
+ }
+}

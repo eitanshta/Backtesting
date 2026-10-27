@@ -1,0 +1,282 @@
+{
+ "definition_sample_B27_NY.csv": {
+  "k_matched": 20,
+  "of": 20,
+  "flagged_n": [],
+  "unflagged_n": [],
+  "max_abs_r20_diff": 0.0
+ },
+ "definition_sample_B27_LONDON.csv": {
+  "k_matched": 20,
+  "of": 20,
+  "flagged_n": [],
+  "unflagged_n": [],
+  "max_abs_r20_diff": 0.0
+ },
+ "definition_sample_B29_LONDON.csv": {
+  "k_matched": 20,
+  "of": 20,
+  "flagged_n": [],
+  "unflagged_n": []
+ },
+ "definition_sample_B33_LONDON.csv": {
+  "k_matched": 20,
+  "of": 20,
+  "flagged_n": [],
+  "unflagged_n": [],
+  "vol24_variant_A_fillbar_matches": 20,
+  "vol24_variant_B_barbefore_matches": 17,
+  "vol_detail": [
+   {
+    "fill_dt": "2020-01-29 04:18:00",
+    "vol24_csv": 2.9,
+    "A_fillbar": 2.9049,
+    "B_barbefore": 2.9043
+   },
+   {
+    "fill_dt": "2020-04-02 08:48:00",
+    "vol24_csv": 7.6,
+    "A_fillbar": 7.5997,
+    "B_barbefore": 7.5929
+   },
+   {
+    "fill_dt": "2021-01-13 08:34:00",
+    "vol24_csv": 4.72,
+    "A_fillbar": 4.717,
+    "B_barbefore": 4.7141
+   },
+   {
+    "fill_dt": "2021-02-19 06:23:00",
+    "vol24_csv": 5.31,
+    "A_fillbar": 5.3066,
+    "B_barbefore": 5.3078
+   },
+   {
+    "fill_dt": "2022-01-06 08:11:00",
+    "vol24_csv": 9.22,
+    "A_fillbar": 9.2247,
+    "B_barbefore": 9.2233
+   },
+   {
+    "fill_dt": "2022-02-18 09:12:00",
+    "vol24_csv": 7.64,
+    "A_fillbar": 7.6394,
+    "B_barbefore": 7.6382
+   },
+   {
+    "fill_dt": "2022-09-22 07:02:00",
+    "vol24_csv": 8.73,
+    "A_fillbar": 8.733,
+    "B_barbefore": 8.7255
+   },
+   {
+    "fill_dt": "2022-10-10 07:23:00",
+    "vol24_csv": 7.86,
+    "A_fillbar": 7.8569,
+    "B_barbefore": 7.8566
+   },
+   {
+    "fill_dt": "2023-03-24 08:47:00",
+    "vol24_csv": 7.24,
+    "A_fillbar": 7.2446,
+    "B_barbefore": 7.2422
+   },
+   {
+    "fill_dt": "2024-06-07 07:33:00",
+    "vol24_csv": 4.36,
+    "A_fillbar": 4.3589,
+    "B_barbefore": 4.3582
+   },
+   {
+    "fill_dt": "2024-10-22 09:10:00",
+    "vol24_csv": 6.1,
+    "A_fillbar": 6.1047,
+    "B_barbefore": 6.1012
+   },
+   {
+    "fill_dt": "2024-12-24 08:37:00",
+    "vol24_csv": 7.76,
+    "A_fillbar": 7.759,
+    "B_barbefore": 7.7634
+   },
+   {
+    "fill_dt": "2025-04-07 03:40:00",
+    "vol24_csv": 33.58,
+    "A_fillbar": 33.5793,
+    "B_barbefore": 33.5578
+   },
+   {
+    "fill_dt": "2025-04-14 03:01:00",
+    "vol24_csv": 23.01,
+    "A_fillbar": 23.0073,
+    "B_barbefore": 23.0104
+   },
+   {
+    "fill_dt": "2025-11-06 04:07:00",
+    "vol24_csv": 9.42,
+    "A_fillbar": 9.4198,
+    "B_barbefore": 9.4226
+   },
+   {
+    "fill_dt": "2026-02-06 03:11:00",
+    "vol24_csv": 19.27,
+    "A_fillbar": 19.2661,
+    "B_barbefore": 19.2613
+   },
+   {
+    "fill_dt": "2026-02-20 08:28:00",
+    "vol24_csv": 9.92,
+    "A_fillbar": 9.9203,
+    "B_barbefore": 9.9236
+   },
+   {
+    "fill_dt": "2026-03-23 04:33:00",
+    "vol24_csv": 14.71,
+    "A_fillbar": 14.7064,
+    "B_barbefore": 14.708
+   },
+   {
+    "fill_dt": "2026-07-17 02:53:00",
+    "vol24_csv": 15.88,
+    "A_fillbar": 15.8755,
+    "B_barbefore": 15.8648
+   },
+   {
+    "fill_dt": "2026-09-03 03:52:00",
+    "vol24_csv": 9.69,
+    "A_fillbar": 9.6891,
+    "B_barbefore": 9.6797
+   }
+  ]
+ },
+ "definition_sample_B33_ASIA.csv": {
+  "k_matched": 20,
+  "of": 20,
+  "flagged_n": [],
+  "unflagged_n": [],
+  "vol24_variant_A_fillbar_matches": 20,
+  "vol24_variant_B_barbefore_matches": 17,
+  "vol_detail": [
+   {
+    "fill_dt": "2020-03-17 20:34:00",
+    "vol24_csv": 20.79,
+    "A_fillbar": 20.7896,
+    "B_barbefore": 20.7901
+   },
+   {
+    "fill_dt": "2020-10-22 20:59:00",
+    "vol24_csv": 6.19,
+    "A_fillbar": 6.1924,
+    "B_barbefore": 6.1997
+   },
+   {
+    "fill_dt": "2020-11-03 22:24:00",
+    "vol24_csv": 8.33,
+    "A_fillbar": 8.3319,
+    "B_barbefore": 8.304
+   },
+   {
+    "fill_dt": "2022-01-10 21:08:00",
+    "vol24_csv": 9.56,
+    "A_fillbar": 9.5568,
+    "B_barbefore": 9.5573
+   },
+   {
+    "fill_dt": "2022-02-23 21:16:00",
+    "vol24_csv": 9.86,
+    "A_fillbar": 9.8587,
+    "B_barbefore": 9.8557
+   },
+   {
+    "fill_dt": "2022-03-01 21:19:00",
+    "vol24_csv": 11.11,
+    "A_fillbar": 11.1115,
+    "B_barbefore": 11.1017
+   },
+   {
+    "fill_dt": "2025-01-20 20:28:00",
+    "vol24_csv": 7.29,
+    "A_fillbar": 7.295,
+    "B_barbefore": 7.2759
+   },
+   {
+    "fill_dt": "2025-02-23 21:00:00",
+    "vol24_csv": 7.32,
+    "A_fillbar": 7.3229,
+    "B_barbefore": 7.3217
+   },
+   {
+    "fill_dt": "2025-04-08 23:03:00",
+    "vol24_csv": 24.72,
+    "A_fillbar": 24.7201,
+    "B_barbefore": 24.7184
+   },
+   {
+    "fill_dt": "2025-06-29 22:34:00",
+    "vol24_csv": 5.86,
+    "A_fillbar": 5.8575,
+    "B_barbefore": 5.8575
+   },
+   {
+    "fill_dt": "2025-11-10 21:36:00",
+    "vol24_csv": 8.13,
+    "A_fillbar": 8.1288,
+    "B_barbefore": 8.1247
+   },
+   {
+    "fill_dt": "2026-03-12 20:40:00",
+    "vol24_csv": 11.96,
+    "A_fillbar": 11.9552,
+    "B_barbefore": 11.958
+   },
+   {
+    "fill_dt": "2026-03-18 22:02:00",
+    "vol24_csv": 9.54,
+    "A_fillbar": 9.5387,
+    "B_barbefore": 9.5286
+   },
+   {
+    "fill_dt": "2026-05-03 20:31:00",
+    "vol24_csv": 8.43,
+    "A_fillbar": 8.4313,
+    "B_barbefore": 8.4208
+   },
+   {
+    "fill_dt": "2026-05-11 20:30:00",
+    "vol24_csv": 9.69,
+    "A_fillbar": 9.6875,
+    "B_barbefore": 9.6839
+   },
+   {
+    "fill_dt": "2026-07-05 23:00:00",
+    "vol24_csv": 10.25,
+    "A_fillbar": 10.2526,
+    "B_barbefore": 10.25
+   },
+   {
+    "fill_dt": "2026-07-22 21:07:00",
+    "vol24_csv": 12.46,
+    "A_fillbar": 12.4613,
+    "B_barbefore": 12.4661
+   },
+   {
+    "fill_dt": "2026-08-04 20:40:00",
+    "vol24_csv": 12.33,
+    "A_fillbar": 12.3299,
+    "B_barbefore": 12.3269
+   },
+   {
+    "fill_dt": "2026-09-14 21:31:00",
+    "vol24_csv": 9.29,
+    "A_fillbar": 9.2906,
+    "B_barbefore": 9.2941
+   },
+   {
+    "fill_dt": "2026-09-16 20:21:00",
+    "vol24_csv": 10.4,
+    "A_fillbar": 10.4019,
+    "B_barbefore": 10.3962
+   }
+  ]
+ }
+}

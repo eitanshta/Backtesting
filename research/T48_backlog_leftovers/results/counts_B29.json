@@ -1,0 +1,506 @@
+{
+ "calendar_rows": {
+  "B29_opex_short_LONDON.csv": 81,
+  "B29_opex_short_nonq_LONDON.csv": 54,
+  "B29_opex_short_q_LONDON.csv": 27,
+  "B29_opex_long_LONDON.csv": 81
+ },
+ "t37_pooled_identity": {
+  "rows_ref": 81,
+  "rows_t48": 81,
+  "differences": 0
+ },
+ "boundary_setups": {
+  "ASIA": 0,
+  "LONDON": 0,
+  "NEWYORK": 0
+ },
+ "counts": {
+  "ASIA": {
+   "in_opex_week": {
+    "ALL": {
+     "n": 1044,
+     "k": 200,
+     "k_long": 89,
+     "k_short": 111,
+     "n_long": 520,
+     "n_short": 524
+    },
+    "IS": {
+     "n": 357,
+     "k": 58,
+     "k_long": 27,
+     "k_short": 31,
+     "n_long": 173,
+     "n_short": 184
+    },
+    "HO": {
+     "n": 687,
+     "k": 142,
+     "k_long": 62,
+     "k_short": 80,
+     "n_long": 347,
+     "n_short": 340
+    }
+   },
+   "opex_short": {
+    "ALL": {
+     "n": 1044,
+     "k": 111,
+     "k_long": 0,
+     "k_short": 111,
+     "n_long": 520,
+     "n_short": 524
+    },
+    "IS": {
+     "n": 357,
+     "k": 31,
+     "k_long": 0,
+     "k_short": 31,
+     "n_long": 173,
+     "n_short": 184
+    },
+    "HO": {
+     "n": 687,
+     "k": 80,
+     "k_long": 0,
+     "k_short": 80,
+     "n_long": 347,
+     "n_short": 340
+    }
+   },
+   "opex_short_nonq": {
+    "ALL": {
+     "n": 1044,
+     "k": 72,
+     "k_long": 0,
+     "k_short": 72,
+     "n_long": 520,
+     "n_short": 524
+    },
+    "IS": {
+     "n": 357,
+     "k": 18,
+     "k_long": 0,
+     "k_short": 18,
+     "n_long": 173,
+     "n_short": 184
+    },
+    "HO": {
+     "n": 687,
+     "k": 54,
+     "k_long": 0,
+     "k_short": 54,
+     "n_long": 347,
+     "n_short": 340
+    }
+   },
+   "opex_short_q": {
+    "ALL": {
+     "n": 1044,
+     "k": 39,
+     "k_long": 0,
+     "k_short": 39,
+     "n_long": 520,
+     "n_short": 524
+    },
+    "IS": {
+     "n": 357,
+     "k": 13,
+     "k_long": 0,
+     "k_short": 13,
+     "n_long": 173,
+     "n_short": 184
+    },
+    "HO": {
+     "n": 687,
+     "k": 26,
+     "k_long": 0,
+     "k_short": 26,
+     "n_long": 347,
+     "n_short": 340
+    }
+   },
+   "opex_long": {
+    "ALL": {
+     "n": 1044,
+     "k": 89,
+     "k_long": 89,
+     "k_short": 0,
+     "n_long": 520,
+     "n_short": 524
+    },
+    "IS": {
+     "n": 357,
+     "k": 27,
+     "k_long": 27,
+     "k_short": 0,
+     "n_long": 173,
+     "n_short": 184
+    },
+    "HO": {
+     "n": 687,
+     "k": 62,
+     "k_long": 62,
+     "k_short": 0,
+     "n_long": 347,
+     "n_short": 340
+    }
+   },
+   "per_year_opex_short": {
+    "2020": {
+     "n": 128,
+     "k": 9
+    },
+    "2021": {
+     "n": 74,
+     "k": 5
+    },
+    "2022": {
+     "n": 145,
+     "k": 15
+    },
+    "2023": {
+     "n": 25,
+     "k": 5
+    },
+    "2024": {
+     "n": 75,
+     "k": 7
+    },
+    "2025": {
+     "n": 210,
+     "k": 24
+    },
+    "2026": {
+     "n": 387,
+     "k": 46
+    }
+   }
+  },
+  "LONDON": {
+   "in_opex_week": {
+    "ALL": {
+     "n": 1053,
+     "k": 256,
+     "k_long": 132,
+     "k_short": 124,
+     "n_long": 534,
+     "n_short": 519
+    },
+    "IS": {
+     "n": 456,
+     "k": 109,
+     "k_long": 51,
+     "k_short": 58,
+     "n_long": 218,
+     "n_short": 238
+    },
+    "HO": {
+     "n": 597,
+     "k": 147,
+     "k_long": 81,
+     "k_short": 66,
+     "n_long": 316,
+     "n_short": 281
+    }
+   },
+   "opex_short": {
+    "ALL": {
+     "n": 1053,
+     "k": 124,
+     "k_long": 0,
+     "k_short": 124,
+     "n_long": 534,
+     "n_short": 519
+    },
+    "IS": {
+     "n": 456,
+     "k": 58,
+     "k_long": 0,
+     "k_short": 58,
+     "n_long": 218,
+     "n_short": 238
+    },
+    "HO": {
+     "n": 597,
+     "k": 66,
+     "k_long": 0,
+     "k_short": 66,
+     "n_long": 316,
+     "n_short": 281
+    }
+   },
+   "opex_short_nonq": {
+    "ALL": {
+     "n": 1053,
+     "k": 80,
+     "k_long": 0,
+     "k_short": 80,
+     "n_long": 534,
+     "n_short": 519
+    },
+    "IS": {
+     "n": 456,
+     "k": 35,
+     "k_long": 0,
+     "k_short": 35,
+     "n_long": 218,
+     "n_short": 238
+    },
+    "HO": {
+     "n": 597,
+     "k": 45,
+     "k_long": 0,
+     "k_short": 45,
+     "n_long": 316,
+     "n_short": 281
+    }
+   },
+   "opex_short_q": {
+    "ALL": {
+     "n": 1053,
+     "k": 44,
+     "k_long": 0,
+     "k_short": 44,
+     "n_long": 534,
+     "n_short": 519
+    },
+    "IS": {
+     "n": 456,
+     "k": 23,
+     "k_long": 0,
+     "k_short": 23,
+     "n_long": 218,
+     "n_short": 238
+    },
+    "HO": {
+     "n": 597,
+     "k": 21,
+     "k_long": 0,
+     "k_short": 21,
+     "n_long": 316,
+     "n_short": 281
+    }
+   },
+   "opex_long": {
+    "ALL": {
+     "n": 1053,
+     "k": 132,
+     "k_long": 132,
+     "k_short": 0,
+     "n_long": 534,
+     "n_short": 519
+    },
+    "IS": {
+     "n": 456,
+     "k": 51,
+     "k_long": 51,
+     "k_short": 0,
+     "n_long": 218,
+     "n_short": 238
+    },
+    "HO": {
+     "n": 597,
+     "k": 81,
+     "k_long": 81,
+     "k_short": 0,
+     "n_long": 316,
+     "n_short": 281
+    }
+   },
+   "per_year_opex_short": {
+    "2020": {
+     "n": 123,
+     "k": 20
+    },
+    "2021": {
+     "n": 94,
+     "k": 13
+    },
+    "2022": {
+     "n": 201,
+     "k": 19
+    },
+    "2023": {
+     "n": 82,
+     "k": 9
+    },
+    "2024": {
+     "n": 132,
+     "k": 21
+    },
+    "2025": {
+     "n": 197,
+     "k": 23
+    },
+    "2026": {
+     "n": 224,
+     "k": 19
+    }
+   }
+  },
+  "NEWYORK": {
+   "in_opex_week": {
+    "ALL": {
+     "n": 1772,
+     "k": 412,
+     "k_long": 214,
+     "k_short": 198,
+     "n_long": 909,
+     "n_short": 863
+    },
+    "IS": {
+     "n": 853,
+     "k": 207,
+     "k_long": 105,
+     "k_short": 102,
+     "n_long": 445,
+     "n_short": 408
+    },
+    "HO": {
+     "n": 919,
+     "k": 205,
+     "k_long": 109,
+     "k_short": 96,
+     "n_long": 464,
+     "n_short": 455
+    }
+   },
+   "opex_short": {
+    "ALL": {
+     "n": 1772,
+     "k": 198,
+     "k_long": 0,
+     "k_short": 198,
+     "n_long": 909,
+     "n_short": 863
+    },
+    "IS": {
+     "n": 853,
+     "k": 102,
+     "k_long": 0,
+     "k_short": 102,
+     "n_long": 445,
+     "n_short": 408
+    },
+    "HO": {
+     "n": 919,
+     "k": 96,
+     "k_long": 0,
+     "k_short": 96,
+     "n_long": 464,
+     "n_short": 455
+    }
+   },
+   "opex_short_nonq": {
+    "ALL": {
+     "n": 1772,
+     "k": 113,
+     "k_long": 0,
+     "k_short": 113,
+     "n_long": 909,
+     "n_short": 863
+    },
+    "IS": {
+     "n": 853,
+     "k": 61,
+     "k_long": 0,
+     "k_short": 61,
+     "n_long": 445,
+     "n_short": 408
+    },
+    "HO": {
+     "n": 919,
+     "k": 52,
+     "k_long": 0,
+     "k_short": 52,
+     "n_long": 464,
+     "n_short": 455
+    }
+   },
+   "opex_short_q": {
+    "ALL": {
+     "n": 1772,
+     "k": 85,
+     "k_long": 0,
+     "k_short": 85,
+     "n_long": 909,
+     "n_short": 863
+    },
+    "IS": {
+     "n": 853,
+     "k": 41,
+     "k_long": 0,
+     "k_short": 41,
+     "n_long": 445,
+     "n_short": 408
+    },
+    "HO": {
+     "n": 919,
+     "k": 44,
+     "k_long": 0,
+     "k_short": 44,
+     "n_long": 464,
+     "n_short": 455
+    }
+   },
+   "opex_long": {
+    "ALL": {
+     "n": 1772,
+     "k": 214,
+     "k_long": 214,
+     "k_short": 0,
+     "n_long": 909,
+     "n_short": 863
+    },
+    "IS": {
+     "n": 853,
+     "k": 105,
+     "k_long": 105,
+     "k_short": 0,
+     "n_long": 445,
+     "n_short": 408
+    },
+    "HO": {
+     "n": 919,
+     "k": 109,
+     "k_long": 109,
+     "k_short": 0,
+     "n_long": 464,
+     "n_short": 455
+    }
+   },
+   "per_year_opex_short": {
+    "2020": {
+     "n": 223,
+     "k": 22
+    },
+    "2021": {
+     "n": 220,
+     "k": 28
+    },
+    "2022": {
+     "n": 301,
+     "k": 35
+    },
+    "2023": {
+     "n": 228,
+     "k": 31
+    },
+    "2024": {
+     "n": 274,
+     "k": 19
+    },
+    "2025": {
+     "n": 281,
+     "k": 35
+    },
+    "2026": {
+     "n": 245,
+     "k": 28
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "B27_against20__ASIA": {
+  "file": "B27_against20_ASIA.csv",
+  "flag_rows": 488,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 488
+ },
+ "B27_against20__LONDON": {
+  "file": "B27_against20_LONDON.csv",
+  "flag_rows": 524,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 524
+ },
+ "B27_against20__NEWYORK": {
+  "file": "B27_against20_NEWYORK.csv",
+  "flag_rows": 853,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 853
+ },
+ "B27_against10__ASIA": {
+  "file": "B27_against10_ASIA.csv",
+  "flag_rows": 514,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 514
+ },
+ "B27_against10__LONDON": {
+  "file": "B27_against10_LONDON.csv",
+  "flag_rows": 531,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 531
+ },
+ "B27_against10__NEWYORK": {
+  "file": "B27_against10_NEWYORK.csv",
+  "flag_rows": 835,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 835
+ },
+ "B27_against20_short__ASIA": {
+  "file": "B27_against20_short_ASIA.csv",
+  "flag_rows": 209,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 209
+ },
+ "B27_against20_short__LONDON": {
+  "file": "B27_against20_short_LONDON.csv",
+  "flag_rows": 252,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 252
+ },
+ "B27_against20_short__NEWYORK": {
+  "file": "B27_against20_short_NEWYORK.csv",
+  "flag_rows": 495,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 495
+ },
+ "B27_against20_long__ASIA": {
+  "file": "B27_against20_long_ASIA.csv",
+  "flag_rows": 279,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 279
+ },
+ "B27_against20_long__LONDON": {
+  "file": "B27_against20_long_LONDON.csv",
+  "flag_rows": 272,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 272
+ },
+ "B27_against20_long__NEWYORK": {
+  "file": "B27_against20_long_NEWYORK.csv",
+  "flag_rows": 358,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 358
+ },
+ "B33_cap18__ASIA": {
+  "file": "B33_cap18_ASIA.csv",
+  "flag_rows": 170,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 170
+ },
+ "B33_cap18__LONDON": {
+  "file": "B33_cap18_LONDON.csv",
+  "flag_rows": 297,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 297
+ },
+ "B33_cap18__NEWYORK": {
+  "file": "B33_cap18_NEWYORK.csv",
+  "flag_rows": 870,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 870
+ },
+ "B33_cap24__ASIA": {
+  "file": "B33_cap24_ASIA.csv",
+  "flag_rows": 94,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 94
+ },
+ "B33_cap24__LONDON": {
+  "file": "B33_cap24_LONDON.csv",
+  "flag_rows": 157,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 157
+ },
+ "B33_cap24__NEWYORK": {
+  "file": "B33_cap24_NEWYORK.csv",
+  "flag_rows": 560,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 560
+ },
+ "B33_cap12__ASIA": {
+  "file": "B33_cap12_ASIA.csv",
+  "flag_rows": 317,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 317
+ },
+ "B33_cap12__LONDON": {
+  "file": "B33_cap12_LONDON.csv",
+  "flag_rows": 538,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 538
+ },
+ "B33_cap12__NEWYORK": {
+  "file": "B33_cap12_NEWYORK.csv",
+  "flag_rows": 1321,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 1321
+ },
+ "B33_diff1218__ASIA": {
+  "file": "B33_diff1218_ASIA.csv",
+  "flag_rows": 147,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 147
+ },
+ "B33_diff1218__LONDON": {
+  "file": "B33_diff1218_LONDON.csv",
+  "flag_rows": 241,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 241
+ },
+ "B33_diff1218__NEWYORK": {
+  "file": "B33_diff1218_NEWYORK.csv",
+  "flag_rows": 451,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 451
+ },
+ "B29_opex_short__ASIA": {
+  "file": "B29_opex_short_LONDON.csv",
+  "flag_rows": 81,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 111
+ },
+ "B29_opex_short__LONDON": {
+  "file": "B29_opex_short_LONDON.csv",
+  "flag_rows": 81,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 124
+ },
+ "B29_opex_short__NEWYORK": {
+  "file": "B29_opex_short_LONDON.csv",
+  "flag_rows": 81,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 198
+ },
+ "B29_opex_short_nonq__ASIA": {
+  "file": "B29_opex_short_nonq_LONDON.csv",
+  "flag_rows": 54,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 72
+ },
+ "B29_opex_short_nonq__LONDON": {
+  "file": "B29_opex_short_nonq_LONDON.csv",
+  "flag_rows": 54,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 80
+ },
+ "B29_opex_short_nonq__NEWYORK": {
+  "file": "B29_opex_short_nonq_LONDON.csv",
+  "flag_rows": 54,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 113
+ },
+ "B29_opex_short_q__ASIA": {
+  "file": "B29_opex_short_q_LONDON.csv",
+  "flag_rows": 27,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 39
+ },
+ "B29_opex_short_q__LONDON": {
+  "file": "B29_opex_short_q_LONDON.csv",
+  "flag_rows": 27,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 44
+ },
+ "B29_opex_short_q__NEWYORK": {
+  "file": "B29_opex_short_q_LONDON.csv",
+  "flag_rows": 27,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 85
+ },
+ "B29_opex_long__ASIA": {
+  "file": "B29_opex_long_LONDON.csv",
+  "flag_rows": 81,
+  "n": 1044,
+  "mismatches": 0,
+  "flagged": 89
+ },
+ "B29_opex_long__LONDON": {
+  "file": "B29_opex_long_LONDON.csv",
+  "flag_rows": 81,
+  "n": 1053,
+  "mismatches": 0,
+  "flagged": 132
+ },
+ "B29_opex_long__NEWYORK": {
+  "file": "B29_opex_long_LONDON.csv",
+  "flag_rows": 81,
+  "n": 1772,
+  "mismatches": 0,
+  "flagged": 214
+ },
+ "_summary": {
+  "checks": 36,
+  "total_mismatches": 0
+ }
+}
