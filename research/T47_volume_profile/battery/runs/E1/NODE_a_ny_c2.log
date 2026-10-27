@@ -1,0 +1,2 @@
+last bar loaded: 2026-10-01 19:47:00
+[v0.50.0+31b9df9] cell NODE_a_ny_c2 {'vp_tp_mode': 'node', 'vp_tp_min_r': 0.5, 'vp_tp_max_r': 3.0}: 1754t WR 46.1 net -53.6 IS -16.6 HO -37.0 gates {'fvg': 250543, 'htf_c2': 16356}

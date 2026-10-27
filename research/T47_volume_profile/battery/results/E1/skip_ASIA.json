@@ -1,0 +1,247 @@
+{
+ "market": "ASIA",
+ "trades": "research/T47_volume_profile/battery/runs/E1/OFF_asia.csv",
+ "flags": "research/T47_volume_profile/battery/flags/E1/VP10skip_ASIA.csv",
+ "n": 1044,
+ "base": {
+  "ALL": 72.25,
+  "IS": 32.81,
+  "HO": 39.45
+ },
+ "primary": {
+  "ALL": {
+   "n": 1044,
+   "n_flag": 165,
+   "flag_net": 3.64,
+   "flag_wr": 51.6,
+   "gain": -3.64,
+   "base": 72.25,
+   "on": 68.61,
+   "kept_wr": 55.1,
+   "base_wr": 54.6,
+   "flag_R_per_t": 0.0221,
+   "kept_R_per_t": 0.0781,
+   "long": {
+    "n_flag": 84,
+    "flag_net": -1.21,
+    "flag_wr": 49.4,
+    "kept_n": 436,
+    "kept_net": 64.75,
+    "kept_wr": 58.8
+   },
+   "short": {
+    "n_flag": 81,
+    "flag_net": 4.85,
+    "flag_wr": 54.1,
+    "kept_n": 443,
+    "kept_net": 3.86,
+    "kept_wr": 51.5
+   }
+  },
+  "IS": {
+   "n": 357,
+   "n_flag": 53,
+   "flag_net": -0.01,
+   "flag_wr": 50.0,
+   "gain": 0.01,
+   "base": 32.81,
+   "on": 32.82,
+   "kept_wr": 56.8,
+   "base_wr": 55.8,
+   "flag_R_per_t": -0.0003,
+   "kept_R_per_t": 0.108,
+   "long": {
+    "n_flag": 27,
+    "flag_net": 0.44,
+    "flag_wr": 50.0,
+    "kept_n": 146,
+    "kept_net": 27.63,
+    "kept_wr": 60.7
+   },
+   "short": {
+    "n_flag": 26,
+    "flag_net": -0.45,
+    "flag_wr": 50.0,
+    "kept_n": 158,
+    "kept_net": 5.19,
+    "kept_wr": 53.1
+   }
+  },
+  "HO": {
+   "n": 687,
+   "n_flag": 112,
+   "flag_net": 3.66,
+   "flag_wr": 52.4,
+   "gain": -3.66,
+   "base": 39.45,
+   "on": 35.79,
+   "kept_wr": 54.2,
+   "base_wr": 53.9,
+   "flag_R_per_t": 0.0326,
+   "kept_R_per_t": 0.0622,
+   "long": {
+    "n_flag": 57,
+    "flag_net": -1.65,
+    "flag_wr": 49.1,
+    "kept_n": 290,
+    "kept_net": 37.12,
+    "kept_wr": 57.8
+   },
+   "short": {
+    "n_flag": 55,
+    "flag_net": 5.31,
+    "flag_wr": 56.2,
+    "kept_n": 285,
+    "kept_net": -1.33,
+    "kept_wr": 50.6
+   }
+  },
+  "years": {
+   "2020": -1.75,
+   "2021": -0.1,
+   "2022": 1.44,
+   "2023": 4.05,
+   "2024": 2.58,
+   "2025": 1.39,
+   "2026": -11.25
+  },
+  "years_ok": 5,
+  "kept_gross_per_t": 0.0943,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.2349,
+   "IS": 0.2154,
+   "HO": 0.3808
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.7656,
+   "IS": 0.7851,
+   "HO": 0.6197
+  },
+  "null_mean_strat": {
+   "ALL": -11.63,
+   "IS": -5.27,
+   "HO": -6.36
+  },
+  "stage2": false
+ },
+ "cousin": {
+  "ALL": {
+   "n": 1044,
+   "n_flag": 109,
+   "flag_net": 8.41,
+   "flag_wr": 54.5,
+   "gain": -8.41,
+   "base": 72.25,
+   "on": 63.85,
+   "kept_wr": 54.6,
+   "base_wr": 54.6,
+   "flag_R_per_t": 0.0771,
+   "kept_R_per_t": 0.0683,
+   "long": {
+    "n_flag": 52,
+    "flag_net": 1.24,
+    "flag_wr": 51.1,
+    "kept_n": 468,
+    "kept_net": 62.3,
+    "kept_wr": 57.9
+   },
+   "short": {
+    "n_flag": 57,
+    "flag_net": 7.16,
+    "flag_wr": 57.7,
+    "kept_n": 467,
+    "kept_net": 1.55,
+    "kept_wr": 51.2
+   }
+  },
+  "IS": {
+   "n": 357,
+   "n_flag": 36,
+   "flag_net": 1.25,
+   "flag_wr": 51.5,
+   "gain": -1.25,
+   "base": 32.81,
+   "on": 31.56,
+   "kept_wr": 56.3,
+   "base_wr": 55.8,
+   "flag_R_per_t": 0.0346,
+   "kept_R_per_t": 0.0983,
+   "long": {
+    "n_flag": 18,
+    "flag_net": -0.42,
+    "flag_wr": 46.7,
+    "kept_n": 155,
+    "kept_net": 28.49,
+    "kept_wr": 60.4
+   },
+   "short": {
+    "n_flag": 18,
+    "flag_net": 1.67,
+    "flag_wr": 55.6,
+    "kept_n": 166,
+    "kept_net": 3.07,
+    "kept_wr": 52.3
+   }
+  },
+  "HO": {
+   "n": 687,
+   "n_flag": 73,
+   "flag_net": 7.16,
+   "flag_wr": 56.1,
+   "gain": -7.16,
+   "base": 39.45,
+   "on": 32.29,
+   "kept_wr": 53.7,
+   "base_wr": 53.9,
+   "flag_R_per_t": 0.0981,
+   "kept_R_per_t": 0.0526,
+   "long": {
+    "n_flag": 34,
+    "flag_net": 1.66,
+    "flag_wr": 53.1,
+    "kept_n": 313,
+    "kept_net": 33.81,
+    "kept_wr": 56.7
+   },
+   "short": {
+    "n_flag": 39,
+    "flag_net": 5.5,
+    "flag_wr": 58.8,
+    "kept_n": 301,
+    "kept_net": -1.52,
+    "kept_wr": 50.5
+   }
+  },
+  "years": {
+   "2020": 0.18,
+   "2021": -0.13,
+   "2022": -1.72,
+   "2023": 3.03,
+   "2024": 0.02,
+   "2025": 3.75,
+   "2026": -13.54
+  },
+  "years_ok": 5,
+  "kept_gross_per_t": 0.0844,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.5357,
+   "IS": 0.3518,
+   "HO": 0.6462
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.4648,
+   "IS": 0.6487,
+   "HO": 0.3543
+  },
+  "null_mean_strat": {
+   "ALL": -7.52,
+   "IS": -3.53,
+   "HO": -3.99
+  },
+  "stage2": false
+ },
+ "cousin_ok": false,
+ "PASS": false
+}

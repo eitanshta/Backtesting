@@ -1,0 +1,65 @@
+{
+ "trades": "research/T47_volume_profile/battery/runs/E1/OFF_ny_c2.csv",
+ "flagged_from": "research/T47_volume_profile/battery/flags/E1/VP10skip6_NEWYORK.csv",
+ "reps": 300,
+ "draws": 2000,
+ "seed": 1,
+ "markets": {
+  "NEWYORK": {
+   "k_by_half": {
+    "IS": 107,
+    "HO": 91
+   },
+   "mde": {
+    "IS": {
+     "n": 853,
+     "k": 107,
+     "sd_trade": 0.995,
+     "sd_gain": 9.63,
+     "mde_total": 23.95,
+     "mde_per_trade": 0.2559,
+     "mde_wr_pts": 12.8
+    },
+    "HO": {
+     "n": 919,
+     "k": 91,
+     "sd_trade": 0.9985,
+     "sd_gain": 9.05,
+     "mde_total": 22.49,
+     "mde_per_trade": 0.2744,
+     "mde_wr_pts": 13.7
+    },
+    "ALL": {
+     "n": 1772,
+     "k": 198,
+     "sd_trade": 0.9966,
+     "sd_gain": 13.21,
+     "mde_total": 32.85,
+     "mde_per_trade": 0.1871,
+     "mde_wr_pts": 9.4
+    }
+   },
+   "positive_control": [
+    {
+     "shift": 0.0,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": 0.6,
+     "det_null_all": 0.06,
+     "det_stage2_null": 0.01,
+     "det_full": 0.0
+    },
+    {
+     "shift": 0.1871,
+     "flip": 0.0,
+     "reps": 300,
+     "mean_excess_G": 33.45,
+     "det_null_all": 0.8,
+     "det_stage2_null": 0.443,
+     "det_full": 0.0
+    }
+   ],
+   "full_rule_mde_per_trade": null
+  }
+ }
+}

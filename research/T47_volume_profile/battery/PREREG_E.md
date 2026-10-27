@@ -1,0 +1,241 @@
+# T47 Wave E — pre-registration (volume-profile ideas in their own ENGINE roles, one at a time)
+
+Written 2026-10-27 by the Fable work manager after Wave L (`VERDICTS.md` closing summary), before any Wave-E run.
+Scope (user: "keep testing everything … take your time"): the E-stage ideas of `../TEST_IDEAS.md` in the roles the
+source uses them — **E.1 VP10** target at fair value / the opposing node (exit), **E.2 VP13** standalone Asia balance
+fade (new entry object), **E.3 VP11** stop behind a node (stop), **E.4** first tap of a prior value level with the
+LEVEL as the entry (setup B). One entry at a time; each gets its own section filled before its first run, its own
+MINOR version (default OFF, RULE 2 wiring, S6 identity proven) and its own work orders. Shared protocol from
+`PREREG.md` §0-§1 applies (base, window, reserve, definition check by code on the user's behalf, verdict wording).
+Only E.1 is fully pre-registered here; E.2-E.4 are outlined and will be completed, one by one, after E.1's verdict.
+
+## E.0 Shared facts and the deployability question (checked 2026-10-27, read-only)
+
+- **The engine's bars carry volume.** Backtest bars are `scripts/signal_scanner.Bar(dt,o,h,l,c,v)` (built by
+  `scripts/bar_window.load_window` from the CSV `volume` column); the live adapter `scripts/paper_sim.Bar` sets `.v`
+  from the IB bar's volume. `StateMachine.recent` keeps the last **4,096 completed bars** (≈ 2.8 trading days), which
+  covers the developing (18:00 →) profile, the prior RTH session and the prior overnight — not the prior week.
+- **Stop and target are decided at the FILL** (`StateMachine.entry_stop`, `stop_mode: swing_entry`, called with the
+  completed bars before the entry candle; `tp = self._tp(line, r, side)`). The fill is therefore the causal point for
+  any level-based target or stop: everything the engine can see there is ≤ the bar before the entry candle.
+- **Route chosen: in-engine, from the engine's own bars** — `src/volume_profile.build_profile` on the `recent` bars
+  of the current Globex day (and, where an entry needs them, the prior RTH / overnight slice), computed at the fill.
+  Backtest and live then run the SAME code on the SAME bar stream (RULE 2), no file is prepared in advance, and a pass
+  would be **deployable as built** (paper_sim must prime `recent` with history back to the previous 18:00 at start-up —
+  a mechanics check, WO#9 step 1). Rejected alternatives: (i) a per-setup override file (`ext_flags`-style) — exact and
+  cheap for research but the developing profile cannot be prepared in advance, so the live path would not exist and
+  a pass would be a research result only; (ii) a research hook injecting `Levels` — same problem. **Declared
+  difference from the Wave-L tool:** the in-engine profile is NOT roll-adjusted (the engine has no roll calendar); on
+  the ~4 roll evenings a year the 18:00-19:59 bars sit in the old contract, ~80-320 pt away, and can only add a far
+  cluster. WO#9 measures the in-engine vs roll-adjusted level agreement on every base fill and reports the roll-evening
+  cases separately.
+- **Judged in the engine (P2-X).** Exit and stop changes re-time every trade and change the trade count (a closer
+  target frees the slot earlier, a farther one holds it longer: T37.F's blocking cost), so no skip-null applies. The
+  pre-registered null for a LEVEL-based exit is the **random-target re-score null** (E.1.6): is a node target better
+  than a random target of the same distance on the same trades? It separates "a closer target wins more often"
+  (mechanical) from "the node is a better place to exit". The engine ON − OFF is the decision; the re-score is the
+  diagnostic and the null.
+- **Small-R law.** Node targets of 0.7R on a 12-pt stop are 8.4 pt; `same_bar_tp: defer` stays on and the share of
+  ON trades whose target is < 12 pt from the line is reported (a result carried by them is "bars-unjudgeable").
+
+## E.1 = T47.VP10 — target at fair value / the opposing node (exit)
+
+- **Role.** Exit / target, in the source's own role: "the first target is the developing POC ('never fight through
+  point of control') or the opposing value level" [V12 05:07, V3 04:08]; "skip a fade whose distance to POC is too
+  small to pay (≈ 6 pt on NQ in Asia)" [V11 11:09]. Tested as the target of S6's existing trades; the "too close →
+  skip" piece is a report row (E.1.5), not part of the primary.
+- **Engine option (MINOR version v0.50.0, default OFF).** `vp_tp_mode: off | record | node`:
+  - at the fill, after `entry_stop` has fixed `line`, `stop`, `r`: build the developing profile from the completed
+    `recent` bars with `dt ≥ 18:00 of the current Globex day` (the same bars `entry_stop` scanned — nothing from the
+    entry candle), `alloc uniform`, tick rows, VA 70 % tv; **candidates** C = {dev POC} ∪ {the NEAR edge of every dev
+    HVN (`Profile.hvns()`, σ 2 pt / prominence .15 / edge .5 — the Wave-L constants) that lies beyond the line in the
+    trade's direction}; a candidate counts only if it lies beyond the line in the trade's direction (short: p < line);
+  - `node`: **tp = the nearest candidate p with `0.7·r ≤ |p − line| ≤ 2.0·r`; none → tp = line ∓ r (the S6 1R
+    target)**. `record`: tp unchanged (identity with S6), candidates recorded. Both modes record on the setup / trade:
+    `vp_tp_src` (node | 1R | none), `vp_tp_px`, `vp_tp_r` (= |tp − line| / r), `vp_cand_r` (the nearest candidate's
+    distance in R, even when outside the band), `vp_n_cand`.
+  - `vp_tp_min_r 0.7`, `vp_tp_max_r 2.0`: config keys for transparency, **fixed** here (one band = the entry's one
+    free parameter; the cousin is the band 0.5-3.0).
+  - RULE 2: read in `backtest_sim`, `backtest_hybrid` (the tick engine calls `sm.entry_stop` → same code; it must
+    forward the keys, not raise) and `paper_sim`; the hybrid's own TP check uses `p["tp"]` and needs no change.
+  - Identity: OFF and `record` reproduce the S6 cells trade by trade (the anchor test and the four OFF lists);
+    `node` with `vp_tp_min_r = vp_tp_max_r = 1.0` reproduces them too (a candidate exactly at 1R is the 1R target).
+- **Definition.** Interpretation choices (alternatives not taken): the developing (18:00) profile (alt: the 16:00
+  "CVP" variant — report run if time allows; the prior-RTH / overnight levels as candidates = cousin (c)); the near
+  EDGE of a node, not its peak (the source exits before the node, "never fight through it"; alt: the peak — not taken);
+  the POC itself as a candidate (its peak; the source's "first target is the POC"); nearest candidate inside the band
+  (alt: the farthest inside the band — more R, fewer wins; not taken); the band 0.7-2R (lower bound from TEST_IDEAS,
+  upper bound = "bigger targets only on A-rank trades" read as a cap); computed at the fill (alt: at the setup close —
+  the Wave-L features; declared E.0). Trader questions: none (the trader does not use VP). Definition is the video's.
+- **Free parameter.** The band [0.7, 2.0]·R. **Cousins (engine runs):** (a) band [0.5, 3.0]; (b) POC-only candidates
+  (`vp_tp_cands: poc`); (c) prior-RTH VAH / POC / VAL as the candidate set (`vp_tp_cands: prior`, needs the prior-RTH
+  bars from `recent`) — (c) runs only if (a)/(b) leave the sign ambiguous. Report rows: the band-boundary trades
+  (candidates at 0.6-0.7R and 2.0-2.5R — where the fallback decides), and the "too close" skip row (E.1.5).
+- **Cells.** Asia (`t31_asia`), London (`t31_london`), NY-c2 (`t31_ny_c2`, verdict only if net-positive in both
+  halves), NY-noc2 (report). Each cell: OFF (= the T45 list, re-run once at v0.50.0 as identity), `record` (identity +
+  candidates), `node`, cousins (a), (b).
+- **Pass rule (P2-X, per market).** ALL hold: (1) ON net ≥ OFF in IS and HO (−3R tolerance) and strictly better in
+  one; (2) ≥ 4/7 years not worse (−0.5R); (3) ON gross R/trade > 0; (4) top 5 % of ON trades by R supply ≤ 50 % of the
+  gain over OFF, and the gain survives removing the single best year; (5) max drawdown of ON ≤ 2 × OFF in each half;
+  max consecutive losses and the worst 3 months reported; (6) cousins (a), (b) monotone or plateau with the primary
+  in BOTH halves (erratic → UNJUDGEABLE); (7) slippage stress (4 ticks on flattens, 2 on stops) still ≥ OFF; (8) the
+  random-target re-score null (E.1.6): p ≤ .05 pooled and ≤ .10 in each half; (9) trade-count change reported; if the
+  gain comes from the extra trades a shorter hold admits (substitution), it is reported as "slot effect", not "the
+  target" — the split OFF-shared vs ON-only trades is mandatory (T37.F's method). NY: additionally net-positive in
+  both halves. **PASS = all nine**; a PASS is a forward-test / reserve candidate, never an adoption.
+- **Prior ~5-10 %.** 1R is the exit that survives on this base (T31: 2R, structural bail-outs, pool targets, K6/K6c
+  level targets, partial / breakeven all failed on S3 and S6); T37.F's runner passed stage 1 then failed P2-X (tail,
+  blocking); Wave L's VP2 found that a node on the path does not change how S6 trades end (same TP/SL mix, flagged
+  trades are coin flips) — if nodes do not stop price, targeting them is just a closer or farther target. Mechanically
+  a 0.7-1R target raises WR and lowers R per win; a 1-2R target does the reverse; the null (E.1.6) is built for that.
+- **Mechanics checks (before any number is believed).** 20 `node` fills printed with line, stop, R, the dev POC, the
+  HVN list with edges, the candidates in the trade direction, the chosen target and its distance in R — hand-checked
+  against an independent brute-force histogram of the same bars (as Wave-L WO#1 step 3.3); the option fires on a
+  known month (count of node vs 1R per market); OFF / `record` / `node@[1,1]` identities; paper_sim's `recent` priming
+  depth at start-up stated (must reach the previous 18:00 or the live profile is truncated → documented as a
+  deployment prerequisite); the in-engine (unadjusted) vs Wave-L `Levels` (roll-adjusted, at S) agreement on every base
+  fill: dev POC and the candidate set, with the roll-evening fills listed separately.
+- **E.1.5 Report row — "too close to pay" skip.** From the `record` run: base trades whose nearest candidate in the
+  trade direction lies < 0.5R away (`vp_cand_r < 0.5`), phantom identity G = −Σ net R, side-stratified null as in
+  Wave L; fixed-point cousin < 6 pt (the source's own number). Report only (R-phrased at the fill; a phantom at the fill
+  is not an `ext_flags` object — an engine form would be a new option, pre-registered only if the row is strongly
+  signed in both halves).
+- **E.1.6 Diagnostic re-score + random-target null (before the engine verdict is read).** Re-scorer on the OFF trade
+  list using the bars: (i) **identity replay** — stop + 1R must reproduce every recorded outcome (0 mismatches,
+  `same_bar_tp: defer`, hold cap 480, window flatten); (ii) node-target re-score on the same trades (the engine's
+  recorded `vp_tp_px` from the `record` run): per-trade ΔR vs 1R, net per half / year / side, WR, the TP/SL/flatten
+  mix; (iii) **null**: 1,000 draws, seed 1 — the multiset of chosen target DISTANCES (`vp_tp_r` of the node trades) is
+  reassigned at random to trades within (market × half × side) strata, each trade re-scored at its assigned distance
+  (non-node trades keep 1R), p = (k+1)/(D+1) for ALL / IS / HO with k = draws whose net ≥ the node re-score's net.
+  The re-score ignores the slot effect by construction — that is why the engine decides and the re-score only nulls.
+- **Power statement [slot].** From (iii): the null's SD of the pooled net per market × half; analytic MDE G = 2.49 × SD
+  (80 % power, one-sided .05) vs the 27R yardstick; label "underpowered" if the MDE exceeds it. The engine's extra
+  variance (slot effect) makes the real MDE larger — stated.
+  **Filled 2026-10-27 (WO#9, `results/E1/null_power.json`, 1,000 draws, seed 1, strata half × side):** random-target
+  null mean / SD / MDE G — Asia ALL +72.68 / 7.97 / 19.8R, IS +34.36 / 4.26 / 10.6R, HO +38.31 / 6.97 / 17.4R → **powered**
+  (MDE < 27R); London ALL +46.65 / 10.00 / 24.9R, IS 6.41 / 16.0R, HO 7.53 / 18.8R → **powered** (ALL just inside the
+  yardstick); NY-c2 ALL SD 13.61 / 33.9R and NY-noc2 21.93 / 54.6R → **underpowered**. The engine's slot effect adds
+  variance the re-score null does not see, so the engine MDE is larger than these — the first exit entry on this base
+  that is not underpowered by construction, because a re-timed exit touches every trade rather than a flagged third.
+  E.1.5 skip rows (phantom form): all underpowered (full-rule G Asia 45.8R / London 43.0R; < 6 pt 36.9R / 35.0R; NY > ceiling).
+- **Definition slot.** Filled 2026-10-27: 20 `record` fills (5 would-be node + 5 out-of-band each from Asia and London,
+  seed 1, `defsample/definition_sample_VP10.csv`) re-derived with the exact-Fraction histogram and an independent
+  pure-Python smoothing / peak / edge search: max |diff| 0.0 on POC, VAH, VAL, HVN count, peaks and edges — **20/20,
+  by code, on the user's behalf; the TradingView visual check was NOT done.** Engine self-consistency: the recorded vp
+  fields are reproduced from the pre-fill bars on all 10,319 fills (0 mismatches). In-engine (unadjusted) vs Wave-L
+  `Levels` (roll-adjusted): dev POC |diff| 0 and candidate sets equal on 100 % of non-roll fills; roll evenings /
+  mornings: Asia 8 fills (POC exact 7/8, sets 6/8), London 9 (8/9, 4/9), NY-c2 17 (17/17, 16/17) — the declared
+  difference is confined to those fills and is reported, not corrected.
+- **Gate record (2026-10-27, after WO#9, before any `node` number).** Build v0.50.0 at 31b9df9 (clean stamp), 9 files,
+  15 new tests, 273 pass, anchor green; RULE 2 wiring in backtest_sim / backtest_hybrid / paper_sim with the five
+  `vp_*` columns in every trades.csv writer. **Identities:** OFF byte-identical to the four T45 lists; `record`
+  identical on the old columns; `node` at band [1,1] on Asia identical to OFF (10 fills had a candidate exactly at 1R —
+  the 1R price itself). **Firing (would-be node share):** Asia 27.0 % (IS 25.8 / HO 27.7), London 28.8 %, NY-c2 33.3 %,
+  noc2 26.2 %; "none" (no candidate beyond the line) is common by construction — S6 fills sit at the extreme of the dev
+  range, so a node straddling the line has its near edge on the STOP side (Asia 45 %, London 31 %); mean node target
+  1.22-1.30 R (buckets .7-.8 / .8-1 / 1-1.5 / 1.5-2: Asia 28/60/134/60, London 33/50/124/96, NY 60/88/255/187), i.e.
+  the node target is on average FARTHER than 1R — the test is mostly "1-2R at a node" vs "1R", with a quarter of the
+  node trades below 1R. Node targets < 12 pt from the line: Asia 28 (9.9 % of node fills), London 30 (9.9 %), NY 25
+  (4.2 %) — reported with the verdict (small-R law). **Deployability prerequisite (stated):** paper_sim primes `recent`
+  with IB "2 D" (≈ 2,700 bars, logs COVERED / NOT covered for the previous 18:00); a start in the 17:00-18:00 halt builds
+  tonight's profile from live bars; the pre-existing `_poll_bars` 3,600-s window means a disconnect > 1 h truncates the
+  live profile — a known gap to fix before any live use of the option, not part of this test. **Ruling:** E.1 proceeds
+  to the `node` runs as pre-registered; Asia and London are powered cells, NY rows underpowered.
+- **Not tried (declared now).** Runner-to-node with a partial at 1R (T37.F's form — needs the no-block second slot);
+  a target that MOVES with the developing POC after the fill (the source's "fair value is dynamic"); a VWAP target;
+  the 16:00 anchor; exiting early when price reclaims the dev POC against the trade (the source's "exit when the
+  reason dies" — a stop idea, E.3 territory).
+
+## E.2 = T47.VP13 — standalone Asia balance fade (new entry family; pre-registered 2026-10-27 after E.1's verdict)
+
+- **Role.** A complete setup in the source's own role (setup E, [V19 02:32-05:40, V29 01:01-03:02, V8 08:34]): "D-shaped
+  developing profile: sell the dev VAH / buy the dev VAL, especially in thin Asian ranges; stop just outside the range;
+  target the opposite edge". Tested as a standalone family in the Asia window; it competes for the Asia slot with S6
+  (one position, both cannot run together without a second slot — not built), so the yardstick is the S6 Asia cell.
+- **Engine option (MINOR version v0.51.0, default OFF).** `strategy_mode: vp_balance` (beside `default` / `iccisd`),
+  with `vp_bal_band 0.30`, `vp_bal_min_bars 120`, `vp_bal_stop_pts 3.0`, `vp_bal_target: edge | 1r`,
+  `vp_bal_orders: refresh | frozen`, `vp_bal_shift_frac 0.0` (the level-null knob, §E.2 null). Mechanics, per completed
+  bar inside the window while FLAT:
+  1. dev profile = `build_profile` of the completed `recent` bars since the Globex day's 18:00 (uniform, tick rows, VA
+     70 % tv; the E.1 helpers); requires ≥ `vp_bal_min_bars` bars, else no orders;
+  2. `shape = dev.shape(vp_bal_band)`; **shape ≠ D → no resting orders (cancel any)**;
+  3. shape = D → two resting limits: **short at VAH, long at VAL** (shifted by `vp_bal_shift_frac × VA width` outward
+     when the null knob is set); stop = dev range high + 3 pt (short) / dev range low − 3 pt (long); R = stop − entry;
+     **R < 12 pt → that side's order is not placed** (`min_r_pts` floor as in S6); target = the opposite value edge
+     (`edge`: short → VAL, long → VAH; cousin `1r`: entry ∓ R);
+  4. `refresh`: while flat the two limits are re-placed every bar at the current VAH / VAL / stops (the profile
+     develops — the source "draws the profile and waits at the level"); `frozen` (cousin): placed when shape first
+     becomes D in the window and left until filled, cancelled by shape ≠ D, or the window end;
+  5. fill = the first bar whose high ≥ VAH (short) / low ≤ VAL (long), pessimistic touch, fill price = the level;
+     a bar touching both levels → no fill (ambiguous on 1m, counted); the other side's order is cancelled on a fill;
+     fill-bar stop/TP per the engine's `same_bar_tp: defer` convention; exits = stop / target / window flatten (00:00)
+     / hold cap 480 (declared); after an exit the family re-arms on the next bar while shape = D (the source's
+     "repeatedly until the first loss" is NOT taken: no per-night cap, counted per night);
+  6. stop and target are frozen at the fill (the source: "just outside the range").
+  RULE 2: wired in backtest_sim, backtest_hybrid (forward or refuse with a clear message — the tick engine's touch
+  logic for a two-sided resting pair is new; refuse if not built), paper_sim; `vp_balance` with S6's own setup keys
+  ignored (asserted). Identity: `strategy_mode: default` unchanged (anchor, the four OFF lists).
+- **Definition.** Interpretation choices (alternatives not taken): shape by POC position, 30 % band (VP7's rule; alt:
+  VA width / range — not taken); the dev (18:00) profile (alt: 16:00 CVP — not taken); entry AT the value edge (alt:
+  one tick inside — not taken; the touch convention is already pessimistic); stop beyond the RANGE edge, not the VA
+  edge (the source "just outside the range"); target = opposite VA edge (the "full rotation"; alt 1R = the "base hit"
+  = cousin); orders refreshed each bar (alt frozen = cousin); window 20:00-00:00 = S6's Asia cell (the source trades
+  from 19:00 — 20:00 is the Tokyo-open catalyst he names; alt 19:00-00:00 — report run if cheap); min 120 bars of
+  profile (the source waits ≥ 30 min after the open; at 20:00 the dev profile has 120 bars). Trader questions: none
+  (the trader does not use VP); the definition is the videos'.
+- **Free parameter.** The shape band, fixed at 30 %. **Cousins:** (f) frozen orders; (t) 1R target; (n) band 40 %.
+  Report runs: window 19:00-00:00; hold cap 240.
+- **Null (pre-registered, the level null).** The same mechanics with the entry levels shifted OUTWARD by 1/4 of the
+  VA width (`vp_bal_shift_frac 0.25`: short at VAH + 0.25·W, long at VAL − 0.25·W, stops unchanged) and INWARD by 1/4
+  (−0.25): if the value edge is a real level, the edge run beats BOTH shifted runs in both halves; if the three are
+  monotone in the shift (farther entry = better, or closer = better) the result is a distance effect, not the level.
+  No skip-null (a family, not a filter).
+- **Cells.** Asia only (`t31_asia` windows, `strategy_mode: vp_balance`): primary, (f), (t), (n), shift +0.25, shift
+  −0.25. London and NY rows: the family is Asia-specific by the source's own account; a London run (02:00-09:30, same
+  mechanics) is a REPORT row for RULE 3, not a verdict cell; NY not run (the source uses the overnight profile there,
+  a different object = E.4 territory).
+- **Pass rule (per market = Asia).** ALL hold: (1) net > 0 in IS and HO; (2) ≥ 4/7 years ≥ 0; (3) gross R/t > 0;
+  (4) P2-X tail guard: top 5 % of trades ≤ 50 % of the net, net > 0 without the best year; (5) max dd in each half
+  ≤ 2 × the S6 Asia cell's (9.4 IS / 15.2 HO); (6) the level null: the edge run > both shifted runs in both halves;
+  (7) cousins (f) and (t) net > 0 in both halves, (n) same sign; (8) slippage stress ≥ 0 in both halves; (9) ≥ 20
+  trades per half. **PASS = all nine** → a standalone-family candidate for the reserve; its relation to S6 (shared
+  slot, nights where both fire) is reported, never combined here.
+- **Prior ~5 %.** The source's primary setup, with VP7's post-hoc sign behind it (D-shaped Asia longs are S6's best
+  bucket, +.165 R/t) — but S6's edge lives in the sweep + gap selection, which this family does not use, and T31/T32's
+  level-entry families (key-level setups, K1 on Asia) did not pass. Count risk: thin Asian ranges vs the 12-pt floor
+  may leave few nights (counted before the verdict; < 20 trades per half → UNJUDGEABLE, the floor is not lowered).
+- **Mechanics checks (before any number).** 20 fills printed (dt, shape, POC, VAH, VAL, range, entry, stop, R, target)
+  re-derived by the brute-force histogram; orders-per-night and fills-per-night distributions; share of bars with
+  shape = D in the window; R distribution and floor hits; both-sides-touched counts; `default` identity; `vp_balance`
+  with `vp_bal_min_bars` huge → zero trades (sanity); the frozen vs refresh order-count difference.
+- **Power statement [slot].** From the level null's two shifted runs and the primary's per-trade SD: analytic MDE
+  = 2.49 × SD(net)/√n per half (no draw-based null exists for a family); labelled against the 27R yardstick.
+- **Definition slot [slot].** 20 fills, by code, on the user's behalf; TradingView visual check not done.
+- **Not tried (declared now).** The POC range fade (setup F: fade repeatedly until the first loss); a size tilt by range
+  thinness (the source: "bigger size, small stop" in thin ranges); a 16:00 anchor; a Tokyo-open (20:00) first-tap
+  wording; S6 + the family in two slots.
+
+## E.3 = T47.VP11 — sandbag stop behind a node (outline)
+
+`vp_stop_mode: off | node`: at the fill, if the dev HVN that contains or neighbours the entry (the nearest node whose
+edge lies beyond the line on the stop side) has its OUTER edge within 2 × the swing stop's R, stop = that edge ± 3 pt
+(R recomputed, floor 12 pt applied as for the swing stop), else the swing stop; cousin: no 2× cap; report: node stop
+only when it is TIGHTER than the swing stop. Judged in the engine on the per-trade R distribution, count, floor hits
+and net (P2-X guards; no exit null — a stop change changes R and the floor; the pre-registered null = random
+re-placement of the stop distance multiset, as E.1.6). Prior low (Wave L's VP3 "support under the short" carried
+nothing; T31's structural bail-outs failed).
+
+## E.4 — first tap of a prior value level with the LEVEL as the entry (setup B; outline)
+
+A resting limit at a prior-RTH / prior-overnight VAH or VAL on its first touch of the Globex day (the Wave-L VP12
+object, now with the level as the entry instead of S6's line), stop behind the level (fixed R = the trade's distance
+to the next value level, floor 12 pt), TP 1R; one at a time within S6's windows; the pre-registered null = random
+levels at the same distances. Needs the prior-RTH bars from `recent` (available) and a definition of "touched"
+(wick within 2 pt). Lowest prior of the four (a limit at a visible prior level on NQ 1m is the most crowded object
+tested so far; T27/T31's key-level setups failed). Runs last, only after E.1-E.3.
+
+## Run order and versions
+
+E.1 (v0.50.0, this document) → verdict → E.2 (v0.51.0) → E.3 (v0.52.0) → E.4 (v0.53.0). One MINOR version per option,
+default OFF, anchor green, the four OFF lists byte-identical at each version before its ON runs. Each entry's verdict
+is written before the next entry's PREREG section is completed.

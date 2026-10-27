@@ -1,0 +1,1992 @@
+{
+ "note": "engine = in-engine dev profile at the fill from the bars before the entry candle (NOT roll-adjusted); levels = Wave-L Levels(bars, rolls from counts.json).profile('dev', fill_dt - 1 min) (roll-adjusted). Candidates = dev POC + near HVN edges strictly beyond the line. Groups: roll_evening = a fill on one of the 17 roll dates at/after 18:00; roll_day_after = a later fill whose dev window [18:00, fill) contains the roll jump (London / NY next morning); non_roll = the rest (shift 0, must agree exactly).",
+ "roll_dates": [
+  "2019-12-15",
+  "2022-09-13",
+  "2022-12-13",
+  "2023-03-14",
+  "2023-06-13",
+  "2023-09-12",
+  "2023-12-12",
+  "2024-03-12",
+  "2024-06-18",
+  "2024-09-17",
+  "2024-12-18",
+  "2025-03-19",
+  "2025-06-17",
+  "2025-09-17",
+  "2025-12-16",
+  "2026-03-17",
+  "2026-06-16",
+  "2026-09-15"
+ ],
+ "engine_consistency": {
+  "ASIA": {
+   "n": 1044,
+   "mismatches": 0,
+   "first": []
+  },
+  "LONDON": {
+   "n": 1053,
+   "mismatches": 0,
+   "first": []
+  },
+  "NEWYORK": {
+   "n": 1772,
+   "mismatches": 0,
+   "first": []
+  },
+  "NEWYORK_noc2": {
+   "n": 6450,
+   "mismatches": 0,
+   "first": []
+  }
+ },
+ "fills_with_candidate_exactly_at_1R": {
+  "ASIA": 10,
+  "LONDON": 2,
+  "NEWYORK": 9,
+  "NEWYORK_noc2": 24
+ },
+ "markets": {
+  "ASIA": {
+   "non_roll": {
+    "n": 1036,
+    "n_poc": 1036,
+    "poc_exact": 1036,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 1.0,
+    "src_split": {
+     "1R": 288,
+     "none": 470,
+     "node": 278
+    }
+   },
+   "roll_evening": {
+    "n": 8,
+    "n_poc": 8,
+    "poc_exact": 7,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 69.29999999999995,
+     "p99": 214.82999999999993,
+     "max": 231.0
+    },
+    "poc_diff_gt_1pt": 1,
+    "poc_diff_gt_10pt": 1,
+    "cand_set_equal_share": 0.75,
+    "src_split": {
+     "node": 4,
+     "none": 3,
+     "1R": 1
+    }
+   },
+   "roll_day_after": {
+    "n": 0,
+    "n_poc": 0,
+    "poc_exact": 0,
+    "poc_diff_q": null,
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 0.0,
+    "src_split": {}
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2024-12-18 21:53:00",
+     "side": "long",
+     "engine_poc": 21483.75,
+     "levels_poc": 21483.75,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      21513.0
+     ],
+     "levels_cands": [
+      21512.0
+     ],
+     "src": "node",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2025-06-17 20:08:00",
+     "side": "long",
+     "engine_poc": 21685.0,
+     "levels_poc": 21916.0,
+     "poc_diff": 231.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2025-06-17 20:57:00",
+     "side": "long",
+     "engine_poc": 21962.0,
+     "levels_poc": 21962.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2025-12-16 20:57:00",
+     "side": "long",
+     "engine_poc": 25338.75,
+     "levels_poc": 25338.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      25338.75
+     ],
+     "levels_cands": [
+      25338.75
+     ],
+     "src": "1R",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2025-12-16 21:20:00",
+     "side": "long",
+     "engine_poc": 25338.75,
+     "levels_poc": 25338.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2025-12-16 21:58:00",
+     "side": "short",
+     "engine_poc": 25338.75,
+     "levels_poc": 25338.75,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      25338.75,
+      25348.0
+     ],
+     "levels_cands": [
+      25338.75,
+      25348.5
+     ],
+     "src": "node",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2026-03-17 22:12:00",
+     "side": "short",
+     "engine_poc": 25091.25,
+     "levels_poc": 25091.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      25050.25,
+      25091.25,
+      25096.75
+     ],
+     "levels_cands": [
+      25050.25,
+      25091.25,
+      25096.75
+     ],
+     "src": "node",
+     "roll_group": "roll_evening"
+    },
+    {
+     "fill_dt": "2026-06-16 23:17:00",
+     "side": "short",
+     "engine_poc": 30445.25,
+     "levels_poc": 30445.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      30382.25,
+      30407.75
+     ],
+     "levels_cands": [
+      30382.25,
+      30407.75
+     ],
+     "src": "node",
+     "roll_group": "roll_evening"
+    }
+   ],
+   "non_roll_unequal_sets": []
+  },
+  "LONDON": {
+   "non_roll": {
+    "n": 1044,
+    "n_poc": 1044,
+    "poc_exact": 1044,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 1.0,
+    "src_split": {
+     "none": 330,
+     "1R": 416,
+     "node": 298
+    }
+   },
+   "roll_evening": {
+    "n": 0,
+    "n_poc": 0,
+    "poc_exact": 0,
+    "poc_diff_q": null,
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 0.0,
+    "src_split": {}
+   },
+   "roll_day_after": {
+    "n": 9,
+    "n_poc": 9,
+    "poc_exact": 8,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 13.550000000000011,
+     "p99": 62.33,
+     "max": 67.75
+    },
+    "poc_diff_gt_1pt": 1,
+    "poc_diff_gt_10pt": 1,
+    "cand_set_equal_share": 0.4444,
+    "src_split": {
+     "1R": 4,
+     "node": 5
+    }
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2022-09-14 06:58:00",
+     "side": "long",
+     "engine_poc": 12144.0,
+     "levels_poc": 12144.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12175.75
+     ],
+     "levels_cands": [
+      12175.75
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-12-14 06:53:00",
+     "side": "long",
+     "engine_poc": 11967.5,
+     "levels_poc": 11967.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      11967.5
+     ],
+     "levels_cands": [
+      11967.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 09:06:00",
+     "side": "long",
+     "engine_poc": 12159.5,
+     "levels_poc": 12159.5,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      12159.5,
+      12249.75,
+      12323.0,
+      12323.75
+     ],
+     "levels_cands": [
+      12159.5,
+      12249.75,
+      12321.75,
+      12323.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 06:06:00",
+     "side": "short",
+     "engine_poc": 22020.0,
+     "levels_poc": 22020.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      22020.0
+     ],
+     "levels_cands": [
+      22020.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-09-18 08:12:00",
+     "side": "short",
+     "engine_poc": 24727.0,
+     "levels_poc": 24727.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      24578.75,
+      24646.75,
+      24651.75,
+      24708.0
+     ],
+     "levels_cands": [
+      24646.75,
+      24651.75,
+      24652.0,
+      24708.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-12-17 06:47:00",
+     "side": "short",
+     "engine_poc": 25406.5,
+     "levels_poc": 25406.5,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      25372.25,
+      25373.5,
+      25406.5,
+      25423.0
+     ],
+     "levels_cands": [
+      25372.25,
+      25373.25,
+      25406.5,
+      25423.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 06:38:00",
+     "side": "long",
+     "engine_poc": 30498.25,
+     "levels_poc": 30498.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      30486.25,
+      30498.25,
+      30530.75
+     ],
+     "levels_cands": [
+      30486.25,
+      30498.25,
+      30530.75
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 06:09:00",
+     "side": "short",
+     "engine_poc": 29344.25,
+     "levels_poc": 29276.5,
+     "poc_diff": 67.75,
+     "cand_equal": false,
+     "engine_cands": [
+      29283.0,
+      29344.25
+     ],
+     "levels_cands": [
+      29276.5,
+      29283.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 08:49:00",
+     "side": "short",
+     "engine_poc": 29368.0,
+     "levels_poc": 29368.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      29283.0,
+      29368.0
+     ],
+     "levels_cands": [
+      29283.5,
+      29368.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    }
+   ],
+   "non_roll_unequal_sets": []
+  },
+  "NEWYORK": {
+   "non_roll": {
+    "n": 1755,
+    "n_poc": 1755,
+    "poc_exact": 1755,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 1.0,
+    "src_split": {
+     "node": 582,
+     "none": 482,
+     "1R": 691
+    }
+   },
+   "roll_evening": {
+    "n": 0,
+    "n_poc": 0,
+    "poc_exact": 0,
+    "poc_diff_q": null,
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 0.0,
+    "src_split": {}
+   },
+   "roll_day_after": {
+    "n": 17,
+    "n_poc": 17,
+    "poc_exact": 17,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 0.9412,
+    "src_split": {
+     "node": 8,
+     "1R": 5,
+     "none": 4
+    }
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2023-03-15 15:39:00",
+     "side": "short",
+     "engine_poc": 12227.25,
+     "levels_poc": 12227.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12227.25,
+      12274.5,
+      12291.0
+     ],
+     "levels_cands": [
+      12227.25,
+      12274.5,
+      12291.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-06-14 15:44:00",
+     "side": "short",
+     "engine_poc": 15136.0,
+     "levels_poc": 15136.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      15136.0
+     ],
+     "levels_cands": [
+      15136.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-09-13 15:47:00",
+     "side": "long",
+     "engine_poc": 15547.25,
+     "levels_poc": 15547.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      15574.0
+     ],
+     "levels_cands": [
+      15574.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-12-13 15:54:00",
+     "side": "short",
+     "engine_poc": 16606.5,
+     "levels_poc": 16606.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      16606.5,
+      16635.0
+     ],
+     "levels_cands": [
+      16606.5,
+      16635.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-03-13 14:44:00",
+     "side": "short",
+     "engine_poc": 18352.25,
+     "levels_poc": 18352.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      18352.25,
+      18361.25
+     ],
+     "levels_cands": [
+      18352.25,
+      18361.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-03-13 15:00:00",
+     "side": "short",
+     "engine_poc": 18352.25,
+     "levels_poc": 18352.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      18352.25,
+      18361.25
+     ],
+     "levels_cands": [
+      18352.25,
+      18361.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 10:57:00",
+     "side": "long",
+     "engine_poc": 19702.25,
+     "levels_poc": 19702.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      19702.25
+     ],
+     "levels_cands": [
+      19702.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 14:13:00",
+     "side": "short",
+     "engine_poc": 19702.0,
+     "levels_poc": 19702.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 15:31:00",
+     "side": "long",
+     "engine_poc": 19702.0,
+     "levels_poc": 19702.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 11:48:00",
+     "side": "long",
+     "engine_poc": 21575.5,
+     "levels_poc": 21575.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      21640.25
+     ],
+     "levels_cands": [
+      21640.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 15:14:00",
+     "side": "short",
+     "engine_poc": 22003.5,
+     "levels_poc": 22003.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 15:56:00",
+     "side": "long",
+     "engine_poc": 22003.5,
+     "levels_poc": 22003.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      21953.25,
+      21956.0,
+      22003.5
+     ],
+     "levels_cands": [
+      21953.25,
+      21956.0,
+      22003.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-09-18 12:00:00",
+     "side": "short",
+     "engine_poc": 24766.0,
+     "levels_poc": 24766.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24708.0
+     ],
+     "levels_cands": [
+      24708.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-12-17 12:44:00",
+     "side": "long",
+     "engine_poc": 25302.25,
+     "levels_poc": 25302.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      25284.25,
+      25302.25,
+      25395.0
+     ],
+     "levels_cands": [
+      25284.25,
+      25302.25,
+      25395.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 10:15:00",
+     "side": "short",
+     "engine_poc": 30497.5,
+     "levels_poc": 30497.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 14:02:00",
+     "side": "short",
+     "engine_poc": 29468.75,
+     "levels_poc": 29468.75,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      29283.0,
+      29416.5
+     ],
+     "levels_cands": [
+      29283.5,
+      29416.5
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 15:04:00",
+     "side": "long",
+     "engine_poc": 29468.75,
+     "levels_poc": 29468.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      29365.5,
+      29429.25,
+      29468.75
+     ],
+     "levels_cands": [
+      29365.5,
+      29429.25,
+      29468.75
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    }
+   ],
+   "non_roll_unequal_sets": []
+  },
+  "NEWYORK_noc2": {
+   "non_roll": {
+    "n": 6377,
+    "n_poc": 6377,
+    "poc_exact": 6377,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 1.0,
+    "src_split": {
+     "none": 2622,
+     "1R": 2091,
+     "node": 1664
+    }
+   },
+   "roll_evening": {
+    "n": 0,
+    "n_poc": 0,
+    "poc_exact": 0,
+    "poc_diff_q": null,
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 0.0,
+    "src_split": {}
+   },
+   "roll_day_after": {
+    "n": 73,
+    "n_poc": 73,
+    "poc_exact": 73,
+    "poc_diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "poc_diff_gt_1pt": 0,
+    "poc_diff_gt_10pt": 0,
+    "cand_set_equal_share": 0.8219,
+    "src_split": {
+     "none": 27,
+     "1R": 22,
+     "node": 24
+    }
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2022-09-14 10:13:00",
+     "side": "long",
+     "engine_poc": 12161.0,
+     "levels_poc": 12161.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-09-14 15:12:00",
+     "side": "long",
+     "engine_poc": 12156.25,
+     "levels_poc": 12156.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12156.25
+     ],
+     "levels_cands": [
+      12156.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-12-14 10:58:00",
+     "side": "short",
+     "engine_poc": 12030.25,
+     "levels_poc": 12030.25,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      11956.5,
+      12011.5
+     ],
+     "levels_cands": [
+      11959.25,
+      12011.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-12-14 13:13:00",
+     "side": "long",
+     "engine_poc": 12029.0,
+     "levels_poc": 12029.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12029.0
+     ],
+     "levels_cands": [
+      12029.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-12-14 14:00:00",
+     "side": "short",
+     "engine_poc": 12029.0,
+     "levels_poc": 12029.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      11956.5,
+      12029.0,
+      12043.75
+     ],
+     "levels_cands": [
+      11959.25,
+      12029.0,
+      12043.75
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-12-14 14:41:00",
+     "side": "short",
+     "engine_poc": 12029.0,
+     "levels_poc": 12029.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2022-12-14 14:44:00",
+     "side": "long",
+     "engine_poc": 12029.0,
+     "levels_poc": 12029.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      11858.75,
+      11932.0,
+      11985.25,
+      12029.0
+     ],
+     "levels_cands": [
+      11858.75,
+      11932.0,
+      11985.25,
+      12029.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 09:49:00",
+     "side": "short",
+     "engine_poc": 12159.5,
+     "levels_poc": 12159.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12159.5,
+      12176.25
+     ],
+     "levels_cands": [
+      12159.5,
+      12176.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 10:33:00",
+     "side": "short",
+     "engine_poc": 12215.75,
+     "levels_poc": 12215.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12176.25
+     ],
+     "levels_cands": [
+      12176.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 11:29:00",
+     "side": "short",
+     "engine_poc": 12226.0,
+     "levels_poc": 12226.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12226.0
+     ],
+     "levels_cands": [
+      12226.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 13:03:00",
+     "side": "short",
+     "engine_poc": 12227.25,
+     "levels_poc": 12227.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 13:10:00",
+     "side": "long",
+     "engine_poc": 12227.25,
+     "levels_poc": 12227.25,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      12227.25,
+      12323.75
+     ],
+     "levels_cands": [
+      12227.25,
+      12323.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 14:46:00",
+     "side": "short",
+     "engine_poc": 12227.25,
+     "levels_poc": 12227.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      12227.25,
+      12274.5,
+      12291.0
+     ],
+     "levels_cands": [
+      12227.25,
+      12274.5,
+      12291.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-03-15 15:18:00",
+     "side": "long",
+     "engine_poc": 12227.25,
+     "levels_poc": 12227.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-06-14 11:04:00",
+     "side": "long",
+     "engine_poc": 15117.5,
+     "levels_poc": 15117.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-06-14 12:16:00",
+     "side": "long",
+     "engine_poc": 15117.5,
+     "levels_poc": 15117.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      15192.5
+     ],
+     "levels_cands": [
+      15192.5
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-06-14 14:45:00",
+     "side": "long",
+     "engine_poc": 15136.0,
+     "levels_poc": 15136.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      15192.25
+     ],
+     "levels_cands": [
+      15192.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-06-14 15:44:00",
+     "side": "short",
+     "engine_poc": 15136.0,
+     "levels_poc": 15136.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      15136.0
+     ],
+     "levels_cands": [
+      15136.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-09-13 10:20:00",
+     "side": "short",
+     "engine_poc": 15481.25,
+     "levels_poc": 15481.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-09-13 11:37:00",
+     "side": "short",
+     "engine_poc": 15481.25,
+     "levels_poc": 15481.25,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      15481.25,
+      15509.5,
+      15558.5
+     ],
+     "levels_cands": [
+      15481.25,
+      15509.75,
+      15558.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-09-13 12:03:00",
+     "side": "short",
+     "engine_poc": 15546.0,
+     "levels_poc": 15546.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      15509.5,
+      15546.0,
+      15559.75
+     ],
+     "levels_cands": [
+      15509.75,
+      15546.0,
+      15559.75
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-09-13 12:18:00",
+     "side": "long",
+     "engine_poc": 15546.0,
+     "levels_poc": 15546.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-09-13 15:45:00",
+     "side": "short",
+     "engine_poc": 15547.25,
+     "levels_poc": 15547.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2023-12-13 15:54:00",
+     "side": "short",
+     "engine_poc": 16606.5,
+     "levels_poc": 16606.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      16606.5,
+      16635.0
+     ],
+     "levels_cands": [
+      16606.5,
+      16635.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-03-13 10:52:00",
+     "side": "short",
+     "engine_poc": 18350.0,
+     "levels_poc": 18350.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-03-13 12:36:00",
+     "side": "long",
+     "engine_poc": 18347.5,
+     "levels_poc": 18347.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      18347.5,
+      18383.0,
+      18448.0
+     ],
+     "levels_cands": [
+      18347.5,
+      18383.0,
+      18448.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-03-13 14:02:00",
+     "side": "long",
+     "engine_poc": 18352.25,
+     "levels_poc": 18352.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      18448.0
+     ],
+     "levels_cands": [
+      18448.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-03-13 14:44:00",
+     "side": "short",
+     "engine_poc": 18352.25,
+     "levels_poc": 18352.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      18352.25,
+      18361.25
+     ],
+     "levels_cands": [
+      18352.25,
+      18361.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 10:57:00",
+     "side": "long",
+     "engine_poc": 19702.25,
+     "levels_poc": 19702.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      19702.25
+     ],
+     "levels_cands": [
+      19702.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 14:18:00",
+     "side": "short",
+     "engine_poc": 19702.0,
+     "levels_poc": 19702.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      19702.0,
+      19713.25
+     ],
+     "levels_cands": [
+      19702.0,
+      19713.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 15:22:00",
+     "side": "short",
+     "engine_poc": 19702.0,
+     "levels_poc": 19702.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-09-18 15:31:00",
+     "side": "long",
+     "engine_poc": 19702.0,
+     "levels_poc": 19702.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 10:46:00",
+     "side": "long",
+     "engine_poc": 21574.0,
+     "levels_poc": 21574.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      21531.0,
+      21535.0,
+      21574.0,
+      21640.25
+     ],
+     "levels_cands": [
+      21530.25,
+      21534.75,
+      21574.0,
+      21640.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 10:57:00",
+     "side": "short",
+     "engine_poc": 21574.0,
+     "levels_poc": 21574.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 11:48:00",
+     "side": "long",
+     "engine_poc": 21575.5,
+     "levels_poc": 21575.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      21640.25
+     ],
+     "levels_cands": [
+      21640.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 11:59:00",
+     "side": "short",
+     "engine_poc": 21575.5,
+     "levels_poc": 21575.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 14:28:00",
+     "side": "long",
+     "engine_poc": 21538.25,
+     "levels_poc": 21538.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      21538.25,
+      21640.25
+     ],
+     "levels_cands": [
+      21538.25,
+      21640.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2024-12-19 15:21:00",
+     "side": "long",
+     "engine_poc": 21483.25,
+     "levels_poc": 21483.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      21640.25
+     ],
+     "levels_cands": [
+      21640.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 10:08:00",
+     "side": "long",
+     "engine_poc": 20052.25,
+     "levels_poc": 20052.25,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      20032.25,
+      20052.25
+     ],
+     "levels_cands": [
+      20032.0,
+      20052.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 11:02:00",
+     "side": "short",
+     "engine_poc": 20051.25,
+     "levels_poc": 20051.25,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      19889.75,
+      19890.0,
+      19923.5
+     ],
+     "levels_cands": [
+      19890.0,
+      19891.5,
+      19923.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 12:41:00",
+     "side": "short",
+     "engine_poc": 20043.0,
+     "levels_poc": 20043.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 12:50:00",
+     "side": "short",
+     "engine_poc": 20043.0,
+     "levels_poc": 20043.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 14:49:00",
+     "side": "long",
+     "engine_poc": 19877.25,
+     "levels_poc": 19877.25,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      19830.75,
+      19877.25,
+      19985.5
+     ],
+     "levels_cands": [
+      19830.75,
+      19877.25,
+      19985.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 15:10:00",
+     "side": "short",
+     "engine_poc": 19877.25,
+     "levels_poc": 19877.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-03-20 15:40:00",
+     "side": "short",
+     "engine_poc": 19875.5,
+     "levels_poc": 19875.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 10:08:00",
+     "side": "long",
+     "engine_poc": 22004.5,
+     "levels_poc": 22004.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 10:31:00",
+     "side": "short",
+     "engine_poc": 22004.5,
+     "levels_poc": 22004.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      22004.5,
+      22025.75
+     ],
+     "levels_cands": [
+      22004.5,
+      22025.75
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 10:58:00",
+     "side": "long",
+     "engine_poc": 22004.5,
+     "levels_poc": 22004.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 12:32:00",
+     "side": "long",
+     "engine_poc": 22054.75,
+     "levels_poc": 22054.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      22044.0,
+      22054.75
+     ],
+     "levels_cands": [
+      22044.0,
+      22054.75
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 15:14:00",
+     "side": "short",
+     "engine_poc": 22003.5,
+     "levels_poc": 22003.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-06-18 15:56:00",
+     "side": "long",
+     "engine_poc": 22003.5,
+     "levels_poc": 22003.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      21953.25,
+      21956.0,
+      22003.5
+     ],
+     "levels_cands": [
+      21953.25,
+      21956.0,
+      22003.5
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-09-18 12:00:00",
+     "side": "short",
+     "engine_poc": 24766.0,
+     "levels_poc": 24766.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24708.0
+     ],
+     "levels_cands": [
+      24708.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-09-18 13:14:00",
+     "side": "short",
+     "engine_poc": 24786.75,
+     "levels_poc": 24786.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24708.0
+     ],
+     "levels_cands": [
+      24708.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-09-18 14:11:00",
+     "side": "long",
+     "engine_poc": 24735.5,
+     "levels_poc": 24735.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-09-18 15:38:00",
+     "side": "short",
+     "engine_poc": 24746.75,
+     "levels_poc": 24746.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24709.0
+     ],
+     "levels_cands": [
+      24709.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-12-17 10:28:00",
+     "side": "short",
+     "engine_poc": 25302.25,
+     "levels_poc": 25302.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      25302.25
+     ],
+     "levels_cands": [
+      25302.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-12-17 11:33:00",
+     "side": "short",
+     "engine_poc": 25302.25,
+     "levels_poc": 25302.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2025-12-17 15:30:00",
+     "side": "short",
+     "engine_poc": 24952.25,
+     "levels_poc": 24952.25,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24952.25
+     ],
+     "levels_cands": [
+      24952.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-03-18 10:21:00",
+     "side": "short",
+     "engine_poc": 24959.0,
+     "levels_poc": 24959.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-03-18 10:34:00",
+     "side": "long",
+     "engine_poc": 24959.0,
+     "levels_poc": 24959.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24889.25,
+      24890.25,
+      24959.0,
+      25038.25,
+      25087.0,
+      25111.0,
+      25160.75
+     ],
+     "levels_cands": [
+      24889.25,
+      24890.25,
+      24959.0,
+      25038.25,
+      25087.0,
+      25111.0,
+      25160.75
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-03-18 11:47:00",
+     "side": "short",
+     "engine_poc": 24900.75,
+     "levels_poc": 24900.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24852.25
+     ],
+     "levels_cands": [
+      24852.25
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-03-18 12:06:00",
+     "side": "short",
+     "engine_poc": 24900.75,
+     "levels_poc": 24900.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24852.25
+     ],
+     "levels_cands": [
+      24852.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-03-18 12:26:00",
+     "side": "short",
+     "engine_poc": 24900.75,
+     "levels_poc": 24900.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      24852.25
+     ],
+     "levels_cands": [
+      24852.25
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 10:15:00",
+     "side": "short",
+     "engine_poc": 30497.5,
+     "levels_poc": 30497.5,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 13:11:00",
+     "side": "long",
+     "engine_poc": 30445.0,
+     "levels_poc": 30445.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      30397.25,
+      30445.0
+     ],
+     "levels_cands": [
+      30397.25,
+      30445.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 14:32:00",
+     "side": "long",
+     "engine_poc": 30445.0,
+     "levels_poc": 30445.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      30367.0,
+      30445.0
+     ],
+     "levels_cands": [
+      30366.75,
+      30445.0
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 15:17:00",
+     "side": "long",
+     "engine_poc": 30445.75,
+     "levels_poc": 30445.75,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      30366.0,
+      30445.75
+     ],
+     "levels_cands": [
+      30365.5,
+      30445.75
+     ],
+     "src": "node",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-06-17 15:31:00",
+     "side": "short",
+     "engine_poc": 30445.75,
+     "levels_poc": 30445.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 11:07:00",
+     "side": "long",
+     "engine_poc": 29465.0,
+     "levels_poc": 29465.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 11:39:00",
+     "side": "long",
+     "engine_poc": 29465.0,
+     "levels_poc": 29465.0,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [],
+     "levels_cands": [],
+     "src": "none",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 11:55:00",
+     "side": "short",
+     "engine_poc": 29465.0,
+     "levels_poc": 29465.0,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      29283.0,
+      29415.25,
+      29465.0,
+      29474.0
+     ],
+     "levels_cands": [
+      29283.5,
+      29415.25,
+      29465.0,
+      29474.0
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 14:02:00",
+     "side": "short",
+     "engine_poc": 29468.75,
+     "levels_poc": 29468.75,
+     "poc_diff": 0.0,
+     "cand_equal": false,
+     "engine_cands": [
+      29283.0,
+      29416.5
+     ],
+     "levels_cands": [
+      29283.5,
+      29416.5
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    },
+    {
+     "fill_dt": "2026-09-16 15:04:00",
+     "side": "long",
+     "engine_poc": 29468.75,
+     "levels_poc": 29468.75,
+     "poc_diff": 0.0,
+     "cand_equal": true,
+     "engine_cands": [
+      29365.5,
+      29429.25,
+      29468.75
+     ],
+     "levels_cands": [
+      29365.5,
+      29429.25,
+      29468.75
+     ],
+     "src": "1R",
+     "roll_group": "roll_day_after"
+    }
+   ],
+   "non_roll_unequal_sets": []
+  }
+ }
+}

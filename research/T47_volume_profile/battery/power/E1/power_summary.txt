@@ -1,0 +1,24 @@
+VP10skip_ASIA            ALL n  1044 k  165 share 0.158 sdG  11.4 MDE G  +28.5 gap +0.205 WRpt 10.3 | full-rule MDE gap 0.33 G 45.8 -> underpowered
+VP10skip_ASIA            IS  n   357 k   53 share 0.148 sdG   6.5 MDE G  +16.2 gap +0.359 WRpt 17.9
+VP10skip_ASIA            HO  n   687 k  112 share 0.163 sdG   9.4 MDE G  +23.4 gap +0.250 WRpt 12.5
+VP10skip_LONDON          ALL n  1053 k  179 share 0.170 sdG  12.0 MDE G  +29.9 gap +0.201 WRpt 10.1 | full-rule MDE gap 0.289 G 43.0 -> underpowered
+VP10skip_LONDON          IS  n   456 k   78 share 0.171 sdG   7.8 MDE G  +19.5 gap +0.301 WRpt 15.1
+VP10skip_LONDON          HO  n   597 k  101 share 0.169 sdG   9.1 MDE G  +22.7 gap +0.270 WRpt 13.5
+VP10skip_NEWYORK         ALL n  1772 k  329 share 0.186 sdG  16.3 MDE G  +40.6 gap +0.151 WRpt  7.6 | full-rule MDE gap None G None -> underpowered
+VP10skip_NEWYORK         IS  n   853 k  164 share 0.192 sdG  11.5 MDE G  +28.5 gap +0.215 WRpt 10.8
+VP10skip_NEWYORK         HO  n   919 k  165 share 0.180 sdG  11.6 MDE G  +28.9 gap +0.213 WRpt 10.7
+VP10skip_NEWYORK_noc2    ALL n  6450 k  875 share 0.136 sdG  27.4 MDE G  +68.2 gap +0.090 WRpt  4.5 | full-rule MDE gap None G None -> underpowered
+VP10skip_NEWYORK_noc2    IS  n  3097 k  439 share 0.142 sdG  19.4 MDE G  +48.1 gap +0.128 WRpt  6.4
+VP10skip_NEWYORK_noc2    HO  n  3353 k  436 share 0.130 sdG  19.5 MDE G  +48.4 gap +0.128 WRpt  6.4
+VP10skip6_ASIA           ALL n  1044 k  109 share 0.104 sdG   9.6 MDE G  +23.9 gap +0.245 WRpt 12.2 | full-rule MDE gap 0.378 G 36.9 -> underpowered
+VP10skip6_ASIA           IS  n   357 k   36 share 0.101 sdG   5.5 MDE G  +13.7 gap +0.424 WRpt 21.2
+VP10skip6_ASIA           HO  n   687 k   73 share 0.106 sdG   7.9 MDE G  +19.5 gap +0.299 WRpt 15.0
+VP10skip6_LONDON         ALL n  1053 k  122 share 0.116 sdG  10.2 MDE G  +25.4 gap +0.236 WRpt 11.8 | full-rule MDE gap 0.325 G 35.0 -> underpowered
+VP10skip6_LONDON         IS  n   456 k   55 share 0.121 sdG   6.8 MDE G  +16.9 gap +0.348 WRpt 17.4
+VP10skip6_LONDON         HO  n   597 k   67 share 0.112 sdG   7.7 MDE G  +19.1 gap +0.321 WRpt 16.0
+VP10skip6_NEWYORK        ALL n  1772 k  198 share 0.112 sdG  13.2 MDE G  +32.9 gap +0.187 WRpt  9.4 | full-rule MDE gap None G None -> underpowered
+VP10skip6_NEWYORK        IS  n   853 k  107 share 0.125 sdG   9.6 MDE G  +23.9 gap +0.256 WRpt 12.8
+VP10skip6_NEWYORK        HO  n   919 k   91 share 0.099 sdG   9.1 MDE G  +22.5 gap +0.274 WRpt 13.7
+VP10skip6_NEWYORK_noc2   ALL n  6450 k  521 share 0.081 sdG  21.8 MDE G  +54.3 gap +0.114 WRpt  5.7 | full-rule MDE gap None G None -> underpowered
+VP10skip6_NEWYORK_noc2   IS  n  3097 k  281 share 0.091 sdG  15.9 MDE G  +39.6 gap +0.155 WRpt  7.8
+VP10skip6_NEWYORK_noc2   HO  n  3353 k  240 share 0.072 sdG  14.9 MDE G  +37.1 gap +0.167 WRpt  8.3

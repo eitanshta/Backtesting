@@ -435,3 +435,61 @@ fade (a new entry object at the dev VAH/VAL with a 12-pt floor), the first-tap e
 each needs its own PREREG section, a MINOR version with RULE 2 wiring, and one at a time. VP15 (absorption / delta)
 stays blocked on tick data. Every Wave-L verdict says only that THIS definition, on THIS base (S6), over THIS window
 did not pass; the tool and the flag files stay usable on the next base.
+
+---
+
+# Wave E — engine-role verdicts
+
+### T47.VP10 (E.1) — target at the developing POC / the opposing node's edge (exit, in the engine) — scored 2026-10-27 (WO#10)
+
+Definition D: at the fill, candidates = the developing (18:00) profile's POC and the near edges of its HVNs beyond
+the line in the trade's direction; target = the nearest candidate at 0.7-2.0R, else S6's 1R. Option `vp_tp_mode:
+node` (v0.50.0, default off, RULE 2 wired in all three drivers, identities OFF / record / band-[1,1] proven). Cousins:
+band 0.5-3R (a), POC only (b), prior-RTH levels (c); report runs: band [0.7, 1] (closer only), [1, 2] (farther only).
+Role tested: exit / target — the source's own role. Definition status: the video's rule with our node constants;
+20/20 by code on the user's behalf (exact-Fraction + independent peak search, max |diff| 0); TradingView visual check
+not done. **Powered cells (first on this base): Asia MDE 19.8R, London 24.9R** (random-target re-score null); NY
+underpowered. Null = the chosen target-distance multiset reassigned at random within half × side, re-scored on the same
+trades, 1,000 draws, seed 1; the re-score reproduces the engine's shared trades exactly (0 mismatches, net diff 0.00).
+
+- **T47.VP10 / ASIA: DID NOT PASS (P2-X ④ tail guard and ⑧ null)** — base S6 Asia (1044t +72.2, IS +32.8 / HO +39.5),
+  window 2020-01 → 2026-10: ON 1040t +83.0 (IS +39.5 / HO +43.5), **gain +10.8 (+6.7 / +4.1)**, years not worse 5/7,
+  ON gross R/t +.096, dd ratio .96 / 1.05 / 1.00, max consecutive losses 8 = 8, slippage stress gain +10.4, slot
+  effect none (shared 1040 trades Δ +12.7, 4 lost, 0 admitted — the target, not the slot). Fails: ④ the top 5 % of ON
+  trades by R supply +28.9 = 2.7× the gain (> 50 %: the gain IS the tail of the 1.5-2R node targets), and ⑧ the
+  random-target null p .061 ALL / .116 IS / .155 HO (re-score +84.9 vs null 72.7 ± 8.0). Survives removing the best
+  year (+5.1). Cousins: band .5-3R +87.8 (+45.7 / +42.1), POC-only +77.2 (+36.0 / +41.2), prior levels +78.2 (+37.8 /
+  +40.5), [1, 2] only +86.9 (+42.9 / +44.0), [0.7, 1] only +67.9 (+30.8 / +37.1) — every farther-target wording is
+  above OFF in both halves and the closer-target wording below it in both: **monotone in the target distance, not in
+  the node**. ΔR on the shared node trades by target distance: .7-.8R −1.1, .8-1R −3.1, 1-1.5R +8.2, 1.5-2R +8.8.
+  Node targets < 12 pt: 27 trades −6.1R (bars-unjudgeable, small). MDE: a gain ≥ 19.8R (IS 10.6 / HO 17.4) would have
+  been found 80 % of the time; the observed +10.8R is below it — a non-pass that is informative at the 20R level.
+- **T47.VP10 / LONDON: DID NOT PASS** — base S6 London (1053t +51.4): ON 1051t +30.0 (+19.2 / +10.7), **gain −21.5
+  (−6.7 / −14.8)**, years 1/7, dd HO 1.43×, stress −21.9; null p .97; every cousin below OFF in both halves (band .5-3R
+  +27.0, POC-only +43.9, prior +42.9, [1, 2] +34.8, [0.7, 1] +48.9); ΔR by distance: 1.5-2R −17.1 on 96 trades. London
+  loses with ANY farther target (T31's "1R is London's exit" again; the node adds nothing). MDE 24.9R; the loss is
+  signed, not a power question.
+- **T47.VP10 / NEW YORK (c2): DID NOT PASS** — ON −44.9 (−17.8 / −27.1), gain −6.4 (+6.8 / −13.2), NY negative both
+  halves; null p .81; cousins −53.6 / −31.5. NY no-c2 (report): gain +47.2 (+11.0 / +36.2), 7/7 years, null p .030 ALL /
+  .26 IS / .025 HO, tail 3.9× — the farther-target gain again, on a stream still at −214R.
+- **E.1.5 report rows (skip when the nearest candidate is < 0.5R ahead; phantom form).** Asia 165t G −3.6 / 0.0 /
+  −3.7 (p .24) — nothing. **London 179t: G +18.3 (+3.7 IS / +14.7 HO), flagged WR 45.6, p .011 ALL / .153 IS / .019 HO
+  — stage 1 true, stage 2 fails (IS), 6-pt cousin +11.5 (−1.0 / +12.5, cousin fails IS).** The first London row in the
+  SOURCE's direction in the whole T47 program, holdout-carried; a report row, not a cell — logged as a weak London lead
+  ("too close to pay": a node within half an R ahead of a London fade marks a weak trade), eligible for one
+  pre-registered re-test on the reserve only. NY-c2 +8.4 (−0.4 / +8.8); noc2 +32.8 (+12.8 / +20.0), p n.s.
+- Deployability (recorded): the option runs live as built; prerequisites = paper_sim priming to the previous 18:00
+  (logged COVERED / NOT covered) and the pre-existing > 1 h reconnect gap — moot, nothing is adopted.
+- **Not tried:** a runner to the node with a partial at 1R (T37.F's form, needs a second slot); a target that follows
+  the developing POC after the fill; the 16:00 anchor; VWAP as the target; a plain 1.25R / 1.5R target on Asia as the
+  mechanical control the cousin shape points at (T31 tested 2R and found it worse — the 1-2R band here is a new
+  neighbourhood; a pre-registered `tp_r_mult 1.25 / 1.5` Asia test with the same null would say whether the node adds
+  anything over a fixed farther target — the honest next step for this lead); the London skip row as a cell (reserve).
+  **Next:** E.2 (VP13, standalone Asia balance fade) — PREREG section completed, build order WO#11.
+
+Plain language: taking profit at the night's volume shelf instead of a fixed 1R gives Asia about +11R over six years
+(both halves positive, five of seven years), but all of it comes from the trades where the shelf was FARTHER than 1R
+— a farther target on the right nights — and a random target at the same distances does nearly as well (one chance in
+sixteen); it also fails the "not just a few big winners" guard. London loses with any farther target, New York stays
+negative. The one new London sign points the source's way: fades with a volume shelf less than half an R ahead are
+London's weak trades — holdout-carried, a lead to re-test on fresh data, not a rule.

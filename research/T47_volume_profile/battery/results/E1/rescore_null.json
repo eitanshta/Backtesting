@@ -1,0 +1,483 @@
+{
+ "ASIA": {
+  "ALL": {
+   "n": 1044,
+   "net": 84.85,
+   "off_net": 72.25,
+   "wr": 53.65,
+   "exit_mix": {
+    "TP": 515,
+    "SL": 445,
+    "session_end": 83,
+    "session_gap": 1
+   },
+   "sides": {
+    "long": 66.36,
+    "short": 18.49
+   },
+   "null_mean": 72.68,
+   "null_sd": 7.97,
+   "k": 60,
+   "p": 0.0609,
+   "node_n": 282,
+   "node_dR_sum": 12.6,
+   "node_dR_q": {
+    "0.05": -0.268,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.131,
+    "0.95": 0.681
+   },
+   "node_dR_counts": {
+    "pos": 83,
+    "zero": 147,
+    "neg": 52
+   }
+  },
+  "IS": {
+   "n": 357,
+   "net": 39.52,
+   "off_net": 32.81,
+   "wr": 55.21,
+   "exit_mix": {
+    "TP": 180,
+    "SL": 146,
+    "session_end": 31
+   },
+   "sides": {
+    "long": 32.44,
+    "short": 7.08
+   },
+   "null_mean": 34.36,
+   "null_sd": 4.26,
+   "k": 115,
+   "p": 0.1159,
+   "node_n": 92,
+   "node_dR_sum": 6.72,
+   "node_dR_q": {
+    "0.05": -0.185,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.136,
+    "0.95": 0.661
+   },
+   "node_dR_counts": {
+    "pos": 29,
+    "zero": 46,
+    "neg": 17
+   }
+  },
+  "HO": {
+   "n": 687,
+   "net": 45.33,
+   "off_net": 39.45,
+   "wr": 52.84,
+   "exit_mix": {
+    "TP": 335,
+    "session_end": 52,
+    "SL": 299,
+    "session_gap": 1
+   },
+   "sides": {
+    "long": 33.92,
+    "short": 11.41
+   },
+   "null_mean": 38.31,
+   "null_sd": 6.97,
+   "k": 154,
+   "p": 0.1548,
+   "node_n": 190,
+   "node_dR_sum": 5.88,
+   "node_dR_q": {
+    "0.05": -0.294,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.131,
+    "0.95": 0.692
+   },
+   "node_dR_counts": {
+    "pos": 54,
+    "zero": 101,
+    "neg": 35
+   }
+  },
+  "years": {
+   "2020": 12.13,
+   "2021": 8.15,
+   "2022": 24.38,
+   "2023": -10.87,
+   "2024": 10.36,
+   "2025": 5.33,
+   "2026": 35.37
+  },
+  "engine_agreement": {
+   "shared_n": 1040,
+   "rescore_net_on_shared": 83.02,
+   "engine_net_on_shared": 83.02,
+   "per_trade_mismatches": 0,
+   "first": [],
+   "diff": 0.0
+  }
+ },
+ "LONDON": {
+  "ALL": {
+   "n": 1053,
+   "net": 27.73,
+   "off_net": 51.43,
+   "wr": 51.2,
+   "exit_mix": {
+    "SL": 486,
+    "TP": 510,
+    "session_end": 56,
+    "session_gap": 1
+   },
+   "sides": {
+    "long": 17.3,
+    "short": 10.42
+   },
+   "null_mean": 46.65,
+   "null_sd": 10.0,
+   "k": 966,
+   "p": 0.966,
+   "node_n": 303,
+   "node_dR_sum": -23.7,
+   "node_dR_q": {
+    "0.05": -2.012,
+    "0.25": -0.006,
+    "0.5": 0.0,
+    "0.75": 0.041,
+    "0.95": 0.64
+   },
+   "node_dR_counts": {
+    "pos": 85,
+    "zero": 142,
+    "neg": 76
+   }
+  },
+  "IS": {
+   "n": 456,
+   "net": 17.05,
+   "off_net": 25.93,
+   "wr": 52.03,
+   "exit_mix": {
+    "SL": 201,
+    "TP": 218,
+    "session_end": 37
+   },
+   "sides": {
+    "long": 3.5,
+    "short": 13.54
+   },
+   "null_mean": 24.03,
+   "null_sd": 6.41,
+   "k": 868,
+   "p": 0.8681,
+   "node_n": 133,
+   "node_dR_sum": -8.88,
+   "node_dR_q": {
+    "0.05": -2.012,
+    "0.25": -0.049,
+    "0.5": 0.0,
+    "0.75": 0.077,
+    "0.95": 0.573
+   },
+   "node_dR_counts": {
+    "pos": 39,
+    "zero": 58,
+    "neg": 36
+   }
+  },
+  "HO": {
+   "n": 597,
+   "net": 10.68,
+   "off_net": 25.5,
+   "wr": 50.61,
+   "exit_mix": {
+    "TP": 292,
+    "SL": 285,
+    "session_end": 19,
+    "session_gap": 1
+   },
+   "sides": {
+    "long": 13.8,
+    "short": -3.12
+   },
+   "null_mean": 22.62,
+   "null_sd": 7.53,
+   "k": 951,
+   "p": 0.951,
+   "node_n": 170,
+   "node_dR_sum": -14.82,
+   "node_dR_q": {
+    "0.05": -2.011,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.018,
+    "0.95": 0.667
+   },
+   "node_dR_counts": {
+    "pos": 46,
+    "zero": 84,
+    "neg": 40
+   }
+  },
+  "years": {
+   "2020": -4.14,
+   "2021": 17.02,
+   "2022": 3.32,
+   "2023": 3.67,
+   "2024": 12.77,
+   "2025": 10.32,
+   "2026": -15.22
+  },
+  "engine_agreement": {
+   "shared_n": 1050,
+   "rescore_net_on_shared": 28.8,
+   "engine_net_on_shared": 28.8,
+   "per_trade_mismatches": 0,
+   "first": [],
+   "diff": 0.0
+  }
+ },
+ "NEWYORK": {
+  "ALL": {
+   "n": 1772,
+   "net": -48.09,
+   "off_net": -38.42,
+   "wr": 47.68,
+   "exit_mix": {
+    "session_end": 46,
+    "TP": 822,
+    "SL": 902,
+    "session_gap": 2
+   },
+   "sides": {
+    "long": -19.36,
+    "short": -28.74
+   },
+   "null_mean": -36.27,
+   "null_sd": 13.61,
+   "k": 813,
+   "p": 0.8132,
+   "node_n": 590,
+   "node_dR_sum": -9.68,
+   "node_dR_q": {
+    "0.05": -2.006,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.096,
+    "0.95": 0.763
+   },
+   "node_dR_counts": {
+    "pos": 179,
+    "zero": 302,
+    "neg": 109
+   }
+  },
+  "IS": {
+   "n": 853,
+   "net": -19.93,
+   "off_net": -24.58,
+   "wr": 47.58,
+   "exit_mix": {
+    "session_end": 25,
+    "TP": 393,
+    "SL": 433,
+    "session_gap": 2
+   },
+   "sides": {
+    "long": -11.53,
+    "short": -8.4
+   },
+   "null_mean": -23.55,
+   "null_sd": 9.32,
+   "k": 339,
+   "p": 0.3397,
+   "node_n": 271,
+   "node_dR_sum": 4.65,
+   "node_dR_q": {
+    "0.05": -1.459,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.239,
+    "0.95": 0.83
+   },
+   "node_dR_counts": {
+    "pos": 87,
+    "zero": 136,
+    "neg": 48
+   }
+  },
+  "HO": {
+   "n": 919,
+   "net": -28.17,
+   "off_net": -13.83,
+   "wr": 47.77,
+   "exit_mix": {
+    "SL": 469,
+    "TP": 429,
+    "session_end": 21
+   },
+   "sides": {
+    "long": -7.83,
+    "short": -20.34
+   },
+   "null_mean": -12.73,
+   "null_sd": 9.83,
+   "k": 933,
+   "p": 0.9331,
+   "node_n": 319,
+   "node_dR_sum": -14.33,
+   "node_dR_q": {
+    "0.05": -2.01,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.06,
+    "0.95": 0.698
+   },
+   "node_dR_counts": {
+    "pos": 92,
+    "zero": 166,
+    "neg": 61
+   }
+  },
+  "years": {
+   "2020": 21.37,
+   "2021": -6.62,
+   "2022": -23.36,
+   "2023": -14.16,
+   "2024": 4.85,
+   "2025": -11.96,
+   "2026": -18.2
+  },
+  "engine_agreement": {
+   "shared_n": 1760,
+   "rescore_net_on_shared": -43.85,
+   "engine_net_on_shared": -43.85,
+   "per_trade_mismatches": 0,
+   "first": [],
+   "diff": 0.0
+  }
+ },
+ "NEWYORK_noc2": {
+  "ALL": {
+   "n": 6450,
+   "net": -215.98,
+   "off_net": -261.02,
+   "wr": 47.58,
+   "exit_mix": {
+    "SL": 3308,
+    "TP": 3003,
+    "session_end": 135,
+    "session_gap": 4
+   },
+   "sides": {
+    "long": -191.89,
+    "short": -24.09
+   },
+   "null_mean": -257.29,
+   "null_sd": 21.93,
+   "k": 29,
+   "p": 0.03,
+   "node_n": 1688,
+   "node_dR_sum": 45.04,
+   "node_dR_q": {
+    "0.05": -1.028,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.136,
+    "0.95": 0.83
+   },
+   "node_dR_counts": {
+    "pos": 529,
+    "zero": 877,
+    "neg": 282
+   }
+  },
+  "IS": {
+   "n": 3097,
+   "net": -127.13,
+   "off_net": -133.37,
+   "wr": 47.15,
+   "exit_mix": {
+    "SL": 1594,
+    "TP": 1422,
+    "session_end": 79,
+    "session_gap": 2
+   },
+   "sides": {
+    "long": -96.07,
+    "short": -31.06
+   },
+   "null_mean": -137.7,
+   "null_sd": 15.84,
+   "k": 259,
+   "p": 0.2597,
+   "node_n": 816,
+   "node_dR_sum": 6.25,
+   "node_dR_q": {
+    "0.05": -2.009,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.159,
+    "0.95": 0.819
+   },
+   "node_dR_counts": {
+    "pos": 260,
+    "zero": 407,
+    "neg": 149
+   }
+  },
+  "HO": {
+   "n": 3353,
+   "net": -88.85,
+   "off_net": -127.65,
+   "wr": 47.98,
+   "exit_mix": {
+    "SL": 1714,
+    "TP": 1581,
+    "session_end": 56,
+    "session_gap": 2
+   },
+   "sides": {
+    "long": -95.82,
+    "short": 6.97
+   },
+   "null_mean": -119.59,
+   "null_sd": 16.67,
+   "k": 24,
+   "p": 0.025,
+   "node_n": 872,
+   "node_dR_sum": 38.8,
+   "node_dR_q": {
+    "0.05": -0.283,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.11,
+    "0.95": 0.856
+   },
+   "node_dR_counts": {
+    "pos": 269,
+    "zero": 470,
+    "neg": 133
+   }
+  },
+  "years": {
+   "2020": -28.15,
+   "2021": 6.13,
+   "2022": -107.24,
+   "2023": -11.65,
+   "2024": -32.78,
+   "2025": -8.41,
+   "2026": -33.88
+  },
+  "engine_agreement": {
+   "shared_n": 6404,
+   "rescore_net_on_shared": -215.78,
+   "engine_net_on_shared": -215.78,
+   "per_trade_mismatches": 0,
+   "first": [],
+   "diff": 0.0
+  }
+ }
+}
