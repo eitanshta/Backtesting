@@ -1,0 +1,411 @@
+{
+ "cell": "M202403",
+ "market": "ny",
+ "code_version": "v0.53.0+c43a5f2",
+ "config": "config/t47_vp12e_ny.yaml",
+ "override": {},
+ "session": {
+  "mode": "windows",
+  "windows": [
+   [
+    "09:30",
+    "16:00"
+   ]
+  ],
+  "start_et": "16:00",
+  "end_et": "09:30",
+  "flatten": "window"
+ },
+ "last_bar": "2024-03-31 23:59:00",
+ "bars": 33097,
+ "trades_csv": "research/T47_volume_profile/battery/runs/E4/M202403_ny.csv",
+ "ALL": {
+  "days_evaluated": 24,
+  "days_with_levels": 23,
+  "levels_per_day": {
+   "mean": 4.0,
+   "dist": {
+    "4": 23
+   }
+  },
+  "touched_before_window": {
+   "mean": 0.0,
+   "share_of_levels": 0.0,
+   "dist": {
+    "0": 23
+   }
+  },
+  "orders": 32,
+  "orders_per_day_mean": 1.391,
+  "fills": 8,
+  "trades": 8,
+  "long": 4,
+  "short": 4,
+  "profile_kind": {
+   "on.vah": 4,
+   "on.val": 2,
+   "rth.val": 2
+  },
+  "gap_fills": 0,
+  "gap_fill_share": 0.0,
+  "gap_pts": null,
+  "both_touch_bars": 0,
+  "R": {
+   "p10": 12.0,
+   "p50": 12.0,
+   "p90": 12.0
+  },
+  "target_R": {
+   "p10": 1.0,
+   "p50": 1.0,
+   "p90": 1.0
+  },
+  "va_width": {
+   "p10": 60.575,
+   "p50": 80.0,
+   "p90": 110.6
+  },
+  "exit_kinds": {
+   "other": 8
+  },
+  "fills_per_day_dist": {
+   "0": 15,
+   "1": 8
+  },
+  "first_touch_dup_fills": 0
+ },
+ "IS": {
+  "days_evaluated": 0,
+  "days_with_levels": 0,
+  "levels_per_day": {
+   "mean": null,
+   "dist": {}
+  },
+  "touched_before_window": {
+   "mean": null,
+   "share_of_levels": 0.0,
+   "dist": {}
+  },
+  "orders": 0,
+  "orders_per_day_mean": 0.0,
+  "fills": 0,
+  "trades": 0,
+  "long": 0,
+  "short": 0,
+  "profile_kind": {},
+  "gap_fills": 0,
+  "gap_fill_share": null,
+  "gap_pts": null,
+  "both_touch_bars": 0,
+  "R": null,
+  "target_R": null,
+  "va_width": null,
+  "exit_kinds": {},
+  "fills_per_day_dist": {},
+  "first_touch_dup_fills": 0
+ },
+ "HO": {
+  "days_evaluated": 24,
+  "days_with_levels": 23,
+  "levels_per_day": {
+   "mean": 4.0,
+   "dist": {
+    "4": 23
+   }
+  },
+  "touched_before_window": {
+   "mean": 0.0,
+   "share_of_levels": 0.0,
+   "dist": {
+    "0": 23
+   }
+  },
+  "orders": 32,
+  "orders_per_day_mean": 1.391,
+  "fills": 8,
+  "trades": 8,
+  "long": 4,
+  "short": 4,
+  "profile_kind": {
+   "on.vah": 4,
+   "on.val": 2,
+   "rth.val": 2
+  },
+  "gap_fills": 0,
+  "gap_fill_share": 0.0,
+  "gap_pts": null,
+  "both_touch_bars": 0,
+  "R": {
+   "p10": 12.0,
+   "p50": 12.0,
+   "p90": 12.0
+  },
+  "target_R": {
+   "p10": 1.0,
+   "p50": 1.0,
+   "p90": 1.0
+  },
+  "va_width": {
+   "p10": 60.575,
+   "p50": 80.0,
+   "p90": 110.6
+  },
+  "exit_kinds": {
+   "other": 8
+  },
+  "fills_per_day_dist": {
+   "0": 15,
+   "1": 8
+  },
+  "first_touch_dup_fills": 0
+ },
+ "years": {
+  "2020": {
+   "days_evaluated": 0,
+   "days_with_levels": 0,
+   "levels_per_day": {
+    "mean": null,
+    "dist": {}
+   },
+   "touched_before_window": {
+    "mean": null,
+    "share_of_levels": 0.0,
+    "dist": {}
+   },
+   "orders": 0,
+   "orders_per_day_mean": 0.0,
+   "fills": 0,
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "profile_kind": {},
+   "gap_fills": 0,
+   "gap_fill_share": null,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": null,
+   "target_R": null,
+   "va_width": null,
+   "exit_kinds": {},
+   "fills_per_day_dist": {},
+   "first_touch_dup_fills": 0
+  },
+  "2021": {
+   "days_evaluated": 0,
+   "days_with_levels": 0,
+   "levels_per_day": {
+    "mean": null,
+    "dist": {}
+   },
+   "touched_before_window": {
+    "mean": null,
+    "share_of_levels": 0.0,
+    "dist": {}
+   },
+   "orders": 0,
+   "orders_per_day_mean": 0.0,
+   "fills": 0,
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "profile_kind": {},
+   "gap_fills": 0,
+   "gap_fill_share": null,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": null,
+   "target_R": null,
+   "va_width": null,
+   "exit_kinds": {},
+   "fills_per_day_dist": {},
+   "first_touch_dup_fills": 0
+  },
+  "2022": {
+   "days_evaluated": 0,
+   "days_with_levels": 0,
+   "levels_per_day": {
+    "mean": null,
+    "dist": {}
+   },
+   "touched_before_window": {
+    "mean": null,
+    "share_of_levels": 0.0,
+    "dist": {}
+   },
+   "orders": 0,
+   "orders_per_day_mean": 0.0,
+   "fills": 0,
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "profile_kind": {},
+   "gap_fills": 0,
+   "gap_fill_share": null,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": null,
+   "target_R": null,
+   "va_width": null,
+   "exit_kinds": {},
+   "fills_per_day_dist": {},
+   "first_touch_dup_fills": 0
+  },
+  "2023": {
+   "days_evaluated": 0,
+   "days_with_levels": 0,
+   "levels_per_day": {
+    "mean": null,
+    "dist": {}
+   },
+   "touched_before_window": {
+    "mean": null,
+    "share_of_levels": 0.0,
+    "dist": {}
+   },
+   "orders": 0,
+   "orders_per_day_mean": 0.0,
+   "fills": 0,
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "profile_kind": {},
+   "gap_fills": 0,
+   "gap_fill_share": null,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": null,
+   "target_R": null,
+   "va_width": null,
+   "exit_kinds": {},
+   "fills_per_day_dist": {},
+   "first_touch_dup_fills": 0
+  },
+  "2024": {
+   "days_evaluated": 24,
+   "days_with_levels": 23,
+   "levels_per_day": {
+    "mean": 4.0,
+    "dist": {
+     "4": 23
+    }
+   },
+   "touched_before_window": {
+    "mean": 0.0,
+    "share_of_levels": 0.0,
+    "dist": {
+     "0": 23
+    }
+   },
+   "orders": 32,
+   "orders_per_day_mean": 1.391,
+   "fills": 8,
+   "trades": 8,
+   "long": 4,
+   "short": 4,
+   "profile_kind": {
+    "on.vah": 4,
+    "on.val": 2,
+    "rth.val": 2
+   },
+   "gap_fills": 0,
+   "gap_fill_share": 0.0,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": {
+    "p10": 12.0,
+    "p50": 12.0,
+    "p90": 12.0
+   },
+   "target_R": {
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "va_width": {
+    "p10": 60.575,
+    "p50": 80.0,
+    "p90": 110.6
+   },
+   "exit_kinds": {
+    "other": 8
+   },
+   "fills_per_day_dist": {
+    "0": 15,
+    "1": 8
+   },
+   "first_touch_dup_fills": 0
+  },
+  "2025": {
+   "days_evaluated": 0,
+   "days_with_levels": 0,
+   "levels_per_day": {
+    "mean": null,
+    "dist": {}
+   },
+   "touched_before_window": {
+    "mean": null,
+    "share_of_levels": 0.0,
+    "dist": {}
+   },
+   "orders": 0,
+   "orders_per_day_mean": 0.0,
+   "fills": 0,
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "profile_kind": {},
+   "gap_fills": 0,
+   "gap_fill_share": null,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": null,
+   "target_R": null,
+   "va_width": null,
+   "exit_kinds": {},
+   "fills_per_day_dist": {},
+   "first_touch_dup_fills": 0
+  },
+  "2026": {
+   "days_evaluated": 0,
+   "days_with_levels": 0,
+   "levels_per_day": {
+    "mean": null,
+    "dist": {}
+   },
+   "touched_before_window": {
+    "mean": null,
+    "share_of_levels": 0.0,
+    "dist": {}
+   },
+   "orders": 0,
+   "orders_per_day_mean": 0.0,
+   "fills": 0,
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "profile_kind": {},
+   "gap_fills": 0,
+   "gap_fill_share": null,
+   "gap_pts": null,
+   "both_touch_bars": 0,
+   "R": null,
+   "target_R": null,
+   "va_width": null,
+   "exit_kinds": {},
+   "fills_per_day_dist": {},
+   "first_touch_dup_fills": 0
+  }
+ },
+ "machine_stats": {
+  "days": 24,
+  "bars_eval": 8597,
+  "placements": 32,
+  "gap_fill": 0
+ },
+ "event_counts": {
+  "vpl_levels": 24,
+  "vpl_place": 32,
+  "vpl_cancel": 21,
+  "open": 8
+ }
+}

@@ -1,0 +1,903 @@
+{
+ "marketable": {
+  "P_asia": {
+   "n": 359,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "s_asia": {
+   "n": 341,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "t_asia": {
+   "n": 356,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "addpoc_asia": {
+   "n": 635,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "sp_asia": {
+   "n": 338,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "sm_asia": {
+   "n": 362,
+   "marketable": 0,
+   "fill_bar_open_through_level": 3,
+   "gap_fills": 3
+  },
+  "P_london": {
+   "n": 674,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "s_london": {
+   "n": 630,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "t_london": {
+   "n": 662,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "addpoc_london": {
+   "n": 1070,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "sp_london": {
+   "n": 705,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "sm_london": {
+   "n": 546,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "P_ny": {
+   "n": 1152,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "s_ny": {
+   "n": 1091,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "t_ny": {
+   "n": 1146,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "addpoc_ny": {
+   "n": 1729,
+   "marketable": 0,
+   "fill_bar_open_through_level": 1,
+   "gap_fills": 1
+  },
+  "sp_ny": {
+   "n": 1311,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  },
+  "sm_ny": {
+   "n": 951,
+   "marketable": 0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0
+  }
+ },
+ "sample20": {
+  "selection": "random.Random(1).sample of P fills pooled over asia / london / ny",
+  "rederive_max_abs_diff": {
+   "level": 0.0,
+   "va_width": 0.0
+  },
+  "definition_tally": "20/20",
+  "tradingview_visual_check": "not done",
+  "print": [
+   "y | 2022-02-23 03:45 | london short rth.vah level 14016.0 (independent 14016.0; RTH 2022-02-22 VA [13813.25,14016.0] POC 13892.5; ON ->2022-02-22 VA [13580.25,13889.75] POC 13695.5); day Globex range before fill [13912.25,14013.0] -> untouched; close before fill 14009.5 (inside); nearest on its side True; fill bar O 14009.25 H 14016.75 L 14008.75 -> fill 14016.0 (expected 14016.0, gap 0); stop 14028.0 R 12.0 target 14004.0; fill #1 of the day",
+   "y | 2025-06-01 23:48 | asia long rth.val level 21234.75 (independent 21234.75; RTH 2025-05-30 VA [21234.75,21403.25] POC 21370.75; ON ->2025-05-30 VA [21323.5,21386.75] POC 21362.5); day Globex range before fill [21237.25,21348.5] -> untouched; close before fill 21240.25 (inside); nearest on its side True; fill bar O 21239.5 H 21239.5 L 21232.5 -> fill 21234.75 (expected 21234.75, gap 0); stop 21222.75 R 12.0 target 21246.75; fill #1 of the day",
+   "y | 2020-01-24 12:17 | ny long rth.val level 9176.5 (independent 9176.5; RTH 2020-01-23 VA [9176.5,9219.5] POC 9188.5; ON ->2020-01-24 VA [9266.0,9285.75] POC 9276.25); day RTH range before fill [9180.75,9283.25] -> untouched; close before fill 9185.0 (inside); nearest on its side True; fill bar O 9185.25 H 9187.0 L 9176.5 -> fill 9176.5 (expected 9176.5, gap 0); stop 9164.5 R 12.0 target 9188.5; fill #1 of the day",
+   "y | 2021-06-04 08:30 | london short rth.vah level 13575.0 (independent 13575.0; RTH 2021-06-03 VA [13513.5,13575.0] POC 13547.0; ON ->2021-06-03 VA [13511.0,13655.75] POC 13550.75); day Globex range before fill [13467.75,13567.75] -> untouched; close before fill 13552.5 (inside); nearest on its side True; fill bar O 13552.5 H 13599.5 L 13552.5 -> fill 13575.0 (expected 13575.0, gap 0); stop 13587.0 R 12.0 target 13563.0; fill #1 of the day",
+   "y | 2025-10-14 11:05 | ny short on.vah level 24750.75 (independent 24750.75; RTH 2025-10-13 VA [24832.0,24951.25] POC 24902.0; ON ->2025-10-14 VA [24502.5,24750.75] POC 24647.25); day RTH range before fill [24421.0,24743.75] -> untouched; close before fill 24740.5 (inside); nearest on its side True; fill bar O 24739.75 H 24768.5 L 24738.75 -> fill 24750.75 (expected 24750.75, gap 0); stop 24762.75 R 12.0 target 24738.75; fill #1 of the day",
+   "y | 2024-08-27 10:30 | ny short rth.vah level 19635.75 (independent 19635.75; RTH 2024-08-26 VA [19542.25,19635.75] POC 19600.25; ON ->2024-08-27 VA [19516.75,19622.0] POC 19588.0); day RTH range before fill [19441.5,19634.0] -> untouched; close before fill 19629.5 (inside); nearest on its side True; fill bar O 19630.5 H 19652.25 L 19625.75 -> fill 19635.75 (expected 19635.75, gap 0); stop 19647.75 R 12.0 target 19623.75; fill #2 of the day",
+   "y | 2025-03-05 13:03 | ny short on.vah level 20577.0 (independent 20577.0; RTH 2025-03-04 VA [20100.0,20417.25] POC 20187.0; ON ->2025-03-05 VA [20459.25,20577.0] POC 20547.5); day RTH range before fill [20215.0,20575.75] -> untouched; close before fill 20553.0 (inside); nearest on its side True; fill bar O 20552.75 H 20578.0 L 20548.75 -> fill 20577.0 (expected 20577.0, gap 0); stop 20589.0 R 12.0 target 20565.0; fill #1 of the day",
+   "y | 2023-01-13 13:40 | ny short rth.vah level 11554.0 (independent 11554.0; RTH 2023-01-12 VA [11444.0,11554.0] POC 11545.0; ON ->2023-01-13 VA [11389.0,11504.25] POC 11412.0); day RTH range before fill [11408.75,11552.0] -> untouched; close before fill 11551.0 (inside); nearest on its side True; fill bar O 11551.25 H 11559.5 L 11549.0 -> fill 11554.0 (expected 11554.0, gap 0); stop 11566.0 R 12.0 target 11542.0; fill #2 of the day",
+   "y | 2024-11-01 08:32 | london short rth.vah level 20133.75 (independent 20133.75; RTH 2024-10-31 VA [20012.75,20133.75] POC 20091.75; ON ->2024-10-31 VA [20306.5,20413.5] POC 20391.25); day Globex range before fill [20017.0,20131.75] -> untouched; close before fill 20110.25 (inside); nearest on its side True; fill bar O 20111.25 H 20135.0 L 20109.25 -> fill 20133.75 (expected 20133.75, gap 0); stop 20145.75 R 12.0 target 20121.75; fill #1 of the day",
+   "y | 2020-05-15 07:58 | london long on.val level 8948.75 (independent 8948.75; RTH 2020-05-14 VA [8875.5,8979.5] POC 8914.75; ON ->2020-05-14 VA [8948.75,9029.75] POC 8998.0); day Globex range before fill [8950.5,9143.0] -> untouched; close before fill 8952.0 (inside); nearest on its side True; fill bar O 8951.0 H 8957.5 L 8948.5 -> fill 8948.75 (expected 8948.75, gap 0); stop 8936.75 R 12.0 target 8960.75; fill #1 of the day",
+   "y | 2025-07-30 14:59 | ny long rth.val level 23431.75 (independent 23431.75; RTH 2025-07-29 VA [23431.75,23550.75] POC 23478.75; ON ->2025-07-30 VA [23477.0,23502.5] POC 23483.0); day RTH range before fill [23432.75,23589.5] -> untouched; close before fill 23442.5 (inside); nearest on its side True; fill bar O 23442.0 H 23445.25 L 23400.25 -> fill 23431.75 (expected 23431.75, gap 0); stop 23419.75 R 12.0 target 23443.75; fill #2 of the day",
+   "y | 2022-01-12 20:54 | asia long rth.val level 15860.0 (independent 15860.0; RTH 2022-01-12 VA [15860.0,15944.5] POC 15902.25; ON ->2022-01-12 VA [15792.25,15904.5] POC 15860.75); day Globex range before fill [15861.75,15901.0] -> untouched; close before fill 15864.25 (inside); nearest on its side True; fill bar O 15863.0 H 15863.25 L 15858.0 -> fill 15860.0 (expected 15860.0, gap 0); stop 15848.0 R 12.0 target 15872.0; fill #1 of the day",
+   "y | 2023-04-13 10:14 | ny short rth.vah level 13121.25 (independent 13121.25; RTH 2023-04-12 VA [13003.5,13121.25] POC 13075.25; ON ->2023-04-13 VA [12966.75,13018.75] POC 12975.0); day RTH range before fill [13019.75,13111.75] -> untouched; close before fill 13111.5 (inside); nearest on its side True; fill bar O 13111.5 H 13121.5 L 13109.5 -> fill 13121.25 (expected 13121.25, gap 0); stop 13133.25 R 12.0 target 13109.25; fill #1 of the day",
+   "y | 2024-04-22 13:45 | ny short rth.vah level 17361.0 (independent 17361.0; RTH 2024-04-19 VA [17117.5,17361.0] POC 17155.0; ON ->2024-04-22 VA [17252.0,17304.25] POC 17294.5); day RTH range before fill [17148.5,17359.25] -> untouched; close before fill 17352.75 (inside); nearest on its side True; fill bar O 17353.0 H 17362.0 L 17351.75 -> fill 17361.0 (expected 17361.0, gap 0); stop 17373.0 R 12.0 target 17349.0; fill #2 of the day",
+   "y | 2020-03-09 20:53 | asia short rth.vah level 8144.75 (independent 8144.75; RTH 2020-03-09 VA [8002.75,8144.75] POC 8055.5; ON ->2020-03-09 VA [8093.25,8168.75] POC 8093.25); day Globex range before fill [7814.25,8139.0] -> untouched; close before fill 8134.0 (inside); nearest on its side True; fill bar O 8135.25 H 8146.25 L 8134.5 -> fill 8144.75 (expected 8144.75, gap 0); stop 8156.75 R 12.0 target 8132.75; fill #1 of the day",
+   "y | 2024-08-06 10:46 | ny short on.vah level 18287.0 (independent 18287.0; RTH 2024-08-05 VA [17878.75,18116.25] POC 17962.75; ON ->2024-08-06 VA [18055.0,18287.0] POC 18092.75); day RTH range before fill [17966.0,18273.0] -> untouched; close before fill 18268.75 (inside); nearest on its side True; fill bar O 18268.75 H 18297.5 L 18267.5 -> fill 18287.0 (expected 18287.0, gap 0); stop 18299.0 R 12.0 target 18275.0; fill #1 of the day",
+   "y | 2020-04-28 10:00 | ny long rth.val level 8819.75 (independent 8819.75; RTH 2020-04-27 VA [8819.75,8857.5] POC 8828.75; ON ->2020-04-28 VA [8830.0,8945.75] POC 8915.5); day RTH range before fill [8827.0,8905.25] -> untouched; close before fill 8830.25 (inside); nearest on its side True; fill bar O 8829.75 H 8839.25 L 8818.0 -> fill 8819.75 (expected 8819.75, gap 0); stop 8807.75 R 12.0 target 8831.75; fill #1 of the day",
+   "y | 2025-08-28 04:07 | london short rth.vah level 23646.75 (independent 23646.75; RTH 2025-08-27 VA [23561.25,23646.75] POC 23601.0; ON ->2025-08-27 VA [23577.0,23621.5] POC 23613.5); day Globex range before fill [23487.5,23646.0] -> untouched; close before fill 23641.75 (inside); nearest on its side True; fill bar O 23640.75 H 23647.75 L 23640.25 -> fill 23646.75 (expected 23646.75, gap 0); stop 23658.75 R 12.0 target 23634.75; fill #2 of the day",
+   "y | 2020-10-13 05:32 | london short rth.vah level 12197.0 (independent 12197.0; RTH 2020-10-12 VA [12001.0,12197.0] POC 12086.5; ON ->2020-10-12 VA [11775.5,11956.75] POC 11932.25); day Globex range before fill [12023.0,12196.5] -> untouched; close before fill 12195.25 (inside); nearest on its side True; fill bar O 12194.75 H 12197.75 L 12194.5 -> fill 12197.0 (expected 12197.0, gap 0); stop 12209.0 R 12.0 target 12185.0; fill #1 of the day",
+   "y | 2021-07-26 10:00 | ny short on.vah level 15103.75 (independent 15103.75; RTH 2021-07-23 VA [14997.75,15117.25] POC 15100.5; ON ->2021-07-26 VA [15068.75,15103.75] POC 15085.0); day RTH range before fill [15040.25,15101.25] -> untouched; close before fill 15099.5 (inside); nearest on its side True; fill bar O 15099.25 H 15111.0 L 15098.5 -> fill 15103.75 (expected 15103.75, gap 0); stop 15115.75 R 12.0 target 15091.75; fill #1 of the day"
+  ]
+ },
+ "s6_overlap": {
+  "P_asia_ALL": {
+   "family_days": 328,
+   "days_both_fire": 136,
+   "family_fills": 359,
+   "inside_open_S6": 11,
+   "share_inside": 0.0306
+  },
+  "P_asia_IS": {
+   "family_days": 168,
+   "days_both_fire": 50,
+   "family_fills": 183,
+   "inside_open_S6": 6,
+   "share_inside": 0.0328
+  },
+  "P_asia_HO": {
+   "family_days": 160,
+   "days_both_fire": 86,
+   "family_fills": 176,
+   "inside_open_S6": 5,
+   "share_inside": 0.0284
+  },
+  "s_asia_ALL": {
+   "family_days": 328,
+   "days_both_fire": 136,
+   "family_fills": 341,
+   "inside_open_S6": 11,
+   "share_inside": 0.0323
+  },
+  "s_asia_IS": {
+   "family_days": 168,
+   "days_both_fire": 50,
+   "family_fills": 173,
+   "inside_open_S6": 6,
+   "share_inside": 0.0347
+  },
+  "s_asia_HO": {
+   "family_days": 160,
+   "days_both_fire": 86,
+   "family_fills": 168,
+   "inside_open_S6": 5,
+   "share_inside": 0.0298
+  },
+  "t_asia_ALL": {
+   "family_days": 328,
+   "days_both_fire": 136,
+   "family_fills": 356,
+   "inside_open_S6": 11,
+   "share_inside": 0.0309
+  },
+  "t_asia_IS": {
+   "family_days": 168,
+   "days_both_fire": 50,
+   "family_fills": 182,
+   "inside_open_S6": 6,
+   "share_inside": 0.033
+  },
+  "t_asia_HO": {
+   "family_days": 160,
+   "days_both_fire": 86,
+   "family_fills": 174,
+   "inside_open_S6": 5,
+   "share_inside": 0.0287
+  },
+  "addpoc_asia_ALL": {
+   "family_days": 525,
+   "days_both_fire": 214,
+   "family_fills": 635,
+   "inside_open_S6": 22,
+   "share_inside": 0.0346
+  },
+  "addpoc_asia_IS": {
+   "family_days": 272,
+   "days_both_fire": 87,
+   "family_fills": 320,
+   "inside_open_S6": 10,
+   "share_inside": 0.0312
+  },
+  "addpoc_asia_HO": {
+   "family_days": 253,
+   "days_both_fire": 127,
+   "family_fills": 315,
+   "inside_open_S6": 12,
+   "share_inside": 0.0381
+  },
+  "sp_asia_ALL": {
+   "family_days": 313,
+   "days_both_fire": 133,
+   "family_fills": 338,
+   "inside_open_S6": 12,
+   "share_inside": 0.0355
+  },
+  "sp_asia_IS": {
+   "family_days": 163,
+   "days_both_fire": 51,
+   "family_fills": 172,
+   "inside_open_S6": 7,
+   "share_inside": 0.0407
+  },
+  "sp_asia_HO": {
+   "family_days": 150,
+   "days_both_fire": 82,
+   "family_fills": 166,
+   "inside_open_S6": 5,
+   "share_inside": 0.0301
+  },
+  "sm_asia_ALL": {
+   "family_days": 326,
+   "days_both_fire": 133,
+   "family_fills": 362,
+   "inside_open_S6": 12,
+   "share_inside": 0.0331
+  },
+  "sm_asia_IS": {
+   "family_days": 157,
+   "days_both_fire": 49,
+   "family_fills": 170,
+   "inside_open_S6": 3,
+   "share_inside": 0.0176
+  },
+  "sm_asia_HO": {
+   "family_days": 169,
+   "days_both_fire": 84,
+   "family_fills": 192,
+   "inside_open_S6": 9,
+   "share_inside": 0.0469
+  },
+  "P_london_ALL": {
+   "family_days": 560,
+   "days_both_fire": 217,
+   "family_fills": 674,
+   "inside_open_S6": 6,
+   "share_inside": 0.0089
+  },
+  "P_london_IS": {
+   "family_days": 280,
+   "days_both_fire": 91,
+   "family_fills": 332,
+   "inside_open_S6": 3,
+   "share_inside": 0.009
+  },
+  "P_london_HO": {
+   "family_days": 280,
+   "days_both_fire": 126,
+   "family_fills": 342,
+   "inside_open_S6": 3,
+   "share_inside": 0.0088
+  },
+  "s_london_ALL": {
+   "family_days": 560,
+   "days_both_fire": 217,
+   "family_fills": 630,
+   "inside_open_S6": 5,
+   "share_inside": 0.0079
+  },
+  "s_london_IS": {
+   "family_days": 280,
+   "days_both_fire": 91,
+   "family_fills": 314,
+   "inside_open_S6": 2,
+   "share_inside": 0.0064
+  },
+  "s_london_HO": {
+   "family_days": 280,
+   "days_both_fire": 126,
+   "family_fills": 316,
+   "inside_open_S6": 3,
+   "share_inside": 0.0095
+  },
+  "t_london_ALL": {
+   "family_days": 560,
+   "days_both_fire": 217,
+   "family_fills": 662,
+   "inside_open_S6": 5,
+   "share_inside": 0.0076
+  },
+  "t_london_IS": {
+   "family_days": 280,
+   "days_both_fire": 91,
+   "family_fills": 328,
+   "inside_open_S6": 2,
+   "share_inside": 0.0061
+  },
+  "t_london_HO": {
+   "family_days": 280,
+   "days_both_fire": 126,
+   "family_fills": 334,
+   "inside_open_S6": 3,
+   "share_inside": 0.009
+  },
+  "addpoc_london_ALL": {
+   "family_days": 741,
+   "days_both_fire": 297,
+   "family_fills": 1070,
+   "inside_open_S6": 13,
+   "share_inside": 0.0121
+  },
+  "addpoc_london_IS": {
+   "family_days": 368,
+   "days_both_fire": 131,
+   "family_fills": 522,
+   "inside_open_S6": 5,
+   "share_inside": 0.0096
+  },
+  "addpoc_london_HO": {
+   "family_days": 373,
+   "days_both_fire": 166,
+   "family_fills": 548,
+   "inside_open_S6": 8,
+   "share_inside": 0.0146
+  },
+  "sp_london_ALL": {
+   "family_days": 602,
+   "days_both_fire": 249,
+   "family_fills": 705,
+   "inside_open_S6": 3,
+   "share_inside": 0.0043
+  },
+  "sp_london_IS": {
+   "family_days": 304,
+   "days_both_fire": 112,
+   "family_fills": 360,
+   "inside_open_S6": 0,
+   "share_inside": 0.0
+  },
+  "sp_london_HO": {
+   "family_days": 298,
+   "days_both_fire": 137,
+   "family_fills": 345,
+   "inside_open_S6": 3,
+   "share_inside": 0.0087
+  },
+  "sm_london_ALL": {
+   "family_days": 480,
+   "days_both_fire": 194,
+   "family_fills": 546,
+   "inside_open_S6": 1,
+   "share_inside": 0.0018
+  },
+  "sm_london_IS": {
+   "family_days": 235,
+   "days_both_fire": 78,
+   "family_fills": 266,
+   "inside_open_S6": 1,
+   "share_inside": 0.0038
+  },
+  "sm_london_HO": {
+   "family_days": 245,
+   "days_both_fire": 116,
+   "family_fills": 280,
+   "inside_open_S6": 0,
+   "share_inside": 0.0
+  },
+  "P_ny_ALL": {
+   "family_days": 891,
+   "days_both_fire": 535,
+   "family_fills": 1152,
+   "inside_open_S6": 18,
+   "share_inside": 0.0156
+  },
+  "P_ny_IS": {
+   "family_days": 456,
+   "days_both_fire": 276,
+   "family_fills": 585,
+   "inside_open_S6": 3,
+   "share_inside": 0.0051
+  },
+  "P_ny_HO": {
+   "family_days": 435,
+   "days_both_fire": 259,
+   "family_fills": 567,
+   "inside_open_S6": 15,
+   "share_inside": 0.0265
+  },
+  "s_ny_ALL": {
+   "family_days": 891,
+   "days_both_fire": 535,
+   "family_fills": 1091,
+   "inside_open_S6": 18,
+   "share_inside": 0.0165
+  },
+  "s_ny_IS": {
+   "family_days": 456,
+   "days_both_fire": 276,
+   "family_fills": 557,
+   "inside_open_S6": 3,
+   "share_inside": 0.0054
+  },
+  "s_ny_HO": {
+   "family_days": 435,
+   "days_both_fire": 259,
+   "family_fills": 534,
+   "inside_open_S6": 15,
+   "share_inside": 0.0281
+  },
+  "t_ny_ALL": {
+   "family_days": 891,
+   "days_both_fire": 535,
+   "family_fills": 1146,
+   "inside_open_S6": 18,
+   "share_inside": 0.0157
+  },
+  "t_ny_IS": {
+   "family_days": 456,
+   "days_both_fire": 276,
+   "family_fills": 580,
+   "inside_open_S6": 3,
+   "share_inside": 0.0052
+  },
+  "t_ny_HO": {
+   "family_days": 435,
+   "days_both_fire": 259,
+   "family_fills": 566,
+   "inside_open_S6": 15,
+   "share_inside": 0.0265
+  },
+  "addpoc_ny_ALL": {
+   "family_days": 1036,
+   "days_both_fire": 629,
+   "family_fills": 1729,
+   "inside_open_S6": 32,
+   "share_inside": 0.0185
+  },
+  "addpoc_ny_IS": {
+   "family_days": 534,
+   "days_both_fire": 329,
+   "family_fills": 881,
+   "inside_open_S6": 10,
+   "share_inside": 0.0114
+  },
+  "addpoc_ny_HO": {
+   "family_days": 502,
+   "days_both_fire": 300,
+   "family_fills": 848,
+   "inside_open_S6": 22,
+   "share_inside": 0.0259
+  },
+  "sp_ny_ALL": {
+   "family_days": 978,
+   "days_both_fire": 606,
+   "family_fills": 1311,
+   "inside_open_S6": 27,
+   "share_inside": 0.0206
+  },
+  "sp_ny_IS": {
+   "family_days": 507,
+   "days_both_fire": 314,
+   "family_fills": 681,
+   "inside_open_S6": 14,
+   "share_inside": 0.0206
+  },
+  "sp_ny_HO": {
+   "family_days": 471,
+   "days_both_fire": 292,
+   "family_fills": 630,
+   "inside_open_S6": 13,
+   "share_inside": 0.0206
+  },
+  "sm_ny_ALL": {
+   "family_days": 804,
+   "days_both_fire": 490,
+   "family_fills": 951,
+   "inside_open_S6": 15,
+   "share_inside": 0.0158
+  },
+  "sm_ny_IS": {
+   "family_days": 421,
+   "days_both_fire": 258,
+   "family_fills": 503,
+   "inside_open_S6": 5,
+   "share_inside": 0.0099
+  },
+  "sm_ny_HO": {
+   "family_days": 383,
+   "days_both_fire": 232,
+   "family_fills": 448,
+   "inside_open_S6": 10,
+   "share_inside": 0.0223
+  }
+ },
+ "mde_input": {
+  "P_asia_ALL": {
+   "sd_S6": 0.9705,
+   "n": 359,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1275,
+   "mde_total": 45.79
+  },
+  "P_asia_IS": {
+   "sd_S6": 0.9683,
+   "n": 183,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1782,
+   "mde_total": 32.62
+  },
+  "P_asia_HO": {
+   "sd_S6": 0.9721,
+   "n": 176,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1825,
+   "mde_total": 32.11
+  },
+  "s_asia_ALL": {
+   "sd_S6": 0.9705,
+   "n": 341,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1309,
+   "mde_total": 44.62
+  },
+  "s_asia_IS": {
+   "sd_S6": 0.9683,
+   "n": 173,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1833,
+   "mde_total": 31.71
+  },
+  "s_asia_HO": {
+   "sd_S6": 0.9721,
+   "n": 168,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1868,
+   "mde_total": 31.38
+  },
+  "t_asia_ALL": {
+   "sd_S6": 0.9705,
+   "n": 356,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1281,
+   "mde_total": 45.6
+  },
+  "t_asia_IS": {
+   "sd_S6": 0.9683,
+   "n": 182,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1787,
+   "mde_total": 32.53
+  },
+  "t_asia_HO": {
+   "sd_S6": 0.9721,
+   "n": 174,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1835,
+   "mde_total": 31.93
+  },
+  "addpoc_asia_ALL": {
+   "sd_S6": 0.9705,
+   "n": 635,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0959,
+   "mde_total": 60.9
+  },
+  "addpoc_asia_IS": {
+   "sd_S6": 0.9683,
+   "n": 320,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1348,
+   "mde_total": 43.13
+  },
+  "addpoc_asia_HO": {
+   "sd_S6": 0.9721,
+   "n": 315,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1364,
+   "mde_total": 42.96
+  },
+  "sp_asia_ALL": {
+   "sd_S6": 0.9705,
+   "n": 338,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1314,
+   "mde_total": 44.43
+  },
+  "sp_asia_IS": {
+   "sd_S6": 0.9683,
+   "n": 172,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1838,
+   "mde_total": 31.62
+  },
+  "sp_asia_HO": {
+   "sd_S6": 0.9721,
+   "n": 166,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1879,
+   "mde_total": 31.19
+  },
+  "sm_asia_ALL": {
+   "sd_S6": 0.9705,
+   "n": 362,
+   "n_ge_20": true,
+   "mde_per_trade": 0.127,
+   "mde_total": 45.98
+  },
+  "sm_asia_IS": {
+   "sd_S6": 0.9683,
+   "n": 170,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1849,
+   "mde_total": 31.44
+  },
+  "sm_asia_HO": {
+   "sd_S6": 0.9721,
+   "n": 192,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1747,
+   "mde_total": 33.54
+  },
+  "P_london_ALL": {
+   "sd_S6": 0.9847,
+   "n": 674,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0944,
+   "mde_total": 63.66
+  },
+  "P_london_IS": {
+   "sd_S6": 0.9736,
+   "n": 332,
+   "n_ge_20": true,
+   "mde_per_trade": 0.133,
+   "mde_total": 44.17
+  },
+  "P_london_HO": {
+   "sd_S6": 0.9939,
+   "n": 342,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1338,
+   "mde_total": 45.77
+  },
+  "s_london_ALL": {
+   "sd_S6": 0.9847,
+   "n": 630,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0977,
+   "mde_total": 61.54
+  },
+  "s_london_IS": {
+   "sd_S6": 0.9736,
+   "n": 314,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1368,
+   "mde_total": 42.96
+  },
+  "s_london_HO": {
+   "sd_S6": 0.9939,
+   "n": 316,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1392,
+   "mde_total": 43.99
+  },
+  "t_london_ALL": {
+   "sd_S6": 0.9847,
+   "n": 662,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0953,
+   "mde_total": 63.09
+  },
+  "t_london_IS": {
+   "sd_S6": 0.9736,
+   "n": 328,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1339,
+   "mde_total": 43.9
+  },
+  "t_london_HO": {
+   "sd_S6": 0.9939,
+   "n": 334,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1354,
+   "mde_total": 45.23
+  },
+  "addpoc_london_ALL": {
+   "sd_S6": 0.9847,
+   "n": 1070,
+   "n_ge_20": true,
+   "mde_per_trade": 0.075,
+   "mde_total": 80.21
+  },
+  "addpoc_london_IS": {
+   "sd_S6": 0.9736,
+   "n": 522,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1061,
+   "mde_total": 55.39
+  },
+  "addpoc_london_HO": {
+   "sd_S6": 0.9939,
+   "n": 548,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1057,
+   "mde_total": 57.93
+  },
+  "sp_london_ALL": {
+   "sd_S6": 0.9847,
+   "n": 705,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0923,
+   "mde_total": 65.1
+  },
+  "sp_london_IS": {
+   "sd_S6": 0.9736,
+   "n": 360,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1278,
+   "mde_total": 46.0
+  },
+  "sp_london_HO": {
+   "sd_S6": 0.9939,
+   "n": 345,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1332,
+   "mde_total": 45.97
+  },
+  "sm_london_ALL": {
+   "sd_S6": 0.9847,
+   "n": 546,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1049,
+   "mde_total": 57.29
+  },
+  "sm_london_IS": {
+   "sd_S6": 0.9736,
+   "n": 266,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1486,
+   "mde_total": 39.54
+  },
+  "sm_london_HO": {
+   "sd_S6": 0.9939,
+   "n": 280,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1479,
+   "mde_total": 41.41
+  },
+  "P_ny_ALL": {
+   "sd_S6": 0.9966,
+   "n": 1152,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0731,
+   "mde_total": 84.22
+  },
+  "P_ny_IS": {
+   "sd_S6": 0.995,
+   "n": 585,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1024,
+   "mde_total": 59.92
+  },
+  "P_ny_HO": {
+   "sd_S6": 0.9985,
+   "n": 567,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1044,
+   "mde_total": 59.21
+  },
+  "s_ny_ALL": {
+   "sd_S6": 0.9966,
+   "n": 1091,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0751,
+   "mde_total": 81.96
+  },
+  "s_ny_IS": {
+   "sd_S6": 0.995,
+   "n": 557,
+   "n_ge_20": true,
+   "mde_per_trade": 0.105,
+   "mde_total": 58.47
+  },
+  "s_ny_HO": {
+   "sd_S6": 0.9985,
+   "n": 534,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1076,
+   "mde_total": 57.46
+  },
+  "t_ny_ALL": {
+   "sd_S6": 0.9966,
+   "n": 1146,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0733,
+   "mde_total": 84.0
+  },
+  "t_ny_IS": {
+   "sd_S6": 0.995,
+   "n": 580,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1029,
+   "mde_total": 59.67
+  },
+  "t_ny_HO": {
+   "sd_S6": 0.9985,
+   "n": 566,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1045,
+   "mde_total": 59.15
+  },
+  "addpoc_ny_ALL": {
+   "sd_S6": 0.9966,
+   "n": 1729,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0597,
+   "mde_total": 103.18
+  },
+  "addpoc_ny_IS": {
+   "sd_S6": 0.995,
+   "n": 881,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0835,
+   "mde_total": 73.54
+  },
+  "addpoc_ny_HO": {
+   "sd_S6": 0.9985,
+   "n": 848,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0854,
+   "mde_total": 72.4
+  },
+  "sp_ny_ALL": {
+   "sd_S6": 0.9966,
+   "n": 1311,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0685,
+   "mde_total": 89.85
+  },
+  "sp_ny_IS": {
+   "sd_S6": 0.995,
+   "n": 681,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0949,
+   "mde_total": 64.65
+  },
+  "sp_ny_HO": {
+   "sd_S6": 0.9985,
+   "n": 630,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0991,
+   "mde_total": 62.41
+  },
+  "sm_ny_ALL": {
+   "sd_S6": 0.9966,
+   "n": 951,
+   "n_ge_20": true,
+   "mde_per_trade": 0.0805,
+   "mde_total": 76.52
+  },
+  "sm_ny_IS": {
+   "sd_S6": 0.995,
+   "n": 503,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1105,
+   "mde_total": 55.57
+  },
+  "sm_ny_HO": {
+   "sd_S6": 0.9985,
+   "n": 448,
+   "n_ge_20": true,
+   "mde_per_trade": 0.1175,
+   "mde_total": 52.63
+  }
+ }
+}

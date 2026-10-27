@@ -1,0 +1,85 @@
+# v0.53.0+c43a5f2 vp_level london 2024-02-26 -> 2024-04-01: levels / placements / cancels (reason) / both-touch / fills (open); exits and outcomes are not printed; printed from 2024-03-01
+{"type": "vpl_levels", "dt": "2024-03-01 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18066.75], ["rth", "val", 17990.0], ["on", "vah", 17992.25], ["on", "val", 17847.75]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-01 02:00:00", "side": "long", "line": 17990.0, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-01 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-04 02:00:00", "n": 4, "touched_before": 1, "levels": [["rth", "vah", 18372.75], ["rth", "val", 18180.0], ["on", "vah", 18121.75], ["on", "val", 18033.75]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-04 02:00:00", "side": "short", "line": 18372.75, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-04 02:00:00", "side": "long", "line": 18180.0, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"side": "short", "entry": 18372.75, "stop": 18384.75, "tp": 18360.75, "r": 12.0, "setup_dt": "2024-03-04 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-04 04:06:00", "dt": "2024-03-04 04:06:00", "kind": "open", "vpl_profile": "rth", "vpl_kind": "vah", "vpl_level": 18372.75, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-04 04:09:00", "side": "long", "line": 18180.0, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-04 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-05 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18324.75], ["rth", "val", 18289.25], ["on", "vah", 18354.25], ["on", "val", 18326.25]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-05 02:00:00", "side": "short", "line": 18324.75, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-05 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-06 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 17978.5], ["rth", "val", 17849.25], ["on", "vah", 18185.75], ["on", "val", 18123.75]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-06 02:00:00", "side": "short", "line": 18185.75, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-06 02:00:00", "side": "long", "line": 17849.25, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-06 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-07 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18105.75], ["rth", "val", 18008.0], ["on", "vah", 18105.5], ["on", "val", 18011.75]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-07 02:00:00", "side": "short", "line": 18105.5, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"side": "short", "entry": 18105.5, "stop": 18117.5, "tp": 18093.5, "r": 12.0, "setup_dt": "2024-03-07 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-07 05:45:00", "dt": "2024-03-07 05:45:00", "kind": "open", "vpl_profile": "on", "vpl_kind": "vah", "vpl_level": 18105.5, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_levels", "dt": "2024-03-08 02:00:00", "n": 4, "touched_before": 1, "levels": [["rth", "vah", 18359.0], ["rth", "val", 18224.25], ["on", "vah", 18188.5], ["on", "val", 17978.25]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-08 02:00:00", "side": "short", "line": 18359.0, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-08 02:00:00", "side": "long", "line": 18224.25, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"side": "long", "entry": 18224.25, "stop": 18212.25, "tp": 18236.25, "r": 12.0, "setup_dt": "2024-03-08 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-08 08:30:00", "dt": "2024-03-08 08:30:00", "kind": "open", "vpl_profile": "rth", "vpl_kind": "val", "vpl_level": 18224.25, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-08 08:31:00", "side": "long", "line": 17978.25, "r": 12.0, "profile": "on", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-08 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-11 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18289.0], ["rth", "val", 18017.0], ["on", "vah", 18368.75], ["on", "val", 18288.0]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-11 02:00:00", "side": "short", "line": 18289.0, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-11 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-12 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 17999.25], ["rth", "val", 17941.25], ["on", "vah", 18044.0], ["on", "val", 17979.5]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-12 02:00:00", "side": "long", "line": 17979.5, "r": 12.0, "profile": "on", "level_kind": "val", "kind": "vpl_place"}
+{"side": "long", "entry": 17979.5, "stop": 17967.5, "tp": 17991.5, "r": 12.0, "setup_dt": "2024-03-12 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-12 08:30:00", "dt": "2024-03-12 08:30:00", "kind": "open", "vpl_profile": "on", "vpl_kind": "val", "vpl_level": 17979.5, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-12 08:31:00", "side": "long", "line": 17941.25, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-12 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-13 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18240.0], ["rth", "val", 18078.0], ["on", "vah", 18084.5], ["on", "val", 18032.5]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-13 02:00:00", "side": "long", "line": 18078.0, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-13 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-14 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18378.25], ["rth", "val", 18313.75], ["on", "vah", 18488.5], ["on", "val", 18435.25]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-14 02:00:00", "side": "short", "line": 18488.5, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-14 02:00:00", "side": "long", "line": 18313.75, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-14 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-15 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18322.75], ["rth", "val", 18230.0], ["on", "vah", 18400.5], ["on", "val", 18350.5]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-15 02:00:00", "side": "short", "line": 18322.75, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"side": "short", "entry": 18322.75, "stop": 18334.75, "tp": 18310.75, "r": 12.0, "setup_dt": "2024-03-15 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-15 06:41:00", "dt": "2024-03-15 06:41:00", "kind": "open", "vpl_profile": "rth", "vpl_kind": "vah", "vpl_level": 18322.75, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-15 06:58:00", "side": "short", "line": 18400.5, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-15 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-18 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18114.25], ["rth", "val", 18042.75], ["on", "vah", 18293.75], ["on", "val", 18205.5]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-18 02:00:00", "side": "short", "line": 18293.75, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-18 02:00:00", "side": "long", "line": 18042.75, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"side": "short", "entry": 18293.75, "stop": 18305.75, "tp": 18281.75, "r": 12.0, "setup_dt": "2024-03-18 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-18 09:15:00", "dt": "2024-03-18 09:15:00", "kind": "open", "vpl_profile": "on", "vpl_kind": "vah", "vpl_level": 18293.75, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-18 09:21:00", "side": "long", "line": 18042.75, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-18 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-19 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18347.5], ["rth", "val", 18266.75], ["on", "vah", 18296.0], ["on", "val", 18155.0]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-19 02:00:00", "side": "short", "line": 18296.0, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-19 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-20 02:00:00", "n": 4, "touched_before": 1, "levels": [["rth", "vah", 18287.25], ["rth", "val", 18119.75], ["on", "vah", 18217.0], ["on", "val", 18128.0]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-20 02:00:00", "side": "short", "line": 18287.25, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-20 02:00:00", "side": "long", "line": 18128.0, "r": 12.0, "profile": "on", "level_kind": "val", "kind": "vpl_place"}
+{"side": "short", "entry": 18287.25, "stop": 18299.25, "tp": 18275.25, "r": 12.0, "setup_dt": "2024-03-20 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-20 06:33:00", "dt": "2024-03-20 06:33:00", "kind": "open", "vpl_profile": "rth", "vpl_kind": "vah", "vpl_level": 18287.25, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-20 07:04:00", "side": "long", "line": 18128.0, "r": 12.0, "profile": "on", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-20 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-21 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18392.5], ["rth", "val", 18246.75], ["on", "vah", 18321.25], ["on", "val", 18256.5]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-21 02:00:00", "side": "long", "line": 18256.5, "r": 12.0, "profile": "on", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-21 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-22 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18704.0], ["rth", "val", 18625.0], ["on", "vah", 18663.25], ["on", "val", 18592.25]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-22 02:00:00", "side": "short", "line": 18663.25, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-22 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-25 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18582.25], ["rth", "val", 18503.5], ["on", "vah", 18593.75], ["on", "val", 18529.25]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-25 02:00:00", "side": "long", "line": 18529.25, "r": 12.0, "profile": "on", "level_kind": "val", "kind": "vpl_place"}
+{"side": "long", "entry": 18529.25, "stop": 18517.25, "tp": 18541.25, "r": 12.0, "setup_dt": "2024-03-25 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-25 05:55:00", "dt": "2024-03-25 05:55:00", "kind": "open", "vpl_profile": "on", "vpl_kind": "val", "vpl_level": 18529.25, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-25 06:01:00", "side": "long", "line": 18503.5, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"side": "long", "entry": 18503.5, "stop": 18491.5, "tp": 18515.5, "r": 12.0, "setup_dt": "2024-03-25 06:01:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-25 06:47:00", "dt": "2024-03-25 06:47:00", "kind": "open", "vpl_profile": "rth", "vpl_kind": "val", "vpl_level": 18503.5, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 2}
+{"type": "vpl_levels", "dt": "2024-03-26 02:00:00", "n": 4, "touched_before": 0, "levels": [["rth", "vah", 18563.0], ["rth", "val", 18505.75], ["on", "vah", 18556.75], ["on", "val", 18456.5]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-26 02:00:00", "side": "short", "line": 18556.75, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-26 02:00:00", "side": "long", "line": 18505.75, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"side": "short", "entry": 18556.75, "stop": 18568.75, "tp": 18544.75, "r": 12.0, "setup_dt": "2024-03-26 02:00:00", "breakout_dt": null, "stop_dt": null, "fill_dt": "2024-03-26 02:39:00", "dt": "2024-03-26 02:39:00", "kind": "open", "vpl_profile": "on", "vpl_kind": "vah", "vpl_level": 18556.75, "vpl_gap_fill": 0, "vpl_gap_pts": 0.0, "vpl_fill_idx_day": 1}
+{"type": "vpl_place", "dt": "2024-03-26 02:53:00", "side": "long", "line": 18505.75, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-26 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-27 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18589.25], ["rth", "val", 18536.0], ["on", "vah", 18613.5], ["on", "val", 18560.0]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-27 02:00:00", "side": "short", "line": 18589.25, "r": 12.0, "profile": "rth", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-27 09:30:00", "reason": "window", "kind": "vpl_cancel"}
+{"type": "vpl_levels", "dt": "2024-03-28 02:00:00", "n": 4, "touched_before": 2, "levels": [["rth", "vah", 18456.75], ["rth", "val", 18394.25], ["on", "vah", 18541.75], ["on", "val", 18488.0]], "kind": "vpl_levels"}
+{"type": "vpl_place", "dt": "2024-03-28 02:00:00", "side": "short", "line": 18541.75, "r": 12.0, "profile": "on", "level_kind": "vah", "kind": "vpl_place"}
+{"type": "vpl_place", "dt": "2024-03-28 02:00:00", "side": "long", "line": 18394.25, "r": 12.0, "profile": "rth", "level_kind": "val", "kind": "vpl_place"}
+{"type": "vpl_cancel", "dt": "2024-03-28 09:30:00", "reason": "window", "kind": "vpl_cancel"}

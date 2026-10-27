@@ -1,0 +1,27 @@
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell M202403 --start 2024-02-26 --end 2024-04-01 --print-from 2024-03-01 --month-print research/T47_volume_profile/battery/results/E4/month_2024-03_asia.txt > research/T47_volume_profile/battery/runs/E4/M202403_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell P  > research/T47_volume_profile/battery/runs/E4/P_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell s --set vp_lvl_stop_mode=va_half > research/T47_volume_profile/battery/runs/E4/s_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell t --set vp_lvl_target=poc > research/T47_volume_profile/battery/runs/E4/t_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell p --set vp_lvl_add_poc=true > research/T47_volume_profile/battery/runs/E4/p_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell sp --set vp_lvl_shift_frac=0.25 > research/T47_volume_profile/battery/runs/E4/sp_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell sm --set vp_lvl_shift_frac=-0.25 > research/T47_volume_profile/battery/runs/E4/sm_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell Z --set vp_lvl_profiles= > research/T47_volume_profile/battery/runs/E4/Z_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell M202403 --start 2024-02-26 --end 2024-04-01 --print-from 2024-03-01 --month-print research/T47_volume_profile/battery/results/E4/month_2024-03_london.txt > research/T47_volume_profile/battery/runs/E4/M202403_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell P  > research/T47_volume_profile/battery/runs/E4/P_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell s --set vp_lvl_stop_mode=va_half > research/T47_volume_profile/battery/runs/E4/s_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell t --set vp_lvl_target=poc > research/T47_volume_profile/battery/runs/E4/t_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell p --set vp_lvl_add_poc=true > research/T47_volume_profile/battery/runs/E4/p_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell sp --set vp_lvl_shift_frac=0.25 > research/T47_volume_profile/battery/runs/E4/sp_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell sm --set vp_lvl_shift_frac=-0.25 > research/T47_volume_profile/battery/runs/E4/sm_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell Z --set vp_lvl_profiles= > research/T47_volume_profile/battery/runs/E4/Z_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell M202403 --start 2024-02-26 --end 2024-04-01 --print-from 2024-03-01 --month-print research/T47_volume_profile/battery/results/E4/month_2024-03_ny.txt > research/T47_volume_profile/battery/runs/E4/M202403_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell P  > research/T47_volume_profile/battery/runs/E4/P_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell s --set vp_lvl_stop_mode=va_half > research/T47_volume_profile/battery/runs/E4/s_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell t --set vp_lvl_target=poc > research/T47_volume_profile/battery/runs/E4/t_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell p --set vp_lvl_add_poc=true > research/T47_volume_profile/battery/runs/E4/p_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell sp --set vp_lvl_shift_frac=0.25 > research/T47_volume_profile/battery/runs/E4/sp_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell sm --set vp_lvl_shift_frac=-0.25 > research/T47_volume_profile/battery/runs/E4/sm_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell Z --set vp_lvl_profiles= > research/T47_volume_profile/battery/runs/E4/Z_ny.log 2>&1
+.venv/bin/python scripts/t27_c1.py --config config/t31_asia.yaml --keep-session --cell OFF_asia --output research/T47_volume_profile/battery/runs/E4/OFF_asia.json --trades-out research/T47_volume_profile/battery/runs/E4/OFF_asia.csv > research/T47_volume_profile/battery/runs/E4/OFF_asia.log 2>&1
+.venv/bin/python scripts/t27_c1.py --config config/t31_london.yaml --keep-session --cell OFF_london --output research/T47_volume_profile/battery/runs/E4/OFF_london.json --trades-out research/T47_volume_profile/battery/runs/E4/OFF_london.csv > research/T47_volume_profile/battery/runs/E4/OFF_london.log 2>&1
+.venv/bin/python scripts/t27_c1.py --config config/t31_ny_c2.yaml --keep-session --cell OFF_ny_c2 --output research/T47_volume_profile/battery/runs/E4/OFF_ny_c2.json --trades-out research/T47_volume_profile/battery/runs/E4/OFF_ny_c2.csv > research/T47_volume_profile/battery/runs/E4/OFF_ny_c2.log 2>&1

@@ -1,0 +1,6 @@
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell P > research/T47_volume_profile/battery/runs/E4/P_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market asia --cell addpoc --set vp_lvl_add_poc=true > research/T47_volume_profile/battery/runs/E4/addpoc_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell P > research/T47_volume_profile/battery/runs/E4/P_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market london --cell addpoc --set vp_lvl_add_poc=true > research/T47_volume_profile/battery/runs/E4/addpoc_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell P > research/T47_volume_profile/battery/runs/E4/P_ny.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e4_run.py --market ny --cell addpoc --set vp_lvl_add_poc=true > research/T47_volume_profile/battery/runs/E4/addpoc_ny.log 2>&1
