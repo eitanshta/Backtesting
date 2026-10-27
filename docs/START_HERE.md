@@ -66,9 +66,11 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   **Wave F (leftovers):** POC-reclaim "reason dies" exit (`vp_exit_mode`, v0.54.0) — best-powered test of the program
   (MDE 20-26R), signed negative in all three markets; value-migration / broken-level retests (H, C) never coincide with
   S6 setups (UNJUDGEABLE); stop-after-first-loss on the balance fade (`vp_bal_stop_after_loss`, v0.55.0) worse (−61R vs
-  −39R). **T47 program: 36 verdict cells, 0 passes, six options v0.50-0.55 default OFF, S6 unchanged.** Untested, not
-  closed: stacked-level fade (A), runner-to-node (X13, user's go), moving POC target, prior-week levels, 16:00 anchor,
-  reclaim as stop-tightening, stop-after-first-win; VP15 needs ticks; TradingView visual check not done. `src/volume_profile.py` tie-break fixed (e6f724e).
+  −39R). **Wave G:** reclaim as stop-tightening (re-score screen, MDE ~15R) negative in Asia/London, NY IS-only;
+  stacked-level entries a less-bad corner of the losing E.4 family. **T47 program (L+E+F+G): 0 passes, six options
+  v0.50-0.55 default OFF, S6 unchanged; the on-disk list is exhausted.** Pending the user's go: X13 second slot,
+  reserve looks for the four leads, VP15 (ticks); moving-POC target, prior-week levels, 16:00 anchor and
+  stop-after-first-win were skipped with reasons (PREREG_G §G.0). TradingView visual check not done. `src/volume_profile.py` tie-break fixed (e6f724e).
 - **T48 (2026-10-27 overnight, backlog leftovers B27 / B29 / B33, `research/T48_backlog_leftovers/`):** three phantom re-scores on S6 with side-stratified nulls, 6 verdict cells, 0 adoptions. B27 drift veto: London DID NOT PASS, NY stage-1 pass / IS null .103 (lead P43). B29 London opex-week shorts: DID NOT PASS, underpowered. B33 floor-relative stop cap: the backlog wording max(12, k·vol24) is vacuous (every base trade is ≥ the floor); re-derived as max(18, 2·vol24) at the fill — Asia / London DID NOT PASS, **NY PASS on 2020-26 (ON +23.1 / +24.7 vs −24.6 / −13.8, p .0005 / .007 / .016, 7/7 yrs, engine identity exact) — lead P44, unconfirmed**: mostly an absolute 18-pt cap, its kept set is 12-18-pt stops (needs ticks), NY untraded. NY now has three near-independent vetoes positive in both halves (A2 draw, drift, wide stop) — a NY package is the next pre-registration, judged only on the reserve (run NY explicitly) and ticks. Verdicts `T48_backlog_leftovers/VERDICTS.md`.
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source

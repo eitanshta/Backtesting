@@ -96,8 +96,9 @@ Candidates VP1-VP15 from the Cam Cap volume-profile playlist, with definitions, 
 (1m bars; POC-keyed rules need the hlc3 approximation cousin). BLOCKED: VP15 (absorption / delta — tick data).
 **Wave L DONE 2026-10-27** (VP1-VP9, VP12, VP14 as overlays: 0 passes). **Wave E DONE 2026-10-27** (VP10 node target,
 VP13 balance fade, VP11 node stop, first-tap level entry, in the engine: 11 cells, 0 passes; leads P39-P42; verdicts in
-`battery/VERDICTS.md`). **Wave F DONE 2026-10-27** (reclaim exit, H, C, F stop-after-loss: 0 passes). **T47: L + E + F,
-36 cells, 0 PASS.** **Still open (untested, not closed):** stacked-level A-rank fade (A), runner-to-node with a second
-slot (X13, user's go), moving POC target, prior-week levels, 16:00 anchor, reclaim as stop-tightening, stop-after-first-win;
+`battery/VERDICTS.md`). **Wave F DONE 2026-10-27** (reclaim exit, H, C, F stop-after-loss: 0 passes). **Wave G DONE
+2026-10-27** (reclaim stop-tightening, stacked-level A: 0 passes; moving-POC target, prior-week levels, 16:00 anchor,
+stop-after-first-win skipped with reasons). **T47: L + E + F + G, 0 PASS; on-disk list exhausted.** Remaining need the
+user's go: X13 second slot (runner-to-node), reserve checks of the four Wave-E leads (P39-P42), VP15 (tick data);
 TradingView visual check of the definitions. **Live-path item:** paper_sim
 volume-profile options need bar priming back to 18:00 and a reconnect-gap check before any deployment.

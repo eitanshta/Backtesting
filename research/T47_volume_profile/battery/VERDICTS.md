@@ -791,3 +791,73 @@ reserve test with the user's go; nothing adopted.
 user's go), a target that follows the developing POC, prior-week levels (beyond `recent`), the 16:00 "CVP" anchor,
 the reclaim as a stop-tightening, the "stop after the first win" cap, VP15 absorption / delta (tick data). Every
 verdict above is "did not pass under THIS definition, on THIS base / as THIS family, over THIS window".
+
+---
+
+# Wave G — the last cheap leftovers (PREREG_G.md)
+
+### T47.VP-X2 (G.1) — reclaim as stop-tightening (stop to the reclaim bar's extreme ± 1 tick) — re-score screen, scored 2026-10-27 (WO#22)
+
+Definition D: on F.1's `accept` fired trades, from the reclaim bar onward the stop moves to that bar's adverse
+extreme ± 1 tick (never farther than the original stop), target unchanged, rr on the original R. Cousins: (a) stop
+at the developing POC ± 1 tick; (b) the recross fired set with the primary rule; report rows: fast (≤ 5 bars) only,
+3-pt buffer. Role: post-fill stop management; stage = re-score screen (no PASS possible). Definition status: 20/20
+by code on the user's behalf; TradingView not done; identity replay 0 mismatches. Null = random-tighten null
+(1,000 draws, seed 1; MDE G Asia 15.2R, London 13.7R, NY-c2 17.5R — powered).
+
+- **Ruling on cousin (a) (marketable stops).** Every (a) stop sits at or past the reclaim bar's close by construction
+  (a reclaim IS a close through the POC), so the walker books those exits at an unreachable price; the "as booked"
+  gains (+8.1 / +1.5 / +47.5 / +127.5) are an artefact and are **struck from the record**. Reported instead: (a)
+  with the executor's sensitivity fix (exit at the next bar's open): Asia −10.0 (−0.9 / −9.1), London −18.2, NY-c2
+  +2.3 (+15.7 / −13.5), noc2 −3.5 — the same sign as the primary everywhere. The pre-registered null had the same
+  flaw on ~10 % of its placements; the mkt-fixed null is the one quoted below (both are in `results/G/`).
+- **T47.VP-X2 / ASIA: DID NOT PASS (screen)** — base S6 Asia +72.2 → ON +66.0 (IS 32.8 → 33.0 / HO 39.5 → 33.1),
+  **ΔR −6.3 (+0.1 / −6.4)** on 169 fired trades (168 moved; the tightened stop sits at 25-75 % of the original R for
+  most), years ok 4/7, p .77 ALL / .47 IS / .84 HO (mkt-fixed null; pre-registered .87); (a) −10.0; (b) −5.5 (−4.9 /
+  −0.6); fast-only −8.1; 3-pt buffer −2.2 (−0.4 / −1.9). Tightening after an adverse close across the POC still cuts
+  the target-reachers (the stop at the reclaim bar's extreme is hit by the next wiggle) and saves little on the full
+  stops. MDE 15.2R — a signed non-pass.
+- **T47.VP-X2 / LONDON: DID NOT PASS (screen)** — +51.4 → +32.5 (21.6 / 11.0), **ΔR −18.9 (−4.4 / −14.6)**, years 3/7,
+  p .995; (a) −18.2; (b) −13.9; fast −9.6; buffer −8.9. Every wording negative in both halves.
+- **T47.VP-X2 / NEW YORK (c2): DID NOT PASS (screen)** — −38.4 → −36.3, **ΔR +2.1 (+15.2 IS / −13.1 HO)**, p .47 ALL /
+  .001 IS / .99 HO — the F.1 pattern again (an in-sample-only NY sign reversed in the holdout); NY negative in both
+  halves either way; buffer +9.7 (+10.4 / −0.7), fast +7.0. noc2 −4.9. Holm over the three p_ALL: 1.0 everywhere.
+- **Not tried:** the engine form (not warranted by the screen); a tightening that waits N bars after the reclaim; a
+  breakeven move instead of the bar extreme; a tightening on the prior-RTH POC reclaim.
+
+### T47.VP-A (G.2) — stacked-level fade (setup A): the E.4 level-entry fills with ≥ 2 value levels within 2 pt — count + slice, scored 2026-10-27 (WO#22)
+
+Definition D: E.4 P fills whose entry level has ≥ 2 of the 12 value levels (pW / pRTH / pON / dev × VAH / POC / VAL,
+roll-adjusted, at the bar before the fill) within 2 pt (cousin 4 pt; report n ≥ 3). Role: selection inside a family
+that lost; stage 0 (count, slice where ≥ 20 per half). Counts keep / cousin (IS / HO): Asia 22 / 16 (below 20 →
+UNJUDGEABLE, not scored), London 31 / 22, NY 58 / 53; n ≥ 3: 0 / 0 / 5.
+
+- **T47.VP-A (G.2) / ASIA: UNJUDGEABLE (below 20 per half).**
+- **T47.VP-A (G.2) / LONDON: no decision (stage 0: not negative in both halves, no sign above noise)** — keep 53t +3.4R
+  (IS +0.3 / HO +3.0), WR 53.8 vs 44.8 for the rest of a family at −74.7R; keep-better-than-random p .105 / .25 / .11;
+  cousin (4 pt) 101t +5.2 (+4.7 / +0.5), p .034 / .083 / .14; shorts +6.0, longs −2.6. A stacked level is a less bad
+  place for the level entry than a single level (the family loses −.11 R/t elsewhere), but the A-rank subset earns
+  ~+.06 R/t on 53 trades — a family built on it would need to beat S6 London's +.05 R/t on 1,053 trades; not built.
+- **T47.VP-A (G.2) / NEW YORK: no decision** — keep 111t −2.2 (−3.3 / +1.0), p .25; cousin 194t +4.6 (−7.5 / +12.2,
+  p .060 / .46 / .019 — HO-carried); n ≥ 3: 5t. Nothing.
+- **Not tried:** the stacked-level family as its own entry with the stack's outer edge as the stop (setup A's own
+  stop rule); a stack definition in VA-width units; stacks on the balance-fade family.
+
+Plain language (Wave G): moving the stop closer after price closes across the night's point of control against the
+trade loses in Asia and London and flips sign between halves in New York — tightening is no better than the flatten
+F.1 tested; the "stop at the POC" variant turned out to be unfillable by construction and was struck. Entries at a
+level where two or more value levels overlap are a less bad subset of a level-entry family that loses everywhere
+(London +3R on 53 trades) — not a strategy.
+
+---
+
+## Wave G — close (2026-10-27)
+
+**2 entries, 0 PASS; the primary of G.1 is signed negative in Asia and London (powered, MDE 14-15R) and IS-only in NY;
+G.2 is a count that stays below 20 per half in Asia and shows nothing above noise in London / NY.** Method note: a
+stop placed at a level that price has ALREADY closed through is marketable — the re-scorer must exit such trades at
+the next open; the cousin-(a) "as booked" numbers are struck, and `rescore_vpx2.py` keeps the fix as the default.
+**With Wave G the on-disk, no-go-needed T47 list is exhausted.** Program totals (Waves L + E + F + G): 39 verdict
+rows + slices, 0 PASS; six engine options v0.50-0.55 default OFF; four reserve-only leads (Wave E summary). Waiting
+on the user: X13 (second slot: runner-to-node, the F2-style runner), the reserve looks for the four leads, VP15 (tick
+data). Every row says only that THIS definition, on THIS base / as THIS family, over THIS window did not pass.

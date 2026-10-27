@@ -124,7 +124,13 @@ fade, node stop, and level entry. All four are OFF by default, and S6 reproduces
 - **Balance fade with "stop for the night after the first loss":** worse (−61R vs −39R). The fills after a loss were
   the better ones.
 
-**T47 overall (Waves L + E + F): 36 verdict cells, 0 passed, S6 unchanged.** Six engine options were added
+**Wave G (last two cheap checks):** moving the stop closer, instead of exiting, when price closes back across the
+point of control: still negative in Asia (−6R) and London (−19R), and New York flips between halves. One variant
+(stop at the POC itself) was struck because those stops could never have been filled. Entries where two value levels
+stack are a less-bad corner (+3R on 53 trades) of a family that loses everywhere, not a strategy. The other four
+leftovers were skipped with written reasons; every volume-profile idea that can be tested on the data we have is now done.
+
+**T47 overall (Waves L + E + F + G): 0 passed, S6 unchanged.** Six engine options were added
 (v0.50-v0.55), all OFF by default.
 
 **Four leads**, each worth one look on fresh data (after 2026-10-02) if you want it. All of them were found after the
