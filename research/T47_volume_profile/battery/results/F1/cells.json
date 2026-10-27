@@ -1,0 +1,2978 @@
+{
+ "asia": {
+  "OFF": {
+   "stamp": "v0.54.0+ba8cd8f",
+   "ALL": {
+    "n": 1044,
+    "wr": 54.56,
+    "gross": 89.25,
+    "net": 72.25,
+    "per": 0.0692,
+    "gross_per": 0.0855,
+    "maxdd": 22.66,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2020-04",
+      -6.13
+     ],
+     [
+      "2026-05",
+      -5.61
+     ],
+     [
+      "2025-11",
+      -5.36
+     ]
+    ],
+    "years": {
+     "2020": 11.31,
+     "2021": 7.92,
+     "2022": 18.71,
+     "2023": -10.87,
+     "2024": 4.93,
+     "2025": 5.17,
+     "2026": 35.08
+    },
+    "sides": {
+     "long": {
+      "n": 520,
+      "net": 63.54
+     },
+     "short": {
+      "n": 524,
+      "net": 8.71
+     }
+    },
+    "exit_mix": {
+     "target": 526,
+     "stop": 438,
+     "flatten": 80
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 17.72,
+    "stress_net": 61.91
+   },
+   "IS": {
+    "n": 357,
+    "wr": 55.79,
+    "gross": 39.09,
+    "net": 32.81,
+    "per": 0.0919,
+    "gross_per": 0.1095,
+    "maxdd": 9.44,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2020-04",
+      -6.13
+     ],
+     [
+      "2021-01",
+      -4.18
+     ],
+     [
+      "2020-10",
+      -3.34
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 173,
+      "net": 28.07
+     },
+     "short": {
+      "n": 184,
+      "net": 4.74
+     }
+    },
+    "exit_mix": {
+     "target": 183,
+     "stop": 145,
+     "flatten": 29
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 20.88,
+    "stress_net": 28.96
+   },
+   "HO": {
+    "n": 687,
+    "wr": 53.93,
+    "gross": 50.16,
+    "net": 39.45,
+    "per": 0.0574,
+    "gross_per": 0.073,
+    "maxdd": 15.21,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2026-05",
+      -5.61
+     ],
+     [
+      "2025-11",
+      -5.36
+     ],
+     [
+      "2025-03",
+      -4.42
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 347,
+      "net": 35.47
+     },
+     "short": {
+      "n": 340,
+      "net": 3.98
+     }
+    },
+    "exit_mix": {
+     "target": 343,
+     "flatten": 51,
+     "stop": 293
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 16.07,
+    "stress_net": 32.96
+   }
+  },
+  "RECL": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1057,
+    "wr": 58.37,
+    "gross": 80.51,
+    "net": 62.53,
+    "per": 0.0592,
+    "gross_per": 0.0762,
+    "maxdd": 20.96,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2026-05",
+      -6.06
+     ],
+     [
+      "2025-03",
+      -5.53
+     ],
+     [
+      "2025-11",
+      -5.01
+     ]
+    ],
+    "years": {
+     "2020": 18.16,
+     "2021": 3.69,
+     "2022": 13.3,
+     "2023": -10.04,
+     "2024": 4.0,
+     "2025": 1.6,
+     "2026": 31.82
+    },
+    "sides": {
+     "long": {
+      "n": 526,
+      "net": 51.09
+     },
+     "short": {
+      "n": 531,
+      "net": 11.44
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 174,
+     "stop": 343,
+     "target": 481,
+     "flatten": 59
+    },
+    "fired": 174,
+    "fired_net": -66.8,
+    "bars_held_fired": 14.01,
+    "bars_held_not": 13.99,
+    "stress_net": 46.77
+   },
+   "IS": {
+    "n": 359,
+    "wr": 60.44,
+    "gross": 36.65,
+    "net": 30.03,
+    "per": 0.0837,
+    "gross_per": 0.1021,
+    "maxdd": 9.84,
+    "max_consec_losses": 4,
+    "worst3_months": [
+     [
+      "2021-01",
+      -4.18
+     ],
+     [
+      "2020-04",
+      -3.9
+     ],
+     [
+      "2020-10",
+      -2.77
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 175,
+      "net": 22.71
+     },
+     "short": {
+      "n": 184,
+      "net": 7.32
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 67,
+     "stop": 108,
+     "target": 165,
+     "flatten": 19
+    },
+    "fired": 67,
+    "fired_net": -24.78,
+    "bars_held_fired": 17.03,
+    "bars_held_not": 16.18,
+    "stress_net": 24.02
+   },
+   "HO": {
+    "n": 698,
+    "wr": 57.35,
+    "gross": 43.87,
+    "net": 32.5,
+    "per": 0.0466,
+    "gross_per": 0.0628,
+    "maxdd": 14.82,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2026-05",
+      -6.06
+     ],
+     [
+      "2025-03",
+      -5.53
+     ],
+     [
+      "2025-11",
+      -5.01
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 351,
+      "net": 28.37
+     },
+     "short": {
+      "n": 347,
+      "net": 4.13
+     }
+    },
+    "exit_mix": {
+     "target": 316,
+     "flatten": 40,
+     "stop": 235,
+     "vp_reclaim": 107
+    },
+    "fired": 107,
+    "fired_net": -42.03,
+    "bars_held_fired": 12.11,
+    "bars_held_not": 12.91,
+    "stress_net": 22.75
+   }
+  },
+  "RECL_a": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1055,
+    "wr": 57.96,
+    "gross": 88.18,
+    "net": 70.52,
+    "per": 0.0668,
+    "gross_per": 0.0836,
+    "maxdd": 20.6,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2025-03",
+      -7.02
+     ],
+     [
+      "2026-05",
+      -6.65
+     ],
+     [
+      "2025-11",
+      -5.23
+     ]
+    ],
+    "years": {
+     "2020": 17.04,
+     "2021": 5.21,
+     "2022": 17.02,
+     "2023": -10.27,
+     "2024": 5.73,
+     "2025": 1.6,
+     "2026": 34.19
+    },
+    "sides": {
+     "long": {
+      "n": 525,
+      "net": 59.42
+     },
+     "short": {
+      "n": 530,
+      "net": 11.1
+     }
+    },
+    "exit_mix": {
+     "target": 499,
+     "stop": 362,
+     "vp_reclaim": 132,
+     "flatten": 62
+    },
+    "fired": 132,
+    "fired_net": -56.8,
+    "bars_held_fired": 18.7,
+    "bars_held_not": 14.27,
+    "stress_net": 56.31
+   },
+   "IS": {
+    "n": 358,
+    "wr": 60.35,
+    "gross": 40.38,
+    "net": 33.9,
+    "per": 0.0947,
+    "gross_per": 0.1128,
+    "maxdd": 10.22,
+    "max_consec_losses": 4,
+    "worst3_months": [
+     [
+      "2021-01",
+      -4.18
+     ],
+     [
+      "2020-04",
+      -3.25
+     ],
+     [
+      "2020-10",
+      -2.94
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 174,
+      "net": 27.15
+     },
+     "short": {
+      "n": 184,
+      "net": 6.75
+     }
+    },
+    "exit_mix": {
+     "target": 172,
+     "stop": 113,
+     "vp_reclaim": 53,
+     "flatten": 20
+    },
+    "fired": 53,
+    "fired_net": -22.1,
+    "bars_held_fired": 21.64,
+    "bars_held_not": 16.68,
+    "stress_net": 28.45
+   },
+   "HO": {
+    "n": 697,
+    "wr": 56.77,
+    "gross": 47.8,
+    "net": 36.62,
+    "per": 0.0525,
+    "gross_per": 0.0686,
+    "maxdd": 16.48,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2025-03",
+      -7.02
+     ],
+     [
+      "2026-05",
+      -6.65
+     ],
+     [
+      "2025-11",
+      -5.23
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 351,
+      "net": 32.26
+     },
+     "short": {
+      "n": 346,
+      "net": 4.36
+     }
+    },
+    "exit_mix": {
+     "target": 327,
+     "flatten": 42,
+     "stop": 249,
+     "vp_reclaim": 79
+    },
+    "fired": 79,
+    "fired_net": -34.69,
+    "bars_held_fired": 16.72,
+    "bars_held_not": 13.09,
+    "stress_net": 27.86
+   }
+  },
+  "RECL_b": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1052,
+    "wr": 53.59,
+    "gross": 77.73,
+    "net": 59.6,
+    "per": 0.0567,
+    "gross_per": 0.0739,
+    "maxdd": 18.5,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2025-11",
+      -6.58
+     ],
+     [
+      "2026-05",
+      -5.48
+     ],
+     [
+      "2020-04",
+      -5.15
+     ]
+    ],
+    "years": {
+     "2020": 10.38,
+     "2021": 7.14,
+     "2022": 11.92,
+     "2023": -9.56,
+     "2024": 7.19,
+     "2025": -2.32,
+     "2026": 34.85
+    },
+    "sides": {
+     "long": {
+      "n": 521,
+      "net": 55.34
+     },
+     "short": {
+      "n": 531,
+      "net": 4.26
+     }
+    },
+    "exit_mix": {
+     "target": 463,
+     "stop": 401,
+     "vp_reclaim": 119,
+     "flatten": 69
+    },
+    "fired": 119,
+    "fired_net": 13.93,
+    "bars_held_fired": 14.15,
+    "bars_held_not": 15.74,
+    "stress_net": 44.94
+   },
+   "IS": {
+    "n": 360,
+    "wr": 53.55,
+    "gross": 30.61,
+    "net": 23.75,
+    "per": 0.066,
+    "gross_per": 0.085,
+    "maxdd": 10.25,
+    "max_consec_losses": 4,
+    "worst3_months": [
+     [
+      "2020-04",
+      -5.15
+     ],
+     [
+      "2021-01",
+      -4.18
+     ],
+     [
+      "2023-03",
+      -2.66
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 173,
+      "net": 22.18
+     },
+     "short": {
+      "n": 187,
+      "net": 1.57
+     }
+    },
+    "exit_mix": {
+     "target": 151,
+     "stop": 131,
+     "vp_reclaim": 53,
+     "flatten": 25
+    },
+    "fired": 53,
+    "fired_net": 8.37,
+    "bars_held_fired": 13.3,
+    "bars_held_not": 19.15,
+    "stress_net": 17.81
+   },
+   "HO": {
+    "n": 692,
+    "wr": 53.61,
+    "gross": 47.12,
+    "net": 35.85,
+    "per": 0.0518,
+    "gross_per": 0.0681,
+    "maxdd": 11.98,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2025-11",
+      -6.58
+     ],
+     [
+      "2026-05",
+      -5.48
+     ],
+     [
+      "2025-03",
+      -4.42
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 348,
+      "net": 33.16
+     },
+     "short": {
+      "n": 344,
+      "net": 2.69
+     }
+    },
+    "exit_mix": {
+     "target": 312,
+     "flatten": 44,
+     "stop": 270,
+     "vp_reclaim": 66
+    },
+    "fired": 66,
+    "fired_net": 5.56,
+    "bars_held_fired": 14.83,
+    "bars_held_not": 14.07,
+    "stress_net": 27.13
+   }
+  },
+  "RECL_f": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1054,
+    "wr": 56.87,
+    "gross": 80.46,
+    "net": 62.85,
+    "per": 0.0596,
+    "gross_per": 0.0763,
+    "maxdd": 20.78,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2025-11",
+      -6.96
+     ],
+     [
+      "2026-05",
+      -6.72
+     ],
+     [
+      "2025-03",
+      -6.25
+     ]
+    ],
+    "years": {
+     "2020": 12.13,
+     "2021": 5.6,
+     "2022": 15.03,
+     "2023": -9.19,
+     "2024": 4.11,
+     "2025": 0.31,
+     "2026": 34.86
+    },
+    "sides": {
+     "long": {
+      "n": 524,
+      "net": 51.19
+     },
+     "short": {
+      "n": 530,
+      "net": 11.65
+     }
+    },
+    "exit_mix": {
+     "target": 501,
+     "stop": 380,
+     "vp_reclaim": 108,
+     "flatten": 65
+    },
+    "fired": 108,
+    "fired_net": -46.0,
+    "bars_held_fired": 10.07,
+    "bars_held_not": 15.94,
+    "stress_net": 49.23
+   },
+   "IS": {
+    "n": 357,
+    "wr": 58.25,
+    "gross": 35.34,
+    "net": 28.9,
+    "per": 0.081,
+    "gross_per": 0.099,
+    "maxdd": 9.74,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2020-04",
+      -5.55
+     ],
+     [
+      "2021-01",
+      -4.18
+     ],
+     [
+      "2020-06",
+      -3.16
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 173,
+      "net": 21.72
+     },
+     "short": {
+      "n": 184,
+      "net": 7.18
+     }
+    },
+    "exit_mix": {
+     "target": 173,
+     "stop": 124,
+     "vp_reclaim": 37,
+     "flatten": 23
+    },
+    "fired": 37,
+    "fired_net": -16.32,
+    "bars_held_fired": 12.38,
+    "bars_held_not": 19.18,
+    "stress_net": 23.87
+   },
+   "HO": {
+    "n": 697,
+    "wr": 56.16,
+    "gross": 45.11,
+    "net": 33.95,
+    "per": 0.0487,
+    "gross_per": 0.0647,
+    "maxdd": 15.01,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2025-11",
+      -6.96
+     ],
+     [
+      "2026-05",
+      -6.72
+     ],
+     [
+      "2025-03",
+      -6.25
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 351,
+      "net": 29.47
+     },
+     "short": {
+      "n": 346,
+      "net": 4.47
+     }
+    },
+    "exit_mix": {
+     "target": 328,
+     "flatten": 42,
+     "stop": 256,
+     "vp_reclaim": 71
+    },
+    "fired": 71,
+    "fired_net": -29.67,
+    "bars_held_fired": 8.87,
+    "bars_held_not": 14.29,
+    "stress_net": 25.36
+   }
+  }
+ },
+ "london": {
+  "OFF": {
+   "stamp": "v0.54.0+ba8cd8f",
+   "ALL": {
+    "n": 1053,
+    "wr": 53.6,
+    "gross": 68.18,
+    "net": 51.43,
+    "per": 0.0488,
+    "gross_per": 0.0648,
+    "maxdd": 22.77,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2022-04",
+      -8.43
+     ],
+     [
+      "2026-07",
+      -7.58
+     ],
+     [
+      "2022-05",
+      -6.91
+     ]
+    ],
+    "years": {
+     "2020": -0.23,
+     "2021": 18.2,
+     "2022": 8.08,
+     "2023": 6.39,
+     "2024": 12.23,
+     "2025": 11.96,
+     "2026": -5.2
+    },
+    "sides": {
+     "long": {
+      "n": 534,
+      "net": 28.04
+     },
+     "short": {
+      "n": 519,
+      "net": 23.39
+     }
+    },
+    "exit_mix": {
+     "stop": 464,
+     "target": 536,
+     "flatten": 53
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 17.26,
+    "stress_net": 42.54
+   },
+   "IS": {
+    "n": 456,
+    "wr": 54.16,
+    "gross": 33.4,
+    "net": 25.93,
+    "per": 0.0569,
+    "gross_per": 0.0732,
+    "maxdd": 22.77,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2022-04",
+      -8.43
+     ],
+     [
+      "2022-05",
+      -6.91
+     ],
+     [
+      "2020-08",
+      -5.72
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 218,
+      "net": 10.68
+     },
+     "short": {
+      "n": 238,
+      "net": 15.24
+     }
+    },
+    "exit_mix": {
+     "stop": 193,
+     "target": 228,
+     "flatten": 35
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 18.97,
+    "stress_net": 21.6
+   },
+   "HO": {
+    "n": 597,
+    "wr": 53.2,
+    "gross": 34.79,
+    "net": 25.5,
+    "per": 0.0427,
+    "gross_per": 0.0583,
+    "maxdd": 14.86,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2026-07",
+      -7.58
+     ],
+     [
+      "2026-08",
+      -5.44
+     ],
+     [
+      "2026-04",
+      -4.55
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 316,
+      "net": 17.36
+     },
+     "short": {
+      "n": 281,
+      "net": 8.14
+     }
+    },
+    "exit_mix": {
+     "target": 308,
+     "flatten": 18,
+     "stop": 271
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 15.96,
+    "stress_net": 20.94
+   }
+  },
+  "RECL": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1056,
+    "wr": 56.71,
+    "gross": 50.79,
+    "net": 33.31,
+    "per": 0.0315,
+    "gross_per": 0.0481,
+    "maxdd": 20.98,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2026-07",
+      -9.75
+     ],
+     [
+      "2022-04",
+      -9.22
+     ],
+     [
+      "2022-05",
+      -6.31
+     ]
+    ],
+    "years": {
+     "2020": -0.69,
+     "2021": 9.48,
+     "2022": 15.66,
+     "2023": 5.51,
+     "2024": 12.11,
+     "2025": 1.58,
+     "2026": -10.33
+    },
+    "sides": {
+     "long": {
+      "n": 535,
+      "net": 10.8
+     },
+     "short": {
+      "n": 521,
+      "net": 22.51
+     }
+    },
+    "exit_mix": {
+     "stop": 374,
+     "target": 490,
+     "vp_reclaim": 150,
+     "flatten": 42
+    },
+    "fired": 150,
+    "fired_net": -68.9,
+    "bars_held_fired": 14.4,
+    "bars_held_not": 14.75,
+    "stress_net": 19.78
+   },
+   "IS": {
+    "n": 456,
+    "wr": 58.66,
+    "gross": 31.55,
+    "net": 23.79,
+    "per": 0.0522,
+    "gross_per": 0.0692,
+    "maxdd": 20.98,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2022-04",
+      -9.22
+     ],
+     [
+      "2022-05",
+      -6.31
+     ],
+     [
+      "2020-08",
+      -5.34
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 218,
+      "net": 5.74
+     },
+     "short": {
+      "n": 238,
+      "net": 18.06
+     }
+    },
+    "exit_mix": {
+     "stop": 148,
+     "target": 210,
+     "vp_reclaim": 69,
+     "flatten": 29
+    },
+    "fired": 69,
+    "fired_net": -32.78,
+    "bars_held_fired": 18.0,
+    "bars_held_not": 15.66,
+    "stress_net": 17.28
+   },
+   "HO": {
+    "n": 600,
+    "wr": 55.34,
+    "gross": 19.24,
+    "net": 9.52,
+    "per": 0.0159,
+    "gross_per": 0.0321,
+    "maxdd": 17.68,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2026-07",
+      -9.75
+     ],
+     [
+      "2026-04",
+      -4.9
+     ],
+     [
+      "2026-08",
+      -4.6
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 317,
+      "net": 5.06
+     },
+     "short": {
+      "n": 283,
+      "net": 4.46
+     }
+    },
+    "exit_mix": {
+     "target": 280,
+     "vp_reclaim": 81,
+     "stop": 226,
+     "flatten": 13
+    },
+    "fired": 81,
+    "fired_net": -36.12,
+    "bars_held_fired": 11.33,
+    "bars_held_not": 14.07,
+    "stress_net": 2.5
+   }
+  },
+  "RECL_a": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1055,
+    "wr": 55.68,
+    "gross": 54.27,
+    "net": 37.04,
+    "per": 0.0351,
+    "gross_per": 0.0514,
+    "maxdd": 21.81,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2026-07",
+      -10.85
+     ],
+     [
+      "2022-04",
+      -7.99
+     ],
+     [
+      "2026-04",
+      -6.01
+     ]
+    ],
+    "years": {
+     "2020": -1.54,
+     "2021": 11.44,
+     "2022": 14.95,
+     "2023": 5.69,
+     "2024": 10.1,
+     "2025": 9.11,
+     "2026": -12.72
+    },
+    "sides": {
+     "long": {
+      "n": 534,
+      "net": 15.46
+     },
+     "short": {
+      "n": 521,
+      "net": 21.57
+     }
+    },
+    "exit_mix": {
+     "stop": 402,
+     "target": 505,
+     "vp_reclaim": 103,
+     "flatten": 45
+    },
+    "fired": 103,
+    "fired_net": -50.56,
+    "bars_held_fired": 19.67,
+    "bars_held_not": 14.84,
+    "stress_net": 25.0
+   },
+   "IS": {
+    "n": 456,
+    "wr": 57.49,
+    "gross": 31.24,
+    "net": 23.55,
+    "per": 0.0516,
+    "gross_per": 0.0685,
+    "maxdd": 19.28,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2022-04",
+      -7.99
+     ],
+     [
+      "2020-08",
+      -5.72
+     ],
+     [
+      "2020-04",
+      -5.38
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 218,
+      "net": 6.23
+     },
+     "short": {
+      "n": 238,
+      "net": 17.32
+     }
+    },
+    "exit_mix": {
+     "stop": 159,
+     "target": 215,
+     "vp_reclaim": 52,
+     "flatten": 30
+    },
+    "fired": 52,
+    "fired_net": -26.58,
+    "bars_held_fired": 22.54,
+    "bars_held_not": 15.84,
+    "stress_net": 17.59
+   },
+   "HO": {
+    "n": 599,
+    "wr": 54.41,
+    "gross": 23.04,
+    "net": 13.49,
+    "per": 0.0225,
+    "gross_per": 0.0385,
+    "maxdd": 21.81,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2026-07",
+      -10.85
+     ],
+     [
+      "2026-04",
+      -6.01
+     ],
+     [
+      "2026-02",
+      -4.79
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 316,
+      "net": 9.23
+     },
+     "short": {
+      "n": 283,
+      "net": 4.26
+     }
+    },
+    "exit_mix": {
+     "target": 290,
+     "vp_reclaim": 51,
+     "flatten": 15,
+     "stop": 243
+    },
+    "fired": 51,
+    "fired_net": -23.97,
+    "bars_held_fired": 16.75,
+    "bars_held_not": 14.11,
+    "stress_net": 7.41
+   }
+  },
+  "RECL_b": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1056,
+    "wr": 51.98,
+    "gross": 54.32,
+    "net": 36.33,
+    "per": 0.0344,
+    "gross_per": 0.0514,
+    "maxdd": 22.04,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2022-04",
+      -9.0
+     ],
+     [
+      "2026-07",
+      -7.27
+     ],
+     [
+      "2025-01",
+      -4.97
+     ]
+    ],
+    "years": {
+     "2020": 4.24,
+     "2021": 13.18,
+     "2022": 1.42,
+     "2023": 0.45,
+     "2024": 10.21,
+     "2025": 7.49,
+     "2026": -0.66
+    },
+    "sides": {
+     "long": {
+      "n": 536,
+      "net": 19.8
+     },
+     "short": {
+      "n": 520,
+      "net": 16.53
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 130,
+     "target": 459,
+     "stop": 424,
+     "flatten": 43
+    },
+    "fired": 130,
+    "fired_net": 19.78,
+    "bars_held_fired": 12.91,
+    "bars_held_not": 15.12,
+    "stress_net": 22.56
+   },
+   "IS": {
+    "n": 457,
+    "wr": 52.03,
+    "gross": 25.7,
+    "net": 17.61,
+    "per": 0.0385,
+    "gross_per": 0.0562,
+    "maxdd": 22.04,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2022-04",
+      -9.0
+     ],
+     [
+      "2022-05",
+      -4.69
+     ],
+     [
+      "2023-01",
+      -4.07
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 218,
+      "net": 2.83
+     },
+     "short": {
+      "n": 239,
+      "net": 14.78
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 58,
+     "target": 192,
+     "stop": 177,
+     "flatten": 30
+    },
+    "fired": 58,
+    "fired_net": 10.55,
+    "bars_held_fired": 13.19,
+    "bars_held_not": 16.82,
+    "stress_net": 10.88
+   },
+   "HO": {
+    "n": 599,
+    "wr": 51.95,
+    "gross": 28.62,
+    "net": 18.71,
+    "per": 0.0312,
+    "gross_per": 0.0478,
+    "maxdd": 13.6,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2026-07",
+      -7.27
+     ],
+     [
+      "2025-01",
+      -4.97
+     ],
+     [
+      "2026-08",
+      -4.44
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 318,
+      "net": 16.97
+     },
+     "short": {
+      "n": 281,
+      "net": 1.75
+     }
+    },
+    "exit_mix": {
+     "target": 267,
+     "vp_reclaim": 72,
+     "flatten": 13,
+     "stop": 247
+    },
+    "fired": 72,
+    "fired_net": 9.23,
+    "bars_held_fired": 12.68,
+    "bars_held_not": 13.82,
+    "stress_net": 11.68
+   }
+  },
+  "RECL_f": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1056,
+    "wr": 56.01,
+    "gross": 52.86,
+    "net": 35.6,
+    "per": 0.0337,
+    "gross_per": 0.0501,
+    "maxdd": 23.31,
+    "max_consec_losses": 9,
+    "worst3_months": [
+     [
+      "2026-07",
+      -9.75
+     ],
+     [
+      "2022-04",
+      -9.57
+     ],
+     [
+      "2022-05",
+      -6.93
+     ]
+    ],
+    "years": {
+     "2020": -1.95,
+     "2021": 12.34,
+     "2022": 12.42,
+     "2023": 8.02,
+     "2024": 12.68,
+     "2025": 2.16,
+     "2026": -10.07
+    },
+    "sides": {
+     "long": {
+      "n": 535,
+      "net": 18.19
+     },
+     "short": {
+      "n": 521,
+      "net": 17.41
+     }
+    },
+    "exit_mix": {
+     "stop": 395,
+     "target": 503,
+     "vp_reclaim": 115,
+     "flatten": 43
+    },
+    "fired": 115,
+    "fired_net": -58.22,
+    "bars_held_fired": 14.1,
+    "bars_held_not": 15.39,
+    "stress_net": 23.33
+   },
+   "IS": {
+    "n": 456,
+    "wr": 57.91,
+    "gross": 32.45,
+    "net": 24.8,
+    "per": 0.0544,
+    "gross_per": 0.0712,
+    "maxdd": 23.31,
+    "max_consec_losses": 9,
+    "worst3_months": [
+     [
+      "2022-04",
+      -9.57
+     ],
+     [
+      "2022-05",
+      -6.93
+     ],
+     [
+      "2020-08",
+      -5.49
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 218,
+      "net": 8.53
+     },
+     "short": {
+      "n": 238,
+      "net": 16.28
+     }
+    },
+    "exit_mix": {
+     "stop": 157,
+     "target": 216,
+     "vp_reclaim": 53,
+     "flatten": 30
+    },
+    "fired": 53,
+    "fired_net": -28.39,
+    "bars_held_fired": 16.23,
+    "bars_held_not": 16.75,
+    "stress_net": 18.87
+   },
+   "HO": {
+    "n": 600,
+    "wr": 54.67,
+    "gross": 20.41,
+    "net": 10.8,
+    "per": 0.018,
+    "gross_per": 0.034,
+    "maxdd": 17.64,
+    "max_consec_losses": 5,
+    "worst3_months": [
+     [
+      "2026-07",
+      -9.75
+     ],
+     [
+      "2026-04",
+      -5.27
+     ],
+     [
+      "2026-08",
+      -4.6
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 317,
+      "net": 9.67
+     },
+     "short": {
+      "n": 283,
+      "net": 1.14
+     }
+    },
+    "exit_mix": {
+     "target": 287,
+     "vp_reclaim": 62,
+     "stop": 238,
+     "flatten": 13
+    },
+    "fired": 62,
+    "fired_net": -29.84,
+    "bars_held_fired": 12.29,
+    "bars_held_not": 14.38,
+    "stress_net": 4.46
+   }
+  }
+ },
+ "ny_c2": {
+  "OFF": {
+   "stamp": "v0.54.0+ba8cd8f",
+   "ALL": {
+    "n": 1772,
+    "wr": 49.71,
+    "gross": -13.92,
+    "net": -38.42,
+    "per": -0.0217,
+    "gross_per": -0.0079,
+    "maxdd": 66.63,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2022-03",
+      -19.07
+     ],
+     [
+      "2021-12",
+      -15.6
+     ],
+     [
+      "2026-02",
+      -12.22
+     ]
+    ],
+    "years": {
+     "2020": 10.29,
+     "2021": -1.8,
+     "2022": -26.4,
+     "2023": 0.82,
+     "2024": 3.83,
+     "2025": -8.73,
+     "2026": -16.43
+    },
+    "sides": {
+     "long": {
+      "n": 909,
+      "net": -14.9
+     },
+     "short": {
+      "n": 863,
+      "net": -23.52
+     }
+    },
+    "exit_mix": {
+     "flatten": 40,
+     "target": 861,
+     "stop": 871
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 10.76,
+    "stress_net": -50.64
+   },
+   "IS": {
+    "n": 853,
+    "wr": 49.34,
+    "gross": -12.22,
+    "net": -24.58,
+    "per": -0.0288,
+    "gross_per": -0.0143,
+    "maxdd": 50.66,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2022-03",
+      -19.07
+     ],
+     [
+      "2021-12",
+      -15.6
+     ],
+     [
+      "2022-07",
+      -9.78
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 445,
+      "net": -12.99
+     },
+     "short": {
+      "n": 408,
+      "net": -11.6
+     }
+    },
+    "exit_mix": {
+     "flatten": 22,
+     "target": 410,
+     "stop": 421
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 11.2,
+    "stress_net": -30.89
+   },
+   "HO": {
+    "n": 919,
+    "wr": 50.06,
+    "gross": -1.7,
+    "net": -13.83,
+    "per": -0.0151,
+    "gross_per": -0.0018,
+    "maxdd": 39.09,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2026-02",
+      -12.22
+     ],
+     [
+      "2025-11",
+      -8.21
+     ],
+     [
+      "2026-07",
+      -7.46
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 464,
+      "net": -1.91
+     },
+     "short": {
+      "n": 455,
+      "net": -11.92
+     }
+    },
+    "exit_mix": {
+     "stop": 450,
+     "target": 451,
+     "flatten": 18
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 10.35,
+    "stress_net": -19.76
+   }
+  },
+  "RECL": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1789,
+    "wr": 53.45,
+    "gross": -15.8,
+    "net": -41.31,
+    "per": -0.0231,
+    "gross_per": -0.0088,
+    "maxdd": 80.43,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2022-03",
+      -17.4
+     ],
+     [
+      "2021-12",
+      -14.11
+     ],
+     [
+      "2022-07",
+      -12.04
+     ]
+    ],
+    "years": {
+     "2020": 16.68,
+     "2021": 3.82,
+     "2022": -29.22,
+     "2023": 2.24,
+     "2024": -8.77,
+     "2025": -5.85,
+     "2026": -20.21
+    },
+    "sides": {
+     "long": {
+      "n": 919,
+      "net": -18.63
+     },
+     "short": {
+      "n": 870,
+      "net": -22.68
+     }
+    },
+    "exit_mix": {
+     "flatten": 34,
+     "target": 798,
+     "vp_reclaim": 262,
+     "stop": 695
+    },
+    "fired": 262,
+    "fired_net": -121.67,
+    "bars_held_fired": 7.24,
+    "bars_held_not": 8.96,
+    "stress_net": -59.84
+   },
+   "IS": {
+    "n": 856,
+    "wr": 53.91,
+    "gross": 3.33,
+    "net": -9.37,
+    "per": -0.0109,
+    "gross_per": 0.0039,
+    "maxdd": 49.69,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2022-03",
+      -17.4
+     ],
+     [
+      "2021-12",
+      -14.11
+     ],
+     [
+      "2022-07",
+      -12.04
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 445,
+      "net": -6.47
+     },
+     "short": {
+      "n": 411,
+      "net": -2.9
+     }
+    },
+    "exit_mix": {
+     "flatten": 21,
+     "target": 386,
+     "vp_reclaim": 119,
+     "stop": 330
+    },
+    "fired": 119,
+    "fired_net": -53.81,
+    "bars_held_fired": 7.34,
+    "bars_held_not": 9.47,
+    "stress_net": -18.6
+   },
+   "HO": {
+    "n": 933,
+    "wr": 53.02,
+    "gross": -19.13,
+    "net": -31.94,
+    "per": -0.0342,
+    "gross_per": -0.0205,
+    "maxdd": 40.6,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2026-02",
+      -11.06
+     ],
+     [
+      "2026-07",
+      -8.55
+     ],
+     [
+      "2025-11",
+      -7.86
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 474,
+      "net": -12.16
+     },
+     "short": {
+      "n": 459,
+      "net": -19.79
+     }
+    },
+    "exit_mix": {
+     "stop": 365,
+     "target": 412,
+     "vp_reclaim": 143,
+     "flatten": 13
+    },
+    "fired": 143,
+    "fired_net": -67.87,
+    "bars_held_fired": 7.15,
+    "bars_held_not": 8.47,
+    "stress_net": -41.24
+   }
+  },
+  "RECL_a": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1785,
+    "wr": 51.94,
+    "gross": -20.75,
+    "net": -45.95,
+    "per": -0.0257,
+    "gross_per": -0.0116,
+    "maxdd": 81.03,
+    "max_consec_losses": 7,
+    "worst3_months": [
+     [
+      "2022-03",
+      -18.39
+     ],
+     [
+      "2021-12",
+      -14.88
+     ],
+     [
+      "2026-02",
+      -12.02
+     ]
+    ],
+    "years": {
+     "2020": 14.13,
+     "2021": 0.58,
+     "2022": -29.34,
+     "2023": 5.31,
+     "2024": -5.31,
+     "2025": -9.31,
+     "2026": -22.02
+    },
+    "sides": {
+     "long": {
+      "n": 916,
+      "net": -15.36
+     },
+     "short": {
+      "n": 869,
+      "net": -30.59
+     }
+    },
+    "exit_mix": {
+     "flatten": 36,
+     "target": 818,
+     "vp_reclaim": 174,
+     "stop": 757
+    },
+    "fired": 174,
+    "fired_net": -82.46,
+    "bars_held_fired": 10.63,
+    "bars_held_not": 9.0,
+    "stress_net": -62.19
+   },
+   "IS": {
+    "n": 856,
+    "wr": 52.47,
+    "gross": -2.05,
+    "net": -14.67,
+    "per": -0.0171,
+    "gross_per": -0.0024,
+    "maxdd": 50.93,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2022-03",
+      -18.39
+     ],
+     [
+      "2021-12",
+      -14.88
+     ],
+     [
+      "2022-07",
+      -10.18
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 445,
+      "net": -10.51
+     },
+     "short": {
+      "n": 411,
+      "net": -4.17
+     }
+    },
+    "exit_mix": {
+     "flatten": 21,
+     "target": 393,
+     "vp_reclaim": 86,
+     "stop": 356
+    },
+    "fired": 86,
+    "fired_net": -39.55,
+    "bars_held_fired": 10.66,
+    "bars_held_not": 9.39,
+    "stress_net": -23.02
+   },
+   "HO": {
+    "n": 929,
+    "wr": 51.45,
+    "gross": -18.69,
+    "net": -31.28,
+    "per": -0.0337,
+    "gross_per": -0.0201,
+    "maxdd": 42.4,
+    "max_consec_losses": 7,
+    "worst3_months": [
+     [
+      "2026-02",
+      -12.02
+     ],
+     [
+      "2024-08",
+      -8.78
+     ],
+     [
+      "2025-11",
+      -7.84
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 471,
+      "net": -4.85
+     },
+     "short": {
+      "n": 458,
+      "net": -26.43
+     }
+    },
+    "exit_mix": {
+     "stop": 401,
+     "target": 425,
+     "vp_reclaim": 88,
+     "flatten": 15
+    },
+    "fired": 88,
+    "fired_net": -42.91,
+    "bars_held_fired": 10.59,
+    "bars_held_not": 8.63,
+    "stress_net": -39.16
+   }
+  },
+  "RECL_b": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1789,
+    "wr": 48.08,
+    "gross": -33.29,
+    "net": -59.56,
+    "per": -0.0333,
+    "gross_per": -0.0186,
+    "maxdd": 81.38,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2022-03",
+      -17.79
+     ],
+     [
+      "2021-12",
+      -12.68
+     ],
+     [
+      "2026-02",
+      -11.05
+     ]
+    ],
+    "years": {
+     "2020": 11.4,
+     "2021": -7.59,
+     "2022": -25.97,
+     "2023": 1.65,
+     "2024": 4.73,
+     "2025": -18.28,
+     "2026": -25.49
+    },
+    "sides": {
+     "long": {
+      "n": 918,
+      "net": -43.73
+     },
+     "short": {
+      "n": 871,
+      "net": -15.82
+     }
+    },
+    "exit_mix": {
+     "flatten": 35,
+     "target": 740,
+     "stop": 799,
+     "vp_reclaim": 215
+    },
+    "fired": 215,
+    "fired_net": 25.38,
+    "bars_held_fired": 8.53,
+    "bars_held_not": 8.71,
+    "stress_net": -78.21
+   },
+   "IS": {
+    "n": 859,
+    "wr": 47.95,
+    "gross": -15.05,
+    "net": -28.27,
+    "per": -0.0329,
+    "gross_per": -0.0175,
+    "maxdd": 48.06,
+    "max_consec_losses": 7,
+    "worst3_months": [
+     [
+      "2022-03",
+      -17.79
+     ],
+     [
+      "2021-12",
+      -12.68
+     ],
+     [
+      "2022-07",
+      -10.99
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 449,
+      "net": -26.43
+     },
+     "short": {
+      "n": 410,
+      "net": -1.84
+     }
+    },
+    "exit_mix": {
+     "flatten": 19,
+     "target": 351,
+     "stop": 381,
+     "vp_reclaim": 108
+    },
+    "fired": 108,
+    "fired_net": 14.51,
+    "bars_held_fired": 9.92,
+    "bars_held_not": 8.62,
+    "stress_net": -37.87
+   },
+   "HO": {
+    "n": 930,
+    "wr": 48.2,
+    "gross": -18.24,
+    "net": -31.29,
+    "per": -0.0336,
+    "gross_per": -0.0196,
+    "maxdd": 49.99,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2026-02",
+      -11.05
+     ],
+     [
+      "2025-11",
+      -8.21
+     ],
+     [
+      "2025-10",
+      -7.38
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 469,
+      "net": -17.3
+     },
+     "short": {
+      "n": 461,
+      "net": -13.99
+     }
+    },
+    "exit_mix": {
+     "stop": 418,
+     "target": 389,
+     "vp_reclaim": 107,
+     "flatten": 16
+    },
+    "fired": 107,
+    "fired_net": 10.87,
+    "bars_held_fired": 7.13,
+    "bars_held_not": 8.79,
+    "stress_net": -40.34
+   }
+  },
+  "RECL_f": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 1785,
+    "wr": 52.91,
+    "gross": -8.35,
+    "net": -33.59,
+    "per": -0.0188,
+    "gross_per": -0.0047,
+    "maxdd": 73.2,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2022-03",
+      -16.95
+     ],
+     [
+      "2021-12",
+      -14.11
+     ],
+     [
+      "2022-07",
+      -12.04
+     ]
+    ],
+    "years": {
+     "2020": 16.14,
+     "2021": 6.78,
+     "2022": -29.22,
+     "2023": 1.18,
+     "2024": -6.28,
+     "2025": -2.3,
+     "2026": -19.87
+    },
+    "sides": {
+     "long": {
+      "n": 915,
+      "net": -15.33
+     },
+     "short": {
+      "n": 870,
+      "net": -18.26
+     }
+    },
+    "exit_mix": {
+     "flatten": 38,
+     "target": 819,
+     "vp_reclaim": 199,
+     "stop": 729
+    },
+    "fired": 199,
+    "fired_net": -98.68,
+    "bars_held_fired": 8.26,
+    "bars_held_not": 9.32,
+    "stress_net": -50.72
+   },
+   "IS": {
+    "n": 856,
+    "wr": 53.25,
+    "gross": 3.44,
+    "net": -9.18,
+    "per": -0.0107,
+    "gross_per": 0.004,
+    "maxdd": 48.2,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2022-03",
+      -16.95
+     ],
+     [
+      "2021-12",
+      -14.11
+     ],
+     [
+      "2022-07",
+      -12.04
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 446,
+      "net": -6.72
+     },
+     "short": {
+      "n": 410,
+      "net": -2.46
+     }
+    },
+    "exit_mix": {
+     "flatten": 21,
+     "target": 393,
+     "vp_reclaim": 97,
+     "stop": 345
+    },
+    "fired": 97,
+    "fired_net": -45.34,
+    "bars_held_fired": 9.29,
+    "bars_held_not": 9.31,
+    "stress_net": -17.86
+   },
+   "HO": {
+    "n": 929,
+    "wr": 52.59,
+    "gross": -11.79,
+    "net": -24.41,
+    "per": -0.0263,
+    "gross_per": -0.0127,
+    "maxdd": 40.78,
+    "max_consec_losses": 6,
+    "worst3_months": [
+     [
+      "2026-02",
+      -11.46
+     ],
+     [
+      "2024-08",
+      -8.28
+     ],
+     [
+      "2025-11",
+      -7.86
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 469,
+      "net": -8.61
+     },
+     "short": {
+      "n": 460,
+      "net": -15.8
+     }
+    },
+    "exit_mix": {
+     "stop": 384,
+     "target": 426,
+     "vp_reclaim": 102,
+     "flatten": 17
+    },
+    "fired": 102,
+    "fired_net": -53.34,
+    "bars_held_fired": 7.27,
+    "bars_held_not": 9.33,
+    "stress_net": -32.85
+   }
+  }
+ },
+ "ny_noc2": {
+  "OFF": {
+   "stamp": "v0.54.0+ba8cd8f",
+   "ALL": {
+    "n": 6450,
+    "wr": 48.64,
+    "gross": -168.43,
+    "net": -261.02,
+    "per": -0.0405,
+    "gross_per": -0.0261,
+    "maxdd": 277.15,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2022-03",
+      -30.65
+     ],
+     [
+      "2024-08",
+      -29.59
+     ],
+     [
+      "2022-02",
+      -29.06
+     ]
+    ],
+    "years": {
+     "2020": -24.95,
+     "2021": 5.16,
+     "2022": -116.65,
+     "2023": -13.32,
+     "2024": -39.62,
+     "2025": -21.82,
+     "2026": -49.81
+    },
+    "sides": {
+     "long": {
+      "n": 3230,
+      "net": -186.22
+     },
+     "short": {
+      "n": 3220,
+      "net": -74.8
+     }
+    },
+    "exit_mix": {
+     "stop": 3247,
+     "target": 3075,
+     "flatten": 128
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 9.93,
+    "stress_net": -308.0
+   },
+   "IS": {
+    "n": 3097,
+    "wr": 48.51,
+    "gross": -86.91,
+    "net": -133.37,
+    "per": -0.0431,
+    "gross_per": -0.0281,
+    "maxdd": 165.09,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2022-03",
+      -30.65
+     ],
+     [
+      "2022-02",
+      -29.06
+     ],
+     [
+      "2022-04",
+      -21.12
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1574,
+      "net": -84.71
+     },
+     "short": {
+      "n": 1523,
+      "net": -48.67
+     }
+    },
+    "exit_mix": {
+     "stop": 1556,
+     "target": 1466,
+     "flatten": 75
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 10.11,
+    "stress_net": -157.41
+   },
+   "HO": {
+    "n": 3353,
+    "wr": 48.76,
+    "gross": -81.52,
+    "net": -127.65,
+    "per": -0.0381,
+    "gross_per": -0.0243,
+    "maxdd": 142.58,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2024-08",
+      -29.59
+     ],
+     [
+      "2025-11",
+      -16.65
+     ],
+     [
+      "2026-02",
+      -16.6
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1656,
+      "net": -101.51
+     },
+     "short": {
+      "n": 1697,
+      "net": -26.14
+     }
+    },
+    "exit_mix": {
+     "stop": 1691,
+     "target": 1609,
+     "flatten": 53
+    },
+    "fired": 0,
+    "fired_net": 0,
+    "bars_held_fired": null,
+    "bars_held_not": 9.76,
+    "stress_net": -150.59
+   }
+  },
+  "RECL": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 6576,
+    "wr": 51.56,
+    "gross": -188.96,
+    "net": -286.21,
+    "per": -0.0435,
+    "gross_per": -0.0287,
+    "maxdd": 304.61,
+    "max_consec_losses": 11,
+    "worst3_months": [
+     [
+      "2022-03",
+      -31.47
+     ],
+     [
+      "2022-02",
+      -30.14
+     ],
+     [
+      "2024-08",
+      -27.24
+     ]
+    ],
+    "years": {
+     "2020": -26.83,
+     "2021": 8.49,
+     "2022": -133.2,
+     "2023": -7.25,
+     "2024": -51.62,
+     "2025": -28.89,
+     "2026": -46.9
+    },
+    "sides": {
+     "long": {
+      "n": 3290,
+      "net": -169.06
+     },
+     "short": {
+      "n": 3286,
+      "net": -117.15
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 828,
+     "target": 2908,
+     "stop": 2732,
+     "flatten": 108
+    },
+    "fired": 828,
+    "fired_net": -387.93,
+    "bars_held_fired": 8.87,
+    "bars_held_not": 8.21,
+    "stress_net": -355.5
+   },
+   "IS": {
+    "n": 3147,
+    "wr": 51.37,
+    "gross": -92.87,
+    "net": -141.37,
+    "per": -0.0449,
+    "gross_per": -0.0295,
+    "maxdd": 177.06,
+    "max_consec_losses": 11,
+    "worst3_months": [
+     [
+      "2022-03",
+      -31.47
+     ],
+     [
+      "2022-02",
+      -30.14
+     ],
+     [
+      "2022-04",
+      -24.1
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1600,
+      "net": -78.76
+     },
+     "short": {
+      "n": 1547,
+      "net": -62.62
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 386,
+     "target": 1385,
+     "stop": 1311,
+     "flatten": 65
+    },
+    "fired": 386,
+    "fired_net": -178.62,
+    "bars_held_fired": 9.34,
+    "bars_held_not": 8.33,
+    "stress_net": -176.06
+   },
+   "HO": {
+    "n": 3429,
+    "wr": 51.73,
+    "gross": -96.09,
+    "net": -144.84,
+    "per": -0.0422,
+    "gross_per": -0.028,
+    "maxdd": 159.53,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2024-08",
+      -27.24
+     ],
+     [
+      "2026-08",
+      -17.03
+     ],
+     [
+      "2024-04",
+      -14.88
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1690,
+      "net": -90.3
+     },
+     "short": {
+      "n": 1739,
+      "net": -54.54
+     }
+    },
+    "exit_mix": {
+     "stop": 1421,
+     "vp_reclaim": 442,
+     "flatten": 43,
+     "target": 1523
+    },
+    "fired": 442,
+    "fired_net": -209.31,
+    "bars_held_fired": 8.46,
+    "bars_held_not": 8.1,
+    "stress_net": -179.45
+   }
+  },
+  "RECL_a": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 6531,
+    "wr": 50.41,
+    "gross": -184.69,
+    "net": -280.14,
+    "per": -0.0429,
+    "gross_per": -0.0283,
+    "maxdd": 300.45,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2022-03",
+      -30.79
+     ],
+     [
+      "2022-02",
+      -29.21
+     ],
+     [
+      "2024-08",
+      -29.02
+     ]
+    ],
+    "years": {
+     "2020": -25.03,
+     "2021": 4.93,
+     "2022": -125.1,
+     "2023": -6.97,
+     "2024": -54.08,
+     "2025": -25.77,
+     "2026": -48.13
+    },
+    "sides": {
+     "long": {
+      "n": 3268,
+      "net": -177.63
+     },
+     "short": {
+      "n": 3263,
+      "net": -102.51
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 508,
+     "target": 2977,
+     "stop": 2928,
+     "flatten": 118
+    },
+    "fired": 508,
+    "fired_net": -247.25,
+    "bars_held_fired": 12.65,
+    "bars_held_not": 8.32,
+    "stress_net": -340.1
+   },
+   "IS": {
+    "n": 3127,
+    "wr": 50.37,
+    "gross": -87.94,
+    "net": -135.62,
+    "per": -0.0434,
+    "gross_per": -0.0281,
+    "maxdd": 174.9,
+    "max_consec_losses": 12,
+    "worst3_months": [
+     [
+      "2022-03",
+      -30.79
+     ],
+     [
+      "2022-02",
+      -29.21
+     ],
+     [
+      "2022-04",
+      -25.42
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1590,
+      "net": -82.29
+     },
+     "short": {
+      "n": 1537,
+      "net": -53.33
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 246,
+     "target": 1416,
+     "stop": 1395,
+     "flatten": 70
+    },
+    "fired": 246,
+    "fired_net": -116.09,
+    "bars_held_fired": 13.54,
+    "bars_held_not": 8.41,
+    "stress_net": -166.03
+   },
+   "HO": {
+    "n": 3404,
+    "wr": 50.45,
+    "gross": -96.75,
+    "net": -144.52,
+    "per": -0.0425,
+    "gross_per": -0.0284,
+    "maxdd": 159.59,
+    "max_consec_losses": 8,
+    "worst3_months": [
+     [
+      "2024-08",
+      -29.02
+     ],
+     [
+      "2025-11",
+      -16.69
+     ],
+     [
+      "2024-01",
+      -14.89
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1678,
+      "net": -95.34
+     },
+     "short": {
+      "n": 1726,
+      "net": -49.19
+     }
+    },
+    "exit_mix": {
+     "stop": 1533,
+     "target": 1561,
+     "flatten": 48,
+     "vp_reclaim": 262
+    },
+    "fired": 262,
+    "fired_net": -131.16,
+    "bars_held_fired": 11.82,
+    "bars_held_not": 8.25,
+    "stress_net": -174.07
+   }
+  },
+  "RECL_b": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 6526,
+    "wr": 47.83,
+    "gross": -192.77,
+    "net": -289.98,
+    "per": -0.0444,
+    "gross_per": -0.0295,
+    "maxdd": 304.55,
+    "max_consec_losses": 11,
+    "worst3_months": [
+     [
+      "2022-02",
+      -29.82
+     ],
+     [
+      "2022-03",
+      -29.11
+     ],
+     [
+      "2024-08",
+      -25.99
+     ]
+    ],
+    "years": {
+     "2020": -26.65,
+     "2021": -4.92,
+     "2022": -109.91,
+     "2023": -9.28,
+     "2024": -43.07,
+     "2025": -42.14,
+     "2026": -54.03
+    },
+    "sides": {
+     "long": {
+      "n": 3271,
+      "net": -214.04
+     },
+     "short": {
+      "n": 3255,
+      "net": -75.94
+     }
+    },
+    "exit_mix": {
+     "stop": 3076,
+     "target": 2820,
+     "vp_reclaim": 517,
+     "flatten": 113
+    },
+    "fired": 517,
+    "fired_net": 48.78,
+    "bars_held_fired": 8.46,
+    "bars_held_not": 8.7,
+    "stress_net": -352.81
+   },
+   "IS": {
+    "n": 3130,
+    "wr": 47.78,
+    "gross": -86.01,
+    "net": -134.76,
+    "per": -0.0431,
+    "gross_per": -0.0275,
+    "maxdd": 168.07,
+    "max_consec_losses": 11,
+    "worst3_months": [
+     [
+      "2022-02",
+      -29.82
+     ],
+     [
+      "2022-03",
+      -29.11
+     ],
+     [
+      "2022-04",
+      -19.65
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1593,
+      "net": -99.05
+     },
+     "short": {
+      "n": 1537,
+      "net": -35.71
+     }
+    },
+    "exit_mix": {
+     "stop": 1459,
+     "target": 1335,
+     "vp_reclaim": 268,
+     "flatten": 68
+    },
+    "fired": 268,
+    "fired_net": 29.58,
+    "bars_held_fired": 9.17,
+    "bars_held_not": 8.57,
+    "stress_net": -167.2
+   },
+   "HO": {
+    "n": 3396,
+    "wr": 47.87,
+    "gross": -106.76,
+    "net": -155.22,
+    "per": -0.0457,
+    "gross_per": -0.0314,
+    "maxdd": 170.92,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2024-08",
+      -25.99
+     ],
+     [
+      "2025-11",
+      -17.01
+     ],
+     [
+      "2026-08",
+      -16.39
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1678,
+      "net": -114.99
+     },
+     "short": {
+      "n": 1718,
+      "net": -40.23
+     }
+    },
+    "exit_mix": {
+     "stop": 1617,
+     "target": 1485,
+     "flatten": 45,
+     "vp_reclaim": 249
+    },
+    "fired": 249,
+    "fired_net": 19.2,
+    "bars_held_fired": 7.69,
+    "bars_held_not": 8.82,
+    "stress_net": -185.61
+   }
+  },
+  "RECL_f": {
+   "stamp": "v0.54.0+af5ec72",
+   "ALL": {
+    "n": 6530,
+    "wr": 50.77,
+    "gross": -179.31,
+    "net": -274.87,
+    "per": -0.0421,
+    "gross_per": -0.0275,
+    "maxdd": 290.52,
+    "max_consec_losses": 11,
+    "worst3_months": [
+     [
+      "2022-03",
+      -32.08
+     ],
+     [
+      "2022-02",
+      -31.4
+     ],
+     [
+      "2024-08",
+      -29.67
+     ]
+    ],
+    "years": {
+     "2020": -15.59,
+     "2021": 7.87,
+     "2022": -139.79,
+     "2023": -3.91,
+     "2024": -51.11,
+     "2025": -23.02,
+     "2026": -49.32
+    },
+    "sides": {
+     "long": {
+      "n": 3265,
+      "net": -170.37
+     },
+     "short": {
+      "n": 3265,
+      "net": -104.5
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 574,
+     "target": 2965,
+     "stop": 2875,
+     "flatten": 116
+    },
+    "fired": 574,
+    "fired_net": -285.79,
+    "bars_held_fired": 7.86,
+    "bars_held_not": 9.0,
+    "stress_net": -337.22
+   },
+   "IS": {
+    "n": 3131,
+    "wr": 50.64,
+    "gross": -88.58,
+    "net": -136.36,
+    "per": -0.0436,
+    "gross_per": -0.0283,
+    "maxdd": 169.42,
+    "max_consec_losses": 11,
+    "worst3_months": [
+     [
+      "2022-03",
+      -32.08
+     ],
+     [
+      "2022-02",
+      -31.4
+     ],
+     [
+      "2022-04",
+      -22.94
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1593,
+      "net": -80.35
+     },
+     "short": {
+      "n": 1538,
+      "net": -56.01
+     }
+    },
+    "exit_mix": {
+     "vp_reclaim": 269,
+     "target": 1415,
+     "stop": 1379,
+     "flatten": 68
+    },
+    "fired": 269,
+    "fired_net": -134.18,
+    "bars_held_fired": 8.01,
+    "bars_held_not": 9.21,
+    "stress_net": -167.76
+   },
+   "HO": {
+    "n": 3399,
+    "wr": 50.89,
+    "gross": -90.73,
+    "net": -138.51,
+    "per": -0.0408,
+    "gross_per": -0.0267,
+    "maxdd": 153.81,
+    "max_consec_losses": 10,
+    "worst3_months": [
+     [
+      "2024-08",
+      -29.67
+     ],
+     [
+      "2025-11",
+      -15.59
+     ],
+     [
+      "2026-02",
+      -14.19
+     ]
+    ],
+    "years": null,
+    "sides": {
+     "long": {
+      "n": 1672,
+      "net": -90.03
+     },
+     "short": {
+      "n": 1727,
+      "net": -48.49
+     }
+    },
+    "exit_mix": {
+     "stop": 1496,
+     "target": 1550,
+     "flatten": 48,
+     "vp_reclaim": 305
+    },
+    "fired": 305,
+    "fired_net": -151.61,
+    "bars_held_fired": 7.73,
+    "bars_held_not": 8.8,
+    "stress_net": -169.47
+   }
+  }
+ }
+}

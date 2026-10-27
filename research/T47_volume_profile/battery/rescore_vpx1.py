@@ -56,14 +56,17 @@ class Walker:
         self.B = bars
         self.pos = {b.dt: i for i, b in enumerate(bars)}
 
-    def walk(self, t, in_day, exit_at=None):
-        """(outcome, exit_kind, rr, exit_dt) with stop + 1R and an optional early exit at bar offset `exit_at`."""
+    def walk(self, t, in_day, exit_at=None, next_open=False):
+        """(outcome, exit_kind, rr, exit_dt) with stop + 1R and an optional early exit at bar offset `exit_at`
+        (at that bar's close; next_open=True: at the NEXT bar's open after that bar's gap / window / stop / target
+        checks — the WO#19 step-8 live-realism row)."""
         B, k0, e, sd, r = self.B, self.pos[t["fill"]], t["entry"], t["side"], t["r"]
         stop, tp = t["stop"], (e - r if sd == "short" else e + r)
         f = B[k0]
         if (f.h >= stop) if sd == "short" else (f.l <= stop):
             return ("loss", "SL", -1.0, f.dt)
         span, k = 1, k0
+        pending = False
         mv = lambda px: ((e - px) if sd == "short" else (px - e)) / r
         while True:
             k += 1
@@ -79,8 +82,12 @@ class Walker:
                 return ("loss", "SL", -1.0, b.dt)
             if (b.l <= tp) if sd == "short" else (b.h >= tp):
                 return ("win", "TP", 1.0, b.dt)
+            if pending:
+                return ("flatten", "vp_reclaim_next_open", mv(b.o), b.dt)
             if exit_at is not None and span - 1 == exit_at:
-                return ("flatten", "vp_reclaim", mv(b.c), b.dt)
+                if not next_open:
+                    return ("flatten", "vp_reclaim", mv(b.c), b.dt)
+                pending = True
             if span >= MAX_HOLD:
                 return ("flatten", "max_hold", mv(b.c), b.dt)
 
@@ -174,18 +181,18 @@ def cmd_null(W, draws, seed, tag):
     (RES / f"null_power{'' if tag == 'REC' else '_' + tag}.json").write_text(json.dumps(out, indent=1, default=str))
 
 
-def cmd_rescore(W, tag):
+def cmd_rescore(W, tag, next_open=False):
     for m in MKTS:
         T, idf = load_trades(m), in_day_of(m)
         R = load_rec(m, T, tag)
         rows = []
         for t, r in zip(T, R):
             k = int(r["vpx_bars_to_reclaim"]) if r["vpx_fired"] == "1" else None
-            o = W.walk(t, idf, k)
+            o = W.walk(t, idf, k, next_open)
             rows.append(dict(fill_dt=t["fill_dt"], side=t["side"], half=t["half"], fired=r["vpx_fired"], k=k,
                              outcome=o[0], exit_kind=o[1], rr=round(o[2], 4), exit_dt=o[3],
                              net_rr=round(net_of(o[2], o[0], t["r"]), 4)))
-        with (RES / f"rescore_{tag}_{m}.csv").open("w", newline="") as f:
+        with (RES / f"rescore_{tag}{'_nextopen' if next_open else ''}_{m}.csv").open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader(); w.writerows(rows)
         print(m, "written", len(rows), flush=True)
@@ -197,11 +204,12 @@ def main():
     ap.add_argument("--draws", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--rec", default="REC", help="REC (accept) | RECX (recross)")
+    ap.add_argument("--next-open", action="store_true", help="rescore: exit at the next bar's open (WO#19 step 8)")
     a = ap.parse_args()
     W = Walker()
     print("last bar", W.B[-1].dt, flush=True)
     {"identity": lambda: cmd_identity(W), "null": lambda: cmd_null(W, a.draws, a.seed, a.rec),
-     "rescore": lambda: cmd_rescore(W, a.rec)}[a.cmd]()
+     "rescore": lambda: cmd_rescore(W, a.rec, a.next_open)}[a.cmd]()
 
 
 if __name__ == "__main__":
