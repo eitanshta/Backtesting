@@ -76,9 +76,29 @@ level-entry family that just failed), runner-to-node (X13, needs the user's go),
   market × half (fired / not; bars-to-reclaim histogram; `vpx_poc_side` at the fill: target / stop / at); identities
   OFF / record / reclaim-with-huge-confirm; the bar-order convention verified on a synthetic bar where the stop, the
   target and the reclaim all occur (stop wins); the per-bar profile cost (seconds per cell).
-- **Power statement [slot].** From the random-early-exit null: SD of the pooled net per market × half → MDE G
-  = 2.49 × SD vs 27R; the slot effect declared.
-- **Definition slot [slot].** 20 trades, by code, on the user's behalf; TradingView not done.
+- **Power statement.** Filled 2026-10-27 (WO#18; random-early-exit null, 1,000 draws, seed 1; mean / SD / MDE G):
+  Asia ALL 65.92 / 8.22 / 20.5R, IS 30.78 / 4.98 / 12.4R, HO 35.14 / 6.45 / 16.1R; London ALL 45.68 / 7.87 / 19.6R, IS
+  13.6R, HO 14.5R; NY-c2 ALL 25.5R (17.5 / 18.8); NY-noc2 41.6R. **Powered in Asia, London and NY-c2 (MDE < 27R) — the
+  best-powered entry of the program**; the slot effect adds engine variance (declared). The null means sit 6-6.4R below
+  OFF in Asia / London: random early exits at the fired trades' bar offsets cost the base by themselves, so the test
+  asks whether the reclaim exit beats "exiting early at those times".
+- **Definition slot.** Filled 2026-10-27: 20 `record` trades (10 `accept` + 10 `recross`, Asia + London, seed 1),
+  POC at the fill and at the reclaim bar re-derived with exact Fractions (max |diff| 0), no earlier qualifying bar →
+  **20/20 by code on the user's behalf; TradingView not done.** Sample notes (declared, not changed): many `accept`
+  fills have the POC within 1-3 pt of the entry (the dev POC often sits at S6's line — the "stop side" test then
+  fires on a 1-pt adverse close, 3 bars after the fill: 53 % of Asia firings are within 5 bars), and the dev POC can
+  switch sides after the fill (a `recross` fired 47 bars later). Implementation notes accepted: the option lives in
+  `PaperSimEngine._walk_one` after SL / TP / BE / trail and before the hold cap; `recross` "traded through" = running
+  extreme since the fill vs `poc_b` (a wick suffices); the record cannot see a would-be reclaim on the SL/TP bar
+  (matches the bar order); the bar-order check read 3 trades' exit kinds (recorded). Hybrid refuses the option when
+  on. **Live note for the verdict:** the exit fills at the CLOSE of the deciding bar; live it would be the next bar's
+  open — WO#19 adds a next-open stress row (exit at the next bar's open, with its stop/target checked first).
+- **Gate record / firing.** Fired share `accept`: Asia 16.2 % (IS 18.5 / HO 15.0), London 14.1 %, NY-c2 14.6 %, noc2
+  12.2 %; `recross` 11.4 / 12.4 / 11.7 / 7.8 %; bars to fire p50 Asia 5, London 6, NY 3 (half within 5 bars); POC side
+  at the fill: Asia target .44 / stop .56, London .56 / .44; fired share on the stop side .22-.28 vs target side
+  .04-.09 (`accept`) — the primary fires mostly on trades whose POC was ALREADY on the stop side at the fill (a 1-3 pt
+  adverse close), i.e. it is largely a very early adverse-close stop on about one trade in six. Identities OFF / record /
+  huge-confirm exact; identity replay 0 mismatches; the `--exit-at` path 0 mismatches with no exits. Ruling: proceed.
 - **Not tried (declared now).** A reclaim measured on the prior-RTH POC; a VWAP reclaim; a partial exit (half) at
   the reclaim; the reclaim as a stop-tightening (move the stop to the POC) instead of a flatten; a time-limited
   version (only within N bars of the fill).
