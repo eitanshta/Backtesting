@@ -1,0 +1,51 @@
+{
+ "points": {
+  "ASIA": 100,
+  "LONDON": 100,
+  "NEWYORK": 100,
+  "NEWYORK_noc2": 100
+ },
+ "mismatches": 0,
+ "examples": [],
+ "seed": 20,
+ "rule": "current tool: features.compute on bars[: S] inclusive with rolls[rolls.index <= S] vs on the full stream, then the day scan; every level, field and flag compared",
+ "csv_levels_vs_current_tool": {
+  "ASIA": {
+   "setups_with_level_change": 2,
+   "examples": [
+    "2025-11-03 20:53:00",
+    "2025-11-03 23:01:00"
+   ],
+   "flag_changes": {}
+  },
+  "LONDON": {
+   "setups_with_level_change": 5,
+   "examples": [
+    "2024-06-10 03:13:00",
+    "2025-09-11 08:38:00",
+    "2025-11-04 03:35:00",
+    "2025-11-04 04:09:00",
+    "2025-11-04 07:59:00"
+   ],
+   "flag_changes": {}
+  },
+  "NEWYORK": {
+   "setups_with_level_change": 1,
+   "examples": [
+    "2025-09-10 13:40:00"
+   ],
+   "flag_changes": {}
+  },
+  "NEWYORK_noc2": {
+   "setups_with_level_change": 18,
+   "examples": [
+    "2024-06-07 10:02:00",
+    "2024-06-07 10:09:00",
+    "2024-06-07 12:18:00",
+    "2024-06-07 13:04:00",
+    "2024-06-07 14:25:00"
+   ],
+   "flag_changes": {}
+  }
+ }
+}
