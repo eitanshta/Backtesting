@@ -64,3 +64,69 @@ done. Null: side-stratified trade-matched, 2,000 draws, seed 1 (unstratified bes
 
 Ledger: T48.1 — 2 verdict cells, 1 stage-1 pass (NY), 0 full passes. Lead booked: **P43** (NY against-drift veto,
 long side; reserve only).
+
+### T48.3 (B33) — fill-time floor-relative stop cap, phantom when R > max(18, 2.0 × vol24) — scored 2026-10-27 (WO#3)
+
+Definition D: at the fill, R = the trade's final swing R, vol24 = the engine's mean 1m TR of the 1,440 bars ending at
+the fill bar; flag = R > max(18, 2.0 × vol24); phantom. Cousin: cap floor 24. Report rows: cap floor 12 (≈ T37.A's
+wording at the fill), diff1218 (flagged at 12 and not at 18 = the quiet-night narrow stops). Role tested: entry
+filter (veto), phantom form — the source's role; the risk-tool reading (dd) is a report. Definition status:
+guessed (the trader was not asked whether they decline a wide stop); samples 20/20 London + 20/20 Asia by code,
+main session on the user's behalf, 2026-10-27; visual check not done. Null: side-stratified trade-matched, 2,000
+draws, seed 1. Power: Asia and London underpowered (full-rule MDE 47R / 52R), NY sign row (not measurable by the
+planting design). Fill-time vs T37.A's arm-time sets: cap12 Jaccard .93-.96 (the same object), so the arm-vs-fill
+timing is not what changed; the cap FLOOR is.
+
+- **T48.3 / ASIA: DID NOT PASS** — definition D, base S6 Asia (1044t +72.3), window 2020-01 → 2026-10: flagged 170t
+  (49 IS / 121 HO) +1.6R; G −0.6 IS / −0.9 HO (stage 1 fails: neither half > 0); years ok 4/7; p_strat .169 / .246 /
+  .241; cousin 24 G +0.2 IS / −1.1 HO (sign-only there, IS k 16). The capped Asia trades are average (R/t +.009 vs
+  kept +.081), not losers; diff1218 (147 quiet-night narrow stops) +10.8R — the lead's mechanism ("those were good
+  trades") holds in Asia, but removing the wide ones gains nothing. Risk-tool row: dd IS 9.4 → 7.9, HO 15.2 → 13.0 at
+  a cost of +0.6 / +0.9R — a small, cheap drawdown trim, not an edge. MDE: a gap ≥ .33 R/t (~16 WR pts, ≈ 47R) would
+  have been found 80 % of the time — **uninformative below that**. Not tried: tr120 / pdr as the vol measure, the
+  arm-time floor-relative cap (needs `max_r_vol_floor`), a size reducer — the stop-cap family's one re-test is spent
+  (anti-churn). Next: nothing in Asia from this family on this base.
+  Plain language: in Asia, trades whose stop is wide for the night's volatility are ordinary trades; skipping them
+  neither helps nor hurts.
+- **T48.3 / LONDON: DID NOT PASS** — base S6 London (1053t +51.4): flagged 297t (132 / 165) +4.1R; G +0.0 IS / −4.2 HO
+  (stage 1 fails: G_HO < −3); years ok 4/7; p_strat .242 / .207 / .395; cousin 24 G +3.4 IS / −8.6 HO. IS splits by
+  side (flagged longs +9.7, shorts −9.7) — noise-shaped. cap12 G −3.6 (p .077 / .151 / .161 — T37.A's "below average,
+  not negative" again); diff1218 G +0.6. Risk-tool row: dd 22.8 → 22.1 IS, 14.9 → 13.7 HO at 0.0 / +4.2R cost. MDE:
+  ≥ .24 R/t (~12 WR pts, ≈ 52R) — **uninformative below that**. Not tried / next: as Asia.
+  Plain language: in London the wide-stop trades are slightly positive; capping them costs a little in 2023-26.
+- **T48.3 / NEW YORK (c2): PASS on 2020-26 under the pre-registered rule — research lead, confirmation on the fresh
+  reserve only; NOT an adopt-candidate** — base NY-c2 (1772t −38.4, IS −24.6 / HO −13.8): flagged 870t (410 / 460)
+  **−86.3R**, WR 45.6 vs kept 53.6; **G +47.7 IS / +38.6 HO, ON +23.1 IS / +24.7 HO** (NY net-positive in both
+  halves), **7/7 years** not worse, kept gross/t +.071; **p_strat .0005 ALL / .007 IS / .016 HO** (unstratified .0005 /
+  .0075 / .021); **cousin cap24 G +14.1 IS / +33.2 HO — same sign in both halves (the pre-registered cousin clause
+  holds)**, though the cousin itself does not make NY positive in IS (ON −10.5, p .293). Both sides lose when
+  flagged (longs 465t −32.5, shorts 405t −53.8; HO shorts −36.9 vs kept +25.0). dd IS 50.7 → 14.8, HO 39.1 → 12.1.
+  Family-wise: p .0005 survives the 6 verdict cells of T48 and the T37.A family (~14 looks) by any correction.
+  **Honest caveats, written now:** (i) the gain sits in ONE width bucket — R 18-24 pt flagged 404t −43.2R (IS −34.2),
+  while 24-30 / 30-36 / 36-42 / 42+ are −6.6 / −7.9 / −17.3 / +0.7, and the R/vol24 shape is NOT monotone (4.0+
+  397t +6.9); the cousin halves for exactly that reason (it un-flags 18-24). So the finding may be "NY stops of
+  18-24 pt lose", a point-width effect, rather than "wide for the night's vol". (ii) The top 5 % (44 losers) supply
+  52 % of G; 38 % of G is from 2025-26. (iii) diff1218 (451 quiet-night narrow stops) is **+38.6R, WR 55.3, reverse
+  p .005** — the lead's mechanism is real in NY: T37.A's arm-time 2.0 cap vetoed those winners (arm-only set +42.5R),
+  which is why T37.A's NY row was weaker. (iv) NY is not traded; NY cells have inverted on neighbouring wordings
+  before (T46, T47). (v) The reserve has no NY trades logged yet. MDE: not measurable for NY (design); the observed
+  G is 4.1 noise SD above the null mean. Definition status guessed; role entry filter.
+  Not tried (post-hoc report rows ordered in WO#4 before the lead is booked): an ABSOLUTE 18-pt cap (R > 18 regardless
+  of vol — the confound named in (i)); the vol-only wording (R > 2·vol24 with no floor = cap12, G +47.7 but p .149 —
+  weaker, so the floor matters); the engine phantom identity (booked = base − flagged) via the existing
+  `ext_flags_file` path (no code). Not tried and deferred: the arm-time floor-relative cap (`max_r_vol_floor` option)
+  — only needed for a live NY deployment, which is not on the table; a separate numbered test if it ever is.
+  **Next: lead P44** → (1) WO#4 confirmation rows; (2) the pre-registered reserve look (≥ 30 flagged NY-c2 trades
+  from 2026-10-02, sign of G vs the same null; NY must be run on the reserve explicitly since it is not traded);
+  (3) if the reserve agrees AND the absolute-cap row shows the vol-relative part adds something, a NY package
+  pre-registration (cap18 ∪ A2 ∪ drift are three near-independent NY vetoes — overlap with B27 at the independence
+  expectation, ∩ 413 vs 419) for a forward shadow — not before.
+  Plain language: in New York, trades whose stop is wider than 18 points and wider than twice the recent 1-minute
+  range lost 86R over 6.75 years; skipping them would have turned New York from −38R into +48R, every year not
+  worse, and random removal of the same number of trades matches it fewer than 1 time in 1,000. It is the first
+  New York rule to pass every pre-registered gate — but the gain comes almost entirely from stops of 18-24 points,
+  which is a narrower and stranger claim than "wide for the volatility", half of it from 44 big losers, and it was
+  measured on the same history every other New York idea failed on. It is a lead to confirm on fresh data, not a
+  rule.
+
+Ledger: T48.3 — 3 verdict cells, 1 stage-1 pass (NY), **1 full pass (NY, unconfirmed; lead P44)**.
