@@ -740,3 +740,54 @@ Plain language: the "value migration" and "broken level retest" setups almost ne
 (0-9 trades per market over six years), so they cannot be judged as S6 overlays; the one scorable variant — S6
 setups right after a prior level was broken, on the unfiltered New York stream — is slightly good for longs in the
 first half and nothing in the second, and the broken-support retest shorts are worse than average there.
+
+### T47.VP-F (F.4) — POC range fade: the Asia balance-fade family with "no new orders after the first loss of the night" — scored 2026-10-27 (WO#21)
+
+Definition D: the E.2 family (corrected rule) with `vp_bal_stop_after_loss 1` (v0.55.0, default 0 = off; cousin k = 2).
+Role: the source's setup F ("fade the dev VAH / VAL repeatedly, 1:1, until the first loss"). Definition status: the
+video's rule on E.2's mechanics; identity k = 0 ≡ E.2 P byte-exact; cap verified (no fill after a night's first loss;
+max losses per night 1 / 2); a loss = gross rr < 0 (declared). A report run of a family that did not pass.
+
+- **T47.VP-F (F.4) / ASIA: DID NOT PASS** — k1 1,297 trades (617 IS / 680 HO), WR 40.5, gross −39.6, **net −60.7 (IS
+  −17.8 / HO −42.9)**, years ≥ 0 1/7, dd 46.4 / 60.1 (vs 2 × S6 18.8 / 30.4), stress −27.7 / −52.5; cousin k2 −45.8
+  (−1.8 / −44.0), years 2/7. The cap only removes trades: the 395 trades it removes netted +21.7R in the uncapped family
+  (IS +10.8 / HO +10.9) — the fills AFTER the night's first loss were the family's better ones (E.2 already showed the
+  FIRST fill of a night is the losing one), so stopping after the first loss makes the family worse, not better; the
+  source's rule is backwards on this stream. Level null inherited from E.2 (failed there). MDE per trade .097 / .093
+  R/t — the family is negative in both halves, signed.
+- **Not tried:** the mirror cap "stop after the first WIN" (the source's "lock the account after a good win", V30 —
+  E.2's later fills being the better ones argues against it too); a per-night max-trades cap; the cap on the level-entry
+  family (E.4, which also loses). **Next:** none in Wave F — closing summary below.
+
+Plain language: telling the balance-fade family to stop for the night after its first loss makes it lose MORE (−61R vs
+−39R), because the trades it would skip — the later fills of the night — were its better ones; the first fade of the
+night is the bad one, which is the opposite of the source's rule.
+
+---
+
+## Wave F — closing summary (2026-10-27)
+
+**Tally: 4 entries — F.1 ×3 verdict cells (DID NOT PASS ×3, powered, signed negative in every market), F.2 / F.3
+UNJUDGEABLE on S6 (keep sets 0-9 trades per market — the setups never coincide with an S6 setup), F.4 DID NOT PASS
+(the cap removes the family's better trades). 0 PASS. Builds v0.54.0 (`vp_exit_mode`) and v0.55.0
+(`vp_bal_stop_after_loss`), default OFF, identities exact, anchor green (326 tests), hybrid refuses the new exit when on.**
+
+What Wave F adds to the program's reading:
+1. The "reason dies" exit is the best-powered test in all of T47 (MDE 20-26R) and is signed negative everywhere: on
+   S6 an adverse close across the developing POC is not a reason to leave — it fires on a one-point adverse close
+   within a few bars and cuts the trades that would have reached the target. A close-based early exit of any kind
+   is worse than exiting at random at the same moments; a next-open fill (live) is worse still.
+2. The source's level-based setups (H, C, B, E, F) cannot be judged as S6 overlays (they do not coincide with S6
+   setups) and, when built as their own families (E.2, E.4, F.4), lose in every market on NQ 1m bars.
+3. The one NY row with a sign (F.2 break-only longs on the unfiltered stream, IS only) joins the T46/T47 "NY points
+   the ICT/VP way without paying" family — eight-plus wordings, no pre-registered NY cell has passed.
+
+**Program totals (T47 Waves L + E + F):** 21 + 11 + 4 verdict cells, 0 PASS; 6 engine options (v0.50-0.55) default
+OFF; 4 leads logged in the Wave E summary (Asia 1-2R node target vs a plain farther target; London "node < 0.5R
+ahead" skip; Asia tighter-node stops; Asia inward-shift fade geometry) — each eligible for ONE pre-registered
+reserve test with the user's go; nothing adopted.
+
+**Still untested (not closed):** setup A stacked-level fade (own count check), a runner-to-node (X13, second slot,
+user's go), a target that follows the developing POC, prior-week levels (beyond `recent`), the 16:00 "CVP" anchor,
+the reclaim as a stop-tightening, the "stop after the first win" cap, VP15 absorption / delta (tick data). Every
+verdict above is "did not pass under THIS definition, on THIS base / as THIS family, over THIS window".
