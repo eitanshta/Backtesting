@@ -129,7 +129,7 @@ Trend gate (trader's request, 2026-09-02/05; default OFF): trend_ema_len>0 keeps
 from __future__ import annotations
 
 import random
-from collections import deque
+from collections import Counter, deque
 
 
 def _hm(hhmm) -> int:
@@ -227,9 +227,14 @@ VPB_COLS = ("vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo", "
             "vpb_gap_fill", "vpb_gap_pts")
 
 
-def vp_vals(t, cols=VP_COLS + VPB_COLS + VPS_COLS) -> list:
+# T47.VP12-E (v0.53.0): the prior-level family record (strategy_mode vp_level); empty otherwise.
+VPL_COLS = ("vpl_profile", "vpl_kind", "vpl_level", "vpl_va_width", "vpl_gap_fill", "vpl_gap_pts",
+            "vpl_n_levels_day", "vpl_fill_idx_day")
+
+
+def vp_vals(t, cols=VP_COLS + VPB_COLS + VPS_COLS + VPL_COLS) -> list:
     """The values of `cols` (VP_COLS / VPB_COLS / VPS_COLS) of a trade dict; ratios / distances in R and the shape
-    position rounded to 4 dp. trades.csv (backtest_sim, paper_sim) writes VP_COLS + VPB_COLS + VPS_COLS."""
+    position rounded to 4 dp. trades.csv (backtest_sim, paper_sim) writes VP_COLS + VPB_COLS + VPS_COLS + VPL_COLS."""
     return [round(t[k], 4) if k in ("vp_tp_r", "vp_cand_r", "vpb_shape_pos", "vp_r_ratio") and t.get(k) is not None
             else t.get(k) for k in cols]
 
@@ -320,6 +325,9 @@ class SweepStateMachine:
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
                  vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
                  vp_stop_only: str = "any", vp_stop_floor: str = "reject", vp_stop_tp: str = "node",
+                 vp_lvl_profiles: str = "prior_rth,prior_on", vp_lvl_stop_pts: float = 12.0,
+                 vp_lvl_stop_mode: str = "fixed", vp_lvl_target: str = "1r", vp_lvl_add_poc: bool = False,
+                 vp_lvl_shift_frac: float = 0.0, vp_lvl_first_only: bool = True, vp_lvl_ny_from: str = "10:00",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -520,7 +528,7 @@ class SweepStateMachine:
         #   IC-CISD: the trigger/entry line is the CISD level = the lowest low (short) of
         #         the up-close run into the setup (the setup's own low when there is no run)
         # Stop/TP come from stop_mode (K1 uses protected_swing +3pt, 1R).
-        assert strategy_mode in ("default", "iccisd", "vp_balance"), strategy_mode
+        assert strategy_mode in ("default", "iccisd", "vp_balance", "vp_level"), strategy_mode
         assert strategy_mode != "iccisd" or htf_c2_tf_min > 0, "iccisd needs htf_c2_tf_min"
         self.strategy_mode = strategy_mode
         # tp_r_mult (T31.X1, v0.42.0): take-profit at line -/+ tp_r_mult * R; 0 = NO target
@@ -762,6 +770,58 @@ class SweepStateMachine:
             and side_mode == "both"), \
             "vp_balance is a standalone family: vp_tp_mode / setup_flow / iccisd_ltf / skip_prob / ext_flags / " \
             "line_mode / fvg_inversion / side_mode must be at their defaults"
+        # strategy_mode "vp_level" (T47.VP12-E, v0.53.0; PREREG_E §E.4): first tap of a PRIOR value level
+        # with the level as the entry. Once per Globex day, at the first in-window bar, the levels come from
+        # the completed `recent` bars: vp_lvl_profiles "prior_rth" (the most recent complete 09:30-15:59
+        # session ended before this Globex day's 18:00, vp_prior_rth_bars) and/or "prior_on" (the most recent
+        # complete 18:00-09:29 overnight ended by then, vp_prior_on_bars) -> VAH (a SHORT level) and VAL (a
+        # LONG level) of each; vp_lvl_add_poc adds each POC (cousin p). A level is TOUCHED once any bar of the
+        # day (from 18:00; from 09:30 when the window is inside RTH = the NY cell) traded through it (short
+        # level: day high >= it; long level: day low <= it; a POC: both) and is then dead (vp_lvl_first_only).
+        # Per in-window bar while the book is flat (ext_flat, as vp_balance): a short limit rests at the
+        # NEAREST untouched short level above the close and a long limit at the nearest untouched long level
+        # below it, each only while the close is strictly inside (short c < level; long c > level — the E.2
+        # ruling-1 rule); in the NY cell orders rest only from vp_lvl_ny_from (placed at a close whose next
+        # minute is >= it). vp_lvl_shift_frac moves the order level OUTWARD by that x the profile's VA width
+        # (tick-rounded; negative = inward; the level null); touch / inside are judged on the order level.
+        # Fill on a later bar by touch (short h >= level); price = the level when the bar opens inside it,
+        # else the OPEN (vpl_gap_fill / vpl_gap_pts); a bar touching both orders fills nothing (both die).
+        # Stop = fill +/- vp_lvl_stop_pts ("fixed", 12) or max(12, 0.5 x VA width) ("va_half", cousin s); R
+        # under the R floor -> not placed. Target "1r" = fill -/+ R; "poc" (cousin t) = the profile's POC when
+        # beyond the fill, else 1R. A fill is the engine's ordinary "touch": fills / exits / flatten / hold cap
+        # are the existing PaperSimEngine code; the other order is cancelled; after an exit the remaining
+        # untouched levels re-arm. S6 setup keys are not consulted. Recorded: vpl_profile (rth | on), vpl_kind
+        # (vah | val | poc), vpl_level, vpl_va_width, vpl_gap_fill, vpl_gap_pts, vpl_n_levels_day,
+        # vpl_fill_idx_day. Live: `recent` must reach the prior RTH open (paper_sim primes 2 sessions; a
+        # Monday needs Friday's RTH — the levels are None when not reachable). Not built in the tick engine.
+        prof_list = [x.strip() for x in str(vp_lvl_profiles).split(",") if x.strip()]
+        assert set(prof_list) <= {"prior_rth", "prior_on"}, vp_lvl_profiles
+        assert vp_lvl_stop_mode in ("fixed", "va_half"), vp_lvl_stop_mode
+        assert vp_lvl_target in ("1r", "poc"), vp_lvl_target
+        assert vp_lvl_stop_pts > 0, vp_lvl_stop_pts
+        assert strategy_mode != "vp_level" or (
+            vp_tp_mode == "off" and vp_stop_mode == "off" and setup_flow_source == "off" and iccisd_ltf_min == 0
+            and skip_prob == 0 and not ext_flags_file and line_mode == "setup_extreme" and fvg_inversion == "off"
+            and side_mode == "both"), \
+            "vp_level is a standalone family: vp_tp_mode / vp_stop_mode / setup_flow / iccisd_ltf / skip_prob / " \
+            "ext_flags / line_mode / fvg_inversion / side_mode must be at their defaults"
+        self.vp_lvl_profiles = prof_list
+        self.vp_lvl_stop_pts = float(vp_lvl_stop_pts)
+        self.vp_lvl_stop_mode = vp_lvl_stop_mode
+        self.vp_lvl_target = vp_lvl_target
+        self.vp_lvl_add_poc = bool(vp_lvl_add_poc)
+        self.vp_lvl_shift_frac = float(vp_lvl_shift_frac)
+        self.vp_lvl_first_only = bool(vp_lvl_first_only)
+        self.vp_lvl_ny_from = _hm(vp_lvl_ny_from)
+        self._vpl_day = None
+        self._vpl_levels: list = []      # [{"side","price","profile","kind","va_width","poc"}]
+        self._vpl_hi = self._vpl_lo = None
+        self._vpl_rth = False
+        self._vpl_orders = None
+        self._vpl_fill_idx = 0
+        self._vpl_n_place = 0
+        self.vpl_days: dict = {}
+        self.vpl_stats = Counter()
         self.vp_bal_band = float(vp_bal_band)
         self.vp_bal_min_bars = int(vp_bal_min_bars)
         self.vp_bal_stop_pts = float(vp_bal_stop_pts)
@@ -876,6 +936,8 @@ class SweepStateMachine:
         self.recent.append(bar)
         if self.strategy_mode == "vp_balance":
             return self._vpb_on_bar(bar, prev, in_session)     # T47.VP13: no S6 logic at all
+        if self.strategy_mode == "vp_level":
+            return self._vpl_on_bar(bar, prev, in_session)     # T47.VP12-E: no S6 logic at all
         if self.flow is not None:
             # T36: resolve the shadow entries on this bar BEFORE any gate reads them
             self.flow.on_bar(bar, in_session, list(self.recent)[:-1])
@@ -2419,6 +2481,166 @@ class SweepStateMachine:
                "vp_n_cand": len(cands)}
         out["tp"] = px if self.vp_tp_mode == "node" else default
         return out
+
+    # ------------------------------------------------------------------ T47.VP12-E (v0.53.0)
+    VPL_KEYS = ("vpl_profile", "vpl_kind", "vpl_level", "vpl_va_width", "vpl_gap_fill", "vpl_gap_pts",
+                "vpl_n_levels_day", "vpl_fill_idx_day")
+
+    @staticmethod
+    def vp_prior_on_bars(bars, at):
+        """The most recent complete overnight 18:00 -> 09:29 ended by `at` (its 09:30 <= at), >= 60 bars, fully
+        inside `bars` (else None) — the slice of volume_profile.window("prev_overnight")."""
+        from datetime import datetime as _dtm, time as _t
+        from src.volume_profile import globex_day_start
+        d = at.date() if at.time() >= _t(9, 30) else at.date() - timedelta(days=1)
+        for _ in range(10):
+            e = _dtm.combine(d, _t(9, 30))
+            s = globex_day_start(e - timedelta(minutes=1))
+            if bars and bars[0].dt > s:
+                return None
+            sl = [b for b in bars if s <= b.dt < e]
+            if len(sl) >= 60 and e <= at:
+                return sl
+            d -= timedelta(days=1)
+        return None
+
+    def vpl_levels(self, bars, at):
+        """The day's levels from completed `bars` at `at` (the minute after the first in-window bar)."""
+        out = []
+        for name in self.vp_lvl_profiles:
+            sl = self.vp_prior_rth_bars(bars) if name == "prior_rth" else self.vp_prior_on_bars(bars, at)
+            pr = self.vp_profile(sl, self.tick) if sl else None
+            if pr is None:
+                continue
+            tag = "rth" if name == "prior_rth" else "on"
+            w = pr.vah - pr.val
+            d = round(self.vp_lvl_shift_frac * w / self.tick) * self.tick
+            base = {"profile": tag, "va_width": w, "poc": pr.poc}
+            out.append({**base, "side": "short", "kind": "vah", "level": pr.vah, "price": pr.vah + d})
+            out.append({**base, "side": "long", "kind": "val", "level": pr.val, "price": pr.val - d})
+            if self.vp_lvl_add_poc:
+                out.append({**base, "side": "either", "kind": "poc", "level": pr.poc, "price": pr.poc})
+        return out
+
+    def _vpl_touched(self, lv) -> bool:
+        if not self.vp_lvl_first_only or self._vpl_hi is None:
+            return False
+        if lv["side"] == "short":
+            return self._vpl_hi >= lv["price"]
+        if lv["side"] == "long":
+            return self._vpl_lo <= lv["price"]
+        return self._vpl_hi >= lv["price"] and self._vpl_lo <= lv["price"]
+
+    def _vpl_on_bar(self, bar, prev, in_session) -> list:
+        """T47.VP12-E per completed bar: fill check of the orders resting during `bar`, the touched set, then the
+        orders for the next bar (see the vp_level comment block in __init__)."""
+        from datetime import datetime as _dtm, time as _t
+        from src.volume_profile import globex_day_start
+        ev: list[dict] = []
+        S = self.vpl_stats
+        gap = prev is not None and (bar.dt - prev.dt) > timedelta(minutes=SESSION_GAP_MIN)
+        if prev is None or gap or not in_session:
+            if self._vpl_orders is not None:
+                ev.append({"type": "vpl_cancel", "dt": bar.dt, "reason": "gap" if gap else "window"})
+            self._vpl_orders = None
+            return ev
+        day = globex_day_start(bar.dt)
+        if day != self._vpl_day:                          # first in-window bar of this Globex day
+            self._vpl_day, self._vpl_fill_idx, self._vpl_n_place = day, 0, 0
+            self._vpl_orders = None
+            bars = list(self.recent)
+            self._vpl_rth = _t(9, 30) <= bar.dt.time() < _t(16, 0)
+            start = _dtm.combine(bar.dt.date(), _t(9, 30)) if self._vpl_rth else day
+            self._vpl_levels = self.vpl_levels(bars[:-1], bar.dt)
+            before = [b for b in bars[:-1] if b.dt >= start]
+            self._vpl_hi = max((b.h for b in before), default=None)
+            self._vpl_lo = min((b.l for b in before), default=None)
+            pre = sum(1 for lv in self._vpl_levels if self._vpl_touched(lv))
+            self.vpl_days[day] = {"n_levels": len(self._vpl_levels), "touched_before_window": pre,
+                                  "placements": 0, "fills": 0, "both_touch": 0, "rth": self._vpl_rth}
+            S["days"] += 1
+            ev.append({"type": "vpl_levels", "dt": bar.dt, "n": len(self._vpl_levels), "touched_before": pre,
+                       "levels": [(lv["profile"], lv["kind"], lv["price"]) for lv in self._vpl_levels]})
+        D = self.vpl_days[day]
+        filled = False
+        rest = self._vpl_orders
+        if rest is not None and self.ext_flat and not self.ext_just_closed:
+            s, l = rest.get("short"), rest.get("long")
+            hs = s is not None and bar.h >= s["line"]
+            hl = l is not None and bar.l <= l["line"]
+            if hs and hl:
+                S["both_touch"] += 1
+                D["both_touch"] += 1
+                ev.append({"type": "vpl_both_touch", "dt": bar.dt, "short": s["line"], "long": l["line"]})
+                self._vpl_orders = None
+            elif hs or hl:
+                o = dict(s if hs else l)
+                gap_through = (bar.o >= o["line"]) if hs else (bar.o <= o["line"])
+                px = bar.o if gap_through else o["line"]
+                rd = o["r"]
+                stop = px + rd if hs else px - rd
+                tp = px - rd if hs else px + rd
+                if self.vp_lvl_target == "poc" and ((o["poc"] < px) if hs else (o["poc"] > px)):
+                    tp = o["poc"]
+                self._vpl_fill_idx += 1
+                D["fills"] += 1
+                S["gap_fill"] += int(gap_through)
+                o.update(line=px, stop=stop, tp=tp, vpl_gap_fill=int(gap_through),
+                         vpl_gap_pts=abs(px - o["vpl_level"]) if gap_through else 0.0,
+                         vpl_fill_idx_day=self._vpl_fill_idx)
+                ev.append({"type": "touch", "dt": bar.dt, "bar": bar, **o})
+                self._vpl_orders = None
+                filled = True
+        # the touched set includes this bar (a fill / both-touch kills its level)
+        self._vpl_hi = bar.h if self._vpl_hi is None else max(self._vpl_hi, bar.h)
+        self._vpl_lo = bar.l if self._vpl_lo is None else min(self._vpl_lo, bar.l)
+        if filled or not self.ext_flat:
+            if self._vpl_orders is not None:
+                ev.append({"type": "vpl_cancel", "dt": bar.dt, "reason": "in_position"})
+            self._vpl_orders = None
+            return ev
+        nxt = bar.dt + timedelta(minutes=1)
+        if self._vpl_rth and nxt.hour * 60 + nxt.minute < self.vp_lvl_ny_from:
+            return ev                                    # NY: orders rest only from vp_lvl_ny_from
+        S["bars_eval"] += 1
+        c = bar.c
+        new = {"short": None, "long": None}
+        for lv in self._vpl_levels:
+            if self._vpl_touched(lv):
+                continue
+            for side in (("short", "long") if lv["side"] == "either" else (lv["side"],)):
+                inside = (c < lv["price"]) if side == "short" else (c > lv["price"])
+                if not inside:
+                    continue
+                cur = new[side]
+                if cur is None or abs(lv["price"] - c) < abs(cur["line"] - c):
+                    rd = self.vp_lvl_stop_pts if self.vp_lvl_stop_mode == "fixed" \
+                        else max(self.vp_lvl_stop_pts, 0.5 * lv["va_width"])
+                    if rd < self._floor():
+                        S["floor"] += 1
+                        continue
+                    new[side] = {"side": side, "line": lv["price"], "r": rd, "poc": lv["poc"],
+                                 "setup_dt": bar.dt, "breakout_dt": None, "stop_dt": None,
+                                 "vpl_profile": lv["profile"], "vpl_kind": lv["kind"], "vpl_level": lv["price"],
+                                 "vpl_va_width": lv["va_width"], "vpl_n_levels_day": len(self._vpl_levels)}
+        old = self._vpl_orders or {}
+        out = {}
+        for side in ("short", "long"):
+            o, p = new[side], old.get(side)
+            if o is not None and p is not None and o["line"] == p["line"] and o["vpl_profile"] == p["vpl_profile"]:
+                out[side] = p
+                continue
+            out[side] = o
+            if o is not None:
+                self._vpl_n_place += 1
+                D["placements"] += 1
+                S["placements"] += 1
+                ev.append({"type": "vpl_place", "dt": bar.dt, "side": side, "line": o["line"], "r": o["r"],
+                           "profile": o["vpl_profile"], "level_kind": o["vpl_kind"]})
+            elif p is not None:
+                ev.append({"type": "vpl_cancel", "dt": bar.dt, "reason": "dead_or_outside", "side": side})
+        self._vpl_orders = out if any(out.values()) else None
+        return ev
 
     # ------------------------------------------------------------------ T47.VP11 (v0.52.0)
     def vp_stop_node(self, line, side, bars):

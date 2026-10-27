@@ -89,6 +89,9 @@ class PaperSimEngine:
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
                  vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
                  vp_stop_only: str = "any", vp_stop_floor: str = "reject", vp_stop_tp: str = "node",
+                 vp_lvl_profiles: str = "prior_rth,prior_on", vp_lvl_stop_pts: float = 12.0,
+                 vp_lvl_stop_mode: str = "fixed", vp_lvl_target: str = "1r", vp_lvl_add_poc: bool = False,
+                 vp_lvl_shift_frac: float = 0.0, vp_lvl_first_only: bool = True, vp_lvl_ny_from: str = "10:00",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -280,6 +283,10 @@ class PaperSimEngine:
                                     vp_stop_mode=vp_stop_mode, vp_stop_cap_r=vp_stop_cap_r,   # T47.VP11
                                     vp_stop_pts=vp_stop_pts, vp_stop_only=vp_stop_only,
                                     vp_stop_floor=vp_stop_floor, vp_stop_tp=vp_stop_tp,   # v0.52.1
+                                    vp_lvl_profiles=vp_lvl_profiles, vp_lvl_stop_pts=vp_lvl_stop_pts,   # T47.VP12-E
+                                    vp_lvl_stop_mode=vp_lvl_stop_mode, vp_lvl_target=vp_lvl_target,
+                                    vp_lvl_add_poc=vp_lvl_add_poc, vp_lvl_shift_frac=vp_lvl_shift_frac,
+                                    vp_lvl_first_only=vp_lvl_first_only, vp_lvl_ny_from=vp_lvl_ny_from,
                                     htf_c2_tf_min=htf_c2_tf_min, htf_c2_filter=htf_c2_filter,
                                     htf_c2_windows=htf_c2_windows, htf_c2_anchor_min=htf_c2_anchor_min,
                                     trig_body_min=trig_body_min, setup_wick_ratio_max=setup_wick_ratio_max,
@@ -367,8 +374,8 @@ class PaperSimEngine:
                 closed_this_bar = True
 
         # 2) advance the shared state machine and react to its events.
-        # T47.VP13 (v0.51.0): the vp_balance family rests orders only while the book is flat; tell
-        # the machine the book after this bar's exits (read only under strategy_mode vp_balance).
+        # T47.VP13 (v0.51.0) / VP12-E (v0.53.0): the vp_balance / vp_level families rest orders only while
+        # the book is flat; tell the machine the book after this bar's exits (read only by those modes).
         self.sm.ext_flat, self.sm.ext_just_closed = not self.positions, closed_this_bar
         events = self.sm.on_bar(bar, in_session=self.in_session(bar.dt))
         for ev in events:
@@ -490,7 +497,9 @@ class PaperSimEngine:
                                        "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand",
                                        "vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo",
                                        "vpb_n_bars", "vpb_orders_night", "vpb_gap_fill", "vpb_gap_pts",
-                                       "vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio")},
+                                       "vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio",
+                                       "vpl_profile", "vpl_kind", "vpl_level", "vpl_va_width", "vpl_gap_fill",
+                                       "vpl_gap_pts", "vpl_n_levels_day", "vpl_fill_idx_day")},
              "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
              "tp_done": False, "phantom": ev.get("phantom"),

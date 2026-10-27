@@ -1,0 +1,46 @@
+# RESEARCH — T47 Wave E.4 = VP12-E first tap of a prior value level, the LEVEL as the entry (PREREG_E §E.4,
+# v0.53.0). Not deployed. = config/t31_ny_noc2.yaml (same session windows) with strategy_mode: vp_level. The S6 setup
+# keys below are left as they are and are NOT consulted by the family; min_r_pts 12 is the R floor (the fixed
+# 12-pt stop meets it by construction). Cousins / the level null are run with --set overrides.
+connection: {host: "127.0.0.1", port: 7497, client_id: 12}
+instrument: {symbol: "NQ", exchange: "CME"}
+session:
+  mode: "windows"
+  windows: [["09:30", "16:00"]]
+  start_et: "16:00"
+  end_et: "09:30"
+  flatten: "window"            # a trade still open at a window close is flattened there
+strategy:
+  strategy_mode: "vp_level"     # T47.VP12-E (v0.53.0)
+  vp_lvl_profiles: "prior_rth,prior_on"   # prior-RTH + prior-overnight VAH / VAL
+  vp_lvl_stop_pts: 12.0         # fixed 12-pt stop (the source's NQ number)
+  vp_lvl_stop_mode: "fixed"     # fixed | va_half (cousin s)
+  vp_lvl_target: "1r"           # 1r | poc (cousin t)
+  vp_lvl_add_poc: false         # cousin p: the POCs as levels too
+  vp_lvl_shift_frac: 0.0        # level null: +/-0.25 x VA width
+  vp_lvl_first_only: true       # a touched level is dead for the day
+  vp_lvl_ny_from: "10:00"       # NY window: orders rest only from 10:00
+  tick: 0.25
+  min_successive_sweeps: 1
+  sweep_mode: "reject_high"     # v0.27.0 — the ICT sweep candle
+  entry_mode: "break_retest"    # break the line, enter on the return
+  fvg_filter: true
+  fvg_side_mode: "any"          # T28/T29: a gap on EITHER side (was "directional"; the
+                                # 3-tick-month T21 result for "directional" did not
+                                # hold over 2020-26 once the floor and C2 were added).
+  fvg_mode: "close_in"          # the setup candle's CLOSE must sit INSIDE the gap.
+                                # T19 (2026-09-23, tick-exact): the looser "wick tests
+                                # the gap" reading is -152.7R vs +17.8R for this one.
+  stop_mode: "swing_entry"
+  swing_stop_ticks: 12          # trader: 3 points beyond the swing
+  # every one of OUR own filters stays off — this is the trader's rule set alone
+  min_r_pts: 12.0              # T27/T29 floor
+  max_r_pts: 0.0
+  vol_gate_pts: 0.0
+  max_r_vol_mult: 0.0
+  same_side_replace: false
+  liq_filter: false
+  htf_c2_tf_min: 60            # 1h Candle-Range-Theory C2 ...
+  htf_c2_filter: false
+  htf_c2_windows: [["09:30", "16:00"]]
+logging: {dir: "runs/t47_vp12e_ny", heartbeat_min: 15}

@@ -35,7 +35,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.sim_engine import PaperSimEngine
-from src.state_machine import reject_msg, VP_COLS, VPB_COLS, VPS_COLS, vp_vals
+from src.state_machine import reject_msg, VP_COLS, VPB_COLS, VPS_COLS, VPL_COLS, vp_vals
 from src.version import code_version
 
 from ib_async import IB, ContFuture
@@ -149,6 +149,14 @@ class PaperSim:
             vp_stop_only=cfg["strategy"].get("vp_stop_only", "any"),
             vp_stop_floor=cfg["strategy"].get("vp_stop_floor", "reject"),   # T47.VP11 (v0.52.1): reject | fallback
             vp_stop_tp=cfg["strategy"].get("vp_stop_tp", "node"),   # node | swing (report run r)
+            vp_lvl_profiles=cfg["strategy"].get("vp_lvl_profiles", "prior_rth,prior_on"),   # T47.VP12-E (v0.53.0): strategy_mode vp_level
+            vp_lvl_stop_pts=cfg["strategy"].get("vp_lvl_stop_pts", 12.0),
+            vp_lvl_stop_mode=cfg["strategy"].get("vp_lvl_stop_mode", "fixed"),
+            vp_lvl_target=cfg["strategy"].get("vp_lvl_target", "1r"),
+            vp_lvl_add_poc=cfg["strategy"].get("vp_lvl_add_poc", False),
+            vp_lvl_shift_frac=cfg["strategy"].get("vp_lvl_shift_frac", 0.0),
+            vp_lvl_first_only=cfg["strategy"].get("vp_lvl_first_only", True),
+            vp_lvl_ny_from=cfg["strategy"].get("vp_lvl_ny_from", "10:00"),
             htf_c2_tf_min=cfg["strategy"].get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
             htf_c2_filter=cfg["strategy"].get("htf_c2_filter", False),
             htf_c2_windows=cfg["strategy"].get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -202,7 +210,7 @@ class PaperSim:
         cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r",
                 "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
                 "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
-                "stop_dt", *VP_COLS, *VPB_COLS, *VPS_COLS]   # schema kept identical to backtest_sim's trades.csv
+                "stop_dt", *VP_COLS, *VPB_COLS, *VPS_COLS, *VPL_COLS]   # schema kept identical to backtest_sim's trades.csv
         if self.trades_path.exists():
             with self.trades_path.open() as f:
                 head = f.readline().strip()

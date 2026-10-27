@@ -7,6 +7,18 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.53.0 T47.VP12-E build, default OFF (S6 and the anchor unchanged): strategy_mode vp_level — first tap of a prior
+         value level with the LEVEL as the entry (PREREG_E §E.4). Levels once per Globex day at the first in-window
+         bar: prior-RTH (vp_prior_rth_bars) and prior-overnight (new vp_prior_on_bars) VAH (short) / VAL (long),
+         vp_lvl_add_poc adds the POCs; a level touched by the day (from 18:00; from 09:30 in an RTH window) is dead
+         (vp_lvl_first_only). While flat, a short limit at the nearest untouched short level above the close and a
+         long at the nearest untouched long level below, only while the close is inside (E.2 ruling 1); NY orders
+         from vp_lvl_ny_from 10:00; vp_lvl_shift_frac = the level null. Fill by touch at the level, or at the open
+         on a gap (vpl_gap_fill); both-touch bar = no fill; stop = fill +/- vp_lvl_stop_pts 12 (vp_lvl_stop_mode
+         fixed | va_half = max(12, VA/2)); target 1r | poc. Fills are the engine's normal touch; PaperSimEngine's
+         ext_flat flag now also read by vp_level. vpl_* columns appended to trades.csv (backtest_sim AND paper_sim;
+         t27_c1 only under vp_level). Wired in backtest_sim, paper_sim; backtest_hybrid forwards and
+         HybridTickEngine REFUSES vp_level (NotImplementedError). config/t47_vp12e_{asia,london,ny}.yaml (research).
   0.52.1 T47.VP11 PATCH (PREREG_E §E.3 ruling 3), defaults = v0.52.0: vp_stop_floor reject (default; a node
          stop under the R floor declines the entry) | fallback (cousin (c): the trade keeps the swing stop,
          vp_stop_src = swing_floor); vp_stop_tp node (default; target 1R of R_node) | swing (report run (r): the
@@ -900,7 +912,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.52.1"
+STRATEGY_VERSION = "0.53.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -31,7 +31,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
-from src.state_machine import VP_COLS, VPB_COLS, VPS_COLS, vp_vals
+from src.state_machine import VP_COLS, VPB_COLS, VPS_COLS, VPL_COLS, vp_vals
 from src import perf
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.version import code_version
@@ -146,6 +146,14 @@ def run(bars, cfg, **override):
         vp_stop_only=st.get("vp_stop_only", "any"),
         vp_stop_floor=st.get("vp_stop_floor", "reject"),   # T47.VP11 (v0.52.1): reject | fallback
         vp_stop_tp=st.get("vp_stop_tp", "node"),   # node | swing (report run r)
+        vp_lvl_profiles=st.get("vp_lvl_profiles", "prior_rth,prior_on"),   # T47.VP12-E (v0.53.0): strategy_mode vp_level
+        vp_lvl_stop_pts=st.get("vp_lvl_stop_pts", 12.0),
+        vp_lvl_stop_mode=st.get("vp_lvl_stop_mode", "fixed"),
+        vp_lvl_target=st.get("vp_lvl_target", "1r"),
+        vp_lvl_add_poc=st.get("vp_lvl_add_poc", False),
+        vp_lvl_shift_frac=st.get("vp_lvl_shift_frac", 0.0),
+        vp_lvl_first_only=st.get("vp_lvl_first_only", True),
+        vp_lvl_ny_from=st.get("vp_lvl_ny_from", "10:00"),
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -228,7 +236,7 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
     cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r", "exit_ts_et", "exit_px",
             "outcome", "exit_kind", "rr", "cum_r", "bars_held", "vol24", "setup_dt",
             "breakout_dt", "stop_dt",
-            *VP_COLS, *VPB_COLS, *VPS_COLS]   # identical schema to paper_sim's live trades.csv (v0.50.0: + VP_COLS)
+            *VP_COLS, *VPB_COLS, *VPS_COLS, *VPL_COLS]   # identical schema to paper_sim's live trades.csv (v0.50.0: + VP_COLS)
     with (d / "trades.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
