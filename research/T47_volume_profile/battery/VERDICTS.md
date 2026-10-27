@@ -708,3 +708,35 @@ loses money in every market (Asia −10R, London −18R, New York −3R with the
 a few bars on a one-point adverse close and throws away about a third of the trades that would have reached the
 target, while saving almost nothing on the ones that stop out; it is also worse than exiting at random at the same
 moments. Filling at the next bar's open (as live would) makes it worse still.
+
+### T47.VP-H (F.2) value-migration retest and T47.VP-C (F.3) broken-level retest — S6 keep-only overlays, L-stage — scored 2026-10-27 (WO#20)
+
+Definitions D: F.2 keep = a long S6 line within 2 pt of a prior-RTH / prior-overnight VAH that was first closed
+above ≥ 30 min earlier in the Globex day AND the developing VAL at S within 2 pt of it ("yesterday's premium is
+today's discount"); F.3 keep = a short line within 2 pt of a prior VAL / POC first closed below ≥ 30 min earlier,
+the setup closing on the broken side (longs mirror). Cousins 15 min / 4 pt; report rows: F.2 break-only (no
+migration), F.3 VA-only. Role: selection (keep-only) on S6 — stage-0 slices, no PASS by rule. Definition status: the
+videos' setups H and C as S6 overlays; samples (where ≥ 10 keeps) 20/20 by code on the user's behalf; TradingView
+not done; agreement 61,914 checks and prefix 0 mismatches (features to the tie-fixed tool; 0 flags differ).
+
+- **T47.VP-H (F.2) / ASIA, LONDON, NEW YORK: UNJUDGEABLE (empty by construction).** Keep sets 2 / 0 / 2 (noc2 3);
+  cousin 2 / 0 / 2 (7). A prior VAH is broken ≥ 30 min before 57-98 % of setups, but the developing VA has
+  "migrated" onto it in only 0.75-2.2 % of those — on S6's 1m lines the three coincidences never meet. Not
+  widened. The break-only report row (migration dropped) clears 20 per half only in NY-noc2: 122t +9.7R, WR 54.6,
+  +.079 R/t vs −.043 for the rest, IS +10.0 (WR 60) / HO −0.3, keep-better-than-random p .097 ALL / .054 IS / .40 HO,
+  longs 64t +11.2 — an in-sample sign on the unfiltered NY stream, nothing in HO; a report row, not a cell.
+- **T47.VP-C (F.3) / ASIA, LONDON, NEW YORK: UNJUDGEABLE (below 20 per half).** Keep sets 3 / 8 / 9 (noc2 30);
+  cousin (15 min / 4 pt) 20 / 16 / 33 (noc2 116) — only the noc2 cousin is scorable: 116t −13.4R, WR 44.7, −.115 R/t;
+  IS −17.1 (WR 36.2, keep-worse-than-random p .024) / HO +3.7; shorts 58t −13.1. A retest of a broken level from the
+  other side is, if anything, a WORSE S6 setup in-sample on the unfiltered NY stream (post-hoc; the T46 "NY points
+  the ICT way" family again, here as a bad keep set). VA-only report sets 1 / 3 / 2 / 12 — empty.
+- MDE (noc2 only): a gap ≥ .23 R/t would have been seen; the full rule never reaches 80 %.
+- **Not tried:** the setups as their OWN entries (a limit at the broken level's retest / at the migration overlap —
+  families, each needing a PREREG and a build; E.4's level-entry family just failed, so the prior is low); a 5m
+  break definition; a tolerance in VA-width units; the break-only NY long row as a pre-registered NY cell (reserve
+  only). **Next:** F.4 (WO#21).
+
+Plain language: the "value migration" and "broken level retest" setups almost never coincide with an S6 setup
+(0-9 trades per market over six years), so they cannot be judged as S6 overlays; the one scorable variant — S6
+setups right after a prior level was broken, on the unfiltered New York stream — is slightly good for longs in the
+first half and nothing in the second, and the broken-support retest shorts are worse than average there.
