@@ -319,7 +319,7 @@ class SweepStateMachine:
                  vp_bal_band: float = 0.30, vp_bal_min_bars: int = 120, vp_bal_stop_pts: float = 3.0,
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
                  vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
-                 vp_stop_only: str = "any",
+                 vp_stop_only: str = "any", vp_stop_floor: str = "reject", vp_stop_tp: str = "node",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -785,7 +785,7 @@ class SweepStateMachine:
         # the provisional swing stop of the break bar); the final swing stop resolved at the touch is NOT
         # re-checked. The node stop exists only at the fill, so its own floor check is done there (only
         # when the node stop is taken; swing / record / off paths are unchanged).
-        # Recorded: vp_stop_src node | swing | none, vp_stop_px (stop_node), vp_r_node, vp_r_swing,
+        # Recorded: vp_stop_src node | swing | none (| swing_floor under vp_stop_floor fallback), vp_stop_px (stop_node), vp_r_node, vp_r_swing,
         # vp_r_ratio (= R_node / R_sw). The provisional break-bar stop and the T36 ledger do not use it.
         assert vp_stop_mode in ("off", "record", "node"), vp_stop_mode
         assert vp_stop_only in ("any", "tighter"), vp_stop_only
@@ -799,6 +799,14 @@ class SweepStateMachine:
         self.vp_stop_cap_r = float(vp_stop_cap_r)
         self.vp_stop_pts = float(vp_stop_pts)
         self.vp_stop_only = vp_stop_only
+        # v0.52.1 (PREREG_E §E.3 ruling 3): vp_stop_floor "reject" (default, the v0.52.0 behaviour: a node stop
+        # under the R floor declines the entry) | "fallback" (cousin (c): it is not taken and the trade keeps
+        # the SWING stop, vp_stop_src = "swing_floor"). vp_stop_tp "node" (default: target = 1R of R_node) |
+        # "swing" (report run (r): the node stop with the swing plan's target, i.e. 1R of R_sw).
+        assert vp_stop_floor in ("reject", "fallback"), vp_stop_floor
+        assert vp_stop_tp in ("node", "swing"), vp_stop_tp
+        self.vp_stop_floor = vp_stop_floor
+        self.vp_stop_tp = vp_stop_tp
         self.last_stop_reject = "no_swing"      # why the last entry_stop returned None
         self._vpb_orders = None          # {"short": order | None, "long": order | None} resting now
         self._vpb_night = None
@@ -2445,7 +2453,11 @@ class SweepStateMachine:
         if self.vp_stop_mode == "node" and f["vp_stop_src"] == "node":
             r = f["vp_r_node"]
             if not (r > 0) or r < self._floor():
+                if self.vp_stop_floor == "fallback":       # v0.52.1 cousin (c): keep the swing stop
+                    res["vp_stop_src"] = "swing_floor"
+                    return res
                 self.last_stop_reject = "below_floor_node"
                 return None
-            res.update(stop=f["vp_stop_px"], r=r, tp=self._tp(line, r, side))
+            # v0.52.1 vp_stop_tp: "node" (default) = 1R of the node R; "swing" = the swing plan's target kept
+            res.update(stop=f["vp_stop_px"], r=r, tp=self._tp(line, r, side) if self.vp_stop_tp == "node" else res["tp"])
         return res

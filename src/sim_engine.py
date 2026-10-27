@@ -88,7 +88,7 @@ class PaperSimEngine:
                  vp_bal_band: float = 0.30, vp_bal_min_bars: int = 120, vp_bal_stop_pts: float = 3.0,
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
                  vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
-                 vp_stop_only: str = "any",
+                 vp_stop_only: str = "any", vp_stop_floor: str = "reject", vp_stop_tp: str = "node",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -279,6 +279,7 @@ class PaperSimEngine:
                                     vp_bal_orders=vp_bal_orders, vp_bal_shift_frac=vp_bal_shift_frac,
                                     vp_stop_mode=vp_stop_mode, vp_stop_cap_r=vp_stop_cap_r,   # T47.VP11
                                     vp_stop_pts=vp_stop_pts, vp_stop_only=vp_stop_only,
+                                    vp_stop_floor=vp_stop_floor, vp_stop_tp=vp_stop_tp,   # v0.52.1
                                     htf_c2_tf_min=htf_c2_tf_min, htf_c2_filter=htf_c2_filter,
                                     htf_c2_windows=htf_c2_windows, htf_c2_anchor_min=htf_c2_anchor_min,
                                     trig_body_min=trig_body_min, setup_wick_ratio_max=setup_wick_ratio_max,

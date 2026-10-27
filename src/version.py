@@ -7,6 +7,10 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.52.1 T47.VP11 PATCH (PREREG_E §E.3 ruling 3), defaults = v0.52.0: vp_stop_floor reject (default; a node
+         stop under the R floor declines the entry) | fallback (cousin (c): the trade keeps the swing stop,
+         vp_stop_src = swing_floor); vp_stop_tp node (default; target 1R of R_node) | swing (report run (r): the
+         node stop with the swing plan's target). Wired in backtest_sim, backtest_hybrid, paper_sim (RULE 2).
   0.52.0 T47.VP11 build, default OFF (S6 and the anchor unchanged): vp_stop_mode off | record | node with
          vp_stop_cap_r 2.0, vp_stop_pts 3.0, vp_stop_only any | tighter (PREREG_E §E.3). At the fill, after the
          swing stop (R_sw), the dev Globex-day profile's HVN with the nearest OUTER edge beyond the line on the
@@ -896,7 +900,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.52.0"
+STRATEGY_VERSION = "0.52.1"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

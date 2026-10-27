@@ -173,3 +173,33 @@ def test_no_node_is_none():
     sm = _sm()
     f = sm._vp_stop(100.0, "short", 20.0, spikes([(90.0, 1000.0)]))       # all volume below a short's line
     assert f["vp_stop_src"] == "none" and f["vp_stop_px"] is None and f["vp_r_swing"] == 20.0
+
+
+# ----------------------------------------------------------------- v0.52.1 (ruling 3): floor fallback, target switch
+def test_floor_branches_taken_fallback_reject():
+    big, small = spikes([(110.0, 1000.0)]), spikes([(104.0, 1000.0)])
+    plan = lambda: {"stop": 120.0, "r": 20.0, "tp": 80.0, "stop_dt": None}
+    taken = _sm(vp_stop_floor="fallback")._vp_stop_apply(plan(), 100.0, "short", big)
+    assert taken["vp_stop_src"] == "node" and taken["stop"] == taken["vp_stop_px"]
+    fb = _sm(vp_stop_floor="fallback", vp_stop_pts=0.0)._vp_stop_apply(plan(), 100.0, "short", small)
+    assert fb["vp_stop_src"] == "swing_floor" and fb["stop"] == 120.0 and fb["r"] == 20.0 and fb["tp"] == 80.0
+    rj = _sm(vp_stop_pts=0.0)
+    assert rj.vp_stop_floor == "reject" and rj._vp_stop_apply(plan(), 100.0, "short", small) is None
+
+
+def test_stop_tp_swing_keeps_the_swing_target():
+    bars = spikes([(110.0, 1000.0)])
+    res = _sm(vp_stop_tp="swing")._vp_stop_apply({"stop": 120.0, "r": 20.0, "tp": 80.0, "stop_dt": None},
+                                                  100.0, "short", bars)
+    assert res["vp_stop_src"] == "node" and res["stop"] == res["vp_stop_px"] and res["tp"] == 80.0
+
+
+def test_default_reject_equals_explicit_reject(bars):
+    a = _run(bars, vp_stop_mode="node")
+    b = _run(bars, vp_stop_mode="node", vp_stop_floor="reject", vp_stop_tp="node")
+    assert [tuple(t[k] for k in KEYS) for t in a.trades] == [tuple(t[k] for k in KEYS) for t in b.trades]
+    c = _run(bars, vp_stop_mode="node", vp_stop_floor="fallback")
+    assert any(t["vp_stop_src"] == "swing_floor" for t in c.trades)
+    for t in c.trades:
+        if t["vp_stop_src"] == "swing_floor":
+            assert t["r"] == t["vp_r_swing"] and t["vp_r_node"] < 12.0

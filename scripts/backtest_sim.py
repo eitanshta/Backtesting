@@ -144,6 +144,8 @@ def run(bars, cfg, **override):
         vp_stop_cap_r=st.get("vp_stop_cap_r", 2.0),
         vp_stop_pts=st.get("vp_stop_pts", 3.0),
         vp_stop_only=st.get("vp_stop_only", "any"),
+        vp_stop_floor=st.get("vp_stop_floor", "reject"),   # T47.VP11 (v0.52.1): reject | fallback
+        vp_stop_tp=st.get("vp_stop_tp", "node"),   # node | swing (report run r)
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)
