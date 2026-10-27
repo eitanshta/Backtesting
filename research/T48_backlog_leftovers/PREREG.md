@@ -279,8 +279,55 @@ flag rows identical to `pooled.csv` opex_short; B33 Jaccard vs T37.A phantoms); 
 Recommended order if the user wants a Wave 2: "reason dies" exit (engine, P2-X), value-migration retest, then the
 second-slot build decision.
 
-## 7. Gate record and ruling [WO#1]
+## 7. Gate record and ruling (filled 2026-10-27 from the WO#1 return, commit 3c4ee1c, before any outcome)
 
-(filled after WO#1, before any outcome: definition confirmation per entry — who / date / k of 20 / changes; power
-label per judged market with the full-rule MDE G; base identity; T37 cross-check results; the ruling on which cells
-run as verdicts, which as sign rows.)
+**Base.** HEAD 1587e77, `src/scripts/config` clean, v0.53.0. NY-c2 identity re-run `v0.53.0+1587e77` (no `-dirty`):
+1,772 trades, byte-identical to `OFF_ny_c2.csv`, last bar 2026-10-01 19:47. T37 C_tilts and A_stopcap OFF lists vs the
+T45 lists: 0 differing rows in all 6 pairs — the origin numbers and this battery are on the same trades.
+
+**Definition gates.** Samples 20/20 by code on the user's behalf (2026-10-27; TradingView NOT done) for B27 NY, B27
+London, B29 London, B33 London, B33 Asia; no definition bug, nothing regenerated (`definition_review.md`). Cross-checks:
+B27 `against20` ⇔ T37 `size_raw` 0.5 on 100 % of trades in all three markets; B29 flag rows identical to
+`pooled.csv` opex_short (81 rows); B33 `flag12` vs T37.A arm-time phantoms Jaccard .93 / .95 / .96 (Asia / London /
+NY) — the fill-time wording tracks the arm-time one; `flag18` Jaccard .50 / .53 / .64 (it is a proper subset, as
+designed). ExtFlags agreement 36 files, 0 mismatches. Documentation finding: the csv `vol24` is the mean of the
+1,440 true ranges ending AT the fill bar (variant A 20/20).
+
+**Correction to §2.3** (no effect on the test): "every base trade has R ≥ 12" is false — the floor is enforced at
+the ARM on the provisional stop and the final swing stop resolved at the touch is not re-checked, so r < 12 on 10 /
+20 / 27 base trades (Asia / London / NY; min 5.25 / 5.0 / 4.5) and r == 12 on 51 / 33 / 31. The vacuity argument
+stands (cap12 vs plain cap differ only on those trades); cap18 and cap24 counts are unaffected and matched the
+manager's expected counts exactly (9 / 9).
+
+**Counts (k IS / HO).** B27 against20: London 241 / 283, NY 414 / 439, Asia 158 / 330. B29 opex_short London 58 / 66
+(124). B33 cap18: Asia 49 / 121, London 132 / 165, NY 410 / 460; cap24 Asia 16 / 78 (IS < 20).
+
+**Power (full-rule MDE G, `results/power_table.md`; pooled null, so it is a floor — the side-stratified null is at
+least as tight).**
+
+| cell | noise SD(G) ALL | analytic gap R/t ALL | full-rule MDE | label (§1.5) |
+|---|---|---|---|---|
+| B27 London (judged) | 16.0 | .151 | .229 R/t ≈ 60R | **sign row** |
+| B27 NY (judged) | 21.0 | .118 | not reached | **sign row** (see note) |
+| B27 Asia (report) | 15.7 | .150 | 57.8R | sign row |
+| B27 r10 cousin London / NY | 16.0 / 21.0 | .151 / .118 | 57.8R / n.r. | sign rows |
+| B29 London (judged) | 10.3 | .234 | .341 R/t ≈ 37R | **underpowered — non-pass uninformative** |
+| B29 non-q cousin London | 8.5 | .285 | 31.3R | underpowered |
+| B33 cap18 Asia (judged) | 11.6 | .203 | .330 R/t ≈ 47R | **underpowered** |
+| B33 cap18 London (judged) | 14.4 | .168 | .244 R/t ≈ 52R | **underpowered** |
+| B33 cap18 NY (judged) | 21.0 | .118 | not reached | **sign row** |
+| B33 cap24 cousins | — | — | Asia n.r. (IS k 16), London 44.2R, NY n.r. | Asia sign-only; London underpowered; NY sign |
+
+Note on New York: every NY cell's full-rule MDE is "not reached" even with the ON > 0 clause removed. The reason is
+the planting design, not the market: `power_check` plants the effect on the flagged trades and leaves the KEPT set
+at its random-draw value, so the NY clauses that are about the kept set (ON > 0 in both halves, kept gross > 0) stay
+at the base's negative values whatever is planted — the design cannot measure NY power. The NY verdict rule itself
+is unchanged (stage 1 incl. ON > 0 both halves, on real data).
+
+**Ruling.** The battery runs as pre-registered. Verdict cells: B27 London + NY, B29 London, B33 Asia + London + NY.
+Every cell is below adequate power for any effect of the size seen on this base (27R): B27 and the NY cells are
+**sign rows** (a non-pass says nothing; only a stage-2 PASS with the cousin counts, and then as a reserve lead), B29
+and B33 Asia / London are **underpowered** (a non-pass is "uninformative below the MDE"). The pooled-null power table
+is a floor for the side-stratified scorer — stated in each verdict. Deviations recorded, none material: the B29
+Asia / NY power runs used the London calendar file (the flag is the calendar; fine), the PH_k200 `phantom` column
+(a reason label) was read for membership, extra outcome-free artefacts were written. No outcome was read.
