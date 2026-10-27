@@ -31,7 +31,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sim_engine import PaperSimEngine
-from src.state_machine import VP_COLS, VPB_COLS, VPS_COLS, VPL_COLS, vp_vals
+from src.state_machine import VP_COLS, VPB_COLS, VPS_COLS, VPL_COLS, VPX_COLS, vp_vals
 from src import perf
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.version import code_version
@@ -191,6 +191,10 @@ def run(bars, cfg, **override):
         ext_flags_file=st.get("ext_flags_file", None),   # T37: CSV start_et,end_et,side,label
         ext_flags_labels=st.get("ext_flags_labels", None),
         tp_fraction=st.get("tp_fraction", 1.0),   # T37: fraction closed at the target
+        vp_exit_mode=st.get("vp_exit_mode", "off"),   # T47.VP-X1 (v0.54.0): off | record | reclaim
+        vp_exit_confirm=st.get("vp_exit_confirm", 1),
+        vp_exit_wording=st.get("vp_exit_wording", "accept"),
+        vp_exit_poc=st.get("vp_exit_poc", "developing"),
         entry_embargo_bars=st.get("entry_embargo_bars", 0),
         embargo_mode=st.get("embargo_mode", "wait"),
         max_concurrent=st.get("max_concurrent", 1),
@@ -236,7 +240,7 @@ def persist(reports_dir, label, version, data_file, bars, st, fr, summary_text, 
     cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r", "exit_ts_et", "exit_px",
             "outcome", "exit_kind", "rr", "cum_r", "bars_held", "vol24", "setup_dt",
             "breakout_dt", "stop_dt",
-            *VP_COLS, *VPB_COLS, *VPS_COLS, *VPL_COLS]   # identical schema to paper_sim's live trades.csv (v0.50.0: + VP_COLS)
+            *VP_COLS, *VPB_COLS, *VPS_COLS, *VPL_COLS, *VPX_COLS]   # identical schema to paper_sim's live trades.csv (v0.50.0: + VP_COLS)
     with (d / "trades.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)

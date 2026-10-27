@@ -232,9 +232,13 @@ VPL_COLS = ("vpl_profile", "vpl_kind", "vpl_level", "vpl_va_width", "vpl_gap_fil
             "vpl_n_levels_day", "vpl_fill_idx_day")
 
 
-def vp_vals(t, cols=VP_COLS + VPB_COLS + VPS_COLS + VPL_COLS) -> list:
+# T47.VP-X1 (v0.54.0): the POC-reclaim early-exit record (PaperSimEngine vp_exit_mode); empty otherwise.
+VPX_COLS = ("vpx_poc_fill", "vpx_poc_side", "vpx_reclaim_dt", "vpx_reclaim_px", "vpx_bars_to_reclaim", "vpx_fired")
+
+
+def vp_vals(t, cols=VP_COLS + VPB_COLS + VPS_COLS + VPL_COLS + VPX_COLS) -> list:
     """The values of `cols` (VP_COLS / VPB_COLS / VPS_COLS) of a trade dict; ratios / distances in R and the shape
-    position rounded to 4 dp. trades.csv (backtest_sim, paper_sim) writes VP_COLS + VPB_COLS + VPS_COLS + VPL_COLS."""
+    position rounded to 4 dp. trades.csv (backtest_sim, paper_sim) writes all five groups."""
     return [round(t[k], 4) if k in ("vp_tp_r", "vp_cand_r", "vpb_shape_pos", "vp_r_ratio") and t.get(k) is not None
             else t.get(k) for k in cols]
 

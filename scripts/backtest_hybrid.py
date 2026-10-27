@@ -185,6 +185,10 @@ def build_engine(cfg, *, liq: bool | None = None):
         ext_flags_file=st.get("ext_flags_file", None),   # T37: CSV start_et,end_et,side,label
         ext_flags_labels=st.get("ext_flags_labels", None),
         tp_fraction=st.get("tp_fraction", 1.0),   # T37: != 1 raises (no tick runner leg)
+        vp_exit_mode=st.get("vp_exit_mode", "off"),   # T47.VP-X1 (v0.54.0): refused by HybridTickEngine
+        vp_exit_confirm=st.get("vp_exit_confirm", 1),
+        vp_exit_wording=st.get("vp_exit_wording", "accept"),
+        vp_exit_poc=st.get("vp_exit_poc", "developing"),
     )
 
 

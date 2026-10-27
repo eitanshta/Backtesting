@@ -102,6 +102,13 @@ class HybridTickEngine:
         # strategy_mode, tp_r_mult, the T32 options, skip_*, ...) is forwarded verbatim.
         # backtest_hybrid has passed them since v0.35 but this constructor never accepted
         # them (build_engine raised TypeError); an unknown key still raises in the machine.
+        vpx = {k: sm_opts.pop(k) for k in ("vp_exit_mode", "vp_exit_confirm", "vp_exit_wording", "vp_exit_poc")
+               if k in sm_opts}
+        if vpx.get("vp_exit_mode", "off") != "off":
+            # T47.VP-X1 (v0.54.0): the close-based early exit lives in PaperSimEngine's bar walk; this engine's
+            # tick walk has no per-bar close hook for it -> refuse rather than ignore it.
+            raise NotImplementedError("vp_exit_mode (T47.VP-X1) is implemented in PaperSimEngine only; "
+                                      "HybridTickEngine has no close-based early-exit path")
         if sm_opts.get("strategy_mode") == "vp_level":
             # T47.VP12-E (v0.53.0): same two-sided resting-order path as vp_balance -> not built here.
             raise NotImplementedError("strategy_mode vp_level (T47.VP12-E) is implemented in PaperSimEngine "

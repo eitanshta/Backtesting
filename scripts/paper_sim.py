@@ -35,7 +35,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.sim_engine import PaperSimEngine
-from src.state_machine import reject_msg, VP_COLS, VPB_COLS, VPS_COLS, VPL_COLS, vp_vals
+from src.state_machine import reject_msg, VP_COLS, VPB_COLS, VPS_COLS, VPL_COLS, VPX_COLS, vp_vals
 from src.version import code_version
 
 from ib_async import IB, ContFuture
@@ -197,6 +197,10 @@ class PaperSim:
             ext_flags_file=cfg["strategy"].get("ext_flags_file", None),
             ext_flags_labels=cfg["strategy"].get("ext_flags_labels", None),
             tp_fraction=cfg["strategy"].get("tp_fraction", 1.0),
+            vp_exit_mode=cfg["strategy"].get("vp_exit_mode", "off"),   # T47.VP-X1 (v0.54.0): off | record | reclaim
+            vp_exit_confirm=cfg["strategy"].get("vp_exit_confirm", 1),
+            vp_exit_wording=cfg["strategy"].get("vp_exit_wording", "accept"),
+            vp_exit_poc=cfg["strategy"].get("vp_exit_poc", "developing"),
             entry_embargo_bars=cfg["strategy"].get("entry_embargo_bars", 0),
             embargo_mode=cfg["strategy"].get("embargo_mode", "wait"),
             max_concurrent=cfg["strategy"].get("max_concurrent", 1),
@@ -210,7 +214,7 @@ class PaperSim:
         cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r",
                 "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
                 "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
-                "stop_dt", *VP_COLS, *VPB_COLS, *VPS_COLS, *VPL_COLS]   # schema kept identical to backtest_sim's trades.csv
+                "stop_dt", *VP_COLS, *VPB_COLS, *VPS_COLS, *VPL_COLS, *VPX_COLS]   # schema kept identical to backtest_sim's trades.csv
         if self.trades_path.exists():
             with self.trades_path.open() as f:
                 head = f.readline().strip()

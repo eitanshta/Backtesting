@@ -112,6 +112,8 @@ class PaperSimEngine:
                  skip_prob: float = 0.0, skip_seed: int = 0,
                  filter_action: str = "skip", ext_flags_file=None, ext_flags_labels=None,
                  tp_fraction: float = 1.0,
+                 vp_exit_mode: str = "off", vp_exit_confirm: int = 1, vp_exit_wording: str = "accept",
+                 vp_exit_poc: str = "developing",
                  be_r: float = 0.0,
                  same_bar_tp: str = "allow", same_bar_tp_frac: float = 0.5,
                  liq_filter: bool = False,
@@ -239,6 +241,35 @@ class PaperSimEngine:
         # are both evaluable via same_bar_tp=allow vs defer.
         assert 0.0 < tp_fraction <= 1.0, tp_fraction
         self.tp_fraction = float(tp_fraction)
+        # vp_exit_mode (T47.VP-X1, v0.54.0; PREREG_F §F.1): the "reason dies" early exit. While a position is
+        # open, at each walked bar b AFTER the fill bar and AFTER the bar's stop / target checks (SL, then TP,
+        # then this, then the hold cap — the max_hold order), poc_b = the POC of the developing Globex-day
+        # profile of the completed bars since 18:00 THROUGH b (the E.1 anchor; vp_exit_poc "frozen" (report
+        # row f): the POC at the fill instead). Qualifying close:
+        #   "accept"  (primary): the POC sits on the STOP side of the entry and the close is beyond it
+        #             (short: poc_b > entry and c_b > poc_b; long: poc_b < entry and c_b < poc_b);
+        #   "recross" (cousin b): the POC sits on the TARGET side of the entry, price has traded through it
+        #             since the fill (short: the lowest low of the bars after the fill bar through b < poc_b)
+        #             and the close is back on the entry side (short: c_b > poc_b); long mirrors.
+        # vp_exit_confirm consecutive qualifying closes fire it. "reclaim" -> flatten at c_b (kind
+        # "vp_reclaim", slippage as any flatten); "record" -> no exit, the first firing bar is recorded.
+        # POC at the fill = the dev profile of the completed bars BEFORE the fill bar (E.1's fill-time view).
+        # Recorded on the trade: vpx_poc_fill, vpx_poc_side (target | stop | at), vpx_reclaim_dt,
+        # vpx_reclaim_px (c_b), vpx_bars_to_reclaim (bars after the fill bar), vpx_fired (0 / 1).
+        # Not combined with vp_tp_mode / vp_stop_mode (Wave F keeps them apart), the tp_fraction runner, or the
+        # two standalone families. HybridTickEngine refuses it. Live: needs `recent` back to 18:00 (as E.1).
+        assert vp_exit_mode in ("off", "record", "reclaim"), vp_exit_mode
+        assert vp_exit_wording in ("accept", "recross"), vp_exit_wording
+        assert vp_exit_poc in ("developing", "frozen"), vp_exit_poc
+        assert int(vp_exit_confirm) >= 1, vp_exit_confirm
+        assert vp_exit_mode == "off" or (vp_tp_mode == "off" and vp_stop_mode == "off" and tp_fraction == 1.0
+                                          and strategy_mode in ("default", "iccisd")), \
+            "vp_exit_mode is not combined with vp_tp_mode / vp_stop_mode / tp_fraction / the vp families"
+        self.vp_exit_mode = vp_exit_mode
+        self.vp_exit_confirm = int(vp_exit_confirm)
+        self.vp_exit_wording = vp_exit_wording
+        self.vp_exit_poc = vp_exit_poc
+        self._vpx_cache = (None, None)
         # T37 phantoms: positions whose setup the state machine tagged phantom=<why> (ext flag
         # or vol cap under filter_action="phantom"). They run the full lifecycle and hold the
         # slot, but are recorded in self.phantoms (event kind "PHANTOM") — never in self.trades,
@@ -432,9 +463,74 @@ class PaperSimEngine:
             p["stop"], p["be_armed"] = p["entry"], True
         if self.trail_mode == "lagged":   # optimistic: ratchet only after checks
             self._update_trail(p, bar)
+        if self.vp_exit_mode != "off" and self._vpx_step(p, bar):   # T47.VP-X1 (v0.54.0): after SL / TP
+            self._close(p, bar.c, "flatten", "vp_reclaim", bar.dt)
+            return True
         if p["span"] >= self.max_hold_bars:
             self._close(p, bar.c, "flatten", "max_hold", bar.dt)
             return True
+        return False
+
+    # ------------------------------------------------------------- T47.VP-X1 (v0.54.0)
+    def _vpx_dev_poc(self, bars_before, extra=None):
+        """POC of the developing Globex-day profile of `bars_before` (+ `extra`, the bar being walked), the
+        day being that of the minute after the last bar (the E.1 anchor); None when no bar / no volume."""
+        from src.volume_profile import globex_day_start
+        last = extra if extra is not None else (bars_before[-1] if bars_before else None)
+        if last is None:
+            return None
+        start = globex_day_start(last.dt + timedelta(minutes=1))
+        dev = []
+        for x in reversed(bars_before):
+            if x.dt < start:
+                break
+            dev.append(x)
+        dev.reverse()
+        if extra is not None and extra.dt >= start:
+            dev.append(extra)
+        prof = self.sm.vpb_profile(dev, self.sm.tick) if dev else None
+        return None if prof is None else prof.poc
+
+    def _vpx_poc_at(self, bar):
+        """poc_b through `bar` (cached per bar dt; the machine's recent does not hold `bar` yet when walked)."""
+        if self._vpx_cache[0] != bar.dt:
+            self._vpx_cache = (bar.dt, self._vpx_dev_poc(self.sm.recent, bar))
+        return self._vpx_cache[1]
+
+    def _vpx_open(self, p) -> None:
+        """At the fill: the POC of the completed bars before the fill bar and its side vs the entry."""
+        poc = self._vpx_dev_poc(list(self.sm.recent)[:-1])
+        p["vpx_poc_fill"] = poc
+        if poc is None or poc == p["entry"]:
+            side = "at" if poc is not None else None
+        elif p["side"] == "short":
+            side = "target" if poc < p["entry"] else "stop"
+        else:
+            side = "target" if poc > p["entry"] else "stop"
+        p.update(vpx_poc_side=side, vpx_reclaim_dt=None, vpx_reclaim_px=None, vpx_bars_to_reclaim=None,
+                 vpx_fired=0, _vpx_run=0, _vpx_ext=None)
+
+    def _vpx_step(self, p, bar) -> bool:
+        """One walked bar after the fill bar: update the qualifying-close run; True when the exit fires
+        (reclaim mode). In record mode the first firing bar is recorded and the walk continues."""
+        if p.get("vpx_fired"):
+            return False
+        sd, e = p["side"], p["entry"]
+        ext = p["_vpx_ext"]
+        p["_vpx_ext"] = (bar.l if ext is None else min(ext, bar.l)) if sd == "short" else \
+            (bar.h if ext is None else max(ext, bar.h))
+        poc = p["vpx_poc_fill"] if self.vp_exit_poc == "frozen" else self._vpx_poc_at(bar)
+        if poc is None:
+            q = False
+        elif self.vp_exit_wording == "accept":
+            q = (poc > e and bar.c > poc) if sd == "short" else (poc < e and bar.c < poc)
+        else:
+            q = (poc < e and p["_vpx_ext"] < poc and bar.c > poc) if sd == "short" \
+                else (poc > e and p["_vpx_ext"] > poc and bar.c < poc)
+        p["_vpx_run"] = p["_vpx_run"] + 1 if q else 0
+        if p["_vpx_run"] >= self.vp_exit_confirm:
+            p.update(vpx_fired=1, vpx_reclaim_dt=bar.dt, vpx_reclaim_px=bar.c, vpx_bars_to_reclaim=p["span"] - 1)
+            return self.vp_exit_mode == "reclaim"
         return False
 
     def _update_trail(self, p, bar) -> None:
@@ -504,6 +600,8 @@ class PaperSimEngine:
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
              "tp_done": False, "phantom": ev.get("phantom"),
              "span": 1}   # the fill bar is bar #1 (walk's k == fill_idx)
+        if self.vp_exit_mode != "off":
+            self._vpx_open(p)                     # T47.VP-X1: the POC at the fill + the record fields
         self.positions.append(p)
         self._emit("phantom_open" if p["phantom"] else "open",
                    **{k: p[k] for k in ("side", "entry", "stop", "tp", "r",
