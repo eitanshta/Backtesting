@@ -493,3 +493,46 @@ Plain language: taking profit at the night's volume shelf instead of a fixed 1R 
 sixteen); it also fails the "not just a few big winners" guard. London loses with any farther target, New York stays
 negative. The one new London sign points the source's way: fades with a volume shelf less than half an R ahead are
 London's weak trades — holdout-carried, a lead to re-test on fresh data, not a rule.
+
+### T47.VP13 (E.2) — standalone Asia balance fade (new entry family, in the engine) — scored 2026-10-27 (WO#13)
+
+Definition D (corrected rule, v0.51.1): in the Asia window, while flat and the developing (18:00) profile (≥ 120 bars)
+is D-shaped (POC in the middle 30 % of its range), resting limits short at the dev VAH / long at the dev VAL placed
+only while the last close is inside value; fill by touch (gap-through at the open); stop = dev range edge ± 3 pt
+(12-pt floor), target = the opposite value edge; orders refreshed each bar; flatten 00:00. Cousins: frozen orders (f),
+1R target (t), 40 % band (n); level null = entries shifted ±0.25 × VA width (sp outward, sm inward); report rows:
+London 02:00-09:30, window 19:00. Role tested: a complete setup in the source's own role (setup E). Definition status:
+the videos' rule with our shape constants; the as-written fill rule was a modelling bug (84 % marketable fills) caught
+by the mechanics check and corrected before any outcome (PREREG_E §E.2 rulings 1-2; the executor's exit-kind look
+applied to the discarded fills only); corrected sample 20/20 by code on the user's behalf; TradingView visual check
+not done. Yardstick: the S6 Asia cell (+72.2; IS +32.8 / HO +39.5; dd 9.4 / 15.2).
+
+- **T47.VP13 / ASIA: DID NOT PASS** — definition D, window 2020-01 → 2026-10: 1,692 trades (764 IS / 928 HO), WR 40.1,
+  gross −12.1, **net −39.0 (IS −7.0 / HO −32.0)**, R/t −.023, years ≥ 0: 3/7, dd 45.4 IS / 55.8 HO (vs 2 × S6 = 18.8 /
+  30.4), worst months −13.7 / −9.9 / −9.6, slippage stress −65.2. Fails (1) (2) (3) (5) (8); the tail guard is moot
+  (the top 5 % of trades make +209.9R on a −39R total: the family is a few big rotations and many small losses — WR 40
+  with a 1.5R mean target). Every cousin negative in both halves: frozen −62.7 (−26.8 / −36.0), 1R target −54.0
+  (−23.8 / −30.2; WR 48.6 — the "base hit" does not pay either), band 40 % −42.0. **Level null fails:** the edge entry
+  beats the inward shift in IS only (−7.0 vs −13.0) and the outward shift in IS only (−7.8); in HO the outward shift is
+  the best of the three (+14.9, but 254 trades and +24.5R of it in 2026 alone — a one-year row). WR is monotone in the
+  shift (inward 55 → edge 40 → outward 37) with net flat: the level is a distance effect in win rate and nothing in
+  money. Descriptive: the FIRST fill of a night loses (1,007t −.059 R/t, both halves), later fills are flat / slightly
+  positive; targets > 2.5R earn +.164 R/t on 177 trades at WR 19.8 (the rotations); shorts −.071 R/t vs longs +.023
+  (Asia's short weakness again); shape-position buckets not monotone. S6 interaction: on the 400 nights both fire the
+  family makes −21.6R on 748 trades while S6 makes +75.3R on 718 — the balance fade adds nothing to S6's nights and
+  loses on its own 607 nights (−17.3R). MDE: a family edge ≥ .08-.09 R/t (≈ 4 WR pts) per half would have been seen;
+  the family is NEGATIVE in both halves, so the non-pass is signed, not a power question.
+- **London (RULE 3 report row, not a cell):** 2,572t, WR 38.6, net −69.1 (−19.4 / −49.8), dd 117.7, stress −93.6; vs S6
+  London +51.4. Window 19:00-00:00 (report): 1,722t −45.1 (−9.2 / −35.9). New York not run (the source uses the
+  overnight profile there — a different object, E.4).
+- Mechanics recorded: hybrid refuses the family (no two-sided resting-order tick path); the family holds the slot on
+  4.6 % of its fills inside an S6 position — moot.
+- **Not tried:** the POC range fade (setup F, repeated until the first loss); a size tilt by range thinness; the 16:00
+  anchor; a confirmation entry (the source's own "no confirmation" rule was kept); the family on 5m bars; a first-fill
+  veto (post-hoc: the first fill of the night is the losing one — a new numbered test if anyone wants it, low prior).
+  **Next:** E.3 (VP11, stop behind a node) — PREREG section completed, build order WO#14.
+
+Plain language: the source's own Asia setup — sell the top of tonight's balanced volume profile, buy the bottom, stop
+outside the range, target the other side — loses money on NQ 1-minute bars over six years (win rate 40 %, −39R, worse
+in the second half), with every variant (frozen orders, 1R target, wider shape band) also negative, and the level
+itself carries no edge beyond a win-rate/distance trade-off. It also adds nothing on the nights S6 trades.

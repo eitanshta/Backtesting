@@ -235,22 +235,78 @@ Only E.1 is fully pre-registered here; E.2-E.4 are outlined and will be complete
   per half, SD from the S6 Asia list as the proxy (.968 IS / .972 HO); filled from the corrected rule's counts.
   (As-written counts, discarded: n 2,210 IS / 2,724 HO → total MDE 113 / 126R — a family with thousands of 1:1 trades
   needs a huge total to be seen; the corrected rule's n will be far smaller.)
+  **Filled (WO#12, corrected rule):** P n 764 IS / 928 HO → per-trade MDE .087 / .080 R/t, total 66.6 / 73.7R; f 499/528
+  → .108 / .105; t 816/1012 → .084 / .076; n 954/1131 → .078 / .072; sp (+0.25) 98/156 → .244 / .194 (thin — the
+  outward leg of the level null is weak, declared); sm (−0.25) 905/982 → .080 / .077; London row 1288/1284 → .067 / .068;
+  w19 767/955 → .087 / .078. n ≥ 20 per half everywhere → judgeable on count. **Label: underpowered for an S6-sized edge** —
+  S6 Asia earns +.069 R/t and the family can see ≥ .08-.09 R/t (≈ 4 WR pts at 1:1) per half; a non-pass is uninformative
+  below that, a pass stands. Total-R MDE (67-74R per half) exceeds the 27R yardstick, as every family with ~850 trades
+  per half must; the per-trade figure is the one to read.
+- **Gate record (2026-10-27, after WO#12, before any family net R).** Build v0.51.0 (4db2036) + PATCH v0.51.1 (c786f20),
+  290 tests, anchor green; hybrid REFUSES `vp_balance` (no two-sided resting-order tick path — recorded, the bar engine
+  is the judge); paper_sim wired. Identities OFF Asia / London byte-identical; min_bars huge → 0 trades. Corrected-rule
+  counts: P 1,370 nights with an order, 32.8 orders/night (refresh re-placements), 1,692 trades (861 L / 831 S), share of
+  D bars .319, R p10/50/90 13 / 20 / 45 pt, edge-target distance .73 / 1.28 / 2.53 R, flatten 509 / other 1,183; frozen
+  cousin 1,027 trades; 1R cousin 1,828; band-40 2,085; shift +0.25 254; shift −0.25 1,887; London row 2,572. S6 overlap:
+  400 of 1,007 family nights also have an S6 fill; 4.6 % of family fills sit inside an open S6 position (slot conflict
+  small). Ruling: E.2 proceeds to the runs as pre-registered; verdict cell = Asia; London = RULE 3 report row.
 - **Definition slot.** WO#11 (as-written rule): 20/20 by the rule as written, exact-Fraction re-derivation max |diff| 0 —
   but most fill bars sat far beyond the level (the mechanics issue) → the rule is corrected (ruling 1) and the sample
-  is re-drawn after the patch [slot, WO#12]. TradingView visual check not done.
+  is re-drawn after the patch. **WO#12 (corrected rule, v0.51.1+c786f20):** seed 2, 20 fills, exact-Fraction max |diff|
+  0.0, pre-fill close inside value on every row, 19 fills at the level + 1 zero-point gap fill → **20/20 by code on the
+  user's behalf, 2026-10-27**; marketable fills = 0 in every row (P 1,692 fills, 112 gap fills = 6.6 %, gap p50/p90
+  .25/1.25 pt; post-gap floor rejects 4). Implementation detail accepted: the placement test is `c < VAH and c < line`
+  (long mirror) — identical to the ruling at shift 0, the extra `line` term bites only for the shift cousins. TradingView
+  visual check not done; the disclosure of ruling 2 applies to the DISCARDED as-written fills only.
 - **Not tried (declared now).** The POC range fade (setup F: fade repeatedly until the first loss); a size tilt by range
   thinness (the source: "bigger size, small stop" in thin ranges); a 16:00 anchor; a Tokyo-open (20:00) first-tap
   wording; S6 + the family in two slots.
 
-## E.3 = T47.VP11 — sandbag stop behind a node (outline)
+## E.3 = T47.VP11 — sandbag stop behind a node (stop; pre-registered 2026-10-27 after E.2's verdict)
 
-`vp_stop_mode: off | node`: at the fill, if the dev HVN that contains or neighbours the entry (the nearest node whose
-edge lies beyond the line on the stop side) has its OUTER edge within 2 × the swing stop's R, stop = that edge ± 3 pt
-(R recomputed, floor 12 pt applied as for the swing stop), else the swing stop; cousin: no 2× cap; report: node stop
-only when it is TIGHTER than the swing stop. Judged in the engine on the per-trade R distribution, count, floor hits
-and net (P2-X guards; no exit null — a stop change changes R and the floor; the pre-registered null = random
-re-placement of the stop distance multiset, as E.1.6). Prior low (Wave L's VP3 "support under the short" carried
-nothing; T31's structural bail-outs failed).
+- **Role.** Stop placement in the source's own role: "stops behind an HVN or behind the stacked levels; where there is
+  no node, a fixed comfortable distance" [V5 05:07-06:08, V13 04:03, V20 04:06]. Tested as the stop of S6's existing
+  trades (the swing stop is the trader's rule; the node stop replaces it when a node is near).
+- **Engine option (MINOR v0.52.0, default OFF).** `vp_stop_mode: off | record | node`, `vp_stop_cap_r 2.0`,
+  `vp_stop_pts 3.0`, `vp_stop_only: any | tighter`. At the fill, after `entry_stop` has fixed the swing stop (R_sw):
+  dev profile from the completed `recent` bars since 18:00 (the E.1 helpers); **node candidates = dev HVNs whose OUTER
+  edge (the edge away from the line, on the stop side) lies beyond the line on the stop side**; the node used = the one
+  with the nearest outer edge; `stop_node = outer edge ± vp_stop_pts`, `R_node = |stop_node − line|`. **`node`: if
+  `R_node ≤ vp_stop_cap_r × R_sw` → stop = stop_node, R = R_node, target = line ∓ R_node (1R on the new R), the 12-pt
+  floor applied to R_node (R_node < 12 → the trade is rejected as S6 rejects a small swing stop); else the swing
+  stop.** `record`: swing stop kept, fields recorded. Fields on the trade: `vp_stop_src` (node | swing | none),
+  `vp_stop_px`, `vp_r_node`, `vp_r_swing`, `vp_r_ratio` (R_node / R_sw). Choices: outer edge (the source puts the stop
+  "behind" the node, not inside it; alt: peak ± 3 — not taken); the NEAREST node on the stop side (alt: the node that
+  contains the line — when a node straddles the line its outer edge is the nearest one anyway); 2× cap (the source:
+  "a fixed comfortable distance" when the node is far; alt: no cap = cousin (a)); both tighter and wider node stops
+  (alt: tighter-only = cousin (b) — the source's sandbag is usually WIDER than a tight structural stop, which is why
+  (b) is a cousin, not the primary); target stays 1R of the new R (S6's exit; alt: 1R of the swing R — report run);
+  computed at the fill (declared, as E.1). RULE 2 wiring in the three drivers; hybrid forwards (`sm.entry_stop`).
+- **Free parameter.** The cap, fixed at 2 × R_sw. **Cousins:** (a) no cap; (b) tighter-only (`vp_stop_only: tighter`).
+  Report run: target = 1R of the SWING R with the node stop (the stop moves, the target does not).
+- **Cells.** Asia, London, NY-c2 (verdict; NY needs net-positive both halves), NY-noc2 report; each OFF / record /
+  node / (a) / (b).
+- **Pass rule (P2-X, per market).** As E.1's nine conditions with these substitutions: ⑧ the null = **random stop-distance
+  re-score null**: the multiset of R_node / R_sw ratios of the node trades reassigned at random within half × side,
+  each trade re-scored with its stop at the assigned ratio × its own R_sw (target 1R of the new R, floor applied),
+  1,000 draws, seed 1, p = (k+1)/(D+1) ALL / IS / HO (p ≤ .05 / ≤ .10 / ≤ .10); ⑨ the trade-count and floor-rejection
+  changes reported with the OFF-shared / lost / admitted split; plus (10) the per-trade R distribution (p10/50/90) and
+  the share of node stops that are wider / tighter than the swing stop — a gain carried by wider stops alone is
+  "wider stops", reported as such (the cousin (b) separates it).
+- **Prior ~5 %.** Wave-L VP3 ("support under the short", a node near the line on the stop side) carried nothing; E.1
+  showed the node adds nothing over distance for the target; T31's structural bail-outs failed; the trader's swing
+  stop is the one rule re-confirmed in person. A wider stop lowers the loss rate and raises the floor pass rate
+  mechanically — the null and cousin (b) are built for that.
+- **Mechanics checks.** 20 `record` fills printed (line, swing stop, R_sw, the HVN list with edges, the node used,
+  stop_node, R_node, ratio, would-be decision) re-derived by the brute-force histogram; firing counts per market ×
+  half (node / swing / none; ratio histogram < .5 / .5-1 / 1-1.5 / 1.5-2 / > 2; floor rejections under `node`); OFF /
+  `record` identities; `node` with `vp_stop_cap_r 0` → identity (no node stop can satisfy R_node ≤ 0).
+- **Power statement [slot].** From the random stop-distance null: SD of the pooled net per market × half → MDE G
+  = 2.49 × SD vs 27R.
+- **Definition slot [slot].** 20 fills, by code, on the user's behalf; TradingView not done.
+- **Not tried (declared now).** The stop behind the PRIOR-RTH value edge; a stop that trails the developing node edge;
+  "exit early when price reclaims the dev POC against the trade" (the source's reason-dies exit — a separate exit
+  entry if ever wanted); node stops on the balance-fade family (E.2 did not pass).
 
 ## E.4 — first tap of a prior value level with the LEVEL as the entry (setup B; outline)
 

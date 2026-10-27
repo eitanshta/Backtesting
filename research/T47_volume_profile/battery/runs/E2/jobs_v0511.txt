@@ -1,0 +1,12 @@
+.venv/bin/python scripts/t27_c1.py --config config/t31_asia.yaml --keep-session --cell OFF_asia --output research/T47_volume_profile/battery/runs/E2/OFF_asia.json --trades-out research/T47_volume_profile/battery/runs/E2/OFF_asia.csv > research/T47_volume_profile/battery/runs/E2/OFF_asia.log 2>&1
+.venv/bin/python scripts/t27_c1.py --config config/t31_london.yaml --keep-session --cell OFF_london --output research/T47_volume_profile/battery/runs/E2/OFF_london.json --trades-out research/T47_volume_profile/battery/runs/E2/OFF_london.csv > research/T47_volume_profile/battery/runs/E2/OFF_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell M202403 --start 2024-03-01 --end 2024-04-01 --month-print research/T47_volume_profile/battery/results/E2/month_2024-03.txt > research/T47_volume_profile/battery/runs/E2/M202403.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell L --window 02:00-09:30 > research/T47_volume_profile/battery/runs/E2/L.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell P > research/T47_volume_profile/battery/runs/E2/P.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell f --set vp_bal_orders=frozen > research/T47_volume_profile/battery/runs/E2/f.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell t --set vp_bal_target=1r > research/T47_volume_profile/battery/runs/E2/t.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell n --set vp_bal_band=0.40 > research/T47_volume_profile/battery/runs/E2/n.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell sp --set vp_bal_shift_frac=0.25 > research/T47_volume_profile/battery/runs/E2/sp.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell sm --set vp_bal_shift_frac=-0.25 > research/T47_volume_profile/battery/runs/E2/sm.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell w19 --window 19:00-00:00 > research/T47_volume_profile/battery/runs/E2/w19.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e2_run.py --cell Z --set vp_bal_min_bars=100000 > research/T47_volume_profile/battery/runs/E2/Z.log 2>&1

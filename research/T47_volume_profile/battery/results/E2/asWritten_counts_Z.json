@@ -1,0 +1,297 @@
+{
+ "cell": "Z",
+ "code_version": "v0.51.0+4db2036",
+ "config": "config/t47_vp13_asia.yaml",
+ "override": {
+  "vp_bal_min_bars": 100000
+ },
+ "session": {
+  "mode": "windows",
+  "windows": [
+   [
+    "20:00",
+    "00:00"
+   ]
+  ],
+  "start_et": "16:00",
+  "end_et": "09:30",
+  "flatten": "window"
+ },
+ "last_bar": "2026-10-01 19:47:00",
+ "bars": 2384478,
+ "trades_csv": "research/T47_volume_profile/battery/runs/E2/Z.csv",
+ "ALL": {
+  "nights_evaluated": 1746,
+  "nights_with_order": 0,
+  "orders_per_night": {
+   "mean": null,
+   "max": null
+  },
+  "fills_per_night_dist": {},
+  "trades": 0,
+  "long": 0,
+  "short": 0,
+  "bars_evaluated": 418505,
+  "bars_D": 0,
+  "share_D": 0.0,
+  "why": {
+   "min_bars": 418505
+  },
+  "floor_short": 0,
+  "floor_long": 0,
+  "no_target_short": 0,
+  "no_target_long": 0,
+  "both_touch_bars": 0,
+  "placements": 0,
+  "R": null,
+  "target_R": null,
+  "exit_kinds": {}
+ },
+ "IS": {
+  "nights_evaluated": 884,
+  "nights_with_order": 0,
+  "orders_per_night": {
+   "mean": null,
+   "max": null
+  },
+  "fills_per_night_dist": {},
+  "trades": 0,
+  "long": 0,
+  "short": 0,
+  "bars_evaluated": 211818,
+  "bars_D": 0,
+  "share_D": 0.0,
+  "why": {
+   "min_bars": 211818
+  },
+  "floor_short": 0,
+  "floor_long": 0,
+  "no_target_short": 0,
+  "no_target_long": 0,
+  "both_touch_bars": 0,
+  "placements": 0,
+  "R": null,
+  "target_R": null,
+  "exit_kinds": {}
+ },
+ "HO": {
+  "nights_evaluated": 862,
+  "nights_with_order": 0,
+  "orders_per_night": {
+   "mean": null,
+   "max": null
+  },
+  "fills_per_night_dist": {},
+  "trades": 0,
+  "long": 0,
+  "short": 0,
+  "bars_evaluated": 206687,
+  "bars_D": 0,
+  "share_D": 0.0,
+  "why": {
+   "min_bars": 206687
+  },
+  "floor_short": 0,
+  "floor_long": 0,
+  "no_target_short": 0,
+  "no_target_long": 0,
+  "both_touch_bars": 0,
+  "placements": 0,
+  "R": null,
+  "target_R": null,
+  "exit_kinds": {}
+ },
+ "years": {
+  "2020": {
+   "nights_evaluated": 259,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 61850,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 61850
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  },
+  "2021": {
+   "nights_evaluated": 259,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 62146,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 62146
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  },
+  "2022": {
+   "nights_evaluated": 258,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 61910,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 61910
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  },
+  "2023": {
+   "nights_evaluated": 258,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 61909,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 61909
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  },
+  "2024": {
+   "nights_evaluated": 259,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 62136,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 62136
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  },
+  "2025": {
+   "nights_evaluated": 258,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 61765,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 61765
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  },
+  "2026": {
+   "nights_evaluated": 195,
+   "nights_with_order": 0,
+   "orders_per_night": {
+    "mean": null,
+    "max": null
+   },
+   "fills_per_night_dist": {},
+   "trades": 0,
+   "long": 0,
+   "short": 0,
+   "bars_evaluated": 46789,
+   "bars_D": 0,
+   "share_D": 0.0,
+   "why": {
+    "min_bars": 46789
+   },
+   "floor_short": 0,
+   "floor_long": 0,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 0,
+   "R": null,
+   "target_R": null,
+   "exit_kinds": {}
+  }
+ },
+ "event_counts": {},
+ "note": "exit_kinds restricted to non-outcome kinds (max_hold / session_end / session_gap / data_end); TP/SL counts removed (WO#11: no outcomes)"
+}

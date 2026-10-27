@@ -1,0 +1,247 @@
+{
+ "fill_timing": {
+  "P": {
+   "n": 4934,
+   "fill_on_bar_after_last_level_change": 4598,
+   "fill_bar_open_through_level": 4156,
+   "share_open_through": 0.8423
+  },
+  "f": {
+   "n": 4333,
+   "fill_on_bar_after_last_level_change": 3713,
+   "fill_bar_open_through_level": 3550,
+   "share_open_through": 0.8193
+  },
+  "t": {
+   "n": 5008,
+   "fill_on_bar_after_last_level_change": 4420,
+   "fill_bar_open_through_level": 4034,
+   "share_open_through": 0.8055
+  },
+  "n": {
+   "n": 6181,
+   "fill_on_bar_after_last_level_change": 5815,
+   "fill_bar_open_through_level": 5263,
+   "share_open_through": 0.8515
+  },
+  "sp": {
+   "n": 3269,
+   "fill_on_bar_after_last_level_change": 3096,
+   "fill_bar_open_through_level": 2732,
+   "share_open_through": 0.8357
+  },
+  "sm": {
+   "n": 5878,
+   "fill_on_bar_after_last_level_change": 5628,
+   "fill_bar_open_through_level": 5308,
+   "share_open_through": 0.903
+  },
+  "L": {
+   "n": 8824,
+   "fill_on_bar_after_last_level_change": 8313,
+   "fill_bar_open_through_level": 7781,
+   "share_open_through": 0.8818
+  },
+  "w19": {
+   "n": 4985,
+   "fill_on_bar_after_last_level_change": 4657,
+   "fill_bar_open_through_level": 4190,
+   "share_open_through": 0.8405
+  },
+  "h240": {
+   "n": 4934,
+   "fill_on_bar_after_last_level_change": 4598,
+   "fill_bar_open_through_level": 4156,
+   "share_open_through": 0.8423
+  }
+ },
+ "sample20": {
+  "selection": "random.Random(1).sample of the primary's fills",
+  "rederive_max_abs_diff": {
+   "vah": 0.0,
+   "val": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n_bars": 0.0,
+   "shape_pos": 4.94949494949104e-05
+  },
+  "definition_tally": "20/20",
+  "tradingview_visual_check": "not done",
+  "print": [
+   "y | short fill 2020-01-26 20:01 (levels set 20:00); dev 18:00->20:00 121 bars; independent POC 9027.25 VA [9010.0,9038.75] range [8994.0,9077.0] pos 0.401 (D); entry 9038.75 stop 9080.0 R 41.25 target 9010.0 (expected 9038.75/9080.0/41.25/9010.0); other side live at 9010.0; fill bar H 9044.25 L 9040.0 -> touches yes, other side not touched; orders that night 2",
+   "y | short fill 2020-04-30 21:02 (levels set 21:01); dev 18:00->21:01 182 bars; independent POC 8830.0 VA [8820.5,8838.5] range [8805.0,8859.5] pos 0.459 (D); entry 8838.5 stop 8862.5 R 24.0 target 8820.5 (expected 8838.5/8862.5/24.0/8820.5); other side live at 8820.5; fill bar H 8859.5 L 8856.5 -> touches yes, other side not touched; orders that night 12",
+   "y | short fill 2020-09-13 22:06 (levels set 22:05); dev 18:00->22:05 246 bars; independent POC 11170.0 VA [11165.5,11189.75] range [11104.0,11209.5] pos 0.626 (D); entry 11189.75 stop 11212.5 R 22.75 target 11165.5 (expected 11189.75/11212.5/22.75/11165.5); other side live at 11165.5; fill bar H 11208.5 L 11205.5 -> touches yes, other side not touched; orders that night 2",
+   "y | long fill 2021-01-28 21:25 (levels set 21:24); dev 18:00->21:24 205 bars; independent POC 13136.75 VA [13118.25,13173.25] range [13056.0,13188.0] pos 0.612 (D); entry 13118.25 stop 13053.0 R 65.25 target 13173.25 (expected 13118.25/13053.0/65.25/13173.25); other side live at 13173.25; fill bar H 13070.5 L 13056.75 -> touches yes, other side not touched; orders that night 10",
+   "y | long fill 2021-05-10 20:45 (levels set 20:44); dev 18:00->20:44 165 bars; independent POC 13324.75 VA [13316.0,13337.25] range [13291.25,13344.5] pos 0.629 (D); entry 13316.0 stop 13288.25 R 27.75 target 13337.25 (expected 13316.0/13288.25/27.75/13337.25); other side below floor at 13337.25; fill bar H 13300.25 L 13295.25 -> touches yes, other side not touched; orders that night 13",
+   "y | short fill 2021-08-26 22:29 (levels set 22:28); dev 18:00->22:28 269 bars; independent POC 15287.75 VA [15272.0,15297.25] range [15265.5,15321.75] pos 0.396 (D); entry 15297.25 stop 15324.75 R 27.5 target 15272.0 (expected 15297.25/15324.75/27.5/15272.0); other side below floor at 15272.0; fill bar H 15324.25 L 15321.25 -> touches yes, other side not touched; orders that night 8",
+   "y | short fill 2022-07-18 21:33 (levels set 21:32); dev 18:00->21:32 213 bars; independent POC 11925.0 VA [11917.0,11939.0] range [11900.0,11949.5] pos 0.505 (D); entry 11939.0 stop 11952.5 R 13.5 target 11917.0 (expected 11939.0/11952.5/13.5/11917.0); other side live at 11917.0; fill bar H 11951.0 L 11944.75 -> touches yes, other side not touched; orders that night 3",
+   "y | short fill 2022-10-11 22:58 (levels set 22:55); dev 18:00->22:57 298 bars; independent POC 10863.25 VA [10850.0,10876.75] range [10836.0,10908.0] pos 0.378 (D); entry 10876.75 stop 10911.0 R 34.25 target 10850.0 (expected 10876.75/10911.0/34.25/10850.0); other side live at 10850.0; fill bar H 10880.5 L 10873.75 -> touches yes, other side not touched; orders that night 49",
+   "y | long fill 2023-03-02 21:44 (levels set 21:43); dev 18:00->21:43 224 bars; independent POC 12039.5 VA [12026.5,12049.75] range [12012.25,12057.5] pos 0.602 (D); entry 12026.5 stop 12009.25 R 17.25 target 12049.75 (expected 12026.5/12009.25/17.25/12049.75); other side below floor at 12049.75; fill bar H 12015.0 L 12012.75 -> touches yes, other side not touched; orders that night 12",
+   "y | long fill 2023-05-01 20:21 (levels set 20:20); dev 18:00->20:20 141 bars; independent POC 13286.75 VA [13282.75,13293.25] range [13271.0,13298.0] pos 0.583 (D); entry 13282.75 stop 13268.0 R 14.75 target 13293.25 (expected 13282.75/13268.0/14.75/13293.25); other side below floor at 13293.25; fill bar H 13277.0 L 13270.25 -> touches yes, other side not touched; orders that night 1",
+   "y | short fill 2025-01-30 20:28 (levels set 20:27); dev 18:00->20:27 148 bars; independent POC 21699.5 VA [21682.75,21720.0] range [21660.0,21734.5] pos 0.530 (D); entry 21720.0 stop 21737.5 R 17.5 target 21682.75 (expected 21720.0/21737.5/17.5/21682.75); other side live at 21682.75; fill bar H 21722.25 L 21704.0 -> touches yes, other side not touched; orders that night 13",
+   "y | short fill 2025-03-18 20:52 (levels set 20:51); dev 18:00->20:51 172 bars; independent POC 19511.5 VA [19462.75,19531.25] range [19462.5,19591.75] pos 0.379 (D); entry 19531.25 stop 19594.75 R 63.5 target 19462.75 (expected 19531.25/19594.75/63.5/19462.75); other side below floor at 19462.75; fill bar H 19590.0 L 19581.75 -> touches yes, other side not touched; orders that night 9",
+   "y | short fill 2025-08-05 21:41 (levels set 21:40); dev 18:00->21:40 221 bars; independent POC 23075.25 VA [23065.25,23089.25] range [23045.5,23116.0] pos 0.422 (D); entry 23089.25 stop 23119.0 R 29.75 target 23065.25 (expected 23089.25/23119.0/29.75/23065.25); other side live at 23065.25; fill bar H 23128.75 L 23115.0 -> touches yes, other side not touched; orders that night 8",
+   "y | long fill 2025-10-08 22:10 (levels set 22:09); dev 18:00->22:09 250 bars; independent POC 25364.25 VA [25345.25,25392.25] range [25318.0,25394.0] pos 0.609 (D); entry 25345.25 stop 25315.0 R 30.25 target 25392.25 (expected 25345.25/25315.0/30.25/25392.25); other side below floor at 25392.25; fill bar H 25323.5 L 25320.0 -> touches yes, other side not touched; orders that night 12",
+   "y | short fill 2025-10-20 22:26 (levels set 22:25); dev 18:00->22:25 266 bars; independent POC 25340.0 VA [25320.25,25348.75] range [25308.0,25362.25] pos 0.590 (D); entry 25348.75 stop 25365.25 R 16.5 target 25320.25 (expected 25348.75/25365.25/16.5/25320.25); other side live at 25320.25; fill bar H 25361.75 L 25359.5 -> touches yes, other side not touched; orders that night 5",
+   "y | long fill 2026-01-08 20:25 (levels set 20:24); dev 18:00->20:24 145 bars; independent POC 25686.75 VA [25664.5,25697.5] range [25633.25,25727.25] pos 0.569 (D); entry 25664.5 stop 25630.25 R 34.25 target 25697.5 (expected 25664.5/25630.25/34.25/25697.5); other side live at 25697.5; fill bar H 25639.0 L 25634.75 -> touches yes, other side not touched; orders that night 20",
+   "y | short fill 2026-03-01 20:14 (levels set 20:13); dev 18:00->20:13 134 bars; independent POC 24733.5 VA [24721.5,24788.75] range [24635.5,24893.25] pos 0.380 (D); entry 24788.75 stop 24896.25 R 107.5 target 24721.5 (expected 24788.75/24896.25/107.5/24721.5); other side live at 24721.5; fill bar H 24881.25 L 24865.5 -> touches yes, other side not touched; orders that night 10",
+   "y | short fill 2026-03-12 20:36 (levels set 20:35); dev 18:00->20:35 156 bars; independent POC 24578.75 VA [24540.25,24609.5] range [24491.25,24643.0] pos 0.577 (D); entry 24609.5 stop 24646.0 R 36.5 target 24540.25 (expected 24609.5/24646.0/36.5/24540.25); other side live at 24540.25; fill bar H 24639.25 L 24628.25 -> touches yes, other side not touched; orders that night 6",
+   "y | long fill 2026-08-02 20:30 (levels set 20:29); dev 18:00->20:29 150 bars; independent POC 28585.75 VA [28576.75,28621.0] range [28537.5,28641.25] pos 0.465 (D); entry 28576.75 stop 28534.5 R 42.25 target 28621.0 (expected 28576.75/28534.5/42.25/28621.0); other side live at 28621.0; fill bar H 28556.25 L 28542.5 -> touches yes, other side not touched; orders that night 8",
+   "y | short fill 2026-09-07 21:54 (levels set 21:53); dev 18:00->21:53 234 bars; independent POC 29594.5 VA [29564.75,29663.25] range [29525.0,29697.25] pos 0.403 (D); entry 29663.25 stop 29700.25 R 37.0 target 29564.75 (expected 29663.25/29700.25/37.0/29564.75); other side live at 29564.75; fill bar H 29695.75 L 29690.0 -> touches yes, other side not touched; orders that night 17"
+  ]
+ },
+ "s6_overlap": {
+  "P_ALL": {
+   "family_nights": 1314,
+   "nights_both_fill": 487,
+   "family_fills": 4934,
+   "family_fills_inside_open_S6": 76,
+   "share_inside": 0.0154
+  },
+  "P_IS": {
+   "family_nights": 650,
+   "nights_both_fill": 195,
+   "family_fills": 2210,
+   "family_fills_inside_open_S6": 28,
+   "share_inside": 0.0127
+  },
+  "P_HO": {
+   "family_nights": 664,
+   "nights_both_fill": 292,
+   "family_fills": 2724,
+   "family_fills_inside_open_S6": 48,
+   "share_inside": 0.0176
+  },
+  "f_ALL": {
+   "family_nights": 1211,
+   "nights_both_fill": 462,
+   "family_fills": 4333,
+   "family_fills_inside_open_S6": 73,
+   "share_inside": 0.0168
+  },
+  "f_IS": {
+   "family_nights": 601,
+   "nights_both_fill": 185,
+   "family_fills": 1926,
+   "family_fills_inside_open_S6": 30,
+   "share_inside": 0.0156
+  },
+  "f_HO": {
+   "family_nights": 610,
+   "nights_both_fill": 277,
+   "family_fills": 2407,
+   "family_fills_inside_open_S6": 43,
+   "share_inside": 0.0179
+  },
+  "t_ALL": {
+   "family_nights": 1314,
+   "nights_both_fill": 487,
+   "family_fills": 5008,
+   "family_fills_inside_open_S6": 89,
+   "share_inside": 0.0178
+  },
+  "t_IS": {
+   "family_nights": 650,
+   "nights_both_fill": 195,
+   "family_fills": 2231,
+   "family_fills_inside_open_S6": 31,
+   "share_inside": 0.0139
+  },
+  "t_HO": {
+   "family_nights": 664,
+   "nights_both_fill": 292,
+   "family_fills": 2777,
+   "family_fills_inside_open_S6": 58,
+   "share_inside": 0.0209
+  },
+  "n_ALL": {
+   "family_nights": 1444,
+   "nights_both_fill": 523,
+   "family_fills": 6181,
+   "family_fills_inside_open_S6": 91,
+   "share_inside": 0.0147
+  },
+  "n_IS": {
+   "family_nights": 722,
+   "nights_both_fill": 211,
+   "family_fills": 2825,
+   "family_fills_inside_open_S6": 33,
+   "share_inside": 0.0117
+  },
+  "n_HO": {
+   "family_nights": 722,
+   "nights_both_fill": 312,
+   "family_fills": 3356,
+   "family_fills_inside_open_S6": 58,
+   "share_inside": 0.0173
+  },
+  "sp_ALL": {
+   "family_nights": 1012,
+   "nights_both_fill": 415,
+   "family_fills": 3269,
+   "family_fills_inside_open_S6": 57,
+   "share_inside": 0.0174
+  },
+  "sp_IS": {
+   "family_nights": 493,
+   "nights_both_fill": 160,
+   "family_fills": 1378,
+   "family_fills_inside_open_S6": 22,
+   "share_inside": 0.016
+  },
+  "sp_HO": {
+   "family_nights": 519,
+   "nights_both_fill": 255,
+   "family_fills": 1891,
+   "family_fills_inside_open_S6": 35,
+   "share_inside": 0.0185
+  },
+  "sm_ALL": {
+   "family_nights": 1446,
+   "nights_both_fill": 509,
+   "family_fills": 5878,
+   "family_fills_inside_open_S6": 79,
+   "share_inside": 0.0134
+  },
+  "sm_IS": {
+   "family_nights": 724,
+   "nights_both_fill": 205,
+   "family_fills": 2711,
+   "family_fills_inside_open_S6": 30,
+   "share_inside": 0.0111
+  },
+  "sm_HO": {
+   "family_nights": 722,
+   "nights_both_fill": 304,
+   "family_fills": 3167,
+   "family_fills_inside_open_S6": 49,
+   "share_inside": 0.0155
+  }
+ },
+ "mde_input": {
+  "ALL": {
+   "sd_net_per_trade_S6_asia": 0.9705,
+   "n_family": 4934,
+   "n_ge_20": true,
+   "mde_total_R": 169.74,
+   "mde_per_trade_R": 0.0344,
+   "total_vs_27R": "above 27R"
+  },
+  "IS": {
+   "sd_net_per_trade_S6_asia": 0.9683,
+   "n_family": 2210,
+   "n_ge_20": true,
+   "mde_total_R": 113.35,
+   "mde_per_trade_R": 0.0513,
+   "total_vs_27R": "above 27R"
+  },
+  "HO": {
+   "sd_net_per_trade_S6_asia": 0.9721,
+   "n_family": 2724,
+   "n_ge_20": true,
+   "mde_total_R": 126.34,
+   "mde_per_trade_R": 0.0464,
+   "total_vs_27R": "above 27R"
+  }
+ }
+}

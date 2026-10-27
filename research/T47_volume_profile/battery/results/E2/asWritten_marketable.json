@@ -1,0 +1,186 @@
+{
+ "P": {
+  "ALL": {
+   "n": 4934,
+   "marketable_at_last_close": 4161,
+   "resting": 773,
+   "share_marketable": 0.8433,
+   "fill_bar_open_through": 4156
+  },
+  "IS": {
+   "n": 2210,
+   "marketable_at_last_close": 1859,
+   "resting": 351,
+   "share_marketable": 0.8412,
+   "fill_bar_open_through": 1856
+  },
+  "HO": {
+   "n": 2724,
+   "marketable_at_last_close": 2302,
+   "resting": 422,
+   "share_marketable": 0.8451,
+   "fill_bar_open_through": 2300
+  }
+ },
+ "f": {
+  "ALL": {
+   "n": 4333,
+   "marketable_at_last_close": 3547,
+   "resting": 786,
+   "share_marketable": 0.8186,
+   "fill_bar_open_through": 3550
+  },
+  "IS": {
+   "n": 1926,
+   "marketable_at_last_close": 1563,
+   "resting": 363,
+   "share_marketable": 0.8115,
+   "fill_bar_open_through": 1563
+  },
+  "HO": {
+   "n": 2407,
+   "marketable_at_last_close": 1984,
+   "resting": 423,
+   "share_marketable": 0.8243,
+   "fill_bar_open_through": 1987
+  }
+ },
+ "t": {
+  "ALL": {
+   "n": 5008,
+   "marketable_at_last_close": 4034,
+   "resting": 974,
+   "share_marketable": 0.8055,
+   "fill_bar_open_through": 4034
+  },
+  "IS": {
+   "n": 2231,
+   "marketable_at_last_close": 1802,
+   "resting": 429,
+   "share_marketable": 0.8077,
+   "fill_bar_open_through": 1808
+  },
+  "HO": {
+   "n": 2777,
+   "marketable_at_last_close": 2232,
+   "resting": 545,
+   "share_marketable": 0.8037,
+   "fill_bar_open_through": 2226
+  }
+ },
+ "n": {
+  "ALL": {
+   "n": 6181,
+   "marketable_at_last_close": 5271,
+   "resting": 910,
+   "share_marketable": 0.8528,
+   "fill_bar_open_through": 5263
+  },
+  "IS": {
+   "n": 2825,
+   "marketable_at_last_close": 2397,
+   "resting": 428,
+   "share_marketable": 0.8485,
+   "fill_bar_open_through": 2395
+  },
+  "HO": {
+   "n": 3356,
+   "marketable_at_last_close": 2874,
+   "resting": 482,
+   "share_marketable": 0.8564,
+   "fill_bar_open_through": 2868
+  }
+ },
+ "sp": {
+  "ALL": {
+   "n": 3269,
+   "marketable_at_last_close": 2731,
+   "resting": 538,
+   "share_marketable": 0.8354,
+   "fill_bar_open_through": 2732
+  },
+  "IS": {
+   "n": 1378,
+   "marketable_at_last_close": 1172,
+   "resting": 206,
+   "share_marketable": 0.8505,
+   "fill_bar_open_through": 1173
+  },
+  "HO": {
+   "n": 1891,
+   "marketable_at_last_close": 1559,
+   "resting": 332,
+   "share_marketable": 0.8244,
+   "fill_bar_open_through": 1559
+  }
+ },
+ "sm": {
+  "ALL": {
+   "n": 5878,
+   "marketable_at_last_close": 5311,
+   "resting": 567,
+   "share_marketable": 0.9035,
+   "fill_bar_open_through": 5308
+  },
+  "IS": {
+   "n": 2711,
+   "marketable_at_last_close": 2438,
+   "resting": 273,
+   "share_marketable": 0.8993,
+   "fill_bar_open_through": 2440
+  },
+  "HO": {
+   "n": 3167,
+   "marketable_at_last_close": 2873,
+   "resting": 294,
+   "share_marketable": 0.9072,
+   "fill_bar_open_through": 2868
+  }
+ },
+ "L": {
+  "ALL": {
+   "n": 8824,
+   "marketable_at_last_close": 7759,
+   "resting": 1065,
+   "share_marketable": 0.8793,
+   "fill_bar_open_through": 7781
+  },
+  "IS": {
+   "n": 4197,
+   "marketable_at_last_close": 3654,
+   "resting": 543,
+   "share_marketable": 0.8706,
+   "fill_bar_open_through": 3664
+  },
+  "HO": {
+   "n": 4627,
+   "marketable_at_last_close": 4105,
+   "resting": 522,
+   "share_marketable": 0.8872,
+   "fill_bar_open_through": 4117
+  }
+ },
+ "w19": {
+  "ALL": {
+   "n": 4985,
+   "marketable_at_last_close": 4190,
+   "resting": 795,
+   "share_marketable": 0.8405,
+   "fill_bar_open_through": 4190
+  },
+  "IS": {
+   "n": 2230,
+   "marketable_at_last_close": 1879,
+   "resting": 351,
+   "share_marketable": 0.8426,
+   "fill_bar_open_through": 1873
+  },
+  "HO": {
+   "n": 2755,
+   "marketable_at_last_close": 2311,
+   "resting": 444,
+   "share_marketable": 0.8388,
+   "fill_bar_open_through": 2317
+  }
+ }
+}

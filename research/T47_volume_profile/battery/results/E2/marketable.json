@@ -1,0 +1,282 @@
+{
+ "P": {
+  "ALL": {
+   "n": 1692,
+   "marketable_at_last_close": 0,
+   "resting": 1692,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 112,
+   "gap_fills": 112,
+   "gap_share": 0.0662,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.25
+  },
+  "IS": {
+   "n": 764,
+   "marketable_at_last_close": 0,
+   "resting": 764,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 49,
+   "gap_fills": 49,
+   "gap_share": 0.0641,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.75
+  },
+  "HO": {
+   "n": 928,
+   "marketable_at_last_close": 0,
+   "resting": 928,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 63,
+   "gap_fills": 63,
+   "gap_share": 0.0679,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.450000000000001
+  }
+ },
+ "f": {
+  "ALL": {
+   "n": 1027,
+   "marketable_at_last_close": 0,
+   "resting": 1027,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 28,
+   "gap_fills": 28,
+   "gap_share": 0.0273,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.0750000000000002
+  },
+  "IS": {
+   "n": 499,
+   "marketable_at_last_close": 0,
+   "resting": 499,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 14,
+   "gap_fills": 14,
+   "gap_share": 0.0281,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.9250000000000003
+  },
+  "HO": {
+   "n": 528,
+   "marketable_at_last_close": 0,
+   "resting": 528,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 14,
+   "gap_fills": 14,
+   "gap_share": 0.0265,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.0250000000000008
+  }
+ },
+ "t": {
+  "ALL": {
+   "n": 1828,
+   "marketable_at_last_close": 0,
+   "resting": 1828,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 97,
+   "gap_fills": 97,
+   "gap_share": 0.0531,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.1000000000000014
+  },
+  "IS": {
+   "n": 816,
+   "marketable_at_last_close": 0,
+   "resting": 816,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 42,
+   "gap_fills": 42,
+   "gap_share": 0.0515,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.75
+  },
+  "HO": {
+   "n": 1012,
+   "marketable_at_last_close": 0,
+   "resting": 1012,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 55,
+   "gap_fills": 55,
+   "gap_share": 0.0543,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.25
+  }
+ },
+ "n": {
+  "ALL": {
+   "n": 2085,
+   "marketable_at_last_close": 0,
+   "resting": 2085,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 144,
+   "gap_fills": 144,
+   "gap_share": 0.0691,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.25
+  },
+  "IS": {
+   "n": 954,
+   "marketable_at_last_close": 0,
+   "resting": 954,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 60,
+   "gap_fills": 60,
+   "gap_share": 0.0629,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.75
+  },
+  "HO": {
+   "n": 1131,
+   "marketable_at_last_close": 0,
+   "resting": 1131,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 84,
+   "gap_fills": 84,
+   "gap_share": 0.0743,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.5
+  }
+ },
+ "sp": {
+  "ALL": {
+   "n": 254,
+   "marketable_at_last_close": 0,
+   "resting": 254,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0,
+   "gap_share": 0.0,
+   "gap_pts_p50": null,
+   "gap_pts_p90": null
+  },
+  "IS": {
+   "n": 98,
+   "marketable_at_last_close": 0,
+   "resting": 98,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0,
+   "gap_share": 0.0,
+   "gap_pts_p50": null,
+   "gap_pts_p90": null
+  },
+  "HO": {
+   "n": 156,
+   "marketable_at_last_close": 0,
+   "resting": 156,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 0,
+   "gap_fills": 0,
+   "gap_share": 0.0,
+   "gap_pts_p50": null,
+   "gap_pts_p90": null
+  }
+ },
+ "sm": {
+  "ALL": {
+   "n": 1887,
+   "marketable_at_last_close": 0,
+   "resting": 1887,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 157,
+   "gap_fills": 157,
+   "gap_share": 0.0832,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.75
+  },
+  "IS": {
+   "n": 905,
+   "marketable_at_last_close": 0,
+   "resting": 905,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 87,
+   "gap_fills": 87,
+   "gap_share": 0.0961,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.75
+  },
+  "HO": {
+   "n": 982,
+   "marketable_at_last_close": 0,
+   "resting": 982,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 70,
+   "gap_fills": 70,
+   "gap_share": 0.0713,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.0
+  }
+ },
+ "L": {
+  "ALL": {
+   "n": 2572,
+   "marketable_at_last_close": 0,
+   "resting": 2572,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 151,
+   "gap_fills": 151,
+   "gap_share": 0.0587,
+   "gap_pts_p50": 0.0,
+   "gap_pts_p90": 0.75
+  },
+  "IS": {
+   "n": 1288,
+   "marketable_at_last_close": 0,
+   "resting": 1288,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 72,
+   "gap_fills": 72,
+   "gap_share": 0.0559,
+   "gap_pts_p50": 0.0,
+   "gap_pts_p90": 0.7249999999999996
+  },
+  "HO": {
+   "n": 1284,
+   "marketable_at_last_close": 0,
+   "resting": 1284,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 79,
+   "gap_fills": 79,
+   "gap_share": 0.0615,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.5500000000000007
+  }
+ },
+ "w19": {
+  "ALL": {
+   "n": 1722,
+   "marketable_at_last_close": 0,
+   "resting": 1722,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 116,
+   "gap_fills": 116,
+   "gap_share": 0.0674,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.25
+  },
+  "IS": {
+   "n": 767,
+   "marketable_at_last_close": 0,
+   "resting": 767,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 48,
+   "gap_fills": 48,
+   "gap_share": 0.0626,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 0.5750000000000011
+  },
+  "HO": {
+   "n": 955,
+   "marketable_at_last_close": 0,
+   "resting": 955,
+   "share_marketable": 0.0,
+   "fill_bar_open_through_level": 68,
+   "gap_fills": 68,
+   "gap_share": 0.0712,
+   "gap_pts_p50": 0.25,
+   "gap_pts_p90": 1.325000000000001
+  }
+ }
+}
