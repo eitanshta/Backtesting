@@ -1,0 +1,5 @@
+.venv/bin/python research/T47_volume_profile/battery/f4_run.py --cell P0 --set vp_bal_stop_after_loss=0 > research/T47_volume_profile/battery/runs/F4/P0.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/f4_run.py --cell k1 --set vp_bal_stop_after_loss=1 > research/T47_volume_profile/battery/runs/F4/k1.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/f4_run.py --cell k2 --set vp_bal_stop_after_loss=2 > research/T47_volume_profile/battery/runs/F4/k2.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/f4_run.py --cell M202403_k1 --set vp_bal_stop_after_loss=1 --start 2024-03-01 --end 2024-04-01 --month-print research/T47_volume_profile/battery/results/F4/month_2024-03_k1.txt > research/T47_volume_profile/battery/runs/F4/M202403_k1.log 2>&1
+.venv/bin/python scripts/t27_c1.py --config config/t31_asia.yaml --keep-session --cell OFF_asia --output research/T47_volume_profile/battery/runs/F4/OFF_asia.json --trades-out research/T47_volume_profile/battery/runs/F4/OFF_asia.csv > research/T47_volume_profile/battery/runs/F4/OFF_asia.log 2>&1

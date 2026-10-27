@@ -1,0 +1,14 @@
+{
+ "month_2024_03": {
+  "nights_with_a_loss": 7,
+  "placements_or_fills_after_first_loss": 0
+ },
+ "k1": {
+  "fills_after_the_cap": 0,
+  "max_losses_in_a_night": 1
+ },
+ "k2": {
+  "fills_after_the_cap": 0,
+  "max_losses_in_a_night": 2
+ }
+}

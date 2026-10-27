@@ -1,0 +1,602 @@
+{
+ "cell": "k2",
+ "code_version": "v0.55.0+9521cd4",
+ "config": "config/t47_vp13_asia.yaml",
+ "override": {
+  "vp_bal_stop_after_loss": 2
+ },
+ "session": {
+  "mode": "windows",
+  "windows": [
+   [
+    "20:00",
+    "00:00"
+   ]
+  ],
+  "start_et": "16:00",
+  "end_et": "09:30",
+  "flatten": "window"
+ },
+ "last_bar": "2026-10-01 19:47:00",
+ "bars": 2384478,
+ "trades_csv": "research/T47_volume_profile/battery/runs/F4/k2.csv",
+ "ALL": {
+  "nights_evaluated": 1746,
+  "nights_with_order": 1370,
+  "orders_per_night": {
+   "mean": 30.47,
+   "p50": 21.0,
+   "p90": 68.0,
+   "max": 204
+  },
+  "fills_per_night_dist": {
+   "0": 363,
+   "1": 584,
+   "2": 293,
+   "3+": 130
+  },
+  "trades": 1617,
+  "long": 826,
+  "short": 791,
+  "bars_evaluated": 306626,
+  "bars_D": 96645,
+  "share_D": 0.3152,
+  "why": {
+   "floor": 14233,
+   "min_bars": 364,
+   "placed": 82412,
+   "shape": 209617
+  },
+  "floor_short": 34570,
+  "floor_long": 35664,
+  "no_target_short": 0,
+  "no_target_long": 0,
+  "both_touch_bars": 1,
+  "placements": 41744,
+  "R": {
+   "p10": 13.0,
+   "p50": 19.75,
+   "p90": 44.0
+  },
+  "target_R": {
+   "p10": 0.726,
+   "p50": 1.267,
+   "p90": 2.497
+  },
+  "outside_short": 26071,
+  "outside_long": 17844,
+  "reject_floor_gap": 4,
+  "gap_fills": 110,
+  "gap_fill_share": 0.068,
+  "gap_pts": {
+   "p50": 0.25,
+   "p90": 1.25
+  },
+  "exit_kinds": {
+   "other": 1143,
+   "flatten": 474
+  }
+ },
+ "IS": {
+  "nights_evaluated": 884,
+  "nights_with_order": 675,
+  "orders_per_night": {
+   "mean": 27.83,
+   "p50": 20.0,
+   "p90": 61.0,
+   "max": 160
+  },
+  "fills_per_night_dist": {
+   "0": 187,
+   "1": 300,
+   "2": 130,
+   "3+": 58
+  },
+  "trades": 749,
+  "long": 380,
+  "short": 369,
+  "bars_evaluated": 161470,
+  "bars_D": 49549,
+  "share_D": 0.3069,
+  "why": {
+   "floor": 8007,
+   "min_bars": 241,
+   "placed": 41542,
+   "shape": 111680
+  },
+  "floor_short": 19009,
+  "floor_long": 20303,
+  "no_target_short": 0,
+  "no_target_long": 0,
+  "both_touch_bars": 0,
+  "placements": 18785,
+  "R": {
+   "p10": 13.0,
+   "p50": 18.25,
+   "p90": 36.55
+  },
+  "target_R": {
+   "p10": 0.734,
+   "p50": 1.235,
+   "p90": 2.308
+  },
+  "outside_short": 12378,
+  "outside_long": 9481,
+  "reject_floor_gap": 3,
+  "gap_fills": 49,
+  "gap_fill_share": 0.0654,
+  "gap_pts": {
+   "p50": 0.25,
+   "p90": 0.75
+  },
+  "exit_kinds": {
+   "other": 511,
+   "flatten": 238
+  }
+ },
+ "HO": {
+  "nights_evaluated": 862,
+  "nights_with_order": 695,
+  "orders_per_night": {
+   "mean": 33.03,
+   "p50": 24.0,
+   "p90": 70.6,
+   "max": 204
+  },
+  "fills_per_night_dist": {
+   "0": 176,
+   "1": 284,
+   "2": 163,
+   "3+": 72
+  },
+  "trades": 868,
+  "long": 446,
+  "short": 422,
+  "bars_evaluated": 145156,
+  "bars_D": 47096,
+  "share_D": 0.3245,
+  "why": {
+   "floor": 6226,
+   "min_bars": 123,
+   "placed": 40870,
+   "shape": 97937
+  },
+  "floor_short": 15561,
+  "floor_long": 15361,
+  "no_target_short": 0,
+  "no_target_long": 0,
+  "both_touch_bars": 1,
+  "placements": 22959,
+  "R": {
+   "p10": 13.25,
+   "p50": 21.25,
+   "p90": 51.975
+  },
+  "target_R": {
+   "p10": 0.718,
+   "p50": 1.298,
+   "p90": 2.681
+  },
+  "outside_short": 13693,
+  "outside_long": 8363,
+  "reject_floor_gap": 1,
+  "gap_fills": 61,
+  "gap_fill_share": 0.0703,
+  "gap_pts": {
+   "p50": 0.25,
+   "p90": 1.5
+  },
+  "exit_kinds": {
+   "other": 632,
+   "flatten": 236
+  }
+ },
+ "years": {
+  "2020": {
+   "nights_evaluated": 259,
+   "nights_with_order": 208,
+   "orders_per_night": {
+    "mean": 30.45,
+    "p50": 25.0,
+    "p90": 67.9,
+    "max": 152
+   },
+   "fills_per_night_dist": {
+    "0": 59,
+    "1": 88,
+    "2": 43,
+    "3+": 18
+   },
+   "trades": 234,
+   "long": 117,
+   "short": 117,
+   "bars_evaluated": 46340,
+   "bars_D": 13581,
+   "share_D": 0.2931,
+   "why": {
+    "floor": 1076,
+    "min_bars": 213,
+    "placed": 12505,
+    "shape": 32546
+   },
+   "floor_short": 4099,
+   "floor_long": 3922,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 6334,
+   "R": {
+    "p10": 13.0,
+    "p50": 20.25,
+    "p90": 41.95
+   },
+   "target_R": {
+    "p10": 0.701,
+    "p50": 1.285,
+    "p90": 2.332
+   },
+   "outside_short": 4453,
+   "outside_long": 2866,
+   "reject_floor_gap": 2,
+   "gap_fills": 18,
+   "gap_fill_share": 0.0769,
+   "gap_pts": {
+    "p50": 0.25,
+    "p90": 1.0
+   },
+   "exit_kinds": {
+    "other": 162,
+    "flatten": 72
+   }
+  },
+  "2021": {
+   "nights_evaluated": 259,
+   "nights_with_order": 179,
+   "orders_per_night": {
+    "mean": 23.68,
+    "p50": 15.0,
+    "p90": 59.4,
+    "max": 130
+   },
+   "fills_per_night_dist": {
+    "0": 52,
+    "1": 85,
+    "2": 34,
+    "3+": 8
+   },
+   "trades": 178,
+   "long": 97,
+   "short": 81,
+   "bars_evaluated": 49791,
+   "bars_D": 15988,
+   "share_D": 0.3211,
+   "why": {
+    "floor": 4481,
+    "min_bars": 25,
+    "placed": 11507,
+    "shape": 33778
+   },
+   "floor_short": 8051,
+   "floor_long": 8695,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 4238,
+   "R": {
+    "p10": 12.5,
+    "p50": 16.375,
+    "p90": 33.725
+   },
+   "target_R": {
+    "p10": 0.751,
+    "p50": 1.265,
+    "p90": 2.334
+   },
+   "outside_short": 3657,
+   "outside_long": 2503,
+   "reject_floor_gap": 1,
+   "gap_fills": 10,
+   "gap_fill_share": 0.0562,
+   "gap_pts": {
+    "p50": 0.25,
+    "p90": 0.85
+   },
+   "exit_kinds": {
+    "flatten": 56,
+    "other": 122
+   }
+  },
+  "2022": {
+   "nights_evaluated": 258,
+   "nights_with_order": 205,
+   "orders_per_night": {
+    "mean": 31.47,
+    "p50": 24.0,
+    "p90": 67.0,
+    "max": 160
+   },
+   "fills_per_night_dist": {
+    "0": 53,
+    "1": 84,
+    "2": 43,
+    "3+": 25
+   },
+   "trades": 252,
+   "long": 121,
+   "short": 131,
+   "bars_evaluated": 45724,
+   "bars_D": 12388,
+   "share_D": 0.2709,
+   "why": {
+    "floor": 676,
+    "min_bars": 2,
+    "placed": 11712,
+    "shape": 33334
+   },
+   "floor_short": 3293,
+   "floor_long": 3452,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 6452,
+   "R": {
+    "p10": 13.0,
+    "p50": 18.75,
+    "p90": 35.175
+   },
+   "target_R": {
+    "p10": 0.778,
+    "p50": 1.268,
+    "p90": 2.29
+   },
+   "outside_short": 2864,
+   "outside_long": 3059,
+   "reject_floor_gap": 0,
+   "gap_fills": 17,
+   "gap_fill_share": 0.0675,
+   "gap_pts": {
+    "p50": 0.0,
+    "p90": 0.5
+   },
+   "exit_kinds": {
+    "other": 179,
+    "flatten": 73
+   }
+  },
+  "2023": {
+   "nights_evaluated": 258,
+   "nights_with_order": 188,
+   "orders_per_night": {
+    "mean": 20.61,
+    "p50": 16.0,
+    "p90": 46.3,
+    "max": 92
+   },
+   "fills_per_night_dist": {
+    "0": 55,
+    "1": 93,
+    "2": 28,
+    "3+": 12
+   },
+   "trades": 188,
+   "long": 97,
+   "short": 91,
+   "bars_evaluated": 48082,
+   "bars_D": 17519,
+   "share_D": 0.3644,
+   "why": {
+    "floor": 5081,
+    "min_bars": 37,
+    "placed": 12438,
+    "shape": 30526
+   },
+   "floor_short": 9660,
+   "floor_long": 9524,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 3875,
+   "R": {
+    "p10": 12.5,
+    "p50": 15.75,
+    "p90": 25.475
+   },
+   "target_R": {
+    "p10": 0.659,
+    "p50": 1.045,
+    "p90": 1.789
+   },
+   "outside_short": 3220,
+   "outside_long": 2126,
+   "reject_floor_gap": 0,
+   "gap_fills": 9,
+   "gap_fill_share": 0.0479,
+   "gap_pts": {
+    "p50": 0.25,
+    "p90": 0.5
+   },
+   "exit_kinds": {
+    "flatten": 72,
+    "other": 116
+   }
+  },
+  "2024": {
+   "nights_evaluated": 259,
+   "nights_with_order": 208,
+   "orders_per_night": {
+    "mean": 25.62,
+    "p50": 18.5,
+    "p90": 57.6,
+    "max": 179
+   },
+   "fills_per_night_dist": {
+    "0": 60,
+    "1": 93,
+    "2": 43,
+    "3+": 12
+   },
+   "trades": 219,
+   "long": 119,
+   "short": 100,
+   "bars_evaluated": 44171,
+   "bars_D": 14853,
+   "share_D": 0.3363,
+   "why": {
+    "floor": 2614,
+    "min_bars": 30,
+    "placed": 12239,
+    "shape": 29288
+   },
+   "floor_short": 6008,
+   "floor_long": 6342,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 5330,
+   "R": {
+    "p10": 12.75,
+    "p50": 17.75,
+    "p90": 36.85
+   },
+   "target_R": {
+    "p10": 0.642,
+    "p50": 1.088,
+    "p90": 2.485
+   },
+   "outside_short": 3519,
+   "outside_long": 1786,
+   "reject_floor_gap": 0,
+   "gap_fills": 17,
+   "gap_fill_share": 0.0776,
+   "gap_pts": {
+    "p50": 0.0,
+    "p90": 0.6
+   },
+   "exit_kinds": {
+    "flatten": 84,
+    "other": 135
+   }
+  },
+  "2025": {
+   "nights_evaluated": 258,
+   "nights_with_order": 211,
+   "orders_per_night": {
+    "mean": 36.92,
+    "p50": 27.0,
+    "p90": 81.0,
+    "max": 204
+   },
+   "fills_per_night_dist": {
+    "0": 49,
+    "1": 92,
+    "2": 51,
+    "3+": 19
+   },
+   "trades": 262,
+   "long": 132,
+   "short": 130,
+   "bars_evaluated": 43824,
+   "bars_D": 13597,
+   "share_D": 0.3103,
+   "why": {
+    "floor": 305,
+    "min_bars": 13,
+    "placed": 13292,
+    "shape": 30214
+   },
+   "floor_short": 2623,
+   "floor_long": 2859,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 0,
+   "placements": 7790,
+   "R": {
+    "p10": 13.5,
+    "p50": 21.875,
+    "p90": 51.3
+   },
+   "target_R": {
+    "p10": 0.789,
+    "p50": 1.291,
+    "p90": 2.393
+   },
+   "outside_short": 4705,
+   "outside_long": 3082,
+   "reject_floor_gap": 1,
+   "gap_fills": 14,
+   "gap_fill_share": 0.0534,
+   "gap_pts": {
+    "p50": 0.625,
+    "p90": 1.675
+   },
+   "exit_kinds": {
+    "other": 192,
+    "flatten": 70
+   }
+  },
+  "2026": {
+   "nights_evaluated": 195,
+   "nights_with_order": 171,
+   "orders_per_night": {
+    "mean": 45.18,
+    "p50": 33.0,
+    "p90": 101.0,
+    "max": 199
+   },
+   "fills_per_night_dist": {
+    "0": 35,
+    "1": 49,
+    "2": 51,
+    "3+": 36
+   },
+   "trades": 284,
+   "long": 143,
+   "short": 141,
+   "bars_evaluated": 28694,
+   "bars_D": 8719,
+   "share_D": 0.3039,
+   "why": {
+    "floor": 0,
+    "min_bars": 44,
+    "placed": 8719,
+    "shape": 19931
+   },
+   "floor_short": 836,
+   "floor_long": 870,
+   "no_target_short": 0,
+   "no_target_long": 0,
+   "both_touch_bars": 1,
+   "placements": 7725,
+   "R": {
+    "p10": 15.4,
+    "p50": 28.0,
+    "p90": 73.0
+   },
+   "target_R": {
+    "p10": 0.967,
+    "p50": 1.531,
+    "p90": 3.691
+   },
+   "outside_short": 3653,
+   "outside_long": 2422,
+   "reject_floor_gap": 0,
+   "gap_fills": 25,
+   "gap_fill_share": 0.088,
+   "gap_pts": {
+    "p50": 0.5,
+    "p90": 1.4
+   },
+   "exit_kinds": {
+    "other": 237,
+    "flatten": 47
+   }
+  }
+ },
+ "event_counts": {
+  "vpb_place": 41744,
+  "open": 1617,
+  "vpb_cancel": 900,
+  "vpb_reject_floor_gap": 4,
+  "vpb_both_touch": 1
+ }
+}
