@@ -102,6 +102,11 @@ class HybridTickEngine:
         # strategy_mode, tp_r_mult, the T32 options, skip_*, ...) is forwarded verbatim.
         # backtest_hybrid has passed them since v0.35 but this constructor never accepted
         # them (build_engine raised TypeError); an unknown key still raises in the machine.
+        if sm_opts.get("strategy_mode") == "vp_balance":
+            # T47.VP13 (v0.51.0): the two-sided resting pair (and its "no fill when both levels trade in
+            # one minute" rule) has no tick-level touch logic here; refuse rather than trade it wrongly.
+            raise NotImplementedError("strategy_mode vp_balance (T47.VP13) is implemented in PaperSimEngine "
+                                      "only; HybridTickEngine has no two-sided resting-order touch path")
         if tp_fraction != 1.0:
             # T37: the tick replay has no runner leg; refuse rather than silently book 1R exits.
             raise NotImplementedError("tp_fraction < 1 (T37) is implemented in PaperSimEngine only; "

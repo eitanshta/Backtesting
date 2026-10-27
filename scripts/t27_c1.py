@@ -151,20 +151,23 @@ def main():
                             round(net_rr(t), 4)])
     if a.trades_out:
         import csv as _csv
-        from src.state_machine import VP_COLS, vp_vals
+        from src.state_machine import VP_COLS, VPB_COLS, vp_vals
         # T47.VP10 (v0.50.0): the VP_COLS are appended only when vp_tp_mode is on, so an OFF
         # trade list keeps its pre-0.50 bytes (identity checks compare files with cmp).
-        vp_on = cfg["strategy"].get("vp_tp_mode", "off") != "off"
+        # T47.VP13 (v0.51.0): likewise VPB_COLS only under strategy_mode vp_balance.
+        xcols = (list(VP_COLS) if cfg["strategy"].get("vp_tp_mode", "off") != "off" else []) \
+            + (list(VPB_COLS) if cfg["strategy"].get("strategy_mode", "default") == "vp_balance" else [])
+        vp_on = bool(xcols)
         with a.trades_out.open("w", newline="") as f:
             w = _csv.writer(f)
             w.writerow(["fill_dt", "exit_dt", "side", "market", "entry", "stop", "tp", "r", "rr",
                         "outcome", "exit_kind", "bars_held", "vol24", "setup_dt", "net_rr"]
-                       + (list(VP_COLS) if vp_on else []))
+                       + xcols)
             for t in trades:
                 w.writerow([t["fill_dt"], t.get("exit_dt"), t["side"], coarse_of(t["fill_dt"]), t["entry"],
                             t["stop"], t["tp"], t["r"], round(t["rr"], 4), t["outcome"], t["exit_kind"],
                             t.get("bars_held"), t.get("vol24"), t.get("setup_dt"), round(net_rr(t), 4)]
-                           + (vp_vals(t) if vp_on else []))
+                           + (vp_vals(t, xcols) if vp_on else []))
     a.output.write_text(json.dumps(out, indent=2, default=str) + "\n")
     s = out["ALL"]
     print(f"[{out['code_version']}] cell {a.cell} {over}: {s['n']}t WR {s['wr']} net {s['net']:+.1f} "

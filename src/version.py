@@ -7,6 +7,19 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.51.0 T47.VP13 build, default OFF (S6 and the anchor unchanged): strategy_mode vp_balance — a standalone
+         Asia balance-fade family (PREREG_E §E.2). Per in-session bar while the book is flat, the developing
+         Globex-day profile (>= vp_bal_min_bars 120 bars, not roll-adjusted) with shape D (vp_bal_band 0.30)
+         rests a short limit at VAH and a long at VAL (vp_bal_shift_frac x VA width outward = the level null),
+         stop = dev range edge +/- vp_bal_stop_pts 3, R < the R floor -> that side not placed, target the
+         opposite VA edge (vp_bal_target edge) or 1R; vp_bal_orders refresh (re-placed each bar) | frozen.
+         A bar touching both levels fills nothing. A fill is the engine's ordinary "touch", so fills / exits /
+         window flatten / hold cap are the existing PaperSimEngine code; the engine tells the machine whether
+         the book is flat (sm.ext_flat / ext_just_closed). S6 setup keys are not consulted. Trade record
+         vpb_shape_pos / vpb_vah / vpb_val / vpb_rng_hi / vpb_rng_lo / vpb_n_bars / vpb_orders_night appended
+         to trades.csv (backtest_sim AND paper_sim; t27_c1 --trades-out only under vp_balance). Wired in
+         backtest_sim, paper_sim; backtest_hybrid forwards the keys and HybridTickEngine REFUSES vp_balance
+         (NotImplementedError: no two-sided resting-order tick path). config/t47_vp13_asia.yaml (research).
   0.50.0 T47.VP10 build, default OFF (S6 and the anchor unchanged): vp_tp_mode off | record | node with
          vp_tp_min_r 0.7 / vp_tp_max_r 2.0 / vp_tp_cands all | poc | prior. At the FILL (entry_stop for
          swing_entry, _entry_plan's other fill-time stop paths) the developing volume profile of the
@@ -867,7 +880,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.50.0"
+STRATEGY_VERSION = "0.51.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

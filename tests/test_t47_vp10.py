@@ -113,7 +113,7 @@ def test_record_reproduces_trades_and_fills_columns(bars, off_run):
             assert t["vp_tp_px"] == t["tp"]
         if t["vp_tp_src"] == "none":
             assert t["vp_n_cand"] == 0 and t["vp_cand_r"] is None
-        assert len(vp_vals(t)) == len(VP_COLS)
+        assert len(vp_vals(t, VP_COLS)) == len(VP_COLS)
 
 
 def test_node_books_the_node_target(bars):

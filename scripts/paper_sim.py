@@ -35,7 +35,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.sim_engine import PaperSimEngine
-from src.state_machine import reject_msg, VP_COLS, vp_vals
+from src.state_machine import reject_msg, VP_COLS, VPB_COLS, vp_vals
 from src.version import code_version
 
 from ib_async import IB, ContFuture
@@ -137,6 +137,12 @@ class PaperSim:
             vp_tp_min_r=cfg["strategy"].get("vp_tp_min_r", 0.7),   # warm-up to reach the previous
             vp_tp_max_r=cfg["strategy"].get("vp_tp_max_r", 2.0),   # 18:00 (logged at start-up)
             vp_tp_cands=cfg["strategy"].get("vp_tp_cands", "all"),
+            vp_bal_band=cfg["strategy"].get("vp_bal_band", 0.30),   # T47.VP13 (v0.51.0): strategy_mode vp_balance
+            vp_bal_min_bars=cfg["strategy"].get("vp_bal_min_bars", 120),
+            vp_bal_stop_pts=cfg["strategy"].get("vp_bal_stop_pts", 3.0),
+            vp_bal_target=cfg["strategy"].get("vp_bal_target", "edge"),
+            vp_bal_orders=cfg["strategy"].get("vp_bal_orders", "refresh"),
+            vp_bal_shift_frac=cfg["strategy"].get("vp_bal_shift_frac", 0.0),
             htf_c2_tf_min=cfg["strategy"].get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
             htf_c2_filter=cfg["strategy"].get("htf_c2_filter", False),
             htf_c2_windows=cfg["strategy"].get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -190,7 +196,7 @@ class PaperSim:
         cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r",
                 "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
                 "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
-                "stop_dt", *VP_COLS]   # schema kept identical to backtest_sim's trades.csv
+                "stop_dt", *VP_COLS, *VPB_COLS]   # schema kept identical to backtest_sim's trades.csv
         if self.trades_path.exists():
             with self.trades_path.open() as f:
                 head = f.readline().strip()
@@ -367,7 +373,8 @@ class PaperSim:
             self.log("startup", f"recent primed with {len(rec)} bars ({rec[0].dt} -> {rec[-1].dt}); "
                      f"current Globex day opens {need}: "
                      f"{'COVERED' if rec[0].dt <= need else 'NOT covered - dev profile truncated'}"
-                     f" (vp_tp_mode={self.cfg['strategy'].get('vp_tp_mode', 'off')})")
+                     f" (vp_tp_mode={self.cfg['strategy'].get('vp_tp_mode', 'off')}, "
+                     f"strategy_mode={self.cfg['strategy'].get('strategy_mode', 'default')})")
         self.log("startup", f"warmed up on {len(warm)} bars "
                  f"(last {self.last_bar_dt}); "
                  f"machine={self.engine.sm.state[0] if self.engine.sm.state else 'None'}; "
