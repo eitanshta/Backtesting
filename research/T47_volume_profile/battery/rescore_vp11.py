@@ -178,7 +178,7 @@ def stop_dist(ratio, r_sw):
     return max(TICK, round(ratio * r_sw / TICK) * TICK)
 
 
-def cmd_null(W, draws, seed):
+def cmd_null(W, draws, seed, fallback=False):
     out = {"draws": draws, "seed": seed, "strata": "market x half x side",
            "rule": "ratios R_node/R_sw of REC vp_stop_src == node reassigned to a random equal-size subset of each "
                    "stratum; stop = round(ratio x R_sw, tick), target 1R of it, floor 12 pt (below -> dropped, 0 R)",
@@ -207,7 +207,8 @@ def cmd_null(W, draws, seed):
                         for i, rr_ in zip(pick, rng.permutation(D)):
                             s = stop_dist(rr_, T[i]["r"])
                             if s < FLOOR:
-                                s_ -= base[i]
+                                if not fallback:              # primary: dropped (0 R); (c): keeps swing (base)
+                                    s_ -= base[i]
                                 continue
                             o = W.at(P[i], s, s)
                             s_ += net_of(o[2], o[0], s) - base[i]
@@ -221,11 +222,12 @@ def cmd_null(W, draws, seed):
                         underpowered_vs_27R=bool(2.49 * sd_ > 27.0))
         out["markets"][m] = r
         print(m, json.dumps(r), flush=True)
-        np.save(RES / f"null_sims_{m}.npy", np.vstack([sims["ALL"], sims["IS"], sims["HO"]]))
-    (RES / "null_power.json").write_text(json.dumps(out, indent=1, default=str))
+        np.save(RES / f"null_sims{'_c' if fallback else ''}_{m}.npy", np.vstack([sims["ALL"], sims["IS"], sims["HO"]]))
+    out["fallback"] = fallback
+    (RES / f"null_power{'_c' if fallback else ''}.json").write_text(json.dumps(out, indent=1, default=str))
 
 
-def cmd_rescore(W, col):
+def cmd_rescore(W, col, fallback=False):
     for m in MKTS:
         T, idf = load_trades(m), in_day_of(m)
         R = load_rec(m, T)
@@ -233,7 +235,9 @@ def cmd_rescore(W, col):
         for t, r in zip(T, R):
             P = W.path(t, idf)
             s = abs(float(r[col]) - t["entry"]) if r["vp_stop_src"] == "node" else t["r"]
-            if s < FLOOR and r["vp_stop_src"] == "node":
+            if fallback and s < FLOOR and r["vp_stop_src"] == "node":
+                s = t["r"]                                   # (c): the swing stop is kept
+            elif s < FLOOR and r["vp_stop_src"] == "node":
                 rows.append(dict(fill_dt=t["fill_dt"], side=t["side"], half=t["half"], src=r["vp_stop_src"], s_pts=s,
                                  outcome="rejected_floor", exit_kind="", rr=0.0, exit_dt="", net_rr=0.0))
                 continue
@@ -241,7 +245,7 @@ def cmd_rescore(W, col):
             rows.append(dict(fill_dt=t["fill_dt"], side=t["side"], half=t["half"], src=r["vp_stop_src"], s_pts=s,
                              outcome=o[0], exit_kind=o[1], rr=round(o[2], 4), exit_dt=o[3],
                              net_rr=round(net_of(o[2], o[0], s), 4)))
-        with (RES / f"rescore_node_{m}.csv").open("w", newline="") as f:
+        with (RES / f"rescore_node{'_c' if fallback else ''}_{m}.csv").open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader(); w.writerows(rows)
         print(m, "written", len(rows), flush=True)
@@ -253,11 +257,12 @@ def main():
     ap.add_argument("--draws", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--stop-col", default="vp_stop_px")
+    ap.add_argument("--fallback", action="store_true", help="cousin (c): stops < 12 pt fall back to the swing stop")
     a = ap.parse_args()
     W = Walker()
     print("last bar", W.B[-1].dt, flush=True)
-    {"identity": lambda: cmd_identity(W), "null": lambda: cmd_null(W, a.draws, a.seed),
-     "rescore": lambda: cmd_rescore(W, a.stop_col)}[a.cmd]()
+    {"identity": lambda: cmd_identity(W), "null": lambda: cmd_null(W, a.draws, a.seed, a.fallback),
+     "rescore": lambda: cmd_rescore(W, a.stop_col, a.fallback)}[a.cmd]()
 
 
 if __name__ == "__main__":

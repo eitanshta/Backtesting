@@ -1,0 +1,182 @@
+{
+ "draws": 1000,
+ "seed": 1,
+ "strata": "market x half x side",
+ "rule": "ratios R_node/R_sw of REC vp_stop_src == node reassigned to a random equal-size subset of each stratum; stop = round(ratio x R_sw, tick), target 1R of it, floor 12 pt (below -> dropped, 0 R)",
+ "mde_note": "MDE G = 2.49 x SD of the null's pooled net; the engine's slot effect adds variance",
+ "markets": {
+  "ASIA": {
+   "strata": {
+    "IS_long": {
+     "n": 173,
+     "k_node": 131
+    },
+    "IS_short": {
+     "n": 184,
+     "k_node": 127
+    },
+    "HO_long": {
+     "n": 347,
+     "k_node": 239
+    },
+    "HO_short": {
+     "n": 340,
+     "k_node": 208
+    }
+   },
+   "base_net": {
+    "ALL": 72.25,
+    "IS": 32.8,
+    "HO": 39.45
+   },
+   "ALL": {
+    "null_mean": 67.26,
+    "null_sd": 12.13,
+    "mde_G": 30.19,
+    "underpowered_vs_27R": true
+   },
+   "IS": {
+    "null_mean": 31.05,
+    "null_sd": 6.31,
+    "mde_G": 15.72,
+    "underpowered_vs_27R": false
+   },
+   "HO": {
+    "null_mean": 36.21,
+    "null_sd": 10.35,
+    "mde_G": 25.77,
+    "underpowered_vs_27R": false
+   }
+  },
+  "LONDON": {
+   "strata": {
+    "IS_long": {
+     "n": 218,
+     "k_node": 147
+    },
+    "IS_short": {
+     "n": 238,
+     "k_node": 167
+    },
+    "HO_long": {
+     "n": 316,
+     "k_node": 206
+    },
+    "HO_short": {
+     "n": 281,
+     "k_node": 177
+    }
+   },
+   "base_net": {
+    "ALL": 51.43,
+    "IS": 25.93,
+    "HO": 25.5
+   },
+   "ALL": {
+    "null_mean": 35.96,
+    "null_sd": 12.48,
+    "mde_G": 31.07,
+    "underpowered_vs_27R": true
+   },
+   "IS": {
+    "null_mean": 17.63,
+    "null_sd": 8.98,
+    "mde_G": 22.36,
+    "underpowered_vs_27R": false
+   },
+   "HO": {
+    "null_mean": 18.34,
+    "null_sd": 9.15,
+    "mde_G": 22.79,
+    "underpowered_vs_27R": false
+   }
+  },
+  "NEWYORK": {
+   "strata": {
+    "IS_long": {
+     "n": 445,
+     "k_node": 304
+    },
+    "IS_short": {
+     "n": 408,
+     "k_node": 268
+    },
+    "HO_long": {
+     "n": 464,
+     "k_node": 281
+    },
+    "HO_short": {
+     "n": 455,
+     "k_node": 312
+    }
+   },
+   "base_net": {
+    "ALL": -38.42,
+    "IS": -24.58,
+    "HO": -13.83
+   },
+   "ALL": {
+    "null_mean": -32.59,
+    "null_sd": 17.51,
+    "mde_G": 43.59,
+    "underpowered_vs_27R": true
+   },
+   "IS": {
+    "null_mean": -24.15,
+    "null_sd": 11.95,
+    "mde_G": 29.76,
+    "underpowered_vs_27R": true
+   },
+   "HO": {
+    "null_mean": -8.44,
+    "null_sd": 12.59,
+    "mde_G": 31.35,
+    "underpowered_vs_27R": true
+   }
+  },
+  "NEWYORK_noc2": {
+   "strata": {
+    "IS_long": {
+     "n": 1574,
+     "k_node": 921
+    },
+    "IS_short": {
+     "n": 1523,
+     "k_node": 874
+    },
+    "HO_long": {
+     "n": 1656,
+     "k_node": 888
+    },
+    "HO_short": {
+     "n": 1697,
+     "k_node": 930
+    }
+   },
+   "base_net": {
+    "ALL": -261.02,
+    "IS": -133.37,
+    "HO": -127.65
+   },
+   "ALL": {
+    "null_mean": -232.62,
+    "null_sd": 33.3,
+    "mde_G": 82.91,
+    "underpowered_vs_27R": true
+   },
+   "IS": {
+    "null_mean": -119.4,
+    "null_sd": 23.46,
+    "mde_G": 58.41,
+    "underpowered_vs_27R": true
+   },
+   "HO": {
+    "null_mean": -113.22,
+    "null_sd": 23.03,
+    "mde_G": 57.35,
+    "underpowered_vs_27R": true
+   }
+  }
+ },
+ "fallback": true
+}

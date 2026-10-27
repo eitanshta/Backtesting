@@ -1,0 +1,4 @@
+.venv/bin/python research/T47_volume_profile/battery/e3_events.py asia > research/T47_volume_profile/battery/runs/E3/VETO_asia.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e3_events.py london > research/T47_volume_profile/battery/runs/E3/VETO_london.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e3_events.py ny_c2 > research/T47_volume_profile/battery/runs/E3/VETO_ny_c2.log 2>&1
+.venv/bin/python research/T47_volume_profile/battery/e3_events.py ny_noc2 > research/T47_volume_profile/battery/runs/E3/VETO_ny_noc2.log 2>&1

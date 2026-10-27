@@ -1,0 +1,2 @@
+last bar loaded: 2026-10-01 19:47:00
+[v0.52.1+bf6b39a] cell NODE_c_ny_c2 {'vp_stop_mode': 'node', 'vp_stop_floor': 'fallback'}: 1769t WR 49.0 net -61.6 IS -24.3 HO -37.3 gates {'fvg': 250543, 'htf_c2': 16356}
