@@ -124,7 +124,7 @@ fade, node stop, and level entry. All four are OFF by default, and S6 reproduces
 - **Balance fade with "stop for the night after the first loss":** worse (−61R vs −39R). The fills after a loss were
   the better ones.
 
-**T47 overall: 36 verdict cells + 21 overlay rows tested, 0 passed, S6 unchanged.** Six engine options were added
+**T47 overall (Waves L + E + F): 36 verdict cells, 0 passed, S6 unchanged.** Six engine options were added
 (v0.50-v0.55), all OFF by default.
 
 **Four leads**, each worth one look on fresh data (after 2026-10-02) if you want it. All of them were found after the
