@@ -7,6 +7,12 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.55.0 T47.VP-F build, default OFF (S6, the anchor and the E.2 family unchanged): vp_bal_stop_after_loss k (0 = off)
+         for strategy_mode vp_balance (PREREG_F §F.4) — after the k-th losing exit (rr < 0) of the Globex day no new
+         orders until the next day (per-day counter, 18:00 reset; resting orders cancelled, vpb_cancel loss_cap).
+         PaperSimEngine._finish reports each vp_balance exit to the machine (vpb_note_exit). vpb_losses_day (losses
+         of the day before the fill) appended to VPB_COLS (trades.csv in backtest_sim AND paper_sim). Wired in
+         backtest_sim, backtest_hybrid (forwarded; HybridTickEngine still refuses vp_balance), paper_sim.
   0.54.0 T47.VP-X1 build, default OFF (S6 and the anchor unchanged): PaperSimEngine vp_exit_mode off | record |
          reclaim, vp_exit_confirm 1, vp_exit_wording accept | recross, vp_exit_poc developing | frozen (PREREG_F
          §F.1). In the per-bar position walk, after the bar's stop / target checks (SL, TP, then this, then the
@@ -923,7 +929,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.54.0"
+STRATEGY_VERSION = "0.55.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

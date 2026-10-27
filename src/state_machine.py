@@ -224,7 +224,7 @@ VP_COLS = ("vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand")
 # T47.VP11 (v0.52.0): the node-stop record (vp_stop_mode); empty otherwise.
 VPS_COLS = ("vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio")
 VPB_COLS = ("vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo", "vpb_n_bars", "vpb_orders_night",
-            "vpb_gap_fill", "vpb_gap_pts")
+            "vpb_gap_fill", "vpb_gap_pts", "vpb_losses_day")
 
 
 # T47.VP12-E (v0.53.0): the prior-level family record (strategy_mode vp_level); empty otherwise.
@@ -327,6 +327,7 @@ class SweepStateMachine:
                  vp_tp_cands: str = "all",
                  vp_bal_band: float = 0.30, vp_bal_min_bars: int = 120, vp_bal_stop_pts: float = 3.0,
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
+                 vp_bal_stop_after_loss: int = 0,
                  vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
                  vp_stop_only: str = "any", vp_stop_floor: str = "reject", vp_stop_tp: str = "node",
                  vp_lvl_profiles: str = "prior_rth,prior_on", vp_lvl_stop_pts: float = 12.0,
@@ -832,6 +833,15 @@ class SweepStateMachine:
         self.vp_bal_target = vp_bal_target
         self.vp_bal_orders = vp_bal_orders
         self.vp_bal_shift_frac = float(vp_bal_shift_frac)
+        # vp_bal_stop_after_loss (T47.VP-F, v0.55.0; PREREG_F §F.4): 0 = off (every prior result); k >= 1 = after
+        # the k-th LOSING exit (rr < 0: a stop or a negative flatten) of the Globex day, no new vp_balance orders
+        # until the next day's window; target / positive-flatten exits do not count. The engine reports each exit
+        # (vpb_note_exit, from PaperSimEngine._finish); the counter is per Globex day (18:00 reset). Resting orders
+        # at that point are cancelled (vpb_cancel reason loss_cap). vpb_losses_day (losses of the day before the
+        # fill) is recorded on every vp_balance trade.
+        assert int(vp_bal_stop_after_loss) >= 0, vp_bal_stop_after_loss
+        self.vp_bal_stop_after_loss = int(vp_bal_stop_after_loss)
+        self._vpb_losses: dict = {}
         self.ext_flat, self.ext_just_closed = True, False    # set by PaperSimEngine (vp_balance only)
         # vp_stop_mode (T47.VP11, v0.52.0; PREREG_E §E.3): the STOP behind a volume node, decided at the
         # FILL. After the swing stop (R_sw) is fixed in entry_stop / _entry_plan, the developing Globex-day
@@ -2228,6 +2238,14 @@ class SweepStateMachine:
         info["why"] = "placed" if any(orders.values()) else "floor"
         return (orders if any(orders.values()) else None), info
 
+    def vpb_note_exit(self, exit_dt, rr) -> None:
+        """T47.VP-F (v0.55.0): the engine reports a closed vp_balance position; a losing exit (rr < 0) counts
+        toward vp_bal_stop_after_loss for the Globex day of the exit."""
+        if rr < 0:
+            from src.volume_profile import globex_day_start
+            d = globex_day_start(exit_dt)
+            self._vpb_losses[d] = self._vpb_losses.get(d, 0) + 1
+
     def _vpb_on_bar(self, bar, prev, in_session) -> list:
         """T47.VP13 per completed bar: fill check of the orders resting during `bar`, then the
         orders for the next bar (see the vp_balance comment block in __init__)."""
@@ -2280,12 +2298,20 @@ class SweepStateMachine:
                         S["gap_fill"] += 1
                     N["fills"] += 1
                     ev.append({"type": "touch", "dt": bar.dt, "bar": bar, **o,
-                               "vpb_orders_night": self._vpb_n_place})
+                               "vpb_orders_night": self._vpb_n_place,
+                               "vpb_losses_day": self._vpb_losses.get(night, 0)})
                     self._vpb_orders = None
                     filled = True
         if filled or not self.ext_flat:
             if self._vpb_orders is not None:
                 ev.append({"type": "vpb_cancel", "dt": bar.dt, "reason": "in_position"})
+            self._vpb_orders = None
+            return ev
+        if self.vp_bal_stop_after_loss > 0 and self._vpb_losses.get(night, 0) >= self.vp_bal_stop_after_loss:
+            # v0.55.0: the day's loss cap is reached -> no further orders until the next Globex day
+            S["loss_cap_bars"] += 1
+            if self._vpb_orders is not None:
+                ev.append({"type": "vpb_cancel", "dt": bar.dt, "reason": "loss_cap"})
             self._vpb_orders = None
             return ev
         S["bars_eval"] += 1

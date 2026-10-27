@@ -87,6 +87,7 @@ class PaperSimEngine:
                  vp_tp_cands: str = "all",
                  vp_bal_band: float = 0.30, vp_bal_min_bars: int = 120, vp_bal_stop_pts: float = 3.0,
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
+                 vp_bal_stop_after_loss: int = 0,
                  vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
                  vp_stop_only: str = "any", vp_stop_floor: str = "reject", vp_stop_tp: str = "node",
                  vp_lvl_profiles: str = "prior_rth,prior_on", vp_lvl_stop_pts: float = 12.0,
@@ -311,6 +312,7 @@ class PaperSimEngine:
                                     vp_bal_band=vp_bal_band, vp_bal_min_bars=vp_bal_min_bars,   # T47.VP13
                                     vp_bal_stop_pts=vp_bal_stop_pts, vp_bal_target=vp_bal_target,
                                     vp_bal_orders=vp_bal_orders, vp_bal_shift_frac=vp_bal_shift_frac,
+                                    vp_bal_stop_after_loss=vp_bal_stop_after_loss,   # T47.VP-F (v0.55.0)
                                     vp_stop_mode=vp_stop_mode, vp_stop_cap_r=vp_stop_cap_r,   # T47.VP11
                                     vp_stop_pts=vp_stop_pts, vp_stop_only=vp_stop_only,
                                     vp_stop_floor=vp_stop_floor, vp_stop_tp=vp_stop_tp,   # v0.52.1
@@ -592,7 +594,7 @@ class PaperSimEngine:
              **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line", "tspot_depth", "c3_htf", "flow_n_same", "flow_n_opp", "flow_w_same", "flow_l_same", "flow_w_opp", "flow_l_opp",
                                        "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand",
                                        "vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo",
-                                       "vpb_n_bars", "vpb_orders_night", "vpb_gap_fill", "vpb_gap_pts",
+                                       "vpb_n_bars", "vpb_orders_night", "vpb_gap_fill", "vpb_gap_pts", "vpb_losses_day",
                                        "vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio",
                                        "vpl_profile", "vpl_kind", "vpl_level", "vpl_va_width", "vpl_gap_fill",
                                        "vpl_gap_pts", "vpl_n_levels_day", "vpl_fill_idx_day")},
@@ -697,6 +699,8 @@ class PaperSimEngine:
     def _finish(self, p, px, outcome: str, kind: str, rr: float, exit_dt) -> None:
         trade = {**p, "exit_px": px, "exit_kind": kind, "outcome": outcome,
                  "rr": rr, "exit_dt": exit_dt, "bars_held": p["span"]}
+        if self.sm.strategy_mode == "vp_balance":
+            self.sm.vpb_note_exit(exit_dt, rr)      # T47.VP-F (v0.55.0): the per-day loss cap
         if p.get("phantom"):
             # T37: the slot is released and the lifecycle is identical, but NO P&L is booked.
             # (The loss-rate cooldown, default off, still sees it so the sequence equals the

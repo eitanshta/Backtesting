@@ -135,6 +135,7 @@ def build_engine(cfg, *, liq: bool | None = None):
         vp_bal_target=st.get("vp_bal_target", "edge"),
         vp_bal_orders=st.get("vp_bal_orders", "refresh"),
         vp_bal_shift_frac=st.get("vp_bal_shift_frac", 0.0),
+        vp_bal_stop_after_loss=st.get("vp_bal_stop_after_loss", 0),   # T47.VP-F (v0.55.0)
         vp_stop_mode=st.get("vp_stop_mode", "off"),   # T47.VP11 (v0.52.0): off | record | node
         vp_stop_cap_r=st.get("vp_stop_cap_r", 2.0),
         vp_stop_pts=st.get("vp_stop_pts", 3.0),

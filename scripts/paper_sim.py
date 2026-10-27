@@ -143,6 +143,7 @@ class PaperSim:
             vp_bal_target=cfg["strategy"].get("vp_bal_target", "edge"),
             vp_bal_orders=cfg["strategy"].get("vp_bal_orders", "refresh"),
             vp_bal_shift_frac=cfg["strategy"].get("vp_bal_shift_frac", 0.0),
+            vp_bal_stop_after_loss=cfg["strategy"].get("vp_bal_stop_after_loss", 0),   # T47.VP-F (v0.55.0)
             vp_stop_mode=cfg["strategy"].get("vp_stop_mode", "off"),   # T47.VP11 (v0.52.0): off | record | node
             vp_stop_cap_r=cfg["strategy"].get("vp_stop_cap_r", 2.0),
             vp_stop_pts=cfg["strategy"].get("vp_stop_pts", 3.0),
