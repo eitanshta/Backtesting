@@ -71,10 +71,21 @@ of value, buy the bottom, stop outside the range, target the other side; engine 
 - A mechanics check caught that the first version booked impossible fills (84 % of the "limit" fills were at prices
   already traded through). It was corrected before any result was looked at; the numbers above are the corrected ones.
 
-**VP11** (stop behind a node instead of the swing stop): built and checked (v0.52.0). With the option off, S6 is
-reproduced exactly in every market, and 20 sample trades were re-checked by independent code (20/20).
-- One design point surfaced: a node stop closer than 12 pt has to be refused at the fill. That alone would drop
-  about 1 in 6 S6 trades, so a second version (v0.52.1) keeps the swing stop on those trades instead. It counts
-  as a pass only if both versions agree.
-- The test can only detect a gain of about 40R per market over six years.
-- The test runs are in progress. The first-tap entry is next.
+**VP11 — stop just beyond the nearest volume shelf instead of the swing stop** (`vp_stop_mode`, v0.52.x, default
+OFF):
+- **Did not pass anywhere.**
+  - Asia: about +6R over six years, all in the second half, and gone without 2026.
+  - London: −40R.
+  - New York: −36R.
+- **Wider shelf stops lose everywhere.** London's loss is almost all from them.
+- Splitting the Asia result shows nothing real:
+  - Refusing trades whose shelf stop would be under 12 pt adds +3R.
+  - The stop change itself adds +1R.
+  - A random stop at the same distances does about as well (p .08).
+- **One post-hoc lead:** "use the shelf stop only when it is *tighter* than the swing stop" puts Asia above S6
+  in both halves (+15R, mostly the second half). This is a candidate for fresh data, not a rule.
+- The test could only detect a gain of about 40R per market, so a smaller effect would not show up.
+
+**First-tap entry AT a prior value level** (VP12/14 in its own role, `strategy_mode: vp_level`, v0.53.0): the level
+itself is the entry. Short at the first touch of yesterday's value-area high, long at its low, 12-pt stop, 1R target.
+Pre-registered; being built now.
