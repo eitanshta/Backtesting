@@ -536,3 +536,50 @@ Plain language: the source's own Asia setup — sell the top of tonight's balanc
 outside the range, target the other side — loses money on NQ 1-minute bars over six years (win rate 40 %, −39R, worse
 in the second half), with every variant (frozen orders, 1R target, wider shape band) also negative, and the level
 itself carries no edge beyond a win-rate/distance trade-off. It also adds nothing on the nights S6 trades.
+
+### T47.VP11 (E.3) — sandbag stop behind the nearest developing-profile node (stop, in the engine) — scored 2026-10-27 (WO#15)
+
+Definition D: at the fill, the dev HVN with the nearest outer edge beyond the line on the stop side; stop = that edge
+± 3 pt when R_node ≤ 2 × the swing R, target 1R of the new R, the 12-pt floor applied to R_node (below → the entry is
+declined). Option `vp_stop_mode: node` (v0.52.0 / PATCH v0.52.1, default off, RULE 2 wired, identities proven).
+Cousins: (a) no cap, (b) tighter-only, (c) `vp_stop_floor: fallback` (sub-12 node stops keep the swing stop — the pure
+stop-change arm, PREREG_E ruling 3); report run (r) node stop with the target at 1R of the swing R. Role tested: stop
+placement — the source's own role. Definition status: the video's rule with our node constants; 20/20 by code on the
+user's behalf; TradingView not done. Null = random stop-ratio re-score null (1,000 draws, seed 1; a fallback-convention
+null for (c)); re-scores reproduce the engine's shared trades exactly. Power: underpowered on the pooled rule (MDE G
+Asia 39.8R, London 39.4R, NY 52.4R; IS halves 23-27R). As built the rule is a stop change PLUS a tight-node veto
+(~1/6 of S6's trades dropped), so the verdict decomposes the gain (veto / stop / slot).
+
+- **T47.VP11 / ASIA: DID NOT PASS** — base S6 Asia (1044t +72.2, IS +32.8 / HO +39.5): NODE 864t +78.7 (IS +31.4 /
+  HO +47.3), WR 55.8, **gain +6.5 (IS −1.4 / HO +7.9)**; fails ② years not worse 3/7, ④ the gain does not survive
+  removing the best year (2026 +9.9 → −3.4 without it), ⑧ null p .080 ALL / .267 IS / .103 HO, and the cousin-(c)
+  sign rule ((c) +3.0 = IS +4.0 / HO −1.0: opposite half pattern to NODE's IS −1.4 / HO +7.9). Passes ① ③ ⑤ (dd ratio
+  .81 / .82 / 1.16) ⑦ (stress +9.0). **Decomposition:** veto part +3.1 (the 174 dropped sub-12-node trades net −3.1 in
+  OFF — IS −7.0 / HO +10.1, a half flip), stop part +1.0 over 510 re-placed trades (tighter 174 +8.6, wider 336 −7.6),
+  slot +0.6 — nothing in any part; ΔR by ratio bucket: .5-1 +8.6, 1-1.5 −4.5, 1.5-2 −3.1 (wider node stops cost,
+  tighter ones gain a little). Cousin shape IS / HO: (b) tighter-only 34.3 / 53.4, NODE 31.4 / 47.3, (a) no cap 25.6 /
+  50.3, (c) 36.8 / 38.4, (r) 37.5 / 53.2 — not monotone in the cap; the two rows above OFF in both halves are (b)
+  tighter-only (+15.4 = IS +1.5 / HO +13.9) and (r) swing-R target (+18.4 = IS +4.7 / HO +13.7, WR 58.0): both
+  holdout-carried, both post-hoc report rows → **Asia lead row: "tighter node stops only" (= the tight-node veto + a
+  tighter stop on 174 trades), HO-carried, one pre-registered re-test on the reserve at most**. MDE: ≥ 39.8R pooled
+  (22.9R IS) — the observed +6.5R is far below; uninformative below that.
+- **T47.VP11 / LONDON: DID NOT PASS** — base S6 London (1053t +51.4): NODE 870t +11.5 (−5.1 / +16.6), **gain −39.9
+  (IS −31.1 / HO −8.9)**, years 2/7, stress −38.3; veto part −6.0 (IS −13.4 / HO +7.4), stop part −36.0 (tighter −6.5,
+  wider −29.5); (a) −1.0, (b) +41.7, (c) +18.5 (gain −32.9, years 0/7), (r) +36.0; null p .82. London loses with any
+  node stop, mostly through the WIDER ones (a wider stop in London is a bigger loss per stop-out, and London's 1R
+  target then sits farther away). Signed, not a power question.
+- **T47.VP11 / NEW YORK (c2): DID NOT PASS** — NODE −74.1 (−30.1 / −44.0), gain −35.7, dd 1.44×; veto −15.5, stop
+  −20.3 (wider −17.7); (c) −61.6; null p .97. NY no-c2 (report): gain +30.1 (+9.1 / +21.1), the wider stops +35.1, best
+  year 2022 +62.0 and −31.9 without it — a one-year row.
+- Mechanics recorded: node stops fire on 56-68 % of fills; R_node p10 8 pt vs R_sw 12.5 — the dev nodes sit close to
+  S6's line (the sweep extreme is usually inside or at a node), which is why the floor does so much of the work.
+- **Not tried:** the stop behind the PRIOR-RTH value edge; a trailing node-edge stop; the "reason dies" exit (price
+  reclaims the dev POC against the trade); a tighter-only wording as a pre-registered primary (the lead row above; it
+  is mostly the floor veto = Wave-L VP3's object in a new wording); node stops combined with the node target (asserted
+  apart). **Next:** E.4 (first tap of a prior value level with the level as the entry) — PREREG section completed,
+  build order WO#16.
+
+Plain language: moving S6's stop to just beyond the nearest volume shelf instead of the nearest swing makes Asia about
++6R over six years (second half only, and gone without 2026), London −40R and New York −36R; the only wording above
+the base in both halves in Asia is "use the shelf only when it is TIGHTER than the swing" (+15R, second-half-carried) —
+a lead to check on fresh data, not a rule. The wider shelf stops lose money everywhere.

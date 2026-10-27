@@ -332,14 +332,63 @@ Only E.1 is fully pre-registered here; E.2-E.4 are outlined and will be complete
   "exit early when price reclaims the dev POC against the trade" (the source's reason-dies exit — a separate exit
   entry if ever wanted); node stops on the balance-fade family (E.2 did not pass).
 
-## E.4 — first tap of a prior value level with the LEVEL as the entry (setup B; outline)
+## E.4 = T47.VP12-E — first tap of a prior value level with the LEVEL as the entry (setup B; pre-registered 2026-10-27 after E.3's verdict)
 
-A resting limit at a prior-RTH / prior-overnight VAH or VAL on its first touch of the Globex day (the Wave-L VP12
-object, now with the level as the entry instead of S6's line), stop behind the level (fixed R = the trade's distance
-to the next value level, floor 12 pt), TP 1R; one at a time within S6's windows; the pre-registered null = random
-levels at the same distances. Needs the prior-RTH bars from `recent` (available) and a definition of "touched"
-(wick within 2 pt). Lowest prior of the four (a limit at a visible prior level on NQ 1m is the most crowded object
-tested so far; T27/T31's key-level setups failed). Runs last, only after E.1-E.3.
+- **Role.** A complete setup in the source's own role (setup B, [V4 02:33-04:06, V5 07:08]: "first touch this session
+  of a prior VAH / VAL — extremes are cleaner than the POC; fixed comfortable stop; 1:1 or rotation to the POC"), and
+  for New York setup I ([V20 02:33-05:06]: the overnight profile's levels after 10:00). Wave-L VP12 / VP14 could not be
+  defined on S6's line (empty keep sets); here the level IS the entry.
+- **Engine option (MINOR v0.53.0, default OFF).** `strategy_mode: vp_level`, `vp_lvl_profiles: prior_rth,prior_on`
+  (fixed), `vp_lvl_stop_pts 12.0`, `vp_lvl_target: 1r | poc`, `vp_lvl_touch_pts 0.0`, `vp_lvl_shift_frac 0.0` (null
+  knob), `vp_lvl_first_only: true`. Mechanics, per completed bar inside the market's window while flat:
+  1. levels from the completed `recent` bars: the most recent complete prior-RTH session (09:30-15:59, ≥ 60 bars,
+     ended before this Globex day's 18:00 — for an NY-window bar: yesterday's RTH) and the most recent complete prior
+     overnight (18:00-09:29) — VAH and VAL of each (POC as cousin (p)); prior week not available in `recent` (declared,
+     not used); the levels are FIXED for the Globex day (no refresh problem: they are completed profiles);
+  2. a level is "touched" once any bar of the current Globex day (from 18:00, or from 09:30 for the NY window = the
+     source's "first tap after the open") has traded through it (`high ≥ level` for a VAH-type short level, `low ≤
+     level` for a VAL-type long level); **touched levels are dead for the rest of the day** (`first_only`);
+  3. orders: short = a resting limit at the NEAREST untouched VAH-type level ABOVE the last close (prior-RTH VAH or
+     prior-ON VAH); long = at the nearest untouched VAL-type level BELOW the last close; a level is placed only while
+     the last close is on its inside (short: `c < level`; long: `c > level`) — the E.2 ruling-1 rule from the start;
+     the two sides rest together, the first fill cancels the other; a bar touching both → no fill, both levels die;
+  4. fill by touch on a later bar; fill price = the level if the bar opens inside, else the OPEN (gap, pessimistic,
+     counted); stop = fill ± `vp_lvl_stop_pts` (the source's own NQ number, [V12 04:36]; R = 12 pt, the floor by
+     construction; cousin (s): stop = 0.5 × that profile's VA width, min 12 pt); target = 1R (`1r`, the "base hit";
+     cousin (t) `poc`: rotation to the same profile's POC, if it lies beyond the entry, else 1R);
+  5. exits as the engine's (stop / target / window flatten / hold cap 480); after an exit the family re-arms on the
+     remaining untouched levels of the day.
+  RULE 2: three drivers; hybrid refuses (as E.2) unless the two-sided resting path exists — state which.
+  Identity: `default` unchanged. Windows = the S6 cells (Asia 20:00-00:00, London 02:00-09:30, NY 09:30-16:00 with
+  orders only from 10:00 — `vp_lvl_ny_from 10:00`, the source's rule).
+- **Definition.** Choices (alternatives not taken): VAH / VAL only (the source: extremes are cleaner; POC = cousin);
+  the two most recent completed profiles (alt: prior week — not in `recent`); touch = wick through the level (alt:
+  within 2 pt — not taken: the level IS the order price); first touch of the Globex day / of the RTH session for NY
+  (the source's words); fixed 12-pt stop (the source's NQ number; alt: behind the level by a VA fraction = cousin);
+  1R target (alt: POC rotation = cousin); no shape / regime condition (alt: only in balance — not taken; VP7/E.2
+  showed shape carries nothing here).
+- **Free parameter.** The stop, fixed at 12 pt. **Cousins:** (s) stop 0.5 × VA width (min 12); (t) POC-rotation target;
+  (p) POC added as a level. **Level null:** entries shifted ±0.25 × that profile's VA width (outward: farther from
+  value; inward), as E.2.
+- **Cells.** Asia, London (verdict), NY-c2 window (verdict only if net-positive in both halves; the S6 NY C2 filter does
+  not apply to this family — the NY row is the 09:30-16:00 window with orders from 10:00), each: P, (s), (t), (p),
+  shift ±0.25.
+- **Pass rule.** E.2's nine conditions (net > 0 both halves; ≥ 4/7 years; gross > 0; tail guard; dd ≤ 2 × the market's
+  S6 cell; the level null — P above both shifts in both halves; cousins (s) and (t) > 0 both halves, (p) same sign;
+  slippage stress; ≥ 20 trades per half). A PASS = a standalone-family candidate for the reserve.
+- **Prior ~3-5 %** (lowest of the four: a resting limit at a visible prior level is the most crowded object on NQ; T27 /
+  T31 key-level setups failed; Wave-L VP12 any-touch rows were negative in London and NY and a 49-trade sign in Asia).
+- **Mechanics checks.** 20 fills printed (dt, profile, level kind, level, pre-fill close inside, fill bar o/h/l, fill,
+  stop, R, target) with the levels re-derived by the brute-force histogram; the marketable check = 0; first-touch
+  sanity (no level fills twice in a day); counts per market × half (levels per day, orders, fills, n, side split, gap
+  fills, VA-width distribution for (s), exit kinds only as {flatten, max_hold, other}); S6 overlap (nights both fire;
+  family fills inside an S6 position).
+- **Power statement [slot].** Per-trade MDE 2.49 × SD/√n and total 2.49 × SD × √n per half (SD from the market's S6
+  list); labelled against an S6-sized edge as E.2.
+- **Definition slot [slot].** 20 fills, by code, on the user's behalf; TradingView not done.
+- **Not tried (declared now).** The broken-level retest from the other side (setup C); the stacked-level A-rank fade
+  (setup A: ≥ 3 overlapping levels — Wave-L VP1 found n ≥ 2 on 1-2 % of S6 lines; as a standalone family it would need
+  its own count check); value-migration retests (setup H); the prior-week levels (needs more than `recent`).
 
 ## Run order and versions
 
