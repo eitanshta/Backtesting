@@ -2,9 +2,9 @@
 
 **Bottom line.** The other session built the volume-profile knowledge base (30 transcripts), the measuring tool
 (`src/volume_profile.py`) and 15 test ideas. Overnight I committed that work, then a Fable manager tested the
-ideas that work as overlays on S6. **21 rows tested, 0 passed.** Same three patterns as T46 showed up again.
-The "in its own role" ideas (a volume level as the target, as the stop, or a standalone strategy) are the part
-still open — see the end.
+ideas: first as overlays on S6 (21 rows), then in the engine in the source's own roles: target, stop, stand-alone
+strategy and level entry (11 cells). **0 passed. S6 is unchanged.** The same three patterns as T46 showed up again;
+four small leads are logged for a fresh-data check (see the end).
 
 ## What was tested (overlays on S6, 2020-01 → 2026-10, Asia / London / New York, both halves)
 
@@ -86,6 +86,45 @@ OFF):
   in both halves (+15R, mostly the second half). This is a candidate for fresh data, not a rule.
 - The test could only detect a gain of about 40R per market, so a smaller effect would not show up.
 
-**First-tap entry AT a prior value level** (VP12/14 in its own role, `strategy_mode: vp_level`, v0.53.0): the level
-itself is the entry. Short at the first touch of yesterday's value-area high, long at its low, 12-pt stop, 1R target.
-Pre-registered; being built now.
+**First-tap entry AT a prior value level** (VP12/14 in its own role, `strategy_mode: vp_level`, v0.53.0): short at
+the first touch of yesterday's value-area high, long at the first touch of its low, 12-pt stop, 1R target.
+- **Did not pass in any market.** Every market lost in both halves.
+
+  | Market | Trades | Net R | First half | Second half |
+  |---|---|---|---|---|
+  | Asia | 359 | −19 | −8.7 | −10.5 |
+  | London | 674 | −75 | −25.9 | −48.8 |
+  | New York | 1,152 | −94 | −52.8 | −40.8 |
+
+- **The level is not where price turns.** Moving the order a quarter of the value-area width inward or outward does
+  as well as or better than the level itself. In Asia, entering a quarter *inside* the edge is the only version
+  positive in both halves (+24R). That's a curiosity, not a rule.
+- Wider stops, a target at the volume peak and adding the volume peak as an entry level all lose too.
+
+## Wave E in one paragraph
+
+Four new engine options were built so each idea could be tested in its source's own role: node target, balance
+fade, node stop, and level entry. All four are OFF by default, and S6 reproduces exactly with them in place.
+- **11 verdict cells, 0 passes.**
+- The node target and the node stop turned out to be *distance* effects: a random target or stop at the same
+  distances does about as well.
+- Both stand-alone strategies lose in every market.
+- One modelling bug (impossible fills in the balance fade) was caught by the checks before any result was read.
+
+**T47 overall: 32 rows tested (21 overlays + 11 engine cells), 0 passed, S6 unchanged.**
+
+**Four leads**, each worth one look on fresh data (after 2026-10-02) if you want it. All of them were found after the
+fact and are mostly carried by the second half:
+1. Asia: a 1-2R target. Test it against a plain 1.25R / 1.5R target first.
+2. London: skip setups with a volume shelf less than half an R ahead.
+3. Asia: use the shelf stop only when it is tighter than the swing stop.
+4. Asia: fade a quarter of the value-area width *inside* yesterday's value edge (lowest odds).
+
+**Not tested (still open):** the broken-level retest, stacked-level fade, value-migration retest, POC range fade,
+runner-to-node, moving POC target, prior-week levels and a 16:00 anchor. Absorption/delta needs tick data. The
+TradingView visual check of the levels still needs your eyes.
+
+**Before any of this could go live:** the live bot would need to load bars back to 18:00 and handle reconnect gaps.
+That is logged in the backlog.
+
+Files: `battery/PREREG_E.md`, `battery/VERDICTS.md`, `battery/WO9-WO17.md`, `battery/results/E1-E4/`.

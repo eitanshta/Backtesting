@@ -57,9 +57,14 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
   phantom overlays on S6 (node on the path, balance shape, acceptance, POC compass, POC/VWAP premium-discount, confluence
   sizing, first tap) — **11 verdict cells + 10 sign rows, 0 passes**, all underpowered. Same three patterns as T46: London's
   vetoed trades are its better ones (P29 family), Asia "sell premium / buy discount" reversed on every anchor (P31), NY
-  points the source's way without paying (VP5 extremes-only keep set positive both halves, p .12 — lead). Untested and
-  open: E-stage ideas in their own roles (VP10 POC target, VP11 node stop, VP13 Asia balance fade); TradingView visual
-  check of the definitions not done. `src/volume_profile.py` tie-break fixed (e6f724e).
+  points the source's way without paying (VP5 extremes-only keep set positive both halves, p .12 — lead).
+  **Wave E (engine, the ideas in their own roles):** VP10 node target (`vp_tp_mode`, v0.50.0), VP13 standalone Asia
+  balance fade (`strategy_mode: vp_balance`, v0.51.x), VP11 node stop (`vp_stop_mode`, v0.52.x), first-tap entry at a
+  prior value level (`strategy_mode: vp_level`, v0.53.0) — **11 verdict cells, 0 passes**; all options default OFF,
+  S6 identities exact, hybrid refuses the two resting-order families. Node target/stop = distance effects (random
+  target/stop as good); both standalone families lose in every market. Leads P39-P42 (reserve only). **T47 program:
+  0 passes, S6 unchanged.** Untested, not closed: setups C/A/H/F, runner-to-node, moving POC target, prior-week levels,
+  16:00 anchor; VP15 needs ticks; TradingView visual check not done. `src/volume_profile.py` tie-break fixed (e6f724e).
 - **No data purchases for now** (user, 2026-10-05): Databento tick data deferred; tick-dependent ideas are blocked.
 - **Tools for the user:** the dashboard (https://claude.ai/artifact/Dr5D9QyiFwfgQ4YXSfDMGW; source
   `dashboard/index.html`, data built by `scripts/build_dashboard.py`, plain-language rules in
