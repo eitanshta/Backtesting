@@ -7,6 +7,16 @@ git hash (+ "-dirty" if the tree has uncommitted changes), so a report can be
 traced to an exact commit even between version bumps.
 
 CHANGELOG
+  0.52.0 T47.VP11 build, default OFF (S6 and the anchor unchanged): vp_stop_mode off | record | node with
+         vp_stop_cap_r 2.0, vp_stop_pts 3.0, vp_stop_only any | tighter (PREREG_E §E.3). At the fill, after the
+         swing stop (R_sw), the dev Globex-day profile's HVN with the nearest OUTER edge beyond the line on the
+         stop side gives stop_node = edge +/- 3 pt, R_node; node -> taken when R_node <= cap x R_sw (tighter:
+         and R_node < R_sw), target = _tp on R_node, R_node under the R floor declines the entry at the fill
+         (rejected "below_floor_node"; the swing_entry floor itself sits at the ARM on the provisional stop and
+         is unchanged); record -> swing stop kept, fields recorded. vp_stop_src / vp_stop_px / vp_r_node /
+         vp_r_swing / vp_r_ratio appended to trades.csv (backtest_sim AND paper_sim; backtest_hybrid's writer;
+         t27_c1 only when on). Not combinable with vp_tp_mode. Wired in backtest_sim, backtest_hybrid (forward;
+         HybridTickEngine reports the reject reason), paper_sim (RULE 2).
   0.51.1 T47.VP13 PATCH (PREREG_E §E.2 mechanics ruling 1): vp_balance places / refreshes a side only while
          the bar's close is strictly inside value for it (short c < VAH, long c > VAL, and on the near side of
          its own level for the shift cousins), else not placed / cancelled (vpb_cancel reason outside); fill
@@ -886,7 +896,7 @@ from pathlib import Path
 # SINGLE SOURCE OF TRUTH for the running code version. MAJOR.MINOR.PATCH.
 # BUMP THIS before running a backtest/live session after any code change (see
 # CLAUDE.md) — it is stamped into every persisted report so a run maps to code.
-STRATEGY_VERSION = "0.51.1"
+STRATEGY_VERSION = "0.52.0"
 _ROOT = Path(__file__).resolve().parent.parent
 
 

@@ -35,7 +35,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.sessions import window_pred, flatten_pred  # ONE implementation (RULE 2)
 from src.sim_engine import PaperSimEngine
-from src.state_machine import reject_msg, VP_COLS, VPB_COLS, vp_vals
+from src.state_machine import reject_msg, VP_COLS, VPB_COLS, VPS_COLS, vp_vals
 from src.version import code_version
 
 from ib_async import IB, ContFuture
@@ -143,6 +143,10 @@ class PaperSim:
             vp_bal_target=cfg["strategy"].get("vp_bal_target", "edge"),
             vp_bal_orders=cfg["strategy"].get("vp_bal_orders", "refresh"),
             vp_bal_shift_frac=cfg["strategy"].get("vp_bal_shift_frac", 0.0),
+            vp_stop_mode=cfg["strategy"].get("vp_stop_mode", "off"),   # T47.VP11 (v0.52.0): off | record | node
+            vp_stop_cap_r=cfg["strategy"].get("vp_stop_cap_r", 2.0),
+            vp_stop_pts=cfg["strategy"].get("vp_stop_pts", 3.0),
+            vp_stop_only=cfg["strategy"].get("vp_stop_only", "any"),
             htf_c2_tf_min=cfg["strategy"].get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
             htf_c2_filter=cfg["strategy"].get("htf_c2_filter", False),
             htf_c2_windows=cfg["strategy"].get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -196,7 +200,7 @@ class PaperSim:
         cols = ["fill_ts_et", "side", "entry", "stop", "tp", "r",
                 "exit_ts_et", "exit_px", "outcome", "exit_kind", "rr",
                 "cum_r", "bars_held", "vol24", "setup_dt", "breakout_dt",
-                "stop_dt", *VP_COLS, *VPB_COLS]   # schema kept identical to backtest_sim's trades.csv
+                "stop_dt", *VP_COLS, *VPB_COLS, *VPS_COLS]   # schema kept identical to backtest_sim's trades.csv
         if self.trades_path.exists():
             with self.trades_path.open() as f:
                 head = f.readline().strip()

@@ -151,12 +151,13 @@ def main():
                             round(net_rr(t), 4)])
     if a.trades_out:
         import csv as _csv
-        from src.state_machine import VP_COLS, VPB_COLS, vp_vals
+        from src.state_machine import VP_COLS, VPB_COLS, VPS_COLS, vp_vals
         # T47.VP10 (v0.50.0): the VP_COLS are appended only when vp_tp_mode is on, so an OFF
         # trade list keeps its pre-0.50 bytes (identity checks compare files with cmp).
         # T47.VP13 (v0.51.0): likewise VPB_COLS only under strategy_mode vp_balance.
         xcols = (list(VP_COLS) if cfg["strategy"].get("vp_tp_mode", "off") != "off" else []) \
-            + (list(VPB_COLS) if cfg["strategy"].get("strategy_mode", "default") == "vp_balance" else [])
+            + (list(VPB_COLS) if cfg["strategy"].get("strategy_mode", "default") == "vp_balance" else []) \
+            + (list(VPS_COLS) if cfg["strategy"].get("vp_stop_mode", "off") != "off" else [])   # T47.VP11
         vp_on = bool(xcols)
         with a.trades_out.open("w", newline="") as f:
             w = _csv.writer(f)

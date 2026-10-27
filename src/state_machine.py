@@ -221,15 +221,17 @@ REJECT_REASONS = {
 # the last trades.csv columns by backtest_sim AND paper_sim (RULE 2); empty unless vp_tp_mode is on.
 VP_COLS = ("vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand")
 # T47.VP13 (v0.51.0): the balance-fade record (strategy_mode vp_balance); empty otherwise.
+# T47.VP11 (v0.52.0): the node-stop record (vp_stop_mode); empty otherwise.
+VPS_COLS = ("vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio")
 VPB_COLS = ("vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo", "vpb_n_bars", "vpb_orders_night",
             "vpb_gap_fill", "vpb_gap_pts")
 
 
-def vp_vals(t, cols=VP_COLS + VPB_COLS) -> list:
-    """The values of `cols` (VP_COLS / VPB_COLS) of a trade dict; distances in R and the shape position
-    rounded to 4 dp. trades.csv (backtest_sim, paper_sim) writes VP_COLS + VPB_COLS."""
-    return [round(t[k], 4) if k in ("vp_tp_r", "vp_cand_r", "vpb_shape_pos") and t.get(k) is not None else t.get(k)
-            for k in cols]
+def vp_vals(t, cols=VP_COLS + VPB_COLS + VPS_COLS) -> list:
+    """The values of `cols` (VP_COLS / VPB_COLS / VPS_COLS) of a trade dict; ratios / distances in R and the shape
+    position rounded to 4 dp. trades.csv (backtest_sim, paper_sim) writes VP_COLS + VPB_COLS + VPS_COLS."""
+    return [round(t[k], 4) if k in ("vp_tp_r", "vp_cand_r", "vpb_shape_pos", "vp_r_ratio") and t.get(k) is not None
+            else t.get(k) for k in cols]
 
 
 def reject_msg(side, r, reason) -> str:
@@ -316,6 +318,8 @@ class SweepStateMachine:
                  vp_tp_cands: str = "all",
                  vp_bal_band: float = 0.30, vp_bal_min_bars: int = 120, vp_bal_stop_pts: float = 3.0,
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
+                 vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
+                 vp_stop_only: str = "any",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -765,6 +769,37 @@ class SweepStateMachine:
         self.vp_bal_orders = vp_bal_orders
         self.vp_bal_shift_frac = float(vp_bal_shift_frac)
         self.ext_flat, self.ext_just_closed = True, False    # set by PaperSimEngine (vp_balance only)
+        # vp_stop_mode (T47.VP11, v0.52.0; PREREG_E §E.3): the STOP behind a volume node, decided at the
+        # FILL. After the swing stop (R_sw) is fixed in entry_stop / _entry_plan, the developing Globex-day
+        # profile (the E.1 helpers vp_dev_bars / vp_profile; not roll-adjusted) gives node candidates = dev
+        # HVNs (Profile.hvns(), the Wave-L constants) whose OUTER edge lies beyond the line on the stop side
+        # (short: upper_edge > line; long: lower_edge < line — a node straddling the line qualifies through
+        # its outer edge); the node used = the nearest outer edge; stop_node = outer edge +/- vp_stop_pts,
+        # R_node = |stop_node - line|.
+        #   "node"  : R_node <= vp_stop_cap_r * R_sw (and, with vp_stop_only "tighter", R_node < R_sw) ->
+        #             stop = stop_node, R = R_node, tp = _tp(line, R_node, side); R_node under the R floor
+        #             (_floor(), = min_r_pts) -> the entry is DECLINED at the fill (entry_stop returns None,
+        #             last_stop_reject = "below_floor_node"); else the swing stop.
+        #   "record": the swing stop kept; the would-be decision recorded.
+        # WHERE THE FLOOR SITS on the swing_entry path: min_r_pts is enforced at the ARM (_arm_on_break, on
+        # the provisional swing stop of the break bar); the final swing stop resolved at the touch is NOT
+        # re-checked. The node stop exists only at the fill, so its own floor check is done there (only
+        # when the node stop is taken; swing / record / off paths are unchanged).
+        # Recorded: vp_stop_src node | swing | none, vp_stop_px (stop_node), vp_r_node, vp_r_swing,
+        # vp_r_ratio (= R_node / R_sw). The provisional break-bar stop and the T36 ledger do not use it.
+        assert vp_stop_mode in ("off", "record", "node"), vp_stop_mode
+        assert vp_stop_only in ("any", "tighter"), vp_stop_only
+        assert vp_stop_cap_r >= 0 and vp_stop_pts >= 0, (vp_stop_cap_r, vp_stop_pts)
+        assert vp_stop_mode == "off" or vp_tp_mode == "off", "vp_stop_mode and vp_tp_mode are not combined"
+        assert vp_stop_mode == "off" or stop_mode == "swing_entry" \
+            or entry_mode in ("sweep_close", "sweep_mid", "trigger_close"), \
+            "vp_stop_mode needs a stop decided at the fill (stop_mode swing_entry, or a sweep/trigger_close entry)"
+        assert vp_stop_mode == "off" or strategy_mode != "vp_balance", "vp_stop_mode is not for vp_balance"
+        self.vp_stop_mode = vp_stop_mode
+        self.vp_stop_cap_r = float(vp_stop_cap_r)
+        self.vp_stop_pts = float(vp_stop_pts)
+        self.vp_stop_only = vp_stop_only
+        self.last_stop_reject = "no_swing"      # why the last entry_stop returned None
         self._vpb_orders = None          # {"short": order | None, "long": order | None} resting now
         self._vpb_night = None
         self._vpb_n_place = 0
@@ -928,7 +963,7 @@ class SweepStateMachine:
                     res = self.entry_stop(st, list(self.recent)[:-1])
                     if res is None:
                         events.append({"type": "rejected", "dt": bar.dt,
-                                       "reason": "no_swing", "r": 0.0,
+                                       "reason": self.last_stop_reject, "r": 0.0,
                                        "side": st["side"], "line": st["line"]})
                     else:
                         st.update(res)
@@ -1427,6 +1462,8 @@ class SweepStateMachine:
             if not (r > 0):
                 return None              # filled already beyond the swing
             plan = {"stop": stop, "r": r, "tp": tp, "stop_dt": st.get("prot_swing_dt")}
+            if self.vp_stop_mode != "off":       # T47.VP11 (v0.52.0)
+                return self._vp_stop_apply(plan, line, st["side"], bars)
             if self.vp_tp_mode != "off":         # T47.VP10 (v0.50.0)
                 plan.update(self._vp_target(line, r, st["side"], bars))
             return plan
@@ -1440,6 +1477,8 @@ class SweepStateMachine:
             r = stop - line
             tp = self._tp(line, r, "short")
         plan = {"stop": stop, "r": r, "tp": tp, "stop_dt": st["setup_dt"]}
+        if self.vp_stop_mode != "off" and r > 0:  # T47.VP11 (v0.52.0)
+            return self._vp_stop_apply(plan, line, st["side"], bars)
         if self.vp_tp_mode != "off" and r > 0:   # T47.VP10 (v0.50.0)
             plan.update(self._vp_target(line, r, st["side"], bars))
         return plan
@@ -2258,6 +2297,7 @@ class SweepStateMachine:
         _vp_target (the fill); vp=False for the provisional break-bar call and the T36
         shadow ledger.
         """
+        self.last_stop_reject = "no_swing"
         n = len(bars)
         if n < 3:
             return None
@@ -2269,6 +2309,8 @@ class SweepStateMachine:
                     stop = c.h + buf
                     r = stop - line
                     res = {"stop": stop, "r": r, "tp": self._tp(line, r, "short"), "stop_dt": c.dt}
+                    if vp and self.vp_stop_mode != "off":
+                        return self._vp_stop_apply(res, line, "short", bars)
                     if vp and self.vp_tp_mode != "off":
                         res.update(self._vp_target(line, r, "short", bars))
                     return res
@@ -2277,6 +2319,8 @@ class SweepStateMachine:
                     stop = c.l - buf
                     r = line - stop
                     res = {"stop": stop, "r": r, "tp": self._tp(line, r, "long"), "stop_dt": c.dt}
+                    if vp and self.vp_stop_mode != "off":
+                        return self._vp_stop_apply(res, line, "long", bars)
                     if vp and self.vp_tp_mode != "off":
                         res.update(self._vp_target(line, r, "long", bars))
                     return res
@@ -2367,3 +2411,41 @@ class SweepStateMachine:
                "vp_n_cand": len(cands)}
         out["tp"] = px if self.vp_tp_mode == "node" else default
         return out
+
+    # ------------------------------------------------------------------ T47.VP11 (v0.52.0)
+    def vp_stop_node(self, line, side, bars):
+        """(dev profile, the Node used or None): the dev HVN whose OUTER edge (upper for a short, lower for a
+        long) lies beyond the line on the stop side and is nearest to it."""
+        prof = self.vp_profile(self.vp_dev_bars(bars), self.tick)
+        if prof is None:
+            return None, None
+        if side == "short":
+            c = [n for n in prof.hvns() if n.upper_edge > line]
+            return prof, (min(c, key=lambda n: n.upper_edge - line) if c else None)
+        c = [n for n in prof.hvns() if n.lower_edge < line]
+        return prof, (min(c, key=lambda n: line - n.lower_edge) if c else None)
+
+    def _vp_stop(self, line, side, r_sw, bars) -> dict:
+        """T47.VP11 at the fill: the would-be decision and the fields (see the vp_stop_mode block)."""
+        _, node = self.vp_stop_node(line, side, bars)
+        if node is None:
+            return {"vp_stop_src": "none", "vp_stop_px": None, "vp_r_node": None, "vp_r_swing": r_sw,
+                    "vp_r_ratio": None}
+        stop = node.upper_edge + self.vp_stop_pts if side == "short" else node.lower_edge - self.vp_stop_pts
+        r_node = abs(stop - line)
+        use = r_node <= self.vp_stop_cap_r * r_sw + 1e-9 and (self.vp_stop_only == "any" or r_node < r_sw - 1e-9)
+        return {"vp_stop_src": "node" if use else "swing", "vp_stop_px": stop, "vp_r_node": r_node,
+                "vp_r_swing": r_sw, "vp_r_ratio": r_node / r_sw if r_sw > 0 else None}
+
+    def _vp_stop_apply(self, res, line, side, bars):
+        """Merge the VP11 fields into a stop plan; under "node" take the node stop (new R, target on the
+        new R) and decline it below the R floor. Returns the plan or None."""
+        f = self._vp_stop(line, side, res["r"], bars)
+        res.update(f)
+        if self.vp_stop_mode == "node" and f["vp_stop_src"] == "node":
+            r = f["vp_r_node"]
+            if not (r > 0) or r < self._floor():
+                self.last_stop_reject = "below_floor_node"
+                return None
+            res.update(stop=f["vp_stop_px"], r=r, tp=self._tp(line, r, side))
+        return res

@@ -135,6 +135,10 @@ def build_engine(cfg, *, liq: bool | None = None):
         vp_bal_target=st.get("vp_bal_target", "edge"),
         vp_bal_orders=st.get("vp_bal_orders", "refresh"),
         vp_bal_shift_frac=st.get("vp_bal_shift_frac", 0.0),
+        vp_stop_mode=st.get("vp_stop_mode", "off"),   # T47.VP11 (v0.52.0): off | record | node
+        vp_stop_cap_r=st.get("vp_stop_cap_r", 2.0),
+        vp_stop_pts=st.get("vp_stop_pts", 3.0),
+        vp_stop_only=st.get("vp_stop_only", "any"),
         htf_c2_tf_min=st.get("htf_c2_tf_min", 0),   # T27.C1 (v0.35.0)
         htf_c2_filter=st.get("htf_c2_filter", False),
         htf_c2_windows=st.get("htf_c2_windows", None),   # T29 (v0.38.0)
@@ -216,6 +220,7 @@ def write_trades(path: Path, trades):
         "breakout_dt", "stop_dt", "touch_offset_ns", "swing_count",
         "fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "ema_dist", "ema2_dist", "liq_swept", "liq_level", "liq_sweep_age",
         "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand",   # T47.VP10 (v0.50.0)
+        "vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio",   # T47.VP11 (v0.52.0)
     ]
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")

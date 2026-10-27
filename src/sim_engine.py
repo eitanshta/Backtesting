@@ -87,6 +87,8 @@ class PaperSimEngine:
                  vp_tp_cands: str = "all",
                  vp_bal_band: float = 0.30, vp_bal_min_bars: int = 120, vp_bal_stop_pts: float = 3.0,
                  vp_bal_target: str = "edge", vp_bal_orders: str = "refresh", vp_bal_shift_frac: float = 0.0,
+                 vp_stop_mode: str = "off", vp_stop_cap_r: float = 2.0, vp_stop_pts: float = 3.0,
+                 vp_stop_only: str = "any",
                  htf_c2_tf_min: int = 0, htf_c2_filter: bool = False,
                  htf_c2_windows=None, htf_c2_anchor_min: int = 0,
                  trig_body_min: float = 0.0, setup_wick_ratio_max: float = 0.0,
@@ -275,6 +277,8 @@ class PaperSimEngine:
                                     vp_bal_band=vp_bal_band, vp_bal_min_bars=vp_bal_min_bars,   # T47.VP13
                                     vp_bal_stop_pts=vp_bal_stop_pts, vp_bal_target=vp_bal_target,
                                     vp_bal_orders=vp_bal_orders, vp_bal_shift_frac=vp_bal_shift_frac,
+                                    vp_stop_mode=vp_stop_mode, vp_stop_cap_r=vp_stop_cap_r,   # T47.VP11
+                                    vp_stop_pts=vp_stop_pts, vp_stop_only=vp_stop_only,
                                     htf_c2_tf_min=htf_c2_tf_min, htf_c2_filter=htf_c2_filter,
                                     htf_c2_windows=htf_c2_windows, htf_c2_anchor_min=htf_c2_anchor_min,
                                     trig_body_min=trig_body_min, setup_wick_ratio_max=setup_wick_ratio_max,
@@ -484,7 +488,8 @@ class PaperSimEngine:
              **{k: ev.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age", "c2_htf", "prot_swing", "prot_body", "cisd_run_len", "cisd_level", "at_open_entry", "trigger_line", "tspot_depth", "c3_htf", "flow_n_same", "flow_n_opp", "flow_w_same", "flow_l_same", "flow_w_opp", "flow_l_opp",
                                        "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand",
                                        "vpb_shape_pos", "vpb_vah", "vpb_val", "vpb_rng_hi", "vpb_rng_lo",
-                                       "vpb_n_bars", "vpb_orders_night", "vpb_gap_fill", "vpb_gap_pts")},
+                                       "vpb_n_bars", "vpb_orders_night", "vpb_gap_fill", "vpb_gap_pts",
+                                       "vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio")},
              "fill_dt": bar.dt, "vol24": round(self.vol24(), 2),
              "be_armed": False, "trail_armed": False, "hwm": ev["line"],
              "tp_done": False, "phantom": ev.get("phantom"),

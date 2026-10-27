@@ -326,7 +326,7 @@ class HybridTickEngine:
             elif no_swing:
                 self._emit(
                     "rejected", side=pending["side"], line=pending["line"],
-                    reason="no_swing", r=0.0, dt=touch_dt,
+                    reason=self.sm.last_stop_reject, r=0.0, dt=touch_dt,   # no_swing | below_floor_node (v0.52.0)
                 )
             elif self.vol_gate_pts > 0 and self.vol24() < self.vol_gate_pts:
                 self._emit(
@@ -396,7 +396,8 @@ class HybridTickEngine:
             "ema_dist": candidate.get("ema_dist"),
             "ema2_dist": candidate.get("ema2_dist"),
             **{k: candidate.get(k) for k in ("fvg_in", "fvg_tested", "fvg_kind", "fvg_lo", "fvg_hi", "fvg_size", "fvg_eaten", "fvg_wick_broke", "fvg_age_min", "fvg_attempts", "liq_swept", "liq_level", "liq_sweep_age",
-                                             "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand")},
+                                             "vp_tp_src", "vp_tp_px", "vp_tp_r", "vp_cand_r", "vp_n_cand",
+                                             "vp_stop_src", "vp_stop_px", "vp_r_node", "vp_r_swing", "vp_r_ratio")},
             "fill_dt": candidate["fill_dt"],
             "touch_offset_ns": candidate["touch_offset_ns"],
             "vol24": round(self.vol24(), 2),
