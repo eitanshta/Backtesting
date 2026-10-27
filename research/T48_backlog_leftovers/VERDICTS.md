@@ -130,3 +130,101 @@ timing is not what changed; the cap FLOOR is.
   rule.
 
 Ledger: T48.3 — 3 verdict cells, 1 stage-1 pass (NY), **1 full pass (NY, unconfirmed; lead P44)**.
+
+#### T48.3 / NEW YORK — confirmation rows (WO#4 Part A, post hoc, 2026-10-27) and the final P44 note
+
+- **Engine phantom identity: exact.** `t31_ny_c2` + `filter_action phantom` + `ext_flags_file flags/B33_cap18_NEWYORK.csv`
+  at `v0.53.0+2e623f0` (clean): booked 902t +47.87 (IS 443t +23.15 / HO 459t +24.72), phantoms 870t −86.29, all
+  `ext_flag:B33_cap18`; booked ∪ phantoms = the base list, 0 differing rows. The scorer's number is the engine's.
+- **Absolute-cap confound (abs18 = R > 18 pt regardless of vol):** 990 flagged −76.9R, G +45.2 IS / +31.6 HO, ON +20.6 /
+  +17.8, 7/7 years, p_strat .004 / .017 / **.056**; abs24 G +10.1 / +21.4 but ON −14.4 IS. The 120 trades that abs18 flags
+  and cap18 does not (wide in points, normal for the vol) are mild winners (+9.4R, WR 54.6, reverse p .13). **Reading: the
+  bulk of P44 is "NY stops wider than 18 points lose" (+76.9 of +86.3); the vol-relative clause adds +9.4R by keeping
+  120 winners and tightens HO from p .056 to .016.** The vol clause is a real but second-order refinement; the
+  simpler wording would also have passed the rule (abs18 p .004 / .017 / .056 — HO at the edge of the ≤ .10 clause).
+- **Width buckets by half (all NY-c2 trades):** 12-18 pt +27.5 IS / +12.4 HO (R/t +.074 / +.035); 18-21 −21.6 / −5.9
+  (IS R/t −.18, WR 41); 21-24 −13.5 / −4.4; 24-30 +1.4 / −8.4; 30+ −11.5 / −13.0. The IS gain comes from 18-24, the HO
+  gain from 24+ — the carrying bucket moves between halves, so "wide stops lose in NY" is the consistent statement,
+  "18-24 pt" is not. Per-year cap18 share .39-.57, no trend; the 18-24 share is .17-.26 every year.
+- **New caveat (method law, START_HERE §5):** the kept set is the SMALL-stop set (12-18 pt, 58 % of NY-c2's trades) —
+  exactly the R range where bar-level fills are least trustworthy (same-bar credit is a function of R; `defer` is on,
+  but the "judge small-R configs on ticks" law applies). A NY rule whose profit lives in 12-18-pt stops needs the
+  tick months, which are lost and not to be re-bought for now (user, 2026-10-05). **P44's status is therefore: PASS on
+  bars under the pre-registered rule; reserve sign-look pre-registered (both wordings, cap18 and abs18, as sign rows,
+  ≥ 30 flagged NY-c2 trades from 2026-10-02); tick-exactness BLOCKED; not a deployable rule.**
+
+### T48.2 (B29) — London opex-week shorts, phantom veto — scored 2026-10-27 (WO#4)
+
+Definition D: monthly opex = the 3rd Friday; week = [Sunday 18:00 ET before, Friday 18:00); London shorts whose
+setup-candle time falls in the week; phantom. Cousin: the non-quarterly months only. Role tested: entry filter
+(veto), the source's role. Definition status: guessed (brainstorm, calendar-mechanical); sample 20/20 by code, main
+session on the user's behalf, 2026-10-27; visual check not applicable. Null: side-stratified trade-matched (shorts
+drawn from shorts), 2,000 draws, seed 1. Power: underpowered (full-rule MDE .34 R/t ≈ 17 WR pts ≈ 37R).
+
+- **T48.2 / LONDON: DID NOT PASS (stage 2)** — definition D, base S6 London (1053t +51.4), window 2020-01 → 2026-10:
+  flagged 124t (58 IS / 66 HO) **−9.1R**, WR 46.5 vs kept 54.6 — reproduces T37.D's component exactly; **G +5.0 IS /
+  +4.1 HO, ON +30.9 / +29.6** (stage 1 holds: 6/7 years, kept gross/t +.081); **p_strat .0605 ALL / .0815 IS / .2214
+  HO** (the pooled clause misses .05, HO misses .10); cousin non-quarterly G +4.0 IS / **−0.2 HO** (disagrees). The
+  top 5 % (7 losers) supply 80 % of G; opex-week LONGS are average (+6.8R, G +2.0 / −8.8) so the effect, if any, is
+  short-specific as the brainstorm said; by weekday Monday is the worst (20t, WR 36.8) — too few to read. Asia report
+  row G −3.4 (p .57), NY-c2 G +3.2 (p .57): nothing elsewhere. MDE: a gap ≥ .34 R/t (~17 WR pts, ≈ 37R) would have
+  been found 80 % of the time; the observed gap is .14 R/t — **uninformative below the MDE**, and it is the same 124
+  trades the lead came from. Not tried: the expiration day only, the post-opex week, weekly expiries, the NY window
+  from 08:30 — the event family's one stand-alone re-test is spent (anti-churn). Next: the flag file is registered
+  for the forward log; a reserve look only if ≥ 20 flagged London shorts accrue (≈ 1.1 yr) and nothing better is
+  pending — low priority.
+  Plain language: London shorts in options-expiration weeks lost 9R over 6.75 years, but seven trades make up most
+  of it and random removal of 124 shorts matches it about 1 time in 16 — too small and too thin to act on.
+
+Ledger: T48.2 — 1 verdict cell, 1 stage-1 pass, 0 full passes.
+
+---
+
+## Closing summary (2026-10-27)
+
+**T48: 6 verdict cells (+ 6 cousins, 13 report rows), 3 stage-1 passes (B27-NY, B33-NY, B29-London), 1 full pass (B33-NY,
+unconfirmed).** Two of the three stage-1 passes were post-hoc leads re-scored on the trades they came from (B27-NY,
+B29), so their stage 1 was pre-determined; the new information was the side-stratified null and the cousin, and both
+failed one clause (B27-NY IS p .103, B29 HO p .22 + cousin). B33-NY is the one genuinely new result: a cap floor above
+the entry floor turned T37.A's NY row (phantom 2.0: IS +7.4 / HO −2.1, not positive) into a cell that passes every
+pre-registered gate (p .0005 / .007 / .016, 7/7 years, cousin same sign, engine identity exact). Its honest shape:
+mostly "NY stops wider than 18 pt lose" (abs18 +76.9 of +86.3), the vol clause a +9.4R refinement; concentrated (top
+5 % = 52 % of G); the kept set is the small-stop set (bars-unjudgeable without ticks); NY is not traded and has no
+accepted rule; same history as every failed NY idea. **S6 unchanged. 0 adoptions.**
+
+Pattern worth recording (not a verdict): New York now has three near-independent phantom vetoes, each net-positive in
+both halves on the NY-c2 cell — T46.A2 (against the day's PD draw; failed HO null), T48.1 (against the 20-day drift;
+failed IS null by .003), T48.3 (wide stop; passed) — pairwise overlaps at the independence expectation. The obvious
+next pre-registration is a NY package, but it would be built from three looks at the same 1,772 trades; the reserve
+(NY run explicitly, since it is not traded) and tick data are the only arbiters. Not before.
+
+What was NOT tried (per family, for a later base): drift — dead band, 40-day, long-side-only primary, A2 ∪ drift;
+opex — day-only, post-opex week, weekly expiries, NY 08:30 window; stop cap — tr120 / pdr vol measure, arm-time
+`max_r_vol_floor` option, size reducer, cap on NY scoped with the other NY vetoes, ticks.
+
+### Lines to apply (main session)
+
+**`research/BACKLOG_RESEARCH.md`** — TESTABLE-NOW rows:
+- B27 status → `T48.1: London DID NOT PASS (G −6.3 / +7.3, p .047 / .244 / .059, cousin r10 negative); NY stage-1 pass (ON +6.0 / +26.6), DID NOT PASS stage 2 (IS p .103), lead P43 (reserve). Family spent.`
+- B29 status → `T48.2: DID NOT PASS stage 2 (p .0605 / .0815 / .221, cousin HO −0.2); underpowered (MDE 37R); 7 losers = 80 % of G. Family spent; flag file registered for the forward log.`
+- B33 status → `T48.3 (fill-time flag form, floor 18 — max(12,…) shown vacuous): Asia / London DID NOT PASS (G ≈ 0); **NY PASS on 2020-26 (G +47.7 / +38.6, ON +23.1 / +24.7, p .0005 / .007 / .016, 7/7 yrs, cousin 24 same sign, engine identity exact) — lead P44, unconfirmed; mostly an absolute 18-pt cap (+76.9 of +86.3); kept set = 12-18-pt stops → ticks needed.** Family spent.`
+- Ledger row: `| T48 | 6 (B27 L+NY, B29 L, B33 A+L+NY; + 6 cousins, 13 report rows) | 3 (B27-NY, B33-NY, B29-L) | **1 (B33-NY — unconfirmed; bars-only, reserve + ticks)** |` and the total line → 62 / 17 / 2 (both unconfirmed).
+
+**`research/POSITIVES.md`** — new rows:
+- `| P43 | T48.1 | **NY-c2: phantom trades AGAINST the NQ 20-day drift** (r20 of the 15:59 close, D < session date) | flagged 853t −71.0R (WR 46.7); ON +6.0 / +26.6 vs −24.6 / −13.8, 6/7 yrs; carried by against-drift LONGS (358t −47.5, WR 43.9); cousin r10 same sign | side-stratified null p .0095 / **.103 IS** / .0095; top-5 % = 63 % of G; half of G from 2025-26; Jaccard .30 with A2-NY (independent) | **moderate-weak** — stage 1 pass, IS null missed by .003; reserve only (≥ 100 flagged NY trades) |`
+- `| P44 | T48.3 | **NY-c2: phantom when the stop at the fill is > max(18, 2·vol24)** (fill-time floor-relative cap) | flagged 870t −86.3R (WR 45.6); **ON +23.1 / +24.7 vs −24.6 / −13.8 (+47.9 vs −38.4), 7/7 yrs**, dd 50.7 → 14.8 / 39.1 → 12.1; cousin floor 24 same sign; engine phantom identity exact | side-stratified null **p .0005 / .007 / .016**; absolute 18-pt cap alone +76.9 (p .004 / .017 / .056) — the vol clause adds +9.4R; top-5 % = 52 % of G; IS carried by 18-24-pt stops, HO by 24+; kept set = 12-18-pt stops (bars-unjudgeable) | **moderate** — the first NY cell to pass stage 1 + 2 + cousin; unconfirmed (same history, NY untraded); reserve sign-look (cap18 and abs18) + ticks before any package |`
+- `| P45 | T48.3 | Asia / London / NY: the quiet-night NARROW-stop trades T37.A's arm-time cap vetoed are winners (diff1218: NY 451t +38.6R rev p .005; Asia 147t +10.8; London +0.6) | the lead's mechanism confirmed in NY and Asia | post hoc; it is why T37.A's cap under-performed | **weak** — explains T37.A, no rule |`
+
+**`docs/START_HERE.md` §0** — new bullet after T47:
+`- **T48 (2026-10-27 overnight, backlog leftovers B27 / B29 / B33, `research/T48_backlog_leftovers/`):** three phantom re-scores on S6 with side-stratified nulls, 6 verdict cells, 0 adoptions. B27 drift veto: London DID NOT PASS, NY stage-1 pass / IS null .103 (lead P43). B29 London opex-week shorts: DID NOT PASS, underpowered. B33 floor-relative stop cap: the backlog wording max(12, k·vol24) is vacuous (every base trade is ≥ the floor); re-derived as max(18, 2·vol24) at the fill — Asia / London DID NOT PASS, **NY PASS on 2020-26 (ON +23.1 / +24.7 vs −24.6 / −13.8, p .0005 / .007 / .016, 7/7 yrs, engine identity exact) — lead P44, unconfirmed**: mostly an absolute 18-pt cap, its kept set is 12-18-pt stops (needs ticks), NY untraded. NY now has three near-independent vetoes positive in both halves (A2 draw, drift, wide stop) — a NY package is the next pre-registration, judged only on the reserve (run NY explicitly) and ticks. Verdicts `T48_backlog_leftovers/VERDICTS.md`.`
+
+### Proposed Wave 2 (not started; needs the user's go) — PREREG §6, updated
+
+1. **NY package on the reserve (new):** cap18 (and abs18 as its sign cousin) ∪ A2 draw ∪ drift veto on NY-c2 — reserve
+   only; prior moderate-weak (three same-data looks; small-stop kept set). Build the NY reserve run (not traded) first.
+2. "Reason dies" exit (engine, P2-X) — low-moderate; never run in this wording.
+3. Value-migration retest (H) — low-moderate; untested shape.
+4. Second-slot build decision (runner-to-node, non-blocking runner B32) — mechanism moderate, cost a MINOR version.
+5. Broken-level retest (C), stacked-level fade (A), POC range fade (F), moving POC target, prior-week / 16:00 anchors —
+   low each (every T47 level object was a distance effect or a P29/P31 restatement).
+6. TradingView visual check of the T46/T47/T48 definitions — needs the user; a definition-status upgrade, no prior.
