@@ -583,3 +583,84 @@ Plain language: moving S6's stop to just beyond the nearest volume shelf instead
 +6R over six years (second half only, and gone without 2026), London −40R and New York −36R; the only wording above
 the base in both halves in Asia is "use the shelf only when it is TIGHTER than the swing" (+15R, second-half-carried) —
 a lead to check on fresh data, not a rule. The wider shelf stops lose money everywhere.
+
+### T47.VP12-E (E.4) — first tap of a prior value level with the level as the entry (new entry family) — scored 2026-10-27 (WO#17)
+
+Definition D: a resting limit at the nearest untouched prior-RTH / prior-overnight VAH (short, from inside) or VAL
+(long, from inside) on its first touch of the Globex day (NY: of the RTH session, orders from 10:00); stop = fill
+± 12 pt (the source's NQ number), target 1R; `strategy_mode: vp_level` (v0.53.0, default off, identities proven,
+hybrid refuses). Cousins: stop = half the VA width (s), rotation to the profile's POC (t), POC added as a level
+(addpoc); level null = shifts ±0.25 × VA width. Role tested: a complete setup in the source's own role (setup B;
+setup I for NY). Definition status: the videos' rule; 20/20 by code on the user's behalf; TradingView not done.
+Power: underpowered for an S6-sized edge (sees ≥ .10-.18 R/t per half); a signed negative is informative anyway.
+
+- **T47.VP12-E / ASIA: DID NOT PASS** — 359 trades (183 IS / 176 HO), WR 48.3, gross −10.7, **net −19.1 (IS −8.7 /
+  HO −10.5)**, R/t −.053, years ≥ 0 3/7, stress −11.4 / −13.2; cousins (s) −10.0 (+5.3 / −15.3), (t) −28.8 (WR 18.2),
+  addpoc −7.2 — all negative pooled. **Level null fails**: the edge is BELOW the inward shift in both halves (sm +14.3
+  IS / +9.8 HO vs P −8.7 / −10.5; the inward run is the only family cell positive in both halves — 362t +24.1, WR 54,
+  dd 16.6) and below the outward shift in IS: entering a quarter of the value area INSIDE the prior edge beats entering
+  at the edge — the level itself is the worst place of the three, i.e. no "first-tap-of-the-level" edge, and the
+  inward run is a post-hoc row (its own test would be a new numbered family on the reserve; prior low — it is "fade
+  before the level", a geometry, not a level). Breakdowns: the first fill of the day carries the loss (328t −21.3),
+  longs −20.3 vs shorts +1.1, fills while the other side's level is still untouched −22.0 (150t, −.146 R/t) vs +2.8
+  when it was already touched, and the nights S6 also fires −26.4 (153t) vs +7.3 on S6-free nights — the family loses
+  most exactly where S6 wins. MDE: ≥ .18 R/t per half would have been seen; the family is negative in both halves.
+- **T47.VP12-E / LONDON: DID NOT PASS** — 674t, WR 45.5, **net −74.7 (IS −25.9 / HO −48.8)**, R/t −.111, years 1/7, dd
+  HO 54.5 > 2 × S6 (29.7), stress −29.7 / −53.1; cousins (s) −31.6, (t) −87.9 (31 consecutive losses), addpoc −96.4;
+  level null: P between the shifts in IS (sm −19.5, sp −37.9), below the outward shift in HO — no level edge. Every
+  profile × kind bucket negative (prior-overnight levels worst: −24.6 / −28.8).
+- **T47.VP12-E / NEW YORK: DID NOT PASS** — 1,152t (the source's own NY object), WR 47.0, **net −93.6 (−52.8 / −40.8)**,
+  R/t −.081, years 1/7, dd 105.9; cousins (s) +11.4 (−16.2 / +27.6; a 45-pt stop, a different trade), (t) −65.2, addpoc
+  −158.9; level null: the outward shift beats the edge in both halves (−17.8 / −25.7 vs −52.8 / −40.8) — farther from
+  value is less bad, the level is not a turning point. NY not net-positive in either half.
+- Mechanics recorded: 4 levels per day, 42-49 % already touched before the Asia / London window opens (the "first
+  tap" often happened in the dead hours or the prior session); fills mostly 0-1 per day; max_hold 0; gap fills 1-2.
+- **Not tried:** the broken-level retest from the other side (setup C — the breakdown "other side already touched →
+  flat" hints that levels behave differently after a break, post-hoc); the stacked-level A-rank fade (setup A); the
+  value-migration retest (setup H); prior-WEEK levels; the inward-shift geometry as its own family (post-hoc); a
+  5-minute touch definition; the family on ES.
+
+Plain language: selling the first touch of yesterday's (or last night's) value-area edge and buying the first touch
+of its bottom loses in all three markets on NQ 1-minute bars (Asia −19R, London −75R, New York −94R over six years);
+entering a quarter of the way INSIDE the edge does better than the edge itself in Asia, which says the level is not
+a turning point. The family also loses most on the nights S6 wins.
+
+---
+
+## Wave E — closing summary (2026-10-27)
+
+**Tally: 4 engine-role entries, 11 verdict cells (E.1 ×3, E.2 Asia, E.3 ×3, E.4 ×3 + report rows) — 0 PASS.**
+Builds v0.50.0 → v0.53.0 (four MINOR versions + two PATCHes), every option default OFF, S6 identities byte-exact at
+each version, anchor green throughout (313 tests at v0.53.0); the hybrid tick engine forwards the stop/target options
+and REFUSES the two resting-order families (no two-sided tick path). Nothing adopted, no config changed.
+
+| entry | role | verdict (Asia / London / NY) | what was learned |
+|---|---|---|---|
+| E.1 VP10 node target | exit | DNP / DNP / DNP | Asia +10.8R (both halves) is a FARTHER-target effect (monotone in distance, not in the node; random-target null p .06; tail guard fails); London loses with any farther target; **powered cells** (MDE 20-25R) — the first on this base |
+| E.2 VP13 balance fade | new family | DNP (Asia) / London row −69 | −39R, WR 40, every cousin negative; the level is a WR/distance trade-off; the as-written fill rule was a modelling bug (84 % marketable) caught by the mechanics gate and corrected before any outcome |
+| E.3 VP11 node stop | stop | DNP / DNP / DNP | Asia +6.5R is 2026 and the floor veto; wider node stops lose everywhere; London −40R |
+| E.4 VP12-E level entry | new family | DNP / DNP / DNP | −19 / −75 / −94R; the inward shift beats the edge in Asia (no level edge); loses most on S6's winning nights |
+
+**Leads logged (post-hoc rows, each eligible for ONE pre-registered re-test on the reserve, none a rule):**
+1. Asia: a 1-2R target on the ~quarter of trades whose node sits beyond 1R (E.1: +10.8R both halves, p .06, tail-carried)
+   — the honest control is a plain `tp_r_mult 1.25 / 1.5` Asia test with the same random-target null (does the node
+   add anything over a fixed farther target?). T31 found 2R worse; the 1-2R band is a new neighbourhood.
+2. London: "skip when a node is < 0.5R ahead" (E.1.5: G +18.3, p .011 ALL / .153 IS / .019 HO, HO-carried) — the one
+   London row in the SOURCE's direction in all of T47.
+3. Asia: "tighter node stops only" (E.3 (b): +15.4, IS +1.5 / HO +13.9) — mostly the tight-node floor veto.
+4. Asia: the inward-shift geometry of E.4 (+24.1 both halves, 362t) — a "fade a quarter inside the prior value edge"
+   family; post-hoc, the lowest-prior of the four (geometry, not a level).
+
+**Method notes carried forward.** (i) The mechanics gate (marketable-fill check, exact-Fraction re-derivation,
+identity runs) caught one real modelling bug (E.2) before any outcome and is now part of every family build;
+(ii) exit-kind counts are banned from gate orders (ruling 2); (iii) the random-target / random-stop re-score nulls
+are the right nulls for level-based exits and stops — they showed that "a target at a node" and "a stop behind a
+node" are distance effects; (iv) deployability prerequisites for any VP option: paper_sim priming to the previous
+18:00 and the > 1 h reconnect gap (moot: nothing adopted).
+
+**What remains untested (not closed):** the broken-level retest (setup C), the stacked-level fade (setup A), the
+value-migration retest (setup H), the POC range fade (setup F), a runner-to-node with a second slot, a target that
+follows the developing POC, the "reason dies" exit (reclaim of the dev POC), prior-WEEK levels (beyond `recent`),
+the 16:00 "CVP" anchor, VP15 (absorption / delta — tick data, blocked). Every verdict above says only that THIS
+definition, on THIS base (S6) or as THIS family, over THIS window did not pass; the four options stay in the engine,
+default OFF, usable on the next base.
