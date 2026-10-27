@@ -664,3 +664,47 @@ follows the developing POC, the "reason dies" exit (reclaim of the dev POC), pri
 the 16:00 "CVP" anchor, VP15 (absorption / delta — tick data, blocked). Every verdict above says only that THIS
 definition, on THIS base (S6) or as THIS family, over THIS window did not pass; the four options stay in the engine,
 default OFF, usable on the next base.
+
+---
+
+# Wave F — leftovers (PREREG_F.md)
+
+### T47.VP-X1 (F.1) — "reason dies" exit: flatten when a bar closes beyond the developing POC against the trade — scored 2026-10-27 (WO#19)
+
+Definition D: with a position open, after the bar's own stop / target checks, exit at the close of the first bar whose
+close lies beyond the developing (18:00) POC on the stop side of the entry (`accept`, confirm 1); cousins: confirm 2
+(a), the `recross` wording (the POC on the target side was visited and price closes back on the entry side) (b);
+report row: POC frozen at the fill (f). Option `vp_exit_mode` (v0.54.0, default off, RULE 2 wired; hybrid refuses
+when on; identities OFF / record / huge-confirm exact). Role tested: exit (early exit) — the source's own role.
+Definition status: the video's one sentence, read literally; 20/20 by code on the user's behalf; TradingView not
+done; declared: the primary fires mostly on trades whose POC already sat 1-3 pt on the stop side at the fill, on a
+1-pt adverse close within ~5 bars. **Powered cells (MDE 20-26R, the best of the program)**; null = random early exits
+at the fired trades' bar offsets, 1,000 draws; re-scores reproduce the engine's fired trades exactly (0 mismatches).
+
+- **T47.VP-X1 / ASIA: DID NOT PASS** — base S6 Asia (1044t +72.2, IS +32.8 / HO +39.5): RECL 1057t +62.5 (IS +30.0 /
+  HO +32.5), WR 58.4 (the exit converts 174 trades into small flattens), **gain −9.7 (IS −2.8 / HO −7.0)**, years 2/7,
+  stress −15.1, dd ratio .93 / 1.04 / .97; null p .67 (the reclaim exit does WORSE than random early exits at the same
+  times, whose mean is +65.9); cousins (a) −1.7, (b) −12.7 (IS −9.1 / HO −3.6; p .77), (f) −9.4 — all negative in
+  both halves. The fired trades: 169 in OFF went 50 target / 97 stop / 22 flatten = −53.8R; with the exit −64.3R — the
+  exit cuts the 50 that would have reached the target (ΔR q05 −1.42) and saves little on the 97 stops (most of the
+  loss is already booked by a 1-pt adverse close at R ≈ 16-20 pt); by POC side at the fill the stop-side firings (130)
+  lose −28.3 → −52.1 while the target-side ones (39) gain −25.5 → −12.2 — the only sub-row in the source's direction,
+  39 trades. Next-open (live) fill makes it worse (+61.8 → +57.9). MDE: a gain ≥ 20.5R (IS 12.4 / HO 16.1) would have
+  been found 80 % of the time; the observed gain is negative in both halves — a signed non-pass.
+- **T47.VP-X1 / LONDON: DID NOT PASS** — base S6 London (1053t +51.4): RECL +33.3 (+23.8 / +9.5), **gain −18.1 (−2.1 /
+  −16.0)**, years 3/7, stress −22.8, dd HO 1.19×; null p .94; (a) −14.4, (b) −15.1 (−8.3 / −6.8), (f) −15.8. Fired 148:
+  OFF −49.8 → −67.9. Next-open +27.2. Signed.
+- **T47.VP-X1 / NEW YORK (c2): DID NOT PASS** — RECL −41.3 (**IS −9.4 / HO −31.9**), gain −2.9 (+15.2 IS / −18.1 HO),
+  NY negative both halves; null p .40 ALL / **.019 IS** / .95 HO — an in-sample-only sign that the holdout reverses
+  (the T46 NY pattern); (b) −21.1; (f) +4.8. noc2 −286 (gain −25.2).
+- Slot effect: none (0 lost trades; admitted 3-17 trades, ±1R) — the result is the exit's own.
+- **Not tried:** the reclaim as a stop-tightening (move the stop to the POC) instead of a flatten; a partial exit;
+  a reclaim measured on the prior-RTH POC or VWAP; a time-limited version (only after N bars, which would remove the
+  1-5-bar firings that carry the loss); the target-side-only sub-row as a pre-registered wording (39 Asia trades —
+  too thin on this base). **Next:** F.2 + F.3 (WO#20).
+
+Plain language: exiting S6 trades early when price closes back across the night's point of control against them
+loses money in every market (Asia −10R, London −18R, New York −3R with the second half −18R): the exit fires within
+a few bars on a one-point adverse close and throws away about a third of the trades that would have reached the
+target, while saving almost nothing on the ones that stop out; it is also worse than exiting at random at the same
+moments. Filling at the next bar's open (as live would) makes it worse still.
