@@ -1,0 +1,128 @@
+{
+ "market": "NEWYORK",
+ "trades": "../T45_range_used/runs/OFF_ny_c2.csv",
+ "flags": "flags/B29_opex_short_LONDON.csv",
+ "n": 1772,
+ "base": {
+  "ALL": -38.42,
+  "IS": -24.58,
+  "HO": -13.83
+ },
+ "primary": {
+  "ALL": {
+   "n": 1772,
+   "n_flag": 198,
+   "flag_net": -3.17,
+   "flag_wr": 50.0,
+   "gain": 3.17,
+   "base": -38.42,
+   "on": -35.24,
+   "kept_wr": 49.7,
+   "base_wr": 49.7,
+   "flag_R_per_t": -0.016,
+   "kept_R_per_t": -0.0224,
+   "long": {
+    "n_flag": 0,
+    "flag_net": 0,
+    "flag_wr": null,
+    "kept_n": 909,
+    "kept_net": -14.9,
+    "kept_wr": 49.9
+   },
+   "short": {
+    "n_flag": 198,
+    "flag_net": -3.17,
+    "flag_wr": 50.0,
+    "kept_n": 665,
+    "kept_net": -20.35,
+    "kept_wr": 49.4
+   }
+  },
+  "IS": {
+   "n": 853,
+   "n_flag": 102,
+   "flag_net": -5.97,
+   "flag_wr": 48.0,
+   "gain": 5.97,
+   "base": -24.58,
+   "on": -18.61,
+   "kept_wr": 49.5,
+   "base_wr": 49.3,
+   "flag_R_per_t": -0.0586,
+   "kept_R_per_t": -0.0248,
+   "long": {
+    "n_flag": 0,
+    "flag_net": 0,
+    "flag_wr": null,
+    "kept_n": 445,
+    "kept_net": -12.99,
+    "kept_wr": 49.1
+   },
+   "short": {
+    "n_flag": 102,
+    "flag_net": -5.97,
+    "flag_wr": 48.0,
+    "kept_n": 306,
+    "kept_net": -5.62,
+    "kept_wr": 50.2
+   }
+  },
+  "HO": {
+   "n": 919,
+   "n_flag": 96,
+   "flag_net": 2.8,
+   "flag_wr": 52.1,
+   "gain": -2.8,
+   "base": -13.83,
+   "on": -16.63,
+   "kept_wr": 49.8,
+   "base_wr": 50.1,
+   "flag_R_per_t": 0.0292,
+   "kept_R_per_t": -0.0202,
+   "long": {
+    "n_flag": 0,
+    "flag_net": 0,
+    "flag_wr": null,
+    "kept_n": 464,
+    "kept_net": -1.91,
+    "kept_wr": 50.7
+   },
+   "short": {
+    "n_flag": 96,
+    "flag_net": 2.8,
+    "flag_wr": 52.1,
+    "kept_n": 359,
+    "kept_net": -14.72,
+    "kept_wr": 48.7
+   }
+  },
+  "years": {
+   "2020": 1.61,
+   "2021": -1.04,
+   "2022": 4.15,
+   "2023": -4.58,
+   "2024": -0.74,
+   "2025": 3.47,
+   "2026": 0.3
+  },
+  "years_ok": 4,
+  "kept_gross_per_t": -0.0085,
+  "stage1": false,
+  "p_strat": {
+   "ALL": 0.5667,
+   "IS": 0.3558,
+   "HO": 0.7401
+  },
+  "p_reverse_posthoc_strat": {
+   "ALL": 0.4338,
+   "IS": 0.6447,
+   "HO": 0.2604
+  },
+  "null_mean_strat": {
+   "ALL": 5.17,
+   "IS": 2.62,
+   "HO": 2.54
+  },
+  "stage2": false
+ }
+}

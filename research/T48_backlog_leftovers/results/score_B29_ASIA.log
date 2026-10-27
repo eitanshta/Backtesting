@@ -1,0 +1,7 @@
+== ASIA n 1044 base {'ALL': 72.25, 'IS': 32.81, 'HO': 39.45}
+ primary: ALL flag 111t +3.4R wr 52.0 G -3.4 ON +68.8 keptWR 54.9 (+0.031/+0.074 R/t) | IS flag 31t +0.8R wr 51.9 G -0.8 ON +32.0 keptWR 56.1 (+0.026/+0.098 R/t) | HO flag 80t +2.6R wr 52.0 G -2.6 ON +36.8 keptWR 54.2 (+0.033/+0.061 R/t)
+    years {2020: -1.41, 2021: -2.92, 2022: 1.46, 2023: 3.13, 2024: -1.82, 2025: 1.83, 2026: -3.71} ok 3 kept gross/t 0.0899 s1 False s2 False
+    p_strat {'ALL': 0.5712, 'IS': 0.4918, 'HO': 0.5802} rev {'ALL': 0.4293, 'IS': 0.5087, 'HO': 0.4203}
+    ALL sides: long flag 0t +0.0 (wr None) kept 520t +63.5  short flag 111t +3.4 (wr 52.0) kept 413t +5.3
+    IS sides: long flag 0t +0.0 (wr None) kept 173t +28.1  short flag 31t +0.8 (wr 51.9) kept 153t +3.9
+    HO sides: long flag 0t +0.0 (wr None) kept 347t +35.5  short flag 80t +2.6 (wr 52.0) kept 260t +1.4

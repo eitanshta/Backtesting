@@ -1,0 +1,7 @@
+== NEWYORK n 1772 base {'ALL': -38.42, 'IS': -24.58, 'HO': -13.83}
+ primary: ALL flag 198t -3.2R wr 50.0 G +3.2 ON -35.2 keptWR 49.7 (-0.016/-0.022 R/t) | IS flag 102t -6.0R wr 48.0 G +6.0 ON -18.6 keptWR 49.5 (-0.059/-0.025 R/t) | HO flag 96t +2.8R wr 52.1 G -2.8 ON -16.6 keptWR 49.8 (+0.029/-0.020 R/t)
+    years {2020: 1.61, 2021: -1.04, 2022: 4.15, 2023: -4.58, 2024: -0.74, 2025: 3.47, 2026: 0.3} ok 4 kept gross/t -0.0085 s1 False s2 False
+    p_strat {'ALL': 0.5667, 'IS': 0.3558, 'HO': 0.7401} rev {'ALL': 0.4338, 'IS': 0.6447, 'HO': 0.2604}
+    ALL sides: long flag 0t +0.0 (wr None) kept 909t -14.9  short flag 198t -3.2 (wr 50.0) kept 665t -20.4
+    IS sides: long flag 0t +0.0 (wr None) kept 445t -13.0  short flag 102t -6.0 (wr 48.0) kept 306t -5.6
+    HO sides: long flag 0t +0.0 (wr None) kept 464t -1.9  short flag 96t +2.8 (wr 52.1) kept 359t -14.7
