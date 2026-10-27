@@ -3,7 +3,7 @@
 **Bottom line.** The other session built the volume-profile knowledge base (30 transcripts), the measuring tool
 (`src/volume_profile.py`) and 15 test ideas. Overnight I committed that work, then a Fable manager tested the
 ideas: first as overlays on S6 (21 rows), then in the engine in the source's own roles: target, stop, stand-alone
-strategy and level entry (11 cells). **0 passed. S6 is unchanged.** The same three patterns as T46 showed up again;
+strategy, level entry and exit (15 cells). **0 passed. S6 is unchanged.** The same three patterns as T46 showed up again;
 four small leads are logged for a fresh-data check (see the end).
 
 ## What was tested (overlays on S6, 2020-01 → 2026-10, Asia / London / New York, both halves)
@@ -111,7 +111,21 @@ fade, node stop, and level entry. All four are OFF by default, and S6 reproduces
 - Both stand-alone strategies lose in every market.
 - One modelling bug (impossible fills in the balance fade) was caught by the checks before any result was read.
 
-**T47 overall: 32 rows tested (21 overlays + 11 engine cells), 0 passed, S6 unchanged.**
+## Wave F — the leftovers (after Wave E, same night)
+
+- **"Exit when the reason dies":** close the trade when price closes back across the night's point of control against
+  you. **Did not pass anywhere** (Asia −10R, London −18R, New York −3R overall and −18R in the second half). This was
+  the best-powered test of the whole program (it could see a ~20R effect), so this "no" is a real no. It fires within a
+  few minutes on a one-point adverse close, cuts trades that would have reached the target, and saves almost nothing
+  on the losers. It does worse than exiting at random at the same moments, and worse again if filled at the next open
+  as live would be.
+- **Value-migration retest / broken-level retest:** these setups practically never line up with an S6 setup (0-9 trades
+  per market in six years), so they **can't be judged** on S6.
+- **Balance fade with "stop for the night after the first loss":** worse (−61R vs −39R). The fills after a loss were
+  the better ones.
+
+**T47 overall: 36 verdict cells + 21 overlay rows tested, 0 passed, S6 unchanged.** Six engine options were added
+(v0.50-v0.55), all OFF by default.
 
 **Four leads**, each worth one look on fresh data (after 2026-10-02) if you want it. All of them were found after the
 fact and are mostly carried by the second half:
