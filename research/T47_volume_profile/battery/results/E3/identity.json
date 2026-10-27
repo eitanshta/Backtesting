@@ -1,0 +1,203 @@
+{
+ "asia": {
+  "T45": {
+   "stamp": "v0.47.0+8d45338",
+   "n": 1044,
+   "net": 72.3,
+   "IS": 32.8,
+   "HO": 39.4,
+   "override": {}
+  },
+  "OFF": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1044,
+   "net": 72.3,
+   "IS": 32.8,
+   "HO": 39.4,
+   "override": {},
+   "byte_identical_to_T45": true,
+   "header": true
+  },
+  "REC": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1044,
+   "net": 72.3,
+   "IS": 32.8,
+   "HO": 39.4,
+   "override": {
+    "vp_stop_mode": "record"
+   },
+   "columns_added": [
+    "vp_stop_src",
+    "vp_stop_px",
+    "vp_r_node",
+    "vp_r_swing",
+    "vp_r_ratio"
+   ],
+   "old_columns_identical": true,
+   "vp_filled": true,
+   "vp_r_node_filled_unless_none": true,
+   "vp_r_swing_equals_r": true,
+   "src": {
+    "node": 705,
+    "swing": 267,
+    "none": 72
+   }
+  },
+  "NODE_cap0": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1044,
+   "net": 72.3,
+   "IS": 32.8,
+   "HO": 39.4,
+   "override": {
+    "vp_stop_mode": "node",
+    "vp_stop_cap_r": 0
+   },
+   "old_columns_identical_to_OFF": true,
+   "fills_node_stop_taken": 0,
+   "src": {
+    "swing": 972,
+    "none": 72
+   }
+  }
+ },
+ "london": {
+  "T45": {
+   "stamp": "v0.47.0+8d45338",
+   "n": 1053,
+   "net": 51.4,
+   "IS": 25.9,
+   "HO": 25.5,
+   "override": {}
+  },
+  "OFF": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1053,
+   "net": 51.4,
+   "IS": 25.9,
+   "HO": 25.5,
+   "override": {},
+   "byte_identical_to_T45": true,
+   "header": true
+  },
+  "REC": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1053,
+   "net": 51.4,
+   "IS": 25.9,
+   "HO": 25.5,
+   "override": {
+    "vp_stop_mode": "record"
+   },
+   "columns_added": [
+    "vp_stop_src",
+    "vp_stop_px",
+    "vp_r_node",
+    "vp_r_swing",
+    "vp_r_ratio"
+   ],
+   "old_columns_identical": true,
+   "vp_filled": true,
+   "vp_r_node_filled_unless_none": true,
+   "vp_r_swing_equals_r": true,
+   "src": {
+    "node": 697,
+    "swing": 270,
+    "none": 86
+   }
+  }
+ },
+ "ny_c2": {
+  "T45": {
+   "stamp": "v0.47.0+8d45338",
+   "n": 1772,
+   "net": -38.4,
+   "IS": -24.6,
+   "HO": -13.8,
+   "override": {}
+  },
+  "OFF": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1772,
+   "net": -38.4,
+   "IS": -24.6,
+   "HO": -13.8,
+   "override": {},
+   "byte_identical_to_T45": true,
+   "header": true
+  },
+  "REC": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 1772,
+   "net": -38.4,
+   "IS": -24.6,
+   "HO": -13.8,
+   "override": {
+    "vp_stop_mode": "record"
+   },
+   "columns_added": [
+    "vp_stop_src",
+    "vp_stop_px",
+    "vp_r_node",
+    "vp_r_swing",
+    "vp_r_ratio"
+   ],
+   "old_columns_identical": true,
+   "vp_filled": true,
+   "vp_r_node_filled_unless_none": true,
+   "vp_r_swing_equals_r": true,
+   "src": {
+    "node": 1165,
+    "swing": 481,
+    "none": 126
+   }
+  }
+ },
+ "ny_noc2": {
+  "T45": {
+   "stamp": "v0.47.0+8d45338",
+   "n": 6450,
+   "net": -261.0,
+   "IS": -133.4,
+   "HO": -127.7,
+   "override": {}
+  },
+  "OFF": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 6450,
+   "net": -261.0,
+   "IS": -133.4,
+   "HO": -127.7,
+   "override": {},
+   "byte_identical_to_T45": true,
+   "header": true
+  },
+  "REC": {
+   "stamp": "v0.52.0+84f653a",
+   "n": 6450,
+   "net": -261.0,
+   "IS": -133.4,
+   "HO": -127.7,
+   "override": {
+    "vp_stop_mode": "record"
+   },
+   "columns_added": [
+    "vp_stop_src",
+    "vp_stop_px",
+    "vp_r_node",
+    "vp_r_swing",
+    "vp_r_ratio"
+   ],
+   "old_columns_identical": true,
+   "vp_filled": true,
+   "vp_r_node_filled_unless_none": true,
+   "vp_r_swing_equals_r": true,
+   "src": {
+    "node": 3613,
+    "none": 449,
+    "swing": 2388
+   }
+  }
+ }
+}

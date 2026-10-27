@@ -1,0 +1,1027 @@
+{
+ "note": "engine = the outer edge of the node used, in-engine at the fill (not roll-adjusted); levels = the same selection on Levels(bars, rolls).profile('dev', fill_dt - 1 min) (roll-adjusted); groups as E.1",
+ "engine_consistency": {
+  "ASIA": {
+   "n": 1044,
+   "mismatches": 0,
+   "first": []
+  },
+  "LONDON": {
+   "n": 1053,
+   "mismatches": 0,
+   "first": []
+  },
+  "NEWYORK": {
+   "n": 1772,
+   "mismatches": 0,
+   "first": []
+  },
+  "NEWYORK_noc2": {
+   "n": 6450,
+   "mismatches": 0,
+   "first": []
+  }
+ },
+ "markets": {
+  "ASIA": {
+   "non_roll": {
+    "n": 1036,
+    "equal_share": 1.0,
+    "both_present": 966,
+    "exact": 966,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "roll_evening": {
+    "n": 8,
+    "equal_share": 0.625,
+    "both_present": 6,
+    "exact": 3,
+    "diff_q": {
+     "p50": 0.25,
+     "p90": 13.875,
+     "p99": 25.912500000000005,
+     "max": 27.25
+    }
+   },
+   "roll_day_after": {
+    "n": 0,
+    "equal_share": 0.0,
+    "both_present": 0,
+    "exact": 0,
+    "diff_q": null
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2024-12-18 21:53:00",
+     "side": "long",
+     "engine_edge": 21476.75,
+     "levels_edge": 21476.25,
+     "equal": false,
+     "diff": 0.5
+    },
+    {
+     "fill_dt": "2025-06-17 20:08:00",
+     "side": "long",
+     "engine_edge": 21912.75,
+     "levels_edge": 21885.5,
+     "equal": false,
+     "diff": 27.25
+    },
+    {
+     "fill_dt": "2025-06-17 20:57:00",
+     "side": "long",
+     "engine_edge": 21953.5,
+     "levels_edge": 21953.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-12-16 20:57:00",
+     "side": "long",
+     "engine_edge": 25282.25,
+     "levels_edge": 25282.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-12-16 21:20:00",
+     "side": "long",
+     "engine_edge": 25332.25,
+     "levels_edge": 25331.75,
+     "equal": false,
+     "diff": 0.5
+    },
+    {
+     "fill_dt": "2025-12-16 21:58:00",
+     "side": "short",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2026-03-17 22:12:00",
+     "side": "short",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2026-06-16 23:17:00",
+     "side": "short",
+     "engine_edge": 30452.5,
+     "levels_edge": 30452.5,
+     "equal": true,
+     "diff": 0.0
+    }
+   ],
+   "non_roll_unequal": []
+  },
+  "LONDON": {
+   "non_roll": {
+    "n": 1044,
+    "equal_share": 1.0,
+    "both_present": 958,
+    "exact": 958,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "roll_evening": {
+    "n": 0,
+    "equal_share": 0.0,
+    "both_present": 0,
+    "exact": 0,
+    "diff_q": null
+   },
+   "roll_day_after": {
+    "n": 9,
+    "equal_share": 0.7778,
+    "both_present": 9,
+    "exact": 7,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.30000000000000004,
+     "p99": 0.48,
+     "max": 0.5
+    }
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2022-09-14 06:58:00",
+     "side": "long",
+     "engine_edge": 12119.5,
+     "levels_edge": 12119.75,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2022-12-14 06:53:00",
+     "side": "long",
+     "engine_edge": 11943.0,
+     "levels_edge": 11943.5,
+     "equal": false,
+     "diff": 0.5
+    },
+    {
+     "fill_dt": "2023-03-15 09:06:00",
+     "side": "long",
+     "engine_edge": 12136.5,
+     "levels_edge": 12136.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 06:06:00",
+     "side": "short",
+     "engine_edge": 22035.5,
+     "levels_edge": 22035.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-09-18 08:12:00",
+     "side": "short",
+     "engine_edge": 24732.25,
+     "levels_edge": 24732.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-12-17 06:47:00",
+     "side": "short",
+     "engine_edge": 25489.0,
+     "levels_edge": 25489.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-06-17 06:38:00",
+     "side": "long",
+     "engine_edge": 30428.5,
+     "levels_edge": 30428.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 06:09:00",
+     "side": "short",
+     "engine_edge": 29377.75,
+     "levels_edge": 29377.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 08:49:00",
+     "side": "short",
+     "engine_edge": 29392.75,
+     "levels_edge": 29392.75,
+     "equal": true,
+     "diff": 0.0
+    }
+   ],
+   "non_roll_unequal": []
+  },
+  "NEWYORK": {
+   "non_roll": {
+    "n": 1755,
+    "equal_share": 1.0,
+    "both_present": 1630,
+    "exact": 1630,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "roll_evening": {
+    "n": 0,
+    "equal_share": 0.0,
+    "both_present": 0,
+    "exact": 0,
+    "diff_q": null
+   },
+   "roll_day_after": {
+    "n": 17,
+    "equal_share": 0.7059,
+    "both_present": 16,
+    "exact": 11,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.375,
+     "p99": 3.4749999999999988,
+     "max": 4.0
+    }
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2023-03-15 15:39:00",
+     "side": "short",
+     "engine_edge": 12383.25,
+     "levels_edge": 12383.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-06-14 15:44:00",
+     "side": "short",
+     "engine_edge": 15182.0,
+     "levels_edge": 15182.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-09-13 15:47:00",
+     "side": "long",
+     "engine_edge": 15519.0,
+     "levels_edge": 15519.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-12-13 15:54:00",
+     "side": "short",
+     "engine_edge": 16773.75,
+     "levels_edge": 16773.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-03-13 14:44:00",
+     "side": "short",
+     "engine_edge": 18397.75,
+     "levels_edge": 18397.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-03-13 15:00:00",
+     "side": "short",
+     "engine_edge": 18398.0,
+     "levels_edge": 18398.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-09-18 10:57:00",
+     "side": "long",
+     "engine_edge": 19676.25,
+     "levels_edge": 19676.5,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2024-09-18 14:13:00",
+     "side": "short",
+     "engine_edge": 19713.0,
+     "levels_edge": 19712.75,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2024-09-18 15:31:00",
+     "side": "long",
+     "engine_edge": 19675.0,
+     "levels_edge": 19675.25,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2024-12-19 11:48:00",
+     "side": "long",
+     "engine_edge": 21529.0,
+     "levels_edge": 21528.5,
+     "equal": false,
+     "diff": 0.5
+    },
+    {
+     "fill_dt": "2025-06-18 15:14:00",
+     "side": "short",
+     "engine_edge": 22074.0,
+     "levels_edge": 22074.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 15:56:00",
+     "side": "long",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2025-09-18 12:00:00",
+     "side": "short",
+     "engine_edge": 24788.25,
+     "levels_edge": 24788.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-12-17 12:44:00",
+     "side": "long",
+     "engine_edge": 25007.75,
+     "levels_edge": 25007.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-06-17 10:15:00",
+     "side": "short",
+     "engine_edge": 30519.5,
+     "levels_edge": 30519.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 14:02:00",
+     "side": "short",
+     "engine_edge": 29479.25,
+     "levels_edge": 29479.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 15:04:00",
+     "side": "long",
+     "engine_edge": 29239.0,
+     "levels_edge": 29243.0,
+     "equal": false,
+     "diff": 4.0
+    }
+   ],
+   "non_roll_unequal": []
+  },
+  "NEWYORK_noc2": {
+   "non_roll": {
+    "n": 6377,
+    "equal_share": 1.0,
+    "both_present": 5936,
+    "exact": 5936,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "roll_evening": {
+    "n": 0,
+    "equal_share": 0.0,
+    "both_present": 0,
+    "exact": 0,
+    "diff_q": null
+   },
+   "roll_day_after": {
+    "n": 73,
+    "equal_share": 0.7945,
+    "both_present": 64,
+    "exact": 50,
+    "diff_q": {
+     "p50": 0.0,
+     "p90": 0.5,
+     "p99": 7.792499999999974,
+     "max": 14.25
+    }
+   },
+   "roll_fills": [
+    {
+     "fill_dt": "2022-09-14 10:13:00",
+     "side": "long",
+     "engine_edge": 12114.75,
+     "levels_edge": 12113.5,
+     "equal": false,
+     "diff": 1.25
+    },
+    {
+     "fill_dt": "2022-09-14 15:12:00",
+     "side": "long",
+     "engine_edge": 12126.25,
+     "levels_edge": 12125.5,
+     "equal": false,
+     "diff": 0.75
+    },
+    {
+     "fill_dt": "2022-12-14 10:58:00",
+     "side": "short",
+     "engine_edge": 12038.5,
+     "levels_edge": 12038.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2022-12-14 13:13:00",
+     "side": "long",
+     "engine_edge": 11983.5,
+     "levels_edge": 11983.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2022-12-14 14:00:00",
+     "side": "short",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2022-12-14 14:41:00",
+     "side": "short",
+     "engine_edge": 11909.25,
+     "levels_edge": 11909.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2022-12-14 14:44:00",
+     "side": "long",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2023-03-15 09:49:00",
+     "side": "short",
+     "engine_edge": 12265.0,
+     "levels_edge": 12265.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-03-15 10:33:00",
+     "side": "short",
+     "engine_edge": 12256.5,
+     "levels_edge": 12256.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-03-15 11:29:00",
+     "side": "short",
+     "engine_edge": 12257.0,
+     "levels_edge": 12257.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-03-15 13:03:00",
+     "side": "short",
+     "engine_edge": 12253.5,
+     "levels_edge": 12253.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-03-15 13:10:00",
+     "side": "long",
+     "engine_edge": 12193.25,
+     "levels_edge": 12194.0,
+     "equal": false,
+     "diff": 0.75
+    },
+    {
+     "fill_dt": "2023-03-15 14:46:00",
+     "side": "short",
+     "engine_edge": 12377.0,
+     "levels_edge": 12377.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-03-15 15:18:00",
+     "side": "long",
+     "engine_edge": 12328.0,
+     "levels_edge": 12327.25,
+     "equal": false,
+     "diff": 0.75
+    },
+    {
+     "fill_dt": "2023-06-14 11:04:00",
+     "side": "long",
+     "engine_edge": 15088.0,
+     "levels_edge": 15088.25,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2023-06-14 12:16:00",
+     "side": "long",
+     "engine_edge": 15131.0,
+     "levels_edge": 15131.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-06-14 14:45:00",
+     "side": "long",
+     "engine_edge": 15080.25,
+     "levels_edge": 15080.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-06-14 15:44:00",
+     "side": "short",
+     "engine_edge": 15182.0,
+     "levels_edge": 15182.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-09-13 10:20:00",
+     "side": "short",
+     "engine_edge": 15510.0,
+     "levels_edge": 15510.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-09-13 11:37:00",
+     "side": "short",
+     "engine_edge": 15591.5,
+     "levels_edge": 15591.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-09-13 12:03:00",
+     "side": "short",
+     "engine_edge": 15589.75,
+     "levels_edge": 15589.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-09-13 12:18:00",
+     "side": "long",
+     "engine_edge": 15520.5,
+     "levels_edge": 15520.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-09-13 15:45:00",
+     "side": "short",
+     "engine_edge": 15560.75,
+     "levels_edge": 15560.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2023-12-13 15:54:00",
+     "side": "short",
+     "engine_edge": 16773.75,
+     "levels_edge": 16773.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-03-13 10:52:00",
+     "side": "short",
+     "engine_edge": 18358.75,
+     "levels_edge": 18358.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-03-13 12:36:00",
+     "side": "long",
+     "engine_edge": 18321.5,
+     "levels_edge": 18321.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-03-13 14:02:00",
+     "side": "long",
+     "engine_edge": 18322.75,
+     "levels_edge": 18322.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-03-13 14:44:00",
+     "side": "short",
+     "engine_edge": 18397.75,
+     "levels_edge": 18397.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-09-18 10:57:00",
+     "side": "long",
+     "engine_edge": 19676.25,
+     "levels_edge": 19676.5,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2024-09-18 14:18:00",
+     "side": "short",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2024-09-18 15:22:00",
+     "side": "short",
+     "engine_edge": 19713.0,
+     "levels_edge": 19713.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-09-18 15:31:00",
+     "side": "long",
+     "engine_edge": 19675.0,
+     "levels_edge": 19675.25,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2024-12-19 10:46:00",
+     "side": "long",
+     "engine_edge": 21472.5,
+     "levels_edge": 21472.0,
+     "equal": false,
+     "diff": 0.5
+    },
+    {
+     "fill_dt": "2024-12-19 10:57:00",
+     "side": "short",
+     "engine_edge": 21623.25,
+     "levels_edge": 21623.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-12-19 11:48:00",
+     "side": "long",
+     "engine_edge": 21529.0,
+     "levels_edge": 21528.5,
+     "equal": false,
+     "diff": 0.5
+    },
+    {
+     "fill_dt": "2024-12-19 11:59:00",
+     "side": "short",
+     "engine_edge": 21621.25,
+     "levels_edge": 21621.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2024-12-19 14:28:00",
+     "side": "long",
+     "engine_edge": 21471.25,
+     "levels_edge": 21471.0,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2024-12-19 15:21:00",
+     "side": "long",
+     "engine_edge": 21461.0,
+     "levels_edge": 21461.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-03-20 10:08:00",
+     "side": "long",
+     "engine_edge": 19964.5,
+     "levels_edge": 19964.75,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2025-03-20 11:02:00",
+     "side": "short",
+     "engine_edge": 20084.5,
+     "levels_edge": 20084.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-03-20 12:41:00",
+     "side": "short",
+     "engine_edge": 19924.0,
+     "levels_edge": 19924.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-03-20 12:50:00",
+     "side": "short",
+     "engine_edge": 19921.5,
+     "levels_edge": 19921.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-03-20 14:49:00",
+     "side": "long",
+     "engine_edge": 19783.75,
+     "levels_edge": null,
+     "equal": false,
+     "diff": null
+    },
+    {
+     "fill_dt": "2025-03-20 15:10:00",
+     "side": "short",
+     "engine_edge": 19913.5,
+     "levels_edge": 19913.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-03-20 15:40:00",
+     "side": "short",
+     "engine_edge": 19896.0,
+     "levels_edge": 19896.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 10:08:00",
+     "side": "long",
+     "engine_edge": 21970.75,
+     "levels_edge": 21970.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 10:31:00",
+     "side": "short",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2025-06-18 10:58:00",
+     "side": "long",
+     "engine_edge": 22060.25,
+     "levels_edge": 22060.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 12:32:00",
+     "side": "long",
+     "engine_edge": 21970.75,
+     "levels_edge": 21970.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 15:14:00",
+     "side": "short",
+     "engine_edge": 22074.0,
+     "levels_edge": 22074.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-06-18 15:56:00",
+     "side": "long",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2025-09-18 12:00:00",
+     "side": "short",
+     "engine_edge": 24788.25,
+     "levels_edge": 24788.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-09-18 13:14:00",
+     "side": "short",
+     "engine_edge": 24794.5,
+     "levels_edge": 24794.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-09-18 14:11:00",
+     "side": "long",
+     "engine_edge": 24725.75,
+     "levels_edge": 24725.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-09-18 15:38:00",
+     "side": "short",
+     "engine_edge": 24774.5,
+     "levels_edge": 24774.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2025-12-17 10:28:00",
+     "side": "short",
+     "engine_edge": 25328.75,
+     "levels_edge": 25343.0,
+     "equal": false,
+     "diff": 14.25
+    },
+    {
+     "fill_dt": "2025-12-17 11:33:00",
+     "side": "short",
+     "engine_edge": 25092.25,
+     "levels_edge": 25092.0,
+     "equal": false,
+     "diff": 0.25
+    },
+    {
+     "fill_dt": "2025-12-17 15:30:00",
+     "side": "short",
+     "engine_edge": 24965.75,
+     "levels_edge": 24965.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-03-18 10:21:00",
+     "side": "short",
+     "engine_edge": 24978.5,
+     "levels_edge": 24978.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-03-18 10:34:00",
+     "side": "long",
+     "engine_edge": 24817.75,
+     "levels_edge": 24817.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-03-18 11:47:00",
+     "side": "short",
+     "engine_edge": 24967.5,
+     "levels_edge": 24967.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-03-18 12:06:00",
+     "side": "short",
+     "engine_edge": 24934.75,
+     "levels_edge": 24934.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-03-18 12:26:00",
+     "side": "short",
+     "engine_edge": 24916.75,
+     "levels_edge": 24916.75,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-06-17 10:15:00",
+     "side": "short",
+     "engine_edge": 30519.5,
+     "levels_edge": 30519.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-06-17 13:11:00",
+     "side": "long",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2026-06-17 14:32:00",
+     "side": "long",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2026-06-17 15:17:00",
+     "side": "long",
+     "engine_edge": null,
+     "levels_edge": null,
+     "equal": true,
+     "diff": null
+    },
+    {
+     "fill_dt": "2026-06-17 15:31:00",
+     "side": "short",
+     "engine_edge": 30481.25,
+     "levels_edge": 30481.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 11:07:00",
+     "side": "long",
+     "engine_edge": 29430.5,
+     "levels_edge": 29430.5,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 11:39:00",
+     "side": "long",
+     "engine_edge": 29485.25,
+     "levels_edge": 29485.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 11:55:00",
+     "side": "short",
+     "engine_edge": 29531.0,
+     "levels_edge": 29531.0,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 14:02:00",
+     "side": "short",
+     "engine_edge": 29479.25,
+     "levels_edge": 29479.25,
+     "equal": true,
+     "diff": 0.0
+    },
+    {
+     "fill_dt": "2026-09-16 15:04:00",
+     "side": "long",
+     "engine_edge": 29239.0,
+     "levels_edge": 29243.0,
+     "equal": false,
+     "diff": 4.0
+    }
+   ],
+   "non_roll_unequal": []
+  }
+ }
+}

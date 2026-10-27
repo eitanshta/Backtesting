@@ -1,0 +1,18 @@
+{
+ "ASIA": {
+  "node_trades": 705,
+  "path_vs_direct_mismatches": 0
+ },
+ "LONDON": {
+  "node_trades": 697,
+  "path_vs_direct_mismatches": 0
+ },
+ "NEWYORK": {
+  "node_trades": 1165,
+  "path_vs_direct_mismatches": 0
+ },
+ "NEWYORK_noc2": {
+  "node_trades": 3613,
+  "path_vs_direct_mismatches": 0
+ }
+}
