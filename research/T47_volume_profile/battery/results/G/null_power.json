@@ -1,0 +1,102 @@
+{
+ "ASIA": {
+  "ALL": {
+   "null_mean": 72.73,
+   "null_sd": 6.09,
+   "mde_G": 15.15,
+   "underpowered_vs_27R": false
+  },
+  "IS": {
+   "null_mean": 33.62,
+   "null_sd": 3.77,
+   "mde_G": 9.39,
+   "underpowered_vs_27R": false
+  },
+  "HO": {
+   "null_mean": 39.11,
+   "null_sd": 4.77,
+   "mde_G": 11.88,
+   "underpowered_vs_27R": false
+  },
+  "base_net": {
+   "ALL": 72.25,
+   "IS": 32.81,
+   "HO": 39.45
+  }
+ },
+ "LONDON": {
+  "ALL": {
+   "null_mean": 49.82,
+   "null_sd": 5.51,
+   "mde_G": 13.71,
+   "underpowered_vs_27R": false
+  },
+  "IS": {
+   "null_mean": 25.52,
+   "null_sd": 3.81,
+   "mde_G": 9.48,
+   "underpowered_vs_27R": false
+  },
+  "HO": {
+   "null_mean": 24.3,
+   "null_sd": 4.19,
+   "mde_G": 10.42,
+   "underpowered_vs_27R": false
+  },
+  "base_net": {
+   "ALL": 51.43,
+   "IS": 25.93,
+   "HO": 25.5
+  }
+ },
+ "NEWYORK": {
+  "ALL": {
+   "null_mean": -33.91,
+   "null_sd": 7.02,
+   "mde_G": 17.48,
+   "underpowered_vs_27R": false
+  },
+  "IS": {
+   "null_mean": -20.81,
+   "null_sd": 4.88,
+   "mde_G": 12.15,
+   "underpowered_vs_27R": false
+  },
+  "HO": {
+   "null_mean": -13.1,
+   "null_sd": 4.79,
+   "mde_G": 11.92,
+   "underpowered_vs_27R": false
+  },
+  "base_net": {
+   "ALL": -38.42,
+   "IS": -24.58,
+   "HO": -13.83
+  }
+ },
+ "NEWYORK_noc2": {
+  "ALL": {
+   "null_mean": -248.99,
+   "null_sd": 11.45,
+   "mde_G": 28.51,
+   "underpowered_vs_27R": true
+  },
+  "IS": {
+   "null_mean": -128.49,
+   "null_sd": 8.05,
+   "mde_G": 20.04,
+   "underpowered_vs_27R": false
+  },
+  "HO": {
+   "null_mean": -120.5,
+   "null_sd": 8.15,
+   "mde_G": 20.29,
+   "underpowered_vs_27R": false
+  },
+  "base_net": {
+   "ALL": -261.02,
+   "IS": -133.37,
+   "HO": -127.65
+  }
+ }
+}

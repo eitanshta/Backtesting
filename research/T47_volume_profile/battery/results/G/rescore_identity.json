@@ -1,0 +1,22 @@
+{
+ "ASIA": {
+  "n": 1044,
+  "mismatches": 0,
+  "first": []
+ },
+ "LONDON": {
+  "n": 1053,
+  "mismatches": 0,
+  "first": []
+ },
+ "NEWYORK": {
+  "n": 1772,
+  "mismatches": 0,
+  "first": []
+ },
+ "NEWYORK_noc2": {
+  "n": 6450,
+  "mismatches": 0,
+  "first": []
+ }
+}

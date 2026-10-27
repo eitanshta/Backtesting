@@ -1,0 +1,342 @@
+{
+ "G2_keep_ASIA_ALL": {
+  "n": 359,
+  "k": 38,
+  "share": 0.1058,
+  "sides": {
+   "long": 14,
+   "short": 24
+  },
+  "years": {
+   "2020": 11,
+   "2021": 6,
+   "2022": 5,
+   "2023": 8,
+   "2024": 2,
+   "2025": 2,
+   "2026": 4
+  }
+ },
+ "G2_keep_ASIA_IS": {
+  "n": 183,
+  "k": 22,
+  "share": 0.1202,
+  "sides": {
+   "long": 7,
+   "short": 15
+  },
+  "years": null
+ },
+ "G2_keep_ASIA_HO": {
+  "n": 176,
+  "k": 16,
+  "share": 0.0909,
+  "sides": {
+   "long": 7,
+   "short": 9
+  },
+  "years": null
+ },
+ "G2_keep_ASIA_ge20_per_half": false,
+ "G2_keep_c_ASIA_ALL": {
+  "n": 359,
+  "k": 72,
+  "share": 0.2006,
+  "sides": {
+   "long": 27,
+   "short": 45
+  },
+  "years": {
+   "2020": 15,
+   "2021": 15,
+   "2022": 8,
+   "2023": 11,
+   "2024": 7,
+   "2025": 7,
+   "2026": 9
+  }
+ },
+ "G2_keep_c_ASIA_IS": {
+  "n": 183,
+  "k": 40,
+  "share": 0.2186,
+  "sides": {
+   "long": 14,
+   "short": 26
+  },
+  "years": null
+ },
+ "G2_keep_c_ASIA_HO": {
+  "n": 176,
+  "k": 32,
+  "share": 0.1818,
+  "sides": {
+   "long": 13,
+   "short": 19
+  },
+  "years": null
+ },
+ "G2_keep_c_ASIA_ge20_per_half": true,
+ "G2_n3_ASIA_ALL": {
+  "n": 359,
+  "k": 3,
+  "share": 0.0084,
+  "sides": {
+   "short": 2,
+   "long": 1
+  },
+  "years": {
+   "2022": 1,
+   "2023": 1,
+   "2026": 1
+  }
+ },
+ "G2_n3_ASIA_IS": {
+  "n": 183,
+  "k": 1,
+  "share": 0.0055,
+  "sides": {
+   "short": 1
+  },
+  "years": null
+ },
+ "G2_n3_ASIA_HO": {
+  "n": 176,
+  "k": 2,
+  "share": 0.0114,
+  "sides": {
+   "long": 1,
+   "short": 1
+  },
+  "years": null
+ },
+ "G2_n3_ASIA_ge20_per_half": false,
+ "n2_dist_ASIA": {
+  "0": 2,
+  "1": 319,
+  "2": 35,
+  "3": 3
+ },
+ "G2_keep_LONDON_ALL": {
+  "n": 674,
+  "k": 53,
+  "share": 0.0786,
+  "sides": {
+   "short": 25,
+   "long": 28
+  },
+  "years": {
+   "2020": 9,
+   "2021": 11,
+   "2022": 2,
+   "2023": 15,
+   "2024": 9,
+   "2025": 6,
+   "2026": 1
+  }
+ },
+ "G2_keep_LONDON_IS": {
+  "n": 332,
+  "k": 31,
+  "share": 0.0934,
+  "sides": {
+   "short": 11,
+   "long": 20
+  },
+  "years": null
+ },
+ "G2_keep_LONDON_HO": {
+  "n": 342,
+  "k": 22,
+  "share": 0.0643,
+  "sides": {
+   "long": 8,
+   "short": 14
+  },
+  "years": null
+ },
+ "G2_keep_LONDON_ge20_per_half": true,
+ "G2_keep_c_LONDON_ALL": {
+  "n": 674,
+  "k": 101,
+  "share": 0.1499,
+  "sides": {
+   "short": 54,
+   "long": 47
+  },
+  "years": {
+   "2020": 11,
+   "2021": 24,
+   "2022": 8,
+   "2023": 21,
+   "2024": 24,
+   "2025": 11,
+   "2026": 2
+  }
+ },
+ "G2_keep_c_LONDON_IS": {
+  "n": 332,
+  "k": 55,
+  "share": 0.1657,
+  "sides": {
+   "short": 27,
+   "long": 28
+  },
+  "years": null
+ },
+ "G2_keep_c_LONDON_HO": {
+  "n": 342,
+  "k": 46,
+  "share": 0.1345,
+  "sides": {
+   "long": 19,
+   "short": 27
+  },
+  "years": null
+ },
+ "G2_keep_c_LONDON_ge20_per_half": true,
+ "G2_n3_LONDON_ALL": {
+  "n": 674,
+  "k": 0,
+  "share": 0.0,
+  "sides": {},
+  "years": {}
+ },
+ "G2_n3_LONDON_IS": {
+  "n": 332,
+  "k": 0,
+  "share": 0.0,
+  "sides": {},
+  "years": null
+ },
+ "G2_n3_LONDON_HO": {
+  "n": 342,
+  "k": 0,
+  "share": 0.0,
+  "sides": {},
+  "years": null
+ },
+ "G2_n3_LONDON_ge20_per_half": false,
+ "n2_dist_LONDON": {
+  "0": 3,
+  "1": 618,
+  "2": 53
+ },
+ "G2_keep_NEWYORK_ALL": {
+  "n": 1152,
+  "k": 111,
+  "share": 0.0964,
+  "sides": {
+   "short": 56,
+   "long": 55
+  },
+  "years": {
+   "2020": 26,
+   "2021": 17,
+   "2022": 10,
+   "2023": 15,
+   "2024": 18,
+   "2025": 12,
+   "2026": 13
+  }
+ },
+ "G2_keep_NEWYORK_IS": {
+  "n": 585,
+  "k": 58,
+  "share": 0.0991,
+  "sides": {
+   "short": 30,
+   "long": 28
+  },
+  "years": null
+ },
+ "G2_keep_NEWYORK_HO": {
+  "n": 567,
+  "k": 53,
+  "share": 0.0935,
+  "sides": {
+   "short": 26,
+   "long": 27
+  },
+  "years": null
+ },
+ "G2_keep_NEWYORK_ge20_per_half": true,
+ "G2_keep_c_NEWYORK_ALL": {
+  "n": 1152,
+  "k": 194,
+  "share": 0.1684,
+  "sides": {
+   "short": 98,
+   "long": 96
+  },
+  "years": {
+   "2020": 37,
+   "2021": 33,
+   "2022": 19,
+   "2023": 27,
+   "2024": 38,
+   "2025": 23,
+   "2026": 17
+  }
+ },
+ "G2_keep_c_NEWYORK_IS": {
+  "n": 585,
+  "k": 97,
+  "share": 0.1658,
+  "sides": {
+   "short": 50,
+   "long": 47
+  },
+  "years": null
+ },
+ "G2_keep_c_NEWYORK_HO": {
+  "n": 567,
+  "k": 97,
+  "share": 0.1711,
+  "sides": {
+   "short": 48,
+   "long": 49
+  },
+  "years": null
+ },
+ "G2_keep_c_NEWYORK_ge20_per_half": true,
+ "G2_n3_NEWYORK_ALL": {
+  "n": 1152,
+  "k": 5,
+  "share": 0.0043,
+  "sides": {
+   "short": 2,
+   "long": 3
+  },
+  "years": {
+   "2020": 2,
+   "2024": 3
+  }
+ },
+ "G2_n3_NEWYORK_IS": {
+  "n": 585,
+  "k": 2,
+  "share": 0.0034,
+  "sides": {
+   "short": 2
+  },
+  "years": null
+ },
+ "G2_n3_NEWYORK_HO": {
+  "n": 567,
+  "k": 3,
+  "share": 0.0053,
+  "sides": {
+   "long": 3
+  },
+  "years": null
+ },
+ "G2_n3_NEWYORK_ge20_per_half": false,
+ "n2_dist_NEWYORK": {
+  "0": 6,
+  "1": 1035,
+  "2": 106,
+  "3": 4,
+  "4": 1
+ }
+}
