@@ -1,0 +1,78 @@
+
+== ALL / RAW vs S6 [0] weeks=320  SPA_c p(best beats S6)=0.0160
+  R2B Asia long 2x lowGEX            gain=  +37.1R  t=+2.99  p_unadj=0.0022  p_RomanoWolf=0.0160
+  R1 Asia short veto VIX9D/VIX>=1    gain=  +27.0R  t=+2.57  p_unadj=0.0083  p_RomanoWolf=0.0493
+  Q2 DD sizing a=0.5                 gain=  +11.2R  t=+1.99  p_unadj=0.0235  p_RomanoWolf=0.1805
+  ICT P2 pw tilt 1.5/0.5             gain=  +18.6R  t=+1.97  p_unadj=0.0248  p_RomanoWolf=0.1805
+  Q4 London drift tilt               gain=  +25.6R  t=+1.69  p_unadj=0.0510  p_RomanoWolf=0.2602
+  ICT hunt5>0.6 veto                 gain=  +16.4R  t=+1.00  p_unadj=0.1585  p_RomanoWolf=0.5770
+  R2A Asia short veto lowGEX         gain=   +7.3R  t=+0.57  p_unadj=0.2900  p_RomanoWolf=0.7430
+  ICT P1 pw-high short skip          gain=   +5.4R  t=+0.49  p_unadj=0.3008  p_RomanoWolf=0.7430
+  R3 opex-wk short veto A+L          gain=   +5.6R  t=+0.41  p_unadj=0.3407  p_RomanoWolf=0.7430
+  ICT skip first London short        gain=   -7.9R  t=-0.42  p_unadj=0.6663  p_RomanoWolf=0.8665
+  R5 rates +/-15bp side veto         gain=   -8.7R  t=-0.61  p_unadj=0.7438  p_RomanoWolf=0.8665
+
+== IS <2023-06 / RAW vs S6 [0] weeks=157  SPA_c p(best beats S6)=0.0217
+  R2B Asia long 2x lowGEX            gain=  +22.8R  t=+2.89  p_unadj=0.0022  p_RomanoWolf=0.0217
+  R1 Asia short veto VIX9D/VIX>=1    gain=   +8.2R  t=+1.28  p_unadj=0.1008  p_RomanoWolf=0.5995
+  ICT P2 pw tilt 1.5/0.5             gain=   +4.7R  t=+0.76  p_unadj=0.2110  p_RomanoWolf=0.8622
+  Q4 London drift tilt               gain=   +5.6R  t=+0.58  p_unadj=0.2905  p_RomanoWolf=0.9062
+  R3 opex-wk short veto A+L          gain=   +4.2R  t=+0.52  p_unadj=0.2965  p_RomanoWolf=0.9062
+  ICT hunt5>0.6 veto                 gain=   +2.5R  t=+0.25  p_unadj=0.4213  p_RomanoWolf=0.9283
+  Q2 DD sizing a=0.5                 gain=   +0.0R  t=+0.01  p_unadj=0.5008  p_RomanoWolf=0.9567
+  R2A Asia short veto lowGEX         gain=   -3.0R  t=-0.38  p_unadj=0.6425  p_RomanoWolf=0.9788
+  ICT skip first London short        gain=   -6.0R  t=-0.46  p_unadj=0.6695  p_RomanoWolf=0.9788
+  ICT P1 pw-high short skip          gain=   -3.1R  t=-0.47  p_unadj=0.6943  p_RomanoWolf=0.9788
+  R5 rates +/-15bp side veto         gain=   -9.2R  t=-0.96  p_unadj=0.8320  p_RomanoWolf=0.9788
+
+== HO >=2023-06 / RAW vs S6 [0] weeks=164  SPA_c p(best beats S6)=0.0423
+  Q2 DD sizing a=0.5                 gain=  +11.1R  t=+2.70  p_unadj=0.0043  p_RomanoWolf=0.0423
+  R1 Asia short veto VIX9D/VIX>=1    gain=  +18.8R  t=+2.31  p_unadj=0.0127  p_RomanoWolf=0.0960
+  ICT P2 pw tilt 1.5/0.5             gain=  +13.9R  t=+1.96  p_unadj=0.0235  p_RomanoWolf=0.1885
+  Q4 London drift tilt               gain=  +20.0R  t=+1.70  p_unadj=0.0432  p_RomanoWolf=0.2787
+  R2B Asia long 2x lowGEX            gain=  +14.3R  t=+1.44  p_unadj=0.0833  p_RomanoWolf=0.3905
+  ICT hunt5>0.6 veto                 gain=  +13.9R  t=+1.02  p_unadj=0.1535  p_RomanoWolf=0.5463
+  R2A Asia short veto lowGEX         gain=  +10.3R  t=+1.01  p_unadj=0.1552  p_RomanoWolf=0.5463
+  ICT P1 pw-high short skip          gain=   +8.4R  t=+0.95  p_unadj=0.1675  p_RomanoWolf=0.5463
+  R3 opex-wk short veto A+L          gain=   +1.5R  t=+0.13  p_unadj=0.4407  p_RomanoWolf=0.7850
+  R5 rates +/-15bp side veto         gain=   +0.4R  t=+0.04  p_unadj=0.4920  p_RomanoWolf=0.7850
+  ICT skip first London short        gain=   -1.9R  t=-0.14  p_unadj=0.5483  p_RomanoWolf=0.7850
+
+== ALL / TM vs random removal [1] weeks=320  SPA_c p(best beats S6)=0.0275
+  R2B Asia long 2x lowGEX            gain=  +37.1R  t=+2.86  p_unadj=0.0065  p_RomanoWolf=0.0275
+  R1 Asia short veto VIX9D/VIX>=1    gain=  +29.9R  t=+2.79  p_unadj=0.0050  p_RomanoWolf=0.0275
+  ICT P2 pw tilt 1.5/0.5             gain=  +18.6R  t=+2.01  p_unadj=0.0265  p_RomanoWolf=0.1668
+  Q2 DD sizing a=0.5                 gain=  +11.2R  t=+1.96  p_unadj=0.0265  p_RomanoWolf=0.1668
+  ICT hunt5>0.6 veto                 gain=  +31.5R  t=+1.89  p_unadj=0.0315  p_RomanoWolf=0.1678
+  Q4 London drift tilt               gain=  +25.6R  t=+1.65  p_unadj=0.0545  p_RomanoWolf=0.2422
+  ICT P1 pw-high short skip          gain=  +10.4R  t=+0.95  p_unadj=0.1720  p_RomanoWolf=0.5463
+  R3 opex-wk short veto A+L          gain=  +12.9R  t=+0.89  p_unadj=0.1790  p_RomanoWolf=0.5463
+  R2A Asia short veto lowGEX         gain=  +10.9R  t=+0.85  p_unadj=0.2037  p_RomanoWolf=0.5463
+  ICT skip first London short        gain=  +11.2R  t=+0.59  p_unadj=0.2790  p_RomanoWolf=0.5463
+  R5 rates +/-15bp side veto         gain=   +6.0R  t=+0.41  p_unadj=0.3465  p_RomanoWolf=0.5463
+
+== IS <2023-06 / TM vs random removal [1] weeks=157  SPA_c p(best beats S6)=0.0215
+  R2B Asia long 2x lowGEX            gain=  +22.8R  t=+2.83  p_unadj=0.0032  p_RomanoWolf=0.0215
+  R1 Asia short veto VIX9D/VIX>=1    gain=   +9.7R  t=+1.50  p_unadj=0.0695  p_RomanoWolf=0.4502
+  R3 opex-wk short veto A+L          gain=   +6.9R  t=+0.83  p_unadj=0.1953  p_RomanoWolf=0.8325
+  ICT P2 pw tilt 1.5/0.5             gain=   +4.7R  t=+0.80  p_unadj=0.2082  p_RomanoWolf=0.8325
+  ICT hunt5>0.6 veto                 gain=   +6.7R  t=+0.67  p_unadj=0.2490  p_RomanoWolf=0.8395
+  Q4 London drift tilt               gain=   +5.6R  t=+0.57  p_unadj=0.2843  p_RomanoWolf=0.8550
+  ICT skip first London short        gain=   +2.7R  t=+0.20  p_unadj=0.4215  p_RomanoWolf=0.9235
+  Q2 DD sizing a=0.5                 gain=   +0.0R  t=+0.01  p_unadj=0.5055  p_RomanoWolf=0.9367
+  R5 rates +/-15bp side veto         gain=   -1.1R  t=-0.12  p_unadj=0.5577  p_RomanoWolf=0.9367
+  R2A Asia short veto lowGEX         gain=   -1.3R  t=-0.16  p_unadj=0.5690  p_RomanoWolf=0.9367
+  ICT P1 pw-high short skip          gain=   -1.1R  t=-0.17  p_unadj=0.5717  p_RomanoWolf=0.9367
+
+== HO >=2023-06 / TM vs random removal [1] weeks=164  SPA_c p(best beats S6)=0.0420
+  Q2 DD sizing a=0.5                 gain=  +11.1R  t=+2.72  p_unadj=0.0035  p_RomanoWolf=0.0420
+  R1 Asia short veto VIX9D/VIX>=1    gain=  +20.2R  t=+2.40  p_unadj=0.0125  p_RomanoWolf=0.0858
+  ICT P2 pw tilt 1.5/0.5             gain=  +13.9R  t=+1.94  p_unadj=0.0255  p_RomanoWolf=0.1978
+  ICT hunt5>0.6 veto                 gain=  +24.8R  t=+1.86  p_unadj=0.0320  p_RomanoWolf=0.2190
+  Q4 London drift tilt               gain=  +20.0R  t=+1.74  p_unadj=0.0442  p_RomanoWolf=0.2345
+  R2B Asia long 2x lowGEX            gain=  +14.3R  t=+1.44  p_unadj=0.0818  p_RomanoWolf=0.3465
+  ICT P1 pw-high short skip          gain=  +11.5R  t=+1.28  p_unadj=0.1050  p_RomanoWolf=0.3688
+  R2A Asia short veto lowGEX         gain=  +12.2R  t=+1.19  p_unadj=0.1160  p_RomanoWolf=0.3688
+  R5 rates +/-15bp side veto         gain=   +7.1R  t=+0.65  p_unadj=0.2447  p_RomanoWolf=0.5347
+  ICT skip first London short        gain=   +8.5R  t=+0.63  p_unadj=0.2710  p_RomanoWolf=0.5347
+  R3 opex-wk short veto A+L          gain=   +5.9R  t=+0.52  p_unadj=0.2958  p_RomanoWolf=0.5347

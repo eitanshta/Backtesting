@@ -1,0 +1,354 @@
+Feature -> NQ fwd 10-session drift (Spearman, IS<2023-06 / HO), overnight-only and close-close
+vix          on10 IS +0.185 HO +0.138 | cc10 IS +0.129 HO +0.167
+ts_ratio     on10 IS +0.086 HO +0.121 | cc10 IS +0.134 HO +0.188
+ts9          on10 IS +0.096 HO +0.138 | cc10 IS +0.166 HO +0.208
+vvix         on10 IS +0.253 HO +0.123 | cc10 IS +0.049 HO +0.092
+vvix_vix     on10 IS -0.050 HO -0.136 | cc10 IS -0.135 HO -0.206
+vix_chg5     on10 IS +0.072 HO +0.037 | cc10 IS -0.052 HO +0.026
+vxn_vix      on10 IS -0.295 HO -0.179 | cc10 IS -0.273 HO -0.198
+skew         on10 IS +0.075 HO +0.027 | cc10 IS -0.083 HO -0.147
+y10_chg5     on10 IS -0.071 HO -0.009 | cc10 IS -0.150 HO -0.047
+y10_chg20    on10 IS +0.003 HO +0.154 | cc10 IS -0.145 HO +0.054
+usd_chg20    on10 IS -0.036 HO +0.094 | cc10 IS +0.061 HO +0.004
+hy_chg20     on10 IS +nan HO +0.006 | cc10 IS +nan HO -0.074
+curve        on10 IS +0.182 HO +0.059 | cc10 IS +0.005 HO +0.017
+es_on10      on10 IS +0.004 HO -0.156 | cc10 IS +0.044 HO -0.081
+es_id10      on10 IS -0.009 HO -0.021 | cc10 IS -0.048 HO -0.082
+es_onshare   on10 IS -0.001 HO -0.089 | cc10 IS +0.055 HO +0.001
+es_on_pos10  on10 IS -0.023 HO -0.076 | cc10 IS +0.025 HO -0.130
+es_ret20     on10 IS +0.093 HO -0.068 | cc10 IS -0.079 HO -0.022
+nqes_rel20   on10 IS +0.067 HO -0.023 | cc10 IS +0.023 HO -0.054
+
+== vix top tercile vs rest (full-pool terciles; screen)
+vix_top  cover 33.4 %
+   SHORT in  n= 371 R=  +8.9 R/t=+0.024 WR=0.520
+   SHORT out n= 672 R= +23.2 R/t=+0.035 WR=0.518
+   LONG  in  n= 329 R= +24.9 R/t=+0.076 WR=0.544
+   LONG  out n= 725 R= +66.7 R/t=+0.092 WR=0.556
+   short in-minus-out R/t by year: 2020:+0.60(n121) 2021:-0.40(n21) 2022:-0.05(n140) 2023:-0.91(n3) 2024:-0.20(n7) 2025:-0.02(n47) 2026:-0.06(n32)
+   long  in-minus-out R/t by year: 2020:-0.07 2021:+0.09 2022:+0.02 2023:-0.08 2024:+0.18 2025:-0.05 2026:-0.12
+vix_bot  cover 33.3 %
+   SHORT in  n= 328 R=  +5.0 R/t=+0.015 WR=0.512
+   SHORT out n= 715 R= +27.1 R/t=+0.038 WR=0.522
+   LONG  in  n= 370 R= +24.1 R/t=+0.065 WR=0.546
+   LONG  out n= 684 R= +67.5 R/t=+0.099 WR=0.556
+   short in-minus-out R/t by year: 2020:-0.51(n4) 2021:+0.21(n9) 2022:+0.89(n1) 2023:+0.46(n24) 2024:-0.27(n61) 2025:-0.16(n68) 2026:+0.12(n161)
+   long  in-minus-out R/t by year: 2020:+0.86 2021:-0.07 2022:-0.06 2023:+0.21 2024:+0.21 2025:+0.03 2026:-0.21
+== ts_ratio top tercile vs rest (full-pool terciles; screen)
+ts_ratio_top  cover 33.4 %
+   SHORT in  n= 351 R=  +8.7 R/t=+0.025 WR=0.521
+   SHORT out n= 692 R= +23.4 R/t=+0.034 WR=0.517
+   LONG  in  n= 349 R= +49.1 R/t=+0.141 WR=0.576
+   LONG  out n= 705 R= +42.5 R/t=+0.060 WR=0.540
+   short in-minus-out R/t by year: 2020:+0.05(n75) 2021:-0.07(n11) 2022:-0.00(n94) 2023:-0.25(n7) 2024:+0.27(n37) 2025:-0.05(n76) 2026:-0.15(n51)
+   long  in-minus-out R/t by year: 2020:+0.03 2021:+0.04 2022:+0.28 2023:-0.10 2024:+0.02 2025:-0.01 2026:+0.14
+ts_ratio_bot  cover 33.3 %
+   SHORT in  n= 315 R= +15.0 R/t=+0.048 WR=0.527
+   SHORT out n= 728 R= +17.1 R/t=+0.024 WR=0.515
+   LONG  in  n= 384 R= +14.9 R/t=+0.039 WR=0.531
+   LONG  out n= 670 R= +76.7 R/t=+0.115 WR=0.564
+   short in-minus-out R/t by year: 2020:-0.41(n21) 2021:+0.07(n44) 2022:+0.17(n14) 2023:+0.35(n15) 2024:+0.04(n13) 2025:-0.03(n57) 2026:+0.08(n151)
+   long  in-minus-out R/t by year: 2020:-0.22 2021:-0.15 2022:-0.11 2023:+0.17 2024:+0.36 2025:-0.06 2026:-0.19
+== ts9 top tercile vs rest (full-pool terciles; screen)
+ts9_top  cover 33.3 %
+   SHORT in  n= 357 R=  -9.8 R/t=-0.027 WR=0.490
+   SHORT out n= 686 R= +41.9 R/t=+0.061 WR=0.534
+   LONG  in  n= 342 R= +51.6 R/t=+0.151 WR=0.576
+   LONG  out n= 712 R= +40.0 R/t=+0.056 WR=0.541
+   short in-minus-out R/t by year: 2020:+0.17(n74) 2021:-0.40(n21) 2022:-0.08(n80) 2023:-0.25(n18) 2024:-0.09(n34) 2025:-0.11(n66) 2026:-0.10(n64)
+   long  in-minus-out R/t by year: 2020:-0.03 2021:+0.17 2022:+0.13 2023:+0.10 2024:+0.10 2025:-0.04 2026:+0.24
+ts9_bot  cover 33.3 %
+   SHORT in  n= 339 R= +12.2 R/t=+0.036 WR=0.525
+   SHORT out n= 704 R= +19.9 R/t=+0.028 WR=0.516
+   LONG  in  n= 359 R=  -1.9 R/t=-0.005 WR=0.513
+   LONG  out n= 695 R= +93.5 R/t=+0.135 WR=0.573
+   short in-minus-out R/t by year: 2020:-0.37(n27) 2021:+0.26(n34) 2022:-0.02(n18) 2023:+0.35(n13) 2024:+0.23(n28) 2025:-0.19(n62) 2026:+0.08(n157)
+   long  in-minus-out R/t by year: 2020:-0.07 2021:-0.19 2022:-0.28 2023:-0.37 2024:-0.26 2025:+0.05 2026:-0.22
+== vvix top tercile vs rest (full-pool terciles; screen)
+vvix_top  cover 33.5 %
+   SHORT in  n= 374 R= +16.2 R/t=+0.043 WR=0.521
+   SHORT out n= 669 R= +15.9 R/t=+0.024 WR=0.517
+   LONG  in  n= 328 R= +32.7 R/t=+0.100 WR=0.555
+   LONG  out n= 726 R= +58.9 R/t=+0.081 WR=0.551
+   short in-minus-out R/t by year: 2020:+0.22(n98) 2021:+0.17(n54) 2022:-0.09(n89) 2023:-0.87(n1) 2024:-0.12(n22) 2025:-0.06(n59) 2026:+0.01(n51)
+   long  in-minus-out R/t by year: 2020:+0.08 2021:+0.26 2022:-0.03 2023:-0.62 2024:-0.12 2025:-0.16 2026:+0.10
+vvix_bot  cover 33.3 %
+   SHORT in  n= 347 R=  +7.6 R/t=+0.022 WR=0.516
+   SHORT out n= 696 R= +24.5 R/t=+0.035 WR=0.520
+   LONG  in  n= 351 R= +25.4 R/t=+0.072 WR=0.550
+   LONG  out n= 703 R= +66.2 R/t=+0.094 WR=0.553
+   short in-minus-out R/t by year: 2020:-1.01(n1) 2021:+nan(n0) 2022:+0.12(n62) 2023:+0.49(n33) 2024:-0.32(n45) 2025:-0.07(n47) 2026:+0.04(n159)
+   long  in-minus-out R/t by year: 2020:+nan 2021:+nan 2022:-0.06 2023:+0.08 2024:+0.09 2025:+0.11 2026:-0.05
+== vvix_vix top tercile vs rest (full-pool terciles; screen)
+vvix_vix_top  cover 33.3 %
+   SHORT in  n= 321 R= +27.6 R/t=+0.086 WR=0.545
+   SHORT out n= 722 R=  +4.5 R/t=+0.006 WR=0.507
+   LONG  in  n= 378 R= +36.4 R/t=+0.096 WR=0.558
+   LONG  out n= 676 R= +55.2 R/t=+0.082 WR=0.549
+   short in-minus-out R/t by year: 2020:-0.51(n4) 2021:+0.09(n35) 2022:+0.29(n10) 2023:+0.15(n15) 2024:+0.06(n85) 2025:-0.13(n50) 2026:+0.24(n122)
+   long  in-minus-out R/t by year: 2020:+0.87 2021:+0.11 2022:-0.25 2023:+0.22 2024:+0.19 2025:+0.01 2026:-0.08
+vvix_vix_bot  cover 33.3 %
+   SHORT in  n= 368 R=  +1.7 R/t=+0.005 WR=0.508
+   SHORT out n= 675 R= +30.4 R/t=+0.045 WR=0.524
+   LONG  in  n= 330 R= +32.9 R/t=+0.100 WR=0.555
+   LONG  out n= 724 R= +58.7 R/t=+0.081 WR=0.551
+   short in-minus-out R/t by year: 2020:+0.50(n124) 2021:-0.64(n13) 2022:-0.04(n144) 2023:-0.18(n17) 2024:-0.04(n2) 2025:-0.08(n51) 2026:-0.13(n17)
+   long  in-minus-out R/t by year: 2020:-0.19 2021:+0.11 2022:+0.12 2023:-0.14 2024:+nan 2025:+0.14 2026:-0.14
+== vix_chg5 top tercile vs rest (full-pool terciles; screen)
+vix_chg5_top  cover 33.4 %
+   SHORT in  n= 378 R=  +8.4 R/t=+0.022 WR=0.513
+   SHORT out n= 665 R= +23.7 R/t=+0.036 WR=0.522
+   LONG  in  n= 322 R= +39.3 R/t=+0.122 WR=0.562
+   LONG  out n= 732 R= +52.3 R/t=+0.071 WR=0.548
+   short in-minus-out R/t by year: 2020:+0.33(n52) 2021:-0.06(n35) 2022:-0.09(n61) 2023:-0.81(n11) 2024:-0.07(n50) 2025:-0.06(n80) 2026:+0.03(n89)
+   long  in-minus-out R/t by year: 2020:+0.08 2021:+0.18 2022:+0.05 2023:-0.09 2024:-0.43 2025:+0.05 2026:+0.19
+vix_chg5_bot  cover 33.3 %
+   SHORT in  n= 344 R= +23.5 R/t=+0.068 WR=0.526
+   SHORT out n= 699 R=  +8.6 R/t=+0.012 WR=0.515
+   LONG  in  n= 354 R= +23.2 R/t=+0.065 WR=0.545
+   LONG  out n= 700 R= +68.4 R/t=+0.098 WR=0.556
+   short in-minus-out R/t by year: 2020:+0.02(n50) 2021:+0.40(n20) 2022:-0.08(n65) 2023:+0.64(n14) 2024:+0.10(n31) 2025:-0.04(n72) 2026:+0.06(n92)
+   long  in-minus-out R/t by year: 2020:-0.22 2021:-0.18 2022:-0.28 2023:+0.31 2024:-0.29 2025:+0.02 2026:+0.18
+== vxn_vix top tercile vs rest (full-pool terciles; screen)
+vxn_vix_top  cover 33.4 %
+   SHORT in  n= 327 R= +21.3 R/t=+0.065 WR=0.535
+   SHORT out n= 716 R= +10.8 R/t=+0.015 WR=0.511
+   LONG  in  n= 373 R= +14.1 R/t=+0.038 WR=0.528
+   LONG  out n= 681 R= +77.5 R/t=+0.114 WR=0.565
+   short in-minus-out R/t by year: 2020:+0.14(n29) 2021:-0.04(n24) 2022:+0.12(n25) 2023:+0.44(n18) 2024:+0.17(n26) 2025:+1.01(n4) 2026:-0.08(n201)
+   long  in-minus-out R/t by year: 2020:+0.04 2021:-0.12 2022:-0.35 2023:-0.15 2024:+0.22 2025:-0.06 2026:-0.12
+vxn_vix_bot  cover 33.3 %
+   SHORT in  n= 358 R=  +6.2 R/t=+0.017 WR=0.514
+   SHORT out n= 685 R= +25.9 R/t=+0.038 WR=0.521
+   LONG  in  n= 340 R= +51.9 R/t=+0.153 WR=0.582
+   LONG  out n= 714 R= +39.6 R/t=+0.056 WR=0.538
+   short in-minus-out R/t by year: 2020:+0.03(n84) 2021:-0.07(n20) 2022:+0.01(n53) 2023:-0.72(n8) 2024:+0.10(n34) 2025:+0.01(n109) 2026:+0.02(n50)
+   long  in-minus-out R/t by year: 2020:+0.18 2021:-0.20 2022:+0.55 2023:+0.03 2024:-0.08 2025:+0.03 2026:+0.06
+== skew top tercile vs rest (full-pool terciles; screen)
+skew_top  cover 33.3 %
+   SHORT in  n= 348 R= +19.2 R/t=+0.055 WR=0.537
+   SHORT out n= 695 R= +12.9 R/t=+0.019 WR=0.509
+   LONG  in  n= 351 R= +44.9 R/t=+0.128 WR=0.575
+   LONG  out n= 703 R= +46.7 R/t=+0.066 WR=0.541
+   short in-minus-out R/t by year: 2020:+0.39(n4) 2021:-0.11(n26) 2022:-1.14(n1) 2023:+0.16(n9) 2024:+0.18(n73) 2025:-0.11(n88) 2026:+0.15(n147)
+   long  in-minus-out R/t by year: 2020:+0.88 2021:-0.07 2022:-0.41 2023:+0.84 2024:-0.18 2025:+0.13 2026:+0.08
+skew_bot  cover 33.3 %
+   SHORT in  n= 364 R= +19.9 R/t=+0.055 WR=0.530
+   SHORT out n= 679 R= +12.2 R/t=+0.018 WR=0.513
+   LONG  in  n= 334 R= +35.3 R/t=+0.106 WR=0.560
+   LONG  out n= 720 R= +56.3 R/t=+0.078 WR=0.549
+   short in-minus-out R/t by year: 2020:+0.25(n119) 2021:+0.31(n7) 2022:+0.06(n154) 2023:-0.20(n26) 2024:-0.01(n12) 2025:+0.07(n34) 2026:+0.25(n12)
+   long  in-minus-out R/t by year: 2020:+0.06 2021:+0.28 2022:-0.25 2023:-0.01 2024:+0.66 2025:+0.03 2026:+0.50
+== y10_chg5 top tercile vs rest (full-pool terciles; screen)
+y10_chg5_top  cover 33.0 %
+   SHORT in  n= 346 R= +14.9 R/t=+0.043 WR=0.529
+   SHORT out n= 697 R= +17.2 R/t=+0.025 WR=0.514
+   LONG  in  n= 346 R= +42.3 R/t=+0.122 WR=0.566
+   LONG  out n= 708 R= +49.3 R/t=+0.070 WR=0.545
+   short in-minus-out R/t by year: 2020:-0.15(n27) 2021:+0.31(n25) 2022:-0.02(n85) 2023:-0.33(n13) 2024:-0.49(n37) 2025:+0.11(n46) 2026:+0.15(n113)
+   long  in-minus-out R/t by year: 2020:+0.08 2021:-0.18 2022:+0.25 2023:-0.07 2024:-0.12 2025:-0.05 2026:+0.18
+y10_chg5_bot  cover 33.4 %
+   SHORT in  n= 353 R=  -9.1 R/t=-0.026 WR=0.487
+   SHORT out n= 690 R= +41.2 R/t=+0.060 WR=0.535
+   LONG  in  n= 347 R= +41.7 R/t=+0.120 WR=0.562
+   LONG  out n= 707 R= +49.9 R/t=+0.071 WR=0.547
+   short in-minus-out R/t by year: 2020:-0.12(n65) 2021:-0.28(n23) 2022:-0.10(n61) 2023:-0.10(n28) 2024:+0.11(n35) 2025:-0.16(n78) 2026:+0.08(n63)
+   long  in-minus-out R/t by year: 2020:+0.07 2021:+0.12 2022:-0.19 2023:-0.03 2024:+0.15 2025:+0.15 2026:+0.01
+== y10_chg20 top tercile vs rest (full-pool terciles; screen)
+y10_chg20_top  cover 33.4 %
+   SHORT in  n= 340 R= +19.5 R/t=+0.057 WR=0.532
+   SHORT out n= 703 R= +12.6 R/t=+0.018 WR=0.512
+   LONG  in  n= 361 R= +33.0 R/t=+0.091 WR=0.554
+   LONG  out n= 693 R= +58.6 R/t=+0.085 WR=0.551
+   short in-minus-out R/t by year: 2020:-0.02(n7) 2021:+0.14(n36) 2022:-0.02(n114) 2023:-0.07(n17) 2024:-0.02(n48) 2025:+0.02(n22) 2026:-0.00(n96)
+   long  in-minus-out R/t by year: 2020:-0.29 2021:-0.05 2022:-0.07 2023:+0.10 2024:-0.01 2025:+0.05 2026:+0.11
+y10_chg20_bot  cover 33.3 %
+   SHORT in  n= 352 R=  +3.9 R/t=+0.011 WR=0.503
+   SHORT out n= 691 R= +28.2 R/t=+0.041 WR=0.527
+   LONG  in  n= 346 R= +62.2 R/t=+0.180 WR=0.595
+   LONG  out n= 708 R= +29.4 R/t=+0.042 WR=0.531
+   short in-minus-out R/t by year: 2020:+0.12(n76) 2021:-0.29(n25) 2022:-0.03(n44) 2023:+0.20(n16) 2024:+0.12(n50) 2025:-0.15(n82) 2026:+0.02(n59)
+   long  in-minus-out R/t by year: 2020:+0.16 2021:+0.25 2022:-0.22 2023:+0.22 2024:+0.27 2025:+0.11 2026:+0.20
+== usd_chg20 top tercile vs rest (full-pool terciles; screen)
+usd_chg20_top  cover 33.4 %
+   SHORT in  n= 345 R=  +1.4 R/t=+0.004 WR=0.507
+   SHORT out n= 698 R= +30.7 R/t=+0.044 WR=0.524
+   LONG  in  n= 355 R= +50.8 R/t=+0.143 WR=0.575
+   LONG  out n= 699 R= +40.8 R/t=+0.058 WR=0.541
+   short in-minus-out R/t by year: 2020:+0.20(n54) 2021:+0.04(n29) 2022:-0.20(n99) 2023:-0.33(n18) 2024:-0.19(n36) 2025:+0.11(n16) 2026:-0.06(n93)
+   long  in-minus-out R/t by year: 2020:+0.33 2021:-0.19 2022:+0.18 2023:-0.39 2024:+0.13 2025:+0.14 2026:+0.09
+usd_chg20_bot  cover 33.3 %
+   SHORT in  n= 338 R= +16.9 R/t=+0.050 WR=0.527
+   SHORT out n= 705 R= +15.2 R/t=+0.022 WR=0.515
+   LONG  in  n= 360 R=  -4.7 R/t=-0.013 WR=0.508
+   LONG  out n= 694 R= +96.3 R/t=+0.139 WR=0.575
+   short in-minus-out R/t by year: 2020:-0.03(n50) 2021:-0.37(n13) 2022:+0.38(n29) 2023:+0.35(n20) 2024:-0.06(n26) 2025:-0.06(n89) 2026:+0.11(n111)
+   long  in-minus-out R/t by year: 2020:-0.22 2021:-0.08 2022:-0.33 2023:-0.05 2024:-0.32 2025:-0.04 2026:-0.14
+== hy_chg20 top tercile vs rest (full-pool terciles; screen)
+hy_chg20_top  cover 19.6 %
+   SHORT in  n= 191 R=  -3.8 R/t=-0.020 WR=0.487
+   SHORT out n= 852 R= +35.9 R/t=+0.042 WR=0.526
+   LONG  in  n= 220 R= +18.5 R/t=+0.084 WR=0.550
+   LONG  out n= 834 R= +73.1 R/t=+0.088 WR=0.553
+   short in-minus-out R/t by year: 2020:+nan(n0) 2021:+nan(n0) 2022:+nan(n0) 2023:+nan(n0) 2024:-0.31(n28) 2025:-0.01(n90) 2026:-0.00(n73)
+   long  in-minus-out R/t by year: 2020:+nan 2021:+nan 2022:+nan 2023:+nan 2024:+0.27 2025:-0.12 2026:+0.04
+hy_chg20_bot  cover 19.4 %
+   SHORT in  n= 203 R=  +7.8 R/t=+0.038 WR=0.527
+   SHORT out n= 840 R= +24.3 R/t=+0.029 WR=0.517
+   LONG  in  n= 203 R=  +7.4 R/t=+0.037 WR=0.527
+   LONG  out n= 851 R= +84.2 R/t=+0.099 WR=0.558
+   short in-minus-out R/t by year: 2020:+nan(n0) 2021:+nan(n0) 2022:+nan(n0) 2023:+0.57(n6) 2024:+0.10(n52) 2025:+0.01(n75) 2026:-0.02(n70)
+   long  in-minus-out R/t by year: 2020:+nan 2021:+nan 2022:+nan 2023:+0.33 2024:-0.35 2025:+0.08 2026:-0.13
+== curve top tercile vs rest (full-pool terciles; screen)
+curve_top  cover 32.6 %
+   SHORT in  n= 339 R= +19.7 R/t=+0.058 WR=0.528
+   SHORT out n= 704 R= +12.4 R/t=+0.018 WR=0.514
+   LONG  in  n= 345 R= +30.1 R/t=+0.087 WR=0.554
+   LONG  out n= 709 R= +61.5 R/t=+0.087 WR=0.551
+   short in-minus-out R/t by year: 2020:+0.08(n60) 2021:+nan(n80) 2022:+0.25(n29) 2023:+nan(n0) 2024:+nan(n0) 2025:-0.10(n80) 2026:+0.01(n90)
+   long  in-minus-out R/t by year: 2020:+0.03 2021:+nan 2022:-0.49 2023:+nan 2024:+nan 2025:+0.08 2026:-0.03
+curve_bot  cover 33.4 %
+   SHORT in  n= 363 R=  +3.7 R/t=+0.010 WR=0.510
+   SHORT out n= 680 R= +28.4 R/t=+0.042 WR=0.524
+   LONG  in  n= 337 R= +34.8 R/t=+0.103 WR=0.561
+   LONG  out n= 717 R= +56.8 R/t=+0.079 WR=0.548
+   short in-minus-out R/t by year: 2020:+0.02(n24) 2021:+nan(n0) 2022:-0.09(n125) 2023:+nan(n45) 2024:+nan(n110) 2025:-0.16(n30) 2026:+0.06(n29)
+   long  in-minus-out R/t by year: 2020:+0.49 2021:+nan 2022:+0.01 2023:+nan 2024:+nan 2025:+0.09 2026:-0.07
+== es_on10 top tercile vs rest (full-pool terciles; screen)
+es_on10_top  cover 33.3 %
+   SHORT in  n= 341 R= +15.0 R/t=+0.044 WR=0.528
+   SHORT out n= 702 R= +17.1 R/t=+0.024 WR=0.514
+   LONG  in  n= 358 R= +16.6 R/t=+0.046 WR=0.536
+   LONG  out n= 696 R= +75.0 R/t=+0.108 WR=0.560
+   short in-minus-out R/t by year: 2020:-0.05(n55) 2021:+0.01(n25) 2022:+0.08(n23) 2023:+0.34(n9) 2024:-0.02(n48) 2025:+0.14(n66) 2026:-0.01(n115)
+   long  in-minus-out R/t by year: 2020:-0.16 2021:-0.13 2022:+0.08 2023:-0.15 2024:+0.06 2025:-0.03 2026:-0.12
+es_on10_bot  cover 33.3 %
+   SHORT in  n= 364 R=  +9.1 R/t=+0.025 WR=0.511
+   SHORT out n= 679 R= +23.0 R/t=+0.034 WR=0.523
+   LONG  in  n= 335 R= +56.7 R/t=+0.169 WR=0.585
+   LONG  out n= 719 R= +34.9 R/t=+0.049 WR=0.537
+   short in-minus-out R/t by year: 2020:+0.27(n54) 2021:+0.43(n19) 2022:-0.13(n109) 2023:-0.16(n17) 2024:-0.22(n20) 2025:+0.07(n64) 2026:-0.18(n81)
+   long  in-minus-out R/t by year: 2020:+0.31 2021:+0.27 2022:+0.12 2023:+0.13 2024:+0.17 2025:-0.09 2026:+0.25
+== es_id10 top tercile vs rest (full-pool terciles; screen)
+es_id10_top  cover 33.4 %
+   SHORT in  n= 351 R=  +2.9 R/t=+0.008 WR=0.504
+   SHORT out n= 692 R= +29.2 R/t=+0.042 WR=0.526
+   LONG  in  n= 349 R= +51.4 R/t=+0.147 WR=0.579
+   LONG  out n= 705 R= +40.2 R/t=+0.057 WR=0.539
+   short in-minus-out R/t by year: 2020:-0.31(n49) 2021:-0.01(n28) 2022:-0.05(n61) 2023:+0.30(n23) 2024:+0.04(n20) 2025:+0.06(n69) 2026:-0.01(n101)
+   long  in-minus-out R/t by year: 2020:-0.11 2021:+0.07 2022:+0.04 2023:+0.50 2024:+0.15 2025:+0.08 2026:+0.11
+es_id10_bot  cover 33.4 %
+   SHORT in  n= 351 R=  +6.3 R/t=+0.018 WR=0.516
+   SHORT out n= 692 R= +25.8 R/t=+0.037 WR=0.520
+   LONG  in  n= 349 R= +28.0 R/t=+0.080 WR=0.550
+   LONG  out n= 705 R= +63.5 R/t=+0.090 WR=0.553
+   short in-minus-out R/t by year: 2020:+0.02(n59) 2021:-0.01(n28) 2022:+0.02(n90) 2023:-0.07(n10) 2024:-0.29(n47) 2025:-0.15(n47) 2026:+0.09(n70)
+   long  in-minus-out R/t by year: 2020:+0.08 2021:-0.01 2022:-0.12 2023:-0.32 2024:+0.09 2025:+0.02 2026:+0.00
+== es_onshare top tercile vs rest (full-pool terciles; screen)
+es_onshare_top  cover 33.3 %
+   SHORT in  n= 353 R= +15.5 R/t=+0.044 WR=0.527
+   SHORT out n= 690 R= +16.6 R/t=+0.024 WR=0.514
+   LONG  in  n= 346 R=  -2.1 R/t=-0.006 WR=0.512
+   LONG  out n= 708 R= +93.7 R/t=+0.132 WR=0.572
+   short in-minus-out R/t by year: 2020:-0.09(n49) 2021:+0.01(n31) 2022:-0.01(n62) 2023:+0.07(n6) 2024:-0.12(n58) 2025:+0.07(n59) 2026:+0.09(n88)
+   long  in-minus-out R/t by year: 2020:-0.26 2021:-0.10 2022:-0.06 2023:-0.53 2024:-0.27 2025:-0.14 2026:-0.09
+es_onshare_bot  cover 33.3 %
+   SHORT in  n= 357 R=  +4.6 R/t=+0.013 WR=0.507
+   SHORT out n= 686 R= +27.5 R/t=+0.040 WR=0.525
+   LONG  in  n= 342 R= +66.8 R/t=+0.195 WR=0.599
+   LONG  out n= 712 R= +24.8 R/t=+0.035 WR=0.529
+   short in-minus-out R/t by year: 2020:-0.19(n54) 2021:+0.06(n27) 2022:+0.03(n77) 2023:+0.43(n19) 2024:+0.46(n11) 2025:-0.14(n79) 2026:-0.08(n90)
+   long  in-minus-out R/t by year: 2020:+0.17 2021:+0.29 2022:+0.07 2023:+0.19 2024:-0.11 2025:+0.15 2026:+0.27
+== es_on_pos10 top tercile vs rest (full-pool terciles; screen)
+es_on_pos10_top  cover 22.1 %
+   SHORT in  n= 232 R=  +5.6 R/t=+0.024 WR=0.509
+   SHORT out n= 811 R= +26.5 R/t=+0.033 WR=0.522
+   LONG  in  n= 232 R= -10.8 R/t=-0.047 WR=0.487
+   LONG  out n= 822 R=+102.4 R/t=+0.125 WR=0.571
+   short in-minus-out R/t by year: 2020:+0.04(n27) 2021:-0.40(n22) 2022:+0.53(n6) 2023:+0.41(n5) 2024:-0.16(n42) 2025:+0.12(n45) 2026:+0.00(n85)
+   long  in-minus-out R/t by year: 2020:-0.39 2021:-0.43 2022:+0.56 2023:-0.09 2024:-0.02 2025:-0.02 2026:-0.32
+es_on_pos10_bot  cover 28.1 %
+   SHORT in  n= 281 R=  +3.5 R/t=+0.012 WR=0.509
+   SHORT out n= 762 R= +28.6 R/t=+0.038 WR=0.522
+   LONG  in  n= 308 R= +61.8 R/t=+0.201 WR=0.610
+   LONG  out n= 746 R= +29.8 R/t=+0.040 WR=0.528
+   short in-minus-out R/t by year: 2020:+0.05(n24) 2021:+0.03(n24) 2022:-0.08(n76) 2023:+0.03(n22) 2024:-0.20(n12) 2025:+0.08(n69) 2026:-0.11(n54)
+   long  in-minus-out R/t by year: 2020:+0.29 2021:+0.51 2022:-0.13 2023:+0.05 2024:-0.08 2025:+0.12 2026:+0.41
+== es_ret20 top tercile vs rest (full-pool terciles; screen)
+es_ret20_top  cover 33.3 %
+   SHORT in  n= 350 R=  +4.5 R/t=+0.013 WR=0.509
+   SHORT out n= 693 R= +27.6 R/t=+0.040 WR=0.524
+   LONG  in  n= 349 R= +15.0 R/t=+0.043 WR=0.533
+   LONG  out n= 705 R= +76.6 R/t=+0.109 WR=0.562
+   short in-minus-out R/t by year: 2020:-0.19(n48) 2021:+0.13(n30) 2022:-0.17(n30) 2023:+0.68(n18) 2024:+0.01(n54) 2025:-0.16(n72) 2026:+0.06(n98)
+   long  in-minus-out R/t by year: 2020:-0.27 2021:+0.07 2022:-0.01 2023:+0.29 2024:+0.00 2025:-0.10 2026:-0.15
+es_ret20_bot  cover 33.3 %
+   SHORT in  n= 360 R=  +3.4 R/t=+0.009 WR=0.508
+   SHORT out n= 683 R= +28.7 R/t=+0.042 WR=0.524
+   LONG  in  n= 338 R= +25.9 R/t=+0.077 WR=0.544
+   LONG  out n= 716 R= +65.7 R/t=+0.092 WR=0.556
+   short in-minus-out R/t by year: 2020:+0.19(n64) 2021:+0.15(n19) 2022:-0.17(n128) 2023:-0.65(n14) 2024:-0.19(n20) 2025:-0.02(n67) 2026:-0.06(n48)
+   long  in-minus-out R/t by year: 2020:+0.06 2021:+0.18 2022:+0.09 2023:-0.36 2024:-0.18 2025:-0.13 2026:+0.10
+== nqes_rel20 top tercile vs rest (full-pool terciles; screen)
+nqes_rel20_top  cover 33.3 %
+   SHORT in  n= 335 R= +11.4 R/t=+0.034 WR=0.516
+   SHORT out n= 708 R= +20.7 R/t=+0.029 WR=0.520
+   LONG  in  n= 363 R= +36.0 R/t=+0.099 WR=0.554
+   LONG  out n= 691 R= +55.6 R/t=+0.080 WR=0.551
+   short in-minus-out R/t by year: 2020:-0.06(n81) 2021:+0.04(n22) 2022:-0.14(n24) 2023:+0.06(n23) 2024:+0.27(n29) 2025:+0.14(n53) 2026:+0.00(n103)
+   long  in-minus-out R/t by year: 2020:+0.24 2021:-0.08 2022:-0.28 2023:+0.08 2024:-0.09 2025:-0.03 2026:+0.09
+nqes_rel20_bot  cover 33.3 %
+   SHORT in  n= 360 R= +11.1 R/t=+0.031 WR=0.514
+   SHORT out n= 683 R= +21.0 R/t=+0.031 WR=0.521
+   LONG  in  n= 338 R= +21.8 R/t=+0.064 WR=0.541
+   LONG  out n= 716 R= +69.8 R/t=+0.098 WR=0.557
+   short in-minus-out R/t by year: 2020:+0.03(n17) 2021:-0.15(n39) 2022:-0.08(n131) 2023:+0.02(n7) 2024:-0.05(n33) 2025:-0.09(n50) 2026:-0.01(n83)
+   long  in-minus-out R/t by year: 2020:-0.16 2021:+0.15 2022:+0.01 2023:+0.08 2024:-0.03 2025:-0.09 2026:-0.06
+== fomc_pre
+fomc_pre  cover 5.3 %
+   SHORT in  n=  48 R=  +2.5 R/t=+0.052 WR=0.521
+   SHORT out n= 995 R= +29.6 R/t=+0.030 WR=0.519
+   LONG  in  n=  63 R= +15.7 R/t=+0.249 WR=0.635
+   LONG  out n= 991 R= +75.9 R/t=+0.077 WR=0.547
+   short in-minus-out R/t by year: 2020:-0.20(n9) 2021:+0.20(n3) 2022:-0.18(n11) 2023:+nan(n0) 2024:+0.02(n8) 2025:+0.68(n6) 2026:-0.04(n11)
+   long  in-minus-out R/t by year: 2020:+0.62 2021:+0.44 2022:-0.23 2023:+0.41 2024:-0.17 2025:+0.26 2026:+0.09
+== fomc_post
+fomc_post  cover 11.7 %
+   SHORT in  n= 136 R=  -1.7 R/t=-0.013 WR=0.500
+   SHORT out n= 907 R= +33.8 R/t=+0.037 WR=0.521
+   LONG  in  n= 109 R=  -5.2 R/t=-0.048 WR=0.486
+   LONG  out n= 945 R= +96.8 R/t=+0.102 WR=0.560
+   short in-minus-out R/t by year: 2020:+0.02(n24) 2021:-0.37(n13) 2022:+0.08(n23) 2023:+0.22(n8) 2024:+0.33(n15) 2025:-0.01(n17) 2026:-0.28(n36)
+   long  in-minus-out R/t by year: 2020:-0.63 2021:-0.22 2022:-0.25 2023:-0.46 2024:+0.08 2025:+0.10 2026:-0.02
+== tom
+tom  cover 19.9 %
+   SHORT in  n= 215 R= +14.7 R/t=+0.068 WR=0.535
+   SHORT out n= 828 R= +17.4 R/t=+0.021 WR=0.514
+   LONG  in  n= 202 R= +18.8 R/t=+0.093 WR=0.554
+   LONG  out n= 852 R= +72.8 R/t=+0.085 WR=0.552
+   short in-minus-out R/t by year: 2020:-0.20(n29) 2021:-0.18(n14) 2022:+0.15(n40) 2023:+0.50(n8) 2024:+0.05(n19) 2025:+0.07(n43) 2026:+0.07(n62)
+   long  in-minus-out R/t by year: 2020:+0.30 2021:-0.16 2022:-0.11 2023:-0.10 2024:+0.31 2025:-0.06 2026:-0.04
+== opex_wk
+opex_wk  cover 21.7 %
+   SHORT in  n= 235 R=  -5.6 R/t=-0.024 WR=0.494
+   SHORT out n= 808 R= +37.7 R/t=+0.047 WR=0.526
+   LONG  in  n= 221 R= +20.0 R/t=+0.091 WR=0.543
+   LONG  out n= 833 R= +71.5 R/t=+0.086 WR=0.555
+   short in-minus-out R/t by year: 2020:+0.02(n29) 2021:+0.02(n18) 2022:-0.26(n34) 2023:+0.17(n14) 2024:-0.11(n28) 2025:-0.12(n47) 2026:+0.00(n65)
+   long  in-minus-out R/t by year: 2020:-0.47 2021:+0.06 2022:-0.22 2023:-0.02 2024:-0.01 2025:+0.31 2026:-0.02
+== post_opex_wk
+post_opex_wk  cover 21.7 %
+   SHORT in  n= 217 R= +23.1 R/t=+0.106 WR=0.562
+   SHORT out n= 826 R=  +9.0 R/t=+0.011 WR=0.507
+   LONG  in  n= 239 R=  +3.2 R/t=+0.013 WR=0.527
+   LONG  out n= 815 R= +88.4 R/t=+0.108 WR=0.560
+   short in-minus-out R/t by year: 2020:-0.08(n30) 2021:+0.20(n20) 2022:+0.35(n44) 2023:-0.37(n6) 2024:-0.03(n21) 2025:-0.02(n31) 2026:+0.10(n65)
+   long  in-minus-out R/t by year: 2020:-0.01 2021:+0.22 2022:-0.03 2023:+0.11 2024:-0.06 2025:-0.19 2026:-0.24
+== earn_win
+earn_win  cover 21.9 %
+   SHORT in  n= 231 R=  -2.2 R/t=-0.009 WR=0.494
+   SHORT out n= 812 R= +34.3 R/t=+0.042 WR=0.526
+   LONG  in  n= 229 R=  -1.5 R/t=-0.007 WR=0.511
+   LONG  out n= 825 R= +93.1 R/t=+0.113 WR=0.564
+   short in-minus-out R/t by year: 2020:-0.36(n14) 2021:-0.45(n14) 2022:-0.02(n53) 2023:-0.09(n8) 2024:-0.16(n29) 2025:+0.25(n39) 2026:-0.08(n74)
+   long  in-minus-out R/t by year: 2020:-0.14 2021:-0.09 2022:-0.53 2023:+0.07 2024:+0.06 2025:-0.25 2026:+0.03

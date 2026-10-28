@@ -1,0 +1,13 @@
+lag1 (NOT live-safe if GEX posts ~05:30 next day)
+   ALL: lowGEX longs n=193 R=+51.9 R/t=+0.269 | rest R/t=+0.036
+   IS: lowGEX longs n=89 R=+30.3 R/t=+0.341 | rest R/t=-0.027
+   HO: lowGEX longs n=104 R=+21.6 R/t=+0.207 | rest R/t=+0.057
+   by year R: {2020: 10.0, 2021: 9.2, 2022: 10.1, 2023: -0.0, 2024: 0.9, 2025: 3.4, 2026: 18.3}
+   Asia shorts lowGEX R=-7.3 n=217
+lag2 (live-safe)
+   ALL: lowGEX longs n=177 R=+39.7 R/t=+0.225 | rest R/t=+0.069
+   IS: lowGEX longs n=83 R=+27.0 R/t=+0.326 | rest R/t=+0.012
+   HO: lowGEX longs n=94 R=+12.7 R/t=+0.135 | rest R/t=+0.090
+   by year R: {2020: 13.0, 2021: 7.9, 2022: 5.2, 2023: -0.0, 2024: 2.9, 2025: 1.4, 2026: 9.4}
+   Asia shorts lowGEX R=-4.8 n=196
+agreement lag1 vs lag2 flag on Asia longs: 0.888

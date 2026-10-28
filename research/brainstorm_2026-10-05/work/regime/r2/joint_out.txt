@@ -1,0 +1,110 @@
+(a) ASIA LONGS joint OLS
+  ALL: n=520
+     lowGEX                 +0.302 R/t  se 0.135  t +2.24  P(boot<=0) 0.007
+     pwlow                  +0.088 R/t  se 0.114  t +0.77  P(boot<=0) 0.211
+     es_t_2mid              +0.224 R/t  se 0.143  t +1.57  P(boot<=0) 0.035
+     es_t_3hi               +0.195 R/t  se 0.169  t +1.15  P(boot<=0) 0.108
+     v24_t_2mid             +0.042 R/t  se 0.117  t +0.36  P(boot<=0) 0.393
+     v24_t_3hi              +0.059 R/t  se 0.131  t +0.45  P(boot<=0) 0.326
+  IS: n=173
+     lowGEX                 +0.664 R/t  se 0.181  t +3.66  P(boot<=0) 0.000
+     pwlow                  -0.158 R/t  se 0.188  t -0.84  P(boot<=0) 0.792
+     es_t_2mid              +0.347 R/t  se 0.169  t +2.05  P(boot<=0) 0.012
+     es_t_3hi               +0.366 R/t  se 0.205  t +1.79  P(boot<=0) 0.037
+     v24_t_2mid             +0.146 R/t  se 0.246  t +0.59  P(boot<=0) 0.268
+     v24_t_3hi              +0.087 R/t  se 0.224  t +0.39  P(boot<=0) 0.369
+  HO: n=347
+     lowGEX                 +0.159 R/t  se 0.175  t +0.91  P(boot<=0) 0.164
+     pwlow                  +0.212 R/t  se 0.153  t +1.38  P(boot<=0) 0.073
+     es_t_2mid              +0.212 R/t  se 0.209  t +1.01  P(boot<=0) 0.123
+     es_t_3hi               +0.152 R/t  se 0.245  t +0.62  P(boot<=0) 0.237
+     v24_t_2mid             +0.018 R/t  se 0.135  t +0.13  P(boot<=0) 0.500
+     v24_t_3hi              +0.037 R/t  se 0.212  t +0.17  P(boot<=0) 0.408
+  robustness: + VIX tercile, ALL
+  ALL+vix: n=520
+     lowGEX                 +0.316 R/t  se 0.139  t +2.27  P(boot<=0) 0.005
+     pwlow                  +0.102 R/t  se 0.110  t +0.93  P(boot<=0) 0.175
+     es_t_2mid              +0.271 R/t  se 0.140  t +1.93  P(boot<=0) 0.025
+     es_t_3hi               +0.227 R/t  se 0.165  t +1.37  P(boot<=0) 0.073
+     v24_t_2mid             +0.040 R/t  se 0.127  t +0.32  P(boot<=0) 0.399
+     v24_t_3hi              +0.003 R/t  se 0.177  t +0.02  P(boot<=0) 0.494
+     vix_t_2mid             -0.082 R/t  se 0.109  t -0.75  P(boot<=0) 0.777
+     vix_t_3hi              +0.077 R/t  se 0.167  t +0.46  P(boot<=0) 0.336
+
+  crosstab Asia longs (fill-keyed): lowGEX x pwlow  sum/count/mean
+                 sum  count   mean
+lowGEX pwlow                      
+False  False   5.540    294  0.019
+       True    6.117     33  0.185
+True   False  30.264    111  0.273
+       True   21.625     82  0.264
+  lowGEX x ES20d tercile
+                sum  count   mean
+es_t lowGEX                      
+1lo  False    1.034     34  0.030
+     True    25.518    141  0.181
+2mid False    5.591    123  0.045
+     True    23.402     49  0.478
+3hi  False    5.032    170  0.030
+     True     2.969      3  0.990
+
+(b) ASIA SHORTS joint OLS (R1 partial effect)
+  ALL: n=524
+     inv9                   -0.277 R/t  se 0.107  t -2.59  P(boot<=0) 0.994
+     lowGEX                 +0.007 R/t  se 0.119  t +0.06  P(boot<=0) 0.512
+     pwhigh                 -0.069 R/t  se 0.132  t -0.53  P(boot<=0) 0.672
+     es_t_2mid              +0.043 R/t  se 0.116  t +0.37  P(boot<=0) 0.370
+     es_t_3hi               +0.058 R/t  se 0.140  t +0.41  P(boot<=0) 0.356
+     v24_t_2mid             +0.002 R/t  se 0.120  t +0.01  P(boot<=0) 0.478
+     v24_t_3hi              +0.076 R/t  se 0.147  t +0.52  P(boot<=0) 0.281
+  IS: n=184
+     inv9                   -0.270 R/t  se 0.165  t -1.64  P(boot<=0) 0.948
+     lowGEX                 +0.054 R/t  se 0.163  t +0.33  P(boot<=0) 0.351
+     pwhigh                 -0.119 R/t  se 0.240  t -0.49  P(boot<=0) 0.680
+     es_t_2mid              +0.025 R/t  se 0.221  t +0.11  P(boot<=0) 0.471
+     es_t_3hi               +0.130 R/t  se 0.218  t +0.60  P(boot<=0) 0.275
+     v24_t_2mid             +0.210 R/t  se 0.294  t +0.71  P(boot<=0) 0.222
+     v24_t_3hi              +0.225 R/t  se 0.319  t +0.71  P(boot<=0) 0.231
+  HO: n=340
+     inv9                   -0.275 R/t  se 0.152  t -1.81  P(boot<=0) 0.975
+     lowGEX                 -0.025 R/t  se 0.179  t -0.14  P(boot<=0) 0.584
+     pwhigh                 -0.036 R/t  se 0.164  t -0.22  P(boot<=0) 0.580
+     es_t_2mid              +0.061 R/t  se 0.161  t +0.38  P(boot<=0) 0.372
+     es_t_3hi               +0.020 R/t  se 0.206  t +0.10  P(boot<=0) 0.477
+     v24_t_2mid             -0.053 R/t  se 0.144  t -0.37  P(boot<=0) 0.633
+     v24_t_3hi              -0.017 R/t  se 0.196  t -0.09  P(boot<=0) 0.496
+  Asia shorts n total 524  inv9 n 176  R in/out -27.0 / 35.7
+
+(c) NQ session-day returns by prior-day GEX pct<0.2 (sd convention of nq_daily)
+  ret_on IS: low mean +3.8bp (n 190, up% 0.55) | other +1.7bp (up% 0.54)
+  ret_on HO: low mean +5.0bp (n 132, up% 0.55) | other +7.7bp (up% 0.57)
+  ret_id IS: low mean +15.1bp (n 190, up% 0.57) | other +0.2bp (up% 0.54)
+  ret_id HO: low mean +1.7bp (n 132, up% 0.51) | other +1.6bp (up% 0.54)
+  ret_cc IS: low mean +18.9bp (n 190, up% 0.57) | other +1.9bp (up% 0.54)
+  ret_cc HO: low mean +6.8bp (n 132, up% 0.56) | other +9.3bp (up% 0.59)
+
+(d) Asia LONG hold advantage (hold-to-stop/09:30/8h minus S6), by causal VXN/VIX 252d pct tercile
+            mean  count     sum
+IS    vxt                      
+False bot  0.151    108  16.296
+      mid -0.223     42  -9.357
+      top  0.059    197  11.656
+True  bot  0.411     49  20.141
+      mid  1.205     35  42.159
+      top  0.257     50  12.835
+  IS: bottom-tercile minus rest hold-adv +0.005 R/t, block-shuffle p=0.487
+  HO: bottom-tercile minus rest hold-adv +0.141 R/t, block-shuffle p=0.367
+
+(e) R5 fixed-bp: R/t of trades in flag vs out, by market x half (y10_chg5 in pct pts)
+  thr 0.10 short ASIA   | IS in +0.012(n45) out +0.030 skipgain -0.5 | HO in -0.060(n45) out +0.023 skipgain +2.7
+  thr 0.10 short LONDON | IS in -0.031(n47) out +0.087 skipgain +1.4 | HO in -0.003(n39) out +0.034 skipgain +0.1
+  thr 0.10 long  ASIA   | IS in +0.195(n45) out +0.151 skipgain -8.8 | HO in +0.059(n70) out +0.113 skipgain -4.1
+  thr 0.10 long  LONDON | IS in +0.153(n52) out +0.017 skipgain -7.9 | HO in +0.166(n73) out +0.022 skipgain -12.1
+  thr 0.15 short ASIA   | IS in -0.069(n33) out +0.046 skipgain +2.3 | HO in -0.009(n30) out +0.014 skipgain +0.3
+  thr 0.15 short LONDON | IS in +0.042(n38) out +0.068 skipgain -1.6 | HO in -0.246(n21) out +0.051 skipgain +5.2
+  thr 0.15 long  ASIA   | IS in +0.057(n29) out +0.183 skipgain -1.7 | HO in +0.011(n30) out +0.111 skipgain -0.3
+  thr 0.15 long  LONDON | IS in +0.228(n36) out +0.014 skipgain -8.2 | HO in +0.142(n33) out +0.045 skipgain -4.7
+  thr 0.20 short ASIA   | IS in -0.122(n29) out +0.053 skipgain +3.5 | HO in -0.198(n19) out +0.024 skipgain +3.8
+  thr 0.20 short LONDON | IS in +0.152(n30) out +0.051 skipgain -4.6 | HO in -0.241(n8) out +0.037 skipgain +1.9
+  thr 0.20 long  ASIA   | IS in +0.108(n16) out +0.168 skipgain -1.7 | HO in -0.352(n15) out +0.123 skipgain +5.3
+  thr 0.20 long  LONDON | IS in +0.222(n20) out +0.032 skipgain -4.4 | HO in +0.215(n13) out +0.048 skipgain -2.8

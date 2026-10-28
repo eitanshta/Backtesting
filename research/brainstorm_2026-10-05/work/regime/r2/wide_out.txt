@@ -1,0 +1,39 @@
+
+== ALL: K=400 cells, weeks=320
+  ASIA short veto ts9_top                  gain= +33.7 t=+2.84 p_unadj=0.0043 p_maxT=0.4503
+  ASIA short veto ts9>=1                   gain= +29.9 t=+2.83 p_unadj=0.0040 p_maxT=0.4550
+  ASIA long 2x es_on_pos10_bot             gain= +34.8 t=+2.59 p_unadj=0.0063 p_maxT=0.6683
+  LONDON short 2x ts_ratio_top             gain= +26.2 t=+2.35 p_unadj=0.0127 p_maxT=0.8567
+  ASIA long 2x es_onshare_bot              gain= +26.7 t=+2.18 p_unadj=0.0180 p_maxT=0.9447
+  ASIA short 2x vvix_vix_top               gain= +26.1 t=+2.09 p_unadj=0.0227 p_maxT=0.9710
+  ASIA long 2x gex<0.2                     gain= +28.3 t=+2.03 p_unadj=0.0223 p_maxT=0.9823
+  ASIA short veto ts_ratio_top             gain= +27.7 t=+2.02 p_unadj=0.0257 p_maxT=0.9843
+  TARGET ASIA short veto ts9>=1            gain= +29.9 t=+2.83 rank=2 p_maxT=0.4550
+  TARGET ASIA long 2x gex<0.2              gain= +28.3 t=+2.03 rank=7 p_maxT=0.9823
+  TARGET ASIA short veto ts9_top           gain= +33.7 t=+2.84 rank=1 p_maxT=0.4503
+
+== IS: K=400 cells, weeks=157
+  ASIA long veto fomc_post                 gain=  +9.7 t=+2.41 p_unadj=0.0110 p_maxT=0.7900
+  ASIA long 2x es_on_pos10_bot             gain= +18.2 t=+2.35 p_unadj=0.0110 p_maxT=0.8330
+  ASIA long 2x usd_chg20_top               gain= +17.1 t=+2.30 p_unadj=0.0153 p_maxT=0.8680
+  ASIA long 2x gex<0.2                     gain= +19.5 t=+2.29 p_unadj=0.0083 p_maxT=0.8753
+  ASIA short veto earn_win                 gain=  +9.6 t=+2.24 p_unadj=0.0190 p_maxT=0.9073
+  ASIA long 2x gex_pct_bot                 gain= +18.3 t=+2.20 p_unadj=0.0117 p_maxT=0.9260
+  ASIA long veto es_on_pos10_top           gain=  +9.1 t=+2.03 p_unadj=0.0267 p_maxT=0.9763
+  ASIA long veto earn_win                  gain= +11.1 t=+2.02 p_unadj=0.0293 p_maxT=0.9790
+  TARGET ASIA short veto ts9>=1            gain=  +9.7 t=+1.47 rank=21 p_maxT=0.9997
+  TARGET ASIA long 2x gex<0.2              gain= +19.5 t=+2.29 rank=4 p_maxT=0.8753
+  TARGET ASIA short veto ts9_top           gain= +10.7 t=+1.57 rank=17 p_maxT=0.9997
+
+== HO: K=400 cells, weeks=164
+  ASIA short veto ts9>=1                   gain= +20.2 t=+2.40 p_unadj=0.0107 p_maxT=0.8117
+  ASIA short veto ts9_top                  gain= +23.0 t=+2.32 p_unadj=0.0123 p_maxT=0.8667
+  ASIA long veto post_opex_wk              gain= +15.5 t=+2.14 p_unadj=0.0203 p_maxT=0.9457
+  ASIA short veto es_ret20_bot             gain= +15.9 t=+2.07 p_unadj=0.0230 p_maxT=0.9637
+  LONDON short 2x ts_ratio_top             gain= +13.7 t=+1.79 p_unadj=0.0437 p_maxT=0.9983
+  LONDON long 2x y10_chg20_bot             gain= +20.1 t=+1.78 p_unadj=0.0347 p_maxT=0.9993
+  ASIA long veto curve_bot                 gain= +11.4 t=+1.67 p_unadj=0.0433 p_maxT=1.0000
+  LONDON long 2x curve_bot                 gain= +17.3 t=+1.59 p_unadj=0.0567 p_maxT=1.0000
+  TARGET ASIA short veto ts9>=1            gain= +20.2 t=+2.40 rank=1 p_maxT=0.8117
+  TARGET ASIA long 2x gex<0.2              gain=  +8.8 t=+0.83 rank=61 p_maxT=1.0000
+  TARGET ASIA short veto ts9_top           gain= +23.0 t=+2.32 rank=2 p_maxT=0.8667

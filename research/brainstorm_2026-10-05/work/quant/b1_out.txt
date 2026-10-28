@@ -1,0 +1,113 @@
+base total 123.7 IS 58.7 HO 64.9
+
+== family max-t / Romano-Wolf stepdown, stationary bootstrap mean block 20 trades, B=2000 ALL
+  R2B lowGEX Asia long 2x                gain    37.1R t  3.09 p_single 0.0030 p_RW-adj 0.0110
+  R1 VIX9D>=1 Asia short skip            gain    29.9R t  2.30 p_single 0.0030 p_RW-adj 0.0665
+  ICT hunt5>0.6 veto                     gain    31.5R t  2.00 p_single 0.0145 p_RW-adj 0.1190
+  Q2 DD sizing a=.5                      gain    11.2R t  1.88 p_single 0.0205 p_RW-adj 0.1465
+  Q4 London 20d drift tilt               gain    26.1R t  1.63 p_single 0.0465 p_RW-adj 0.2145
+  ICT P2 pw sizing                       gain    14.6R t  1.50 p_single 0.0495 p_RW-adj 0.2220
+  R5 DGS10 5d<=-15bp short skip          gain     9.9R t  0.92 p_single 0.1500 p_RW-adj 0.5030
+  R3 opex-wk short skip                  gain    12.9R t  0.86 p_single 0.1850 p_RW-adj 0.5030
+  R2A lowGEX Asia short skip             gain    10.9R t  0.76 p_single 0.1715 p_RW-adj 0.5030
+  ICT P1 pw-high short skip              gain     8.6R t  0.66 p_single 0.2435 p_RW-adj 0.5030
+  ICT 2nd-raid: skip 1st London short    gain    11.2R t  0.55 p_single 0.2640 p_RW-adj 0.5030
+
+== family max-t / Romano-Wolf stepdown, stationary bootstrap mean block 20 trades, B=2000 IS only
+  R2B lowGEX Asia long 2x                gain    22.8R t  2.85 p_single 0.0025 p_RW-adj 0.0195
+  R1 VIX9D>=1 Asia short skip            gain     9.7R t  1.05 p_single 0.0925 p_RW-adj 0.6645
+  ICT hunt5>0.6 veto                     gain     6.7R t  0.81 p_single 0.2155 p_RW-adj 0.7930
+  R3 opex-wk short skip                  gain     6.9R t  0.76 p_single 0.1780 p_RW-adj 0.7930
+  Q4 London 20d drift tilt               gain     6.1R t  0.58 p_single 0.2930 p_RW-adj 0.8410
+  R5 DGS10 5d<=-15bp short skip          gain     2.9R t  0.35 p_single 0.3635 p_RW-adj 0.8750
+  ICT P2 pw sizing                       gain     1.4R t  0.22 p_single 0.4000 p_RW-adj 0.8820
+  ICT 2nd-raid: skip 1st London short    gain     2.7R t  0.20 p_single 0.4150 p_RW-adj 0.8820
+  Q2 DD sizing a=.5                      gain     0.1R t  0.02 p_single 0.4875 p_RW-adj 0.8820
+  R2A lowGEX Asia short skip             gain    -1.3R t -0.13 p_single 0.5845 p_RW-adj 0.8820
+  ICT P1 pw-high short skip              gain    -2.3R t -0.28 p_single 0.6185 p_RW-adj 0.8820
+
+== family max-t / Romano-Wolf stepdown, stationary bootstrap mean block 20 trades, B=2000 HO only
+  Q2 DD sizing a=.5                      gain    11.1R t  2.47 p_single 0.0000 p_RW-adj 0.0515
+  R1 VIX9D>=1 Asia short skip            gain    20.2R t  2.19 p_single 0.0045 p_RW-adj 0.1015
+  ICT hunt5>0.6 veto                     gain    24.8R t  1.85 p_single 0.0215 p_RW-adj 0.1995
+  ICT P2 pw sizing                       gain    13.2R t  1.81 p_single 0.0310 p_RW-adj 0.1995
+  Q4 London 20d drift tilt               gain    20.0R t  1.65 p_single 0.0360 p_RW-adj 0.2405
+  R2B lowGEX Asia long 2x                gain    14.3R t  1.60 p_single 0.0690 p_RW-adj 0.2405
+  R2A lowGEX Asia short skip             gain    12.2R t  1.17 p_single 0.0685 p_RW-adj 0.3720
+  ICT P1 pw-high short skip              gain    10.9R t  1.09 p_single 0.1220 p_RW-adj 0.3755
+  R5 DGS10 5d<=-15bp short skip          gain     7.0R t  1.01 p_single 0.1505 p_RW-adj 0.3755
+  ICT 2nd-raid: skip 1st London short    gain     8.5R t  0.56 p_single 0.2535 p_RW-adj 0.4265
+  R3 opex-wk short skip                  gain     5.9R t  0.50 p_single 0.3045 p_RW-adj 0.4265
+
+== R1 detail
+  ALL: gain 29.9 blockboot 90%CI [14.3,46.1] P(gain<=0)=0.0005
+  IS: gain 9.7 blockboot 90%CI [1.5,17.4] P(gain<=0)=0.0270
+  HO: gain 20.2 blockboot 90%CI [9.3,32.2] P(gain<=0)=0.0008
+  per-year gain vs trade-matched: {2020: -1.4, 2021: 3.4, 2022: 3.9, 2023: 5.8, 2024: -0.9, 2025: 11.2, 2026: 7.9}
+  per-year flagged Asia-short R: {2020: 2.0, 2021: -3.2, 2022: -3.3, 2023: -5.7, 2024: 1.2, 2025: -10.5, 2026: -7.3}
+  gain excluding 2025: 18.7; excluding 2025+2026: 10.8
+
+== short cousins (raw R, no renormalisation; and size-normalised to same total exposure)
+  S6 base                                  all  123.7 IS   58.7 HO   64.9 | Asia IS   32.8 HO   39.4 | London IS   25.9 HO   25.5 | maxDD 14.7
+  all shorts 0.5x                          all  107.6 IS   48.8 HO   58.9 | Asia IS   30.4 HO   37.5 | London IS   18.3 HO   21.4 | maxDD 12.4
+  no Asia shorts                           all  115.0 IS   54.0 HO   61.0 | Asia IS   28.1 HO   35.5 | London IS   25.9 HO   25.5 | maxDD 17.0
+  Asia shorts 0.5x                         all  119.3 IS   56.4 HO   63.0 | Asia IS   30.4 HO   37.5 | London IS   25.9 HO   25.5 | maxDD 13.9
+  no shorts at all                         all   91.6 IS   38.8 HO   52.8 | Asia IS   28.1 HO   35.5 | London IS   10.7 HO   17.4 | maxDD 13.5
+  R1 veto (raw)                            all  150.7 IS   67.0 HO   83.7 | Asia IS   41.1 HO   58.2 | London IS   25.9 HO   25.5 | maxDD 12.7
+  R2A veto (raw)                           all  131.0 IS   55.7 HO   75.2 | Asia IS   29.8 HO   49.7 | London IS   25.9 HO   25.5 | maxDD 16.8
+  ICT P1 veto (raw)                        all  126.7 IS   54.2 HO   72.4 | Asia IS   31.4 HO   35.9 | London IS   22.9 HO   36.5 | maxDD 14.6
+  per-year no-Asia-shorts delta: {2020: 4.9, 2021: -0.3, 2022: -13.0, 2023: 7.2, 2024: -3.7, 2025: 6.2, 2026: -10.0}
+  per-year all-shorts-0.5x delta: {2020: 2.1, 2021: -5.3, 2022: -10.0, 2023: 4.0, 2024: -1.6, 2025: 0.1, 2026: -5.4}
+  Asia shorts R/t all 0.017 flagged -0.153 unflagged 0.103
+
+== 2x2 Q2 (DD a=.5 / a=1) x ICT P2 sizing; gains vs base
+  a=0.5 Q2 only  gain all   11.2 IS    0.1 HO   11.1 HO-2023/24    2.3 2025    4.3 2026    4.6 2026Asia    3.3 maxDD 15.1
+  a=0.5 P2 only  gain all   14.6 IS    1.4 HO   13.2 HO-2023/24    1.5 2025    4.6 2026    7.1 2026Asia    4.3 maxDD 14.6
+  a=0.5 Q2*P2    gain all   24.3 IS    0.9 HO   23.4 HO-2023/24    3.2 2025    8.4 2026   11.8 2026Asia    7.5 maxDD 14.8
+  a=0.5 corr of per-trade gains Q2 vs P2: -0.007; sum of singles HO 24.4
+  a=1.0 Q2 only  gain all   18.8 IS    0.1 HO   18.7 HO-2023/24    3.9 2025    7.1 2026    7.7 2026Asia    5.5 maxDD 15.4
+  a=1.0 P2 only  gain all   14.6 IS    1.4 HO   13.2 HO-2023/24    1.5 2025    4.6 2026    7.1 2026Asia    4.3 maxDD 14.6
+  a=1.0 Q2*P2    gain all   30.9 IS    0.6 HO   30.3 HO-2023/24    4.4 2025   10.9 2026   15.0 2026Asia    9.7 maxDD 14.9
+  a=1.0 corr of per-trade gains Q2 vs P2: -0.007; sum of singles HO 31.9
+
+== Q2 IS-half nulls (rule re-run on resampled IS sequence)
+  a=0.5: IS gain 0.02; path-shuffle p 0.692 (null mean 1.45); stationary block-boot (mb 20) 90%CI [-2.99,7.29] P(gain<=0) 0.197
+      mb 50: P(gain<=0) 0.213 median 2.34
+      mb 100: P(gain<=0) 0.233 median 1.79
+      HO excl 2026 Asia: gain 8.23 of base 29.9; HO 2023-06..2024-12: 1.71; 2025: 4.25
+  a=1.0: IS gain 0.04; path-shuffle p 0.686 (null mean 2.62); stationary block-boot (mb 20) 90%CI [-5.09,12.31] P(gain<=0) 0.195
+      mb 50: P(gain<=0) 0.203 median 4.06
+      mb 100: P(gain<=0) 0.249 median 2.88
+      HO excl 2026 Asia: gain 13.84 of base 29.9; HO 2023-06..2024-12: 2.94; 2025: 7.19
+
+== holdout-only family split: IS | HO-a 2023-06..2023-12 | HO-b 2024 | 2025 | 2026  (gain vs base)
+  Q2 DD sizing a=.5                         0.1 |    0.9 |    1.4 |    4.3 |    4.6
+  Q trailing-30d contrarian size            5.6 |   -2.9 |    3.2 |   10.3 |   12.8
+  ICT P2 pw sizing                          1.4 |   -2.4 |    3.9 |    4.6 |    7.1
+  Q4 London 20d drift tilt                  6.1 |    3.3 |    6.4 |    9.8 |    0.5
+  R2B lowGEX Asia long 2x                  22.8 |   -1.0 |   -0.6 |    1.7 |   14.2
+  ICT P1 pw-high short skip                -2.3 |   -3.5 |    3.3 |    2.4 |    8.8
+  R1 VIX9D>=1 Asia short skip               9.7 |    2.1 |   -0.9 |   11.2 |    7.9
+  trades per segment: [813, 59, 207, 407, 611]
+  base R/t per segment: [np.float64(0.072), np.float64(0.013), np.float64(0.083), np.float64(0.042), np.float64(0.049)]
+
+== block-bootstrap risk table (stationary, mean block 20 trades, 10000 paths)
+  1 year (312 trades): maxDD R p50 12.7 p90 20.0 p95 22.9 p99 29.1; P(end<0) 0.115; longest underwater (trades) p50 115 p95 272
+     risk 0.5%/trade: maxDD% p50 6.2 p95 11.0 p99 13.7; P(DD>=20%) 0.000 P(DD>=30%) 0.000
+     risk 1.0%/trade: maxDD% p50 12.2 p95 21.0 p99 25.9; P(DD>=20%) 0.069 P(DD>=30%) 0.002
+  full 6.75y (2097 trades): maxDD R p50 22.1 p90 32.2 p95 36.1 p99 46.0; P(end<0) 0.001; longest underwater (trades) p50 368 p95 869
+     risk 0.5%/trade: maxDD% p50 10.7 p95 16.9 p99 20.9; P(DD>=20%) 0.015 P(DD>=30%) 0.000
+     risk 1.0%/trade: maxDD% p50 20.6 p95 31.7 p99 38.5; P(DD>=20%) 0.544 P(DD>=30%) 0.074
+  trades/yr 312; real maxDD 14.7
+
+== old S1-era gate re-score on S6 trades (filter only; engine substitution not modelled)
+  vol_gate 7.75    removes 679 trades; Asia removed 246 R 4.4/10.4 gain-vs-matched IS 3.2 HO -3.5 ; London removed 433 R 8.5/1.4 gain-vs-matched IS 5.1 HO 10.5
+     removed per year: {2020: 107, 2021: 107, 2022: 106, 2023: 98, 2024: 114, 2025: 110, 2026: 37}  removed R per year: {2020: -7.8, 2021: 16.2, 2022: 6.6, 2023: -1.3, 2024: 9.8, 2025: -2.3, 2026: 3.5}
+  max_r 2.0*vol24  removes 2094 trades; Asia removed 1041 R 32.8/36.5 gain-vs-matched IS -11.8 HO 3.9 ; London removed 1053 R 25.9/25.5 gain-vs-matched IS 1.0 HO 9.7
+     removed per year: {2020: 251, 2021: 168, 2022: 346, 2023: 107, 2024: 206, 2025: 405, 2026: 611}  removed R per year: {2020: 11.1, 2021: 26.1, 2022: 26.8, 2023: -4.5, 2024: 16.2, 2025: 15.1, 2026: 29.9}
+  both             removes 2094 trades; Asia removed 1041 R 32.8/36.5 gain-vs-matched IS -11.8 HO 3.9 ; London removed 1053 R 25.9/25.5 gain-vs-matched IS 1.0 HO 9.7
+     removed per year: {2020: 251, 2021: 168, 2022: 346, 2023: 107, 2024: 206, 2025: 405, 2026: 611}  removed R per year: {2020: 11.1, 2021: 26.1, 2022: 26.8, 2023: -4.5, 2024: 16.2, 2025: 15.1, 2026: 29.9}
+  Asia IS R/t by vol24 tercile: [0.048, -0.0, 0.228]  n [119, 119, 119]
+  Asia HO R/t by vol24 tercile: [0.088, 0.069, 0.014]  n [229, 229, 229]
+  London IS R/t by vol24 tercile: [-0.005, 0.055, 0.12]  n [152, 152, 152]
+  London HO R/t by vol24 tercile: [0.018, 0.062, 0.049]  n [199, 199, 199]
