@@ -11,18 +11,16 @@ and its results per version are in `docs/VERSIONS.md`. Ideas and results live in
 `research/IDEAS.md` (ledger) plus one file per sweep (`research/T27_ict_test_cases.md`,
 `research/T31_sweep2.md`). **NQ only.**
 
-## Roles — Fable is the manager, main Claude executes
+## Workflow
 
-- A **Fable subagent is the work manager**: it designs the battery, pre-registers definitions and
-  pass rules, picks the run order, issues ONE work order at a time, validates every result against
-  the pre-registered rule, and writes the verdicts. Keep its context by continuing it with
-  `SendMessage`; do not re-design on its behalf.
-  Before a screen runs, its work order includes the definition sample and the power check
-  (below); the main session runs both and relays the sample to the user.
-- **Main Claude is the executor**: builds options (default OFF, RULE 2 wiring), bumps the version
-  (RULE 1), runs, archives artifacts, and returns RAW numbers — never a verdict.
+- **Pre-register, then run.** Write the battery (definitions, pass rules, cousins, run order) to a
+  PREREG file before the first run; run ONE test at a time in that order. Before a screen runs, do the
+  definition sample and the power check (below) and show the sample to the user.
+- **Build and run:** options default OFF with RULE 2 wiring, bump the version (RULE 1), run, archive
+  artifacts. Judge every result only against its pre-registered rule; do not re-design a test after
+  seeing its numbers (a changed definition is a new numbered test).
 - **The user reads a plain-language report per test** (what was tested, result, verdict, what was
-  not tried, what is next). The user does not choose the order or do the validation.
+  not tried, what is next).
 
 ## The base and the yardstick
 

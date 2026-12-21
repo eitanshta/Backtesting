@@ -104,7 +104,6 @@ below are non-negotiable; each exists because it was violated and caused a real 
   your own TWS/account. These place or simulate orders against a live session.
 - `research/T*/` test numbers and `research/IDEAS.md` are the owner's ledger — read them before proposing an
   idea (most obvious ideas have been tested; see START_HERE §0 and the memory-style lessons in §6).
-- The "Fable subagent manages" workflow in START_HERE §5 is the owner's setup — optional for you.
 
 ## Conventions
 - End git commit messages with the Co-Authored-By trailer (see global ~/.claude/CLAUDE.md).

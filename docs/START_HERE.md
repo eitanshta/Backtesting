@@ -256,8 +256,8 @@ no `-dirty`. Archive the JSONs you will cite into `research/results/` (reports/ 
   drawdown ≤ 2× base in each half; cousins monotone/plateau; slippage stress.
 - **Smoke-test mechanics before believing numbers:** identity replay for any re-scorer (0 mismatches),
   20 printed trades for any new entry/stop mode (fill price, stop, levels), option verified to fire.
-- **Workflow:** a Fable subagent is the work manager (order, validation, verdicts); main Claude executes
-  (build, bump, run, raw numbers); the user gets a plain-language report per test.
+- **Workflow:** pre-register the battery, run one test at a time, judge each only against its pre-registered
+  rule; the user gets a plain-language report per test.
 - **No premature closure.** A failed test is reported only as "this definition, on this base, over this
   window, did not pass", with what was NOT tried and what to try next. Never "dead / closed / nothing
   helps". The guardrails protect against luck; they are not a reason to stop looking. Old "CLOSED"
