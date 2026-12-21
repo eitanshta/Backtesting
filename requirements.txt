@@ -6,3 +6,10 @@ pyyaml>=6.0
 pytz>=2024.1
 python-dotenv>=1.0.0
 pytest>=8.0.0
+# research / live extras (imported by src/volume_profile.py, scripts/paper_sim.py, fetchers, ML probes)
+ib_async>=2.1.0
+databento>=0.79.0
+matplotlib>=3.11.0
+scipy>=1.17.0
+scikit-learn>=1.8.0
+yfinance>=1.4.0

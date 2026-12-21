@@ -9,6 +9,16 @@ results tables live in **[VERSIONS.md](VERSIONS.md)** (latest first). Research d
 
 ## 0. Where we left off (2026-10-11) — read this first
 
+- **Update 2026-12-21 — research after T48 (all independent of S6; S6 unchanged):**
+  - **T49** 5m turtle soup + displacement at 1:1 (a video's "70% WR" claim): did not pass on any of 16
+    mechanical definitions; WR 48–52%, coin-flip side on the same entries does as well. `research/T49_turtle_soup_video/REPORT.md`.
+  - **T50** daily ATR(20) fade on 1h: did not pass on this base (NQ −26.2R, ES −34.2R, worse than coin flip).
+    `research/T50_atr_daily_reversion/REPORT.md`.
+  - **T51** Dirk's class methods as standalone strategies (5 waves, ~75 cells, `research/T51_dirk_classes/REPORT*.md`):
+    the one-candle 1R scalp, fair-price lines, 9:30 bias and the "core reversal model" all did not pass. **One
+    candidate: CPI 8:30 straddle, no target, flat at 08:35** — passes 2020+ both halves, ES, walk-forward and a
+    21-release MNQ/MES tick check. Caveats: ~11 trades/year, some choices post-hoc, inflation-cycle dependent.
+    Next step is forward only (1 MNQ on each CPI from here). Tick files are local-only (git-ignored).
 - **Strategy unchanged:** S6 (`config/current.yaml`) is still the current best, research only, not deployed.
 - **Blocking step:** the forward test (`scripts/paper_sim.py` on S6) still needs the user's go and TWS running.
   It also starts the confirmation clock for the leads below. Log nightly: VIX9D/VIX and VIX/VIX3M at the 16:15 ET
@@ -266,7 +276,11 @@ no `-dirty`. Archive the JSONs you will cite into `research/results/` (reports/ 
   specific question (first: trailing stop R10d); ~$17 credit.
 - **`data/NQ_1m_10yr.csv` stops at 2026-05-31.** Always stitch with `data/NQ_1m_oos.csv` (to 2026-10-01);
   `bar_window.load_window` does this. A single-file run silently yields a short window.
-- **`reports/` is git-ignored.** Anything cited must be copied to `research/results/`.
+- **`reports/` is git-ignored.** Anything cited must be copied to `research/results/` (or the test's own
+  `research/T*/results/`). A fresh clone has none of the per-run dirs — re-run to get raw trade lists.
+- **Lookahead trap: intrabar entry + close-based filter.** If a trade enters INSIDE a bar but a filter reads that
+  same bar's close (or anything computed from it), the filter sees the future. Measured at +0.18 to +0.57 R/trade of
+  fake edge (swing-sweep probe). Filters may only use bars closed BEFORE the entry instant.
 - **Worktrees** check out stale commits and lack `.venv/` and `data/`; sync tracked files and symlink
   data (into the worktree, never the other way round).
 - **zsh and `$VAR` in launch commands:** zsh does not word-split an unquoted variable the way bash does,

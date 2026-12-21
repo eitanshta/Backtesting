@@ -1,0 +1,978 @@
+{
+ "NQ": {
+  "first": "2020-01-01 18:00:00",
+  "last": "2026-10-01 19:47:00",
+  "open_touchok_1.25R": {
+   "ALL": {
+    "n": 363,
+    "wr": 41.6,
+    "net_R": -26.2,
+    "per": -0.072,
+    "timeouts": 3
+   },
+   "IS": {
+    "n": 172,
+    "wr": 35.5,
+    "net_R": -37.5,
+    "per": -0.218,
+    "timeouts": 2
+   },
+   "HO": {
+    "n": 191,
+    "wr": 47.1,
+    "net_R": 11.3,
+    "per": 0.059,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 93,
+    "wr": 36.6,
+    "net_R": -17.1,
+    "per": -0.184,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 40,
+    "wr": 40.0,
+    "net_R": -4.2,
+    "per": -0.106,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 230,
+    "wr": 43.9,
+    "net_R": -4.8,
+    "per": -0.021,
+    "timeouts": 3
+   },
+   "null_coinflip": {
+    "n": 363,
+    "wr": 43.8,
+    "net_R": -8.7,
+    "per": -0.024,
+    "timeouts": 3
+   },
+   "by_year": {
+    "2020": {
+     "n": 52,
+     "wr": 34.6,
+     "net_R": -11.8,
+     "per": -0.226,
+     "timeouts": 0
+    },
+    "2021": {
+     "n": 60,
+     "wr": 30.0,
+     "net_R": -20.9,
+     "per": -0.348,
+     "timeouts": 1
+    },
+    "2022": {
+     "n": 43,
+     "wr": 39.5,
+     "net_R": -5.7,
+     "per": -0.132,
+     "timeouts": 1
+    },
+    "2023": {
+     "n": 48,
+     "wr": 47.9,
+     "net_R": 3.4,
+     "per": 0.07,
+     "timeouts": 0
+    },
+    "2024": {
+     "n": 63,
+     "wr": 50.8,
+     "net_R": 9.3,
+     "per": 0.148,
+     "timeouts": 1
+    },
+    "2025": {
+     "n": 53,
+     "wr": 47.2,
+     "net_R": 3.1,
+     "per": 0.058,
+     "timeouts": 0
+    },
+    "2026": {
+     "n": 44,
+     "wr": 40.9,
+     "net_R": -3.6,
+     "per": -0.083,
+     "timeouts": 0
+    }
+   }
+  },
+  "open_after_1.25R": {
+   "ALL": {
+    "n": 360,
+    "wr": 40.6,
+    "net_R": -37.0,
+    "per": -0.103,
+    "timeouts": 5
+   },
+   "IS": {
+    "n": 172,
+    "wr": 35.5,
+    "net_R": -38.4,
+    "per": -0.223,
+    "timeouts": 3
+   },
+   "HO": {
+    "n": 188,
+    "wr": 45.2,
+    "net_R": 1.4,
+    "per": 0.008,
+    "timeouts": 2
+   },
+   "ASIA": {
+    "n": 94,
+    "wr": 36.2,
+    "net_R": -18.1,
+    "per": -0.193,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 41,
+    "wr": 39.0,
+    "net_R": -6.3,
+    "per": -0.155,
+    "timeouts": 1
+   },
+   "NEWYORK": {
+    "n": 225,
+    "wr": 42.7,
+    "net_R": -12.5,
+    "per": -0.056,
+    "timeouts": 4
+   }
+  },
+  "open_touchok_1.0R": {
+   "ALL": {
+    "n": 363,
+    "wr": 48.2,
+    "net_R": -14.6,
+    "per": -0.04,
+    "timeouts": 2
+   },
+   "IS": {
+    "n": 172,
+    "wr": 45.3,
+    "net_R": -17.5,
+    "per": -0.101,
+    "timeouts": 1
+   },
+   "HO": {
+    "n": 191,
+    "wr": 50.8,
+    "net_R": 2.8,
+    "per": 0.015,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 93,
+    "wr": 47.3,
+    "net_R": -5.6,
+    "per": -0.06,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 40,
+    "wr": 47.5,
+    "net_R": -2.2,
+    "per": -0.055,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 230,
+    "wr": 48.7,
+    "net_R": -6.8,
+    "per": -0.03,
+    "timeouts": 2
+   }
+  },
+  "prevclose_touchok_1.25R": {
+   "ALL": {
+    "n": 384,
+    "wr": 41.4,
+    "net_R": -29.3,
+    "per": -0.076,
+    "timeouts": 3
+   },
+   "IS": {
+    "n": 186,
+    "wr": 37.1,
+    "net_R": -33.5,
+    "per": -0.18,
+    "timeouts": 2
+   },
+   "HO": {
+    "n": 198,
+    "wr": 45.5,
+    "net_R": 4.2,
+    "per": 0.021,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 106,
+    "wr": 35.8,
+    "net_R": -21.2,
+    "per": -0.2,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 39,
+    "wr": 41.0,
+    "net_R": -3.2,
+    "per": -0.083,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 239,
+    "wr": 43.9,
+    "net_R": -4.9,
+    "per": -0.02,
+    "timeouts": 3
+   }
+  },
+  "prevclose_after_1.25R": {
+   "ALL": {
+    "n": 379,
+    "wr": 41.4,
+    "net_R": -30.2,
+    "per": -0.08,
+    "timeouts": 4
+   },
+   "IS": {
+    "n": 184,
+    "wr": 37.5,
+    "net_R": -32.5,
+    "per": -0.176,
+    "timeouts": 3
+   },
+   "HO": {
+    "n": 195,
+    "wr": 45.1,
+    "net_R": 2.2,
+    "per": 0.011,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 106,
+    "wr": 36.8,
+    "net_R": -19.0,
+    "per": -0.179,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 41,
+    "wr": 43.9,
+    "net_R": -0.7,
+    "per": -0.018,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 232,
+    "wr": 43.1,
+    "net_R": -10.5,
+    "per": -0.045,
+    "timeouts": 4
+   }
+  },
+  "prevclose_touchok_1.0R": {
+   "ALL": {
+    "n": 384,
+    "wr": 48.4,
+    "net_R": -13.7,
+    "per": -0.036,
+    "timeouts": 2
+   },
+   "IS": {
+    "n": 186,
+    "wr": 47.3,
+    "net_R": -11.5,
+    "per": -0.062,
+    "timeouts": 1
+   },
+   "HO": {
+    "n": 198,
+    "wr": 49.5,
+    "net_R": -2.2,
+    "per": -0.011,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 106,
+    "wr": 45.3,
+    "net_R": -10.7,
+    "per": -0.101,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 39,
+    "wr": 53.8,
+    "net_R": 2.8,
+    "per": 0.072,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 239,
+    "wr": 49.0,
+    "net_R": -5.9,
+    "per": -0.025,
+    "timeouts": 2
+   }
+  }
+ },
+ "ES": {
+  "first": "2020-01-01 18:00:00",
+  "last": "2026-10-01 19:47:00",
+  "open_touchok_1.25R": {
+   "ALL": {
+    "n": 387,
+    "wr": 41.3,
+    "net_R": -34.2,
+    "per": -0.088,
+    "timeouts": 2
+   },
+   "IS": {
+    "n": 180,
+    "wr": 40.0,
+    "net_R": -21.5,
+    "per": -0.119,
+    "timeouts": 1
+   },
+   "HO": {
+    "n": 207,
+    "wr": 42.5,
+    "net_R": -12.8,
+    "per": -0.062,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 111,
+    "wr": 27.9,
+    "net_R": -44.0,
+    "per": -0.396,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 46,
+    "wr": 45.7,
+    "net_R": 0.6,
+    "per": 0.013,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 230,
+    "wr": 47.0,
+    "net_R": 9.2,
+    "per": 0.04,
+    "timeouts": 2
+   },
+   "null_coinflip": {
+    "n": 387,
+    "wr": 47.3,
+    "net_R": 17.8,
+    "per": 0.046,
+    "timeouts": 2
+   },
+   "by_year": {
+    "2020": {
+     "n": 48,
+     "wr": 43.8,
+     "net_R": -1.3,
+     "per": -0.027,
+     "timeouts": 0
+    },
+    "2021": {
+     "n": 64,
+     "wr": 40.6,
+     "net_R": -7.0,
+     "per": -0.109,
+     "timeouts": 0
+    },
+    "2022": {
+     "n": 48,
+     "wr": 29.2,
+     "net_R": -17.5,
+     "per": -0.365,
+     "timeouts": 1
+    },
+    "2023": {
+     "n": 59,
+     "wr": 42.4,
+     "net_R": -4.2,
+     "per": -0.071,
+     "timeouts": 0
+    },
+    "2024": {
+     "n": 67,
+     "wr": 35.8,
+     "net_R": -14.4,
+     "per": -0.215,
+     "timeouts": 0
+    },
+    "2025": {
+     "n": 58,
+     "wr": 51.7,
+     "net_R": 9.0,
+     "per": 0.156,
+     "timeouts": 0
+    },
+    "2026": {
+     "n": 43,
+     "wr": 46.5,
+     "net_R": 1.2,
+     "per": 0.028,
+     "timeouts": 1
+    }
+   }
+  },
+  "open_after_1.25R": {
+   "ALL": {
+    "n": 379,
+    "wr": 40.4,
+    "net_R": -41.7,
+    "per": -0.11,
+    "timeouts": 3
+   },
+   "IS": {
+    "n": 175,
+    "wr": 39.4,
+    "net_R": -23.1,
+    "per": -0.132,
+    "timeouts": 1
+   },
+   "HO": {
+    "n": 204,
+    "wr": 41.2,
+    "net_R": -18.6,
+    "per": -0.091,
+    "timeouts": 2
+   },
+   "ASIA": {
+    "n": 109,
+    "wr": 27.5,
+    "net_R": -44.1,
+    "per": -0.404,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 45,
+    "wr": 40.0,
+    "net_R": -5.2,
+    "per": -0.116,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 225,
+    "wr": 46.7,
+    "net_R": 7.6,
+    "per": 0.034,
+    "timeouts": 3
+   }
+  },
+  "open_touchok_1.0R": {
+   "ALL": {
+    "n": 387,
+    "wr": 46.8,
+    "net_R": -31.1,
+    "per": -0.08,
+    "timeouts": 1
+   },
+   "IS": {
+    "n": 180,
+    "wr": 46.7,
+    "net_R": -14.9,
+    "per": -0.083,
+    "timeouts": 0
+   },
+   "HO": {
+    "n": 207,
+    "wr": 46.9,
+    "net_R": -16.2,
+    "per": -0.078,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 111,
+    "wr": 37.8,
+    "net_R": -29.4,
+    "per": -0.265,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 46,
+    "wr": 47.8,
+    "net_R": -2.7,
+    "per": -0.058,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 230,
+    "wr": 50.9,
+    "net_R": 1.0,
+    "per": 0.004,
+    "timeouts": 1
+   }
+  },
+  "prevclose_touchok_1.25R": {
+   "ALL": {
+    "n": 391,
+    "wr": 41.9,
+    "net_R": -29.3,
+    "per": -0.075,
+    "timeouts": 2
+   },
+   "IS": {
+    "n": 181,
+    "wr": 41.4,
+    "net_R": -15.8,
+    "per": -0.087,
+    "timeouts": 1
+   },
+   "HO": {
+    "n": 210,
+    "wr": 42.4,
+    "net_R": -13.5,
+    "per": -0.064,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 116,
+    "wr": 32.8,
+    "net_R": -33.3,
+    "per": -0.287,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 49,
+    "wr": 44.9,
+    "net_R": -0.2,
+    "per": -0.005,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 226,
+    "wr": 46.0,
+    "net_R": 4.3,
+    "per": 0.019,
+    "timeouts": 2
+   }
+  },
+  "prevclose_after_1.25R": {
+   "ALL": {
+    "n": 385,
+    "wr": 40.0,
+    "net_R": -45.6,
+    "per": -0.118,
+    "timeouts": 3
+   },
+   "IS": {
+    "n": 178,
+    "wr": 40.4,
+    "net_R": -19.5,
+    "per": -0.109,
+    "timeouts": 1
+   },
+   "HO": {
+    "n": 207,
+    "wr": 39.6,
+    "net_R": -26.1,
+    "per": -0.126,
+    "timeouts": 2
+   },
+   "ASIA": {
+    "n": 121,
+    "wr": 32.2,
+    "net_R": -36.0,
+    "per": -0.298,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 47,
+    "wr": 40.4,
+    "net_R": -5.0,
+    "per": -0.106,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 217,
+    "wr": 44.2,
+    "net_R": -4.6,
+    "per": -0.021,
+    "timeouts": 3
+   }
+  },
+  "prevclose_touchok_1.0R": {
+   "ALL": {
+    "n": 391,
+    "wr": 47.3,
+    "net_R": -27.1,
+    "per": -0.069,
+    "timeouts": 1
+   },
+   "IS": {
+    "n": 181,
+    "wr": 47.5,
+    "net_R": -11.9,
+    "per": -0.066,
+    "timeouts": 0
+   },
+   "HO": {
+    "n": 210,
+    "wr": 47.1,
+    "net_R": -15.2,
+    "per": -0.072,
+    "timeouts": 1
+   },
+   "ASIA": {
+    "n": 116,
+    "wr": 40.5,
+    "net_R": -24.5,
+    "per": -0.211,
+    "timeouts": 0
+   },
+   "LONDON": {
+    "n": 49,
+    "wr": 53.1,
+    "net_R": 2.4,
+    "per": 0.048,
+    "timeouts": 0
+   },
+   "NEWYORK": {
+    "n": 226,
+    "wr": 49.6,
+    "net_R": -4.9,
+    "per": -0.022,
+    "timeouts": 1
+   }
+  }
+ },
+ "6E": {
+  "first": "2025-05-27 20:00:00",
+  "last": "2026-05-29 16:59:00",
+  "open_touchok_1.25R": {
+   "ALL": {
+    "n": 47,
+    "wr": 40.4,
+    "net_R": -5.6,
+    "per": -0.12,
+    "timeouts": 1
+   },
+   "null_coinflip": {
+    "n": 47,
+    "wr": 46.8,
+    "net_R": 0.2,
+    "per": 0.003,
+    "timeouts": 1
+   },
+   "by_year": {
+    "2025": {
+     "n": 26,
+     "wr": 42.3,
+     "net_R": -1.8,
+     "per": -0.071,
+     "timeouts": 1
+    },
+    "2026": {
+     "n": 21,
+     "wr": 38.1,
+     "net_R": -3.8,
+     "per": -0.181,
+     "timeouts": 0
+    }
+   }
+  },
+  "open_after_1.25R": {
+   "ALL": {
+    "n": 46,
+    "wr": 41.3,
+    "net_R": -4.5,
+    "per": -0.099,
+    "timeouts": 1
+   }
+  },
+  "open_touchok_1.0R": {
+   "ALL": {
+    "n": 47,
+    "wr": 48.9,
+    "net_R": -2.3,
+    "per": -0.049,
+    "timeouts": 1
+   }
+  },
+  "prevclose_touchok_1.25R": {
+   "ALL": {
+    "n": 47,
+    "wr": 44.7,
+    "net_R": -1.0,
+    "per": -0.021,
+    "timeouts": 1
+   }
+  },
+  "prevclose_after_1.25R": {
+   "ALL": {
+    "n": 46,
+    "wr": 43.5,
+    "net_R": -2.2,
+    "per": -0.048,
+    "timeouts": 1
+   }
+  },
+  "prevclose_touchok_1.0R": {
+   "ALL": {
+    "n": 47,
+    "wr": 53.2,
+    "net_R": 1.9,
+    "per": 0.04,
+    "timeouts": 1
+   }
+  }
+ },
+ "6J": {
+  "first": "2025-05-27 20:00:00",
+  "last": "2026-05-29 16:59:00",
+  "open_touchok_1.25R": {
+   "ALL": {
+    "n": 46,
+    "wr": 41.3,
+    "net_R": -6.1,
+    "per": -0.133,
+    "timeouts": 2
+   },
+   "null_coinflip": {
+    "n": 46,
+    "wr": 37.0,
+    "net_R": -10.5,
+    "per": -0.227,
+    "timeouts": 3
+   },
+   "by_year": {
+    "2025": {
+     "n": 25,
+     "wr": 48.0,
+     "net_R": 0.8,
+     "per": 0.03,
+     "timeouts": 1
+    },
+    "2026": {
+     "n": 21,
+     "wr": 33.3,
+     "net_R": -6.9,
+     "per": -0.328,
+     "timeouts": 1
+    }
+   }
+  },
+  "open_after_1.25R": {
+   "ALL": {
+    "n": 44,
+    "wr": 40.9,
+    "net_R": -5.9,
+    "per": -0.135,
+    "timeouts": 2
+   }
+  },
+  "open_touchok_1.0R": {
+   "ALL": {
+    "n": 46,
+    "wr": 56.5,
+    "net_R": 3.2,
+    "per": 0.07,
+    "timeouts": 1
+   }
+  },
+  "prevclose_touchok_1.25R": {
+   "ALL": {
+    "n": 50,
+    "wr": 38.0,
+    "net_R": -10.3,
+    "per": -0.206,
+    "timeouts": 2
+   }
+  },
+  "prevclose_after_1.25R": {
+   "ALL": {
+    "n": 48,
+    "wr": 35.4,
+    "net_R": -12.4,
+    "per": -0.258,
+    "timeouts": 2
+   }
+  },
+  "prevclose_touchok_1.0R": {
+   "ALL": {
+    "n": 50,
+    "wr": 54.0,
+    "net_R": 1.1,
+    "per": 0.021,
+    "timeouts": 1
+   }
+  }
+ },
+ "GC": {
+  "first": "2025-05-27 20:00:00",
+  "last": "2026-05-29 16:59:00",
+  "open_touchok_1.25R": {
+   "ALL": {
+    "n": 57,
+    "wr": 33.3,
+    "net_R": -13.6,
+    "per": -0.239,
+    "timeouts": 3
+   },
+   "null_coinflip": {
+    "n": 57,
+    "wr": 47.4,
+    "net_R": 4.4,
+    "per": 0.077,
+    "timeouts": 3
+   },
+   "by_year": {
+    "2025": {
+     "n": 33,
+     "wr": 36.4,
+     "net_R": -5.0,
+     "per": -0.152,
+     "timeouts": 2
+    },
+    "2026": {
+     "n": 24,
+     "wr": 29.2,
+     "net_R": -8.6,
+     "per": -0.359,
+     "timeouts": 1
+    }
+   }
+  },
+  "open_after_1.25R": {
+   "ALL": {
+    "n": 57,
+    "wr": 31.6,
+    "net_R": -17.1,
+    "per": -0.3,
+    "timeouts": 4
+   }
+  },
+  "open_touchok_1.0R": {
+   "ALL": {
+    "n": 57,
+    "wr": 38.6,
+    "net_R": -12.1,
+    "per": -0.212,
+    "timeouts": 2
+   }
+  },
+  "prevclose_touchok_1.25R": {
+   "ALL": {
+    "n": 61,
+    "wr": 36.1,
+    "net_R": -10.9,
+    "per": -0.179,
+    "timeouts": 3
+   }
+  },
+  "prevclose_after_1.25R": {
+   "ALL": {
+    "n": 61,
+    "wr": 32.8,
+    "net_R": -16.6,
+    "per": -0.272,
+    "timeouts": 4
+   }
+  },
+  "prevclose_touchok_1.0R": {
+   "ALL": {
+    "n": 61,
+    "wr": 41.0,
+    "net_R": -10.1,
+    "per": -0.165,
+    "timeouts": 2
+   }
+  }
+ },
+ "CL": {
+  "first": "2025-05-27 20:00:00",
+  "last": "2026-05-29 16:59:00",
+  "open_touchok_1.25R": {
+   "ALL": {
+    "n": 54,
+    "wr": 48.1,
+    "net_R": 3.5,
+    "per": 0.065,
+    "timeouts": 0
+   },
+   "null_coinflip": {
+    "n": 54,
+    "wr": 44.4,
+    "net_R": -1.1,
+    "per": -0.02,
+    "timeouts": 0
+   },
+   "by_year": {
+    "2025": {
+     "n": 24,
+     "wr": 37.5,
+     "net_R": -4.4,
+     "per": -0.182,
+     "timeouts": 0
+    },
+    "2026": {
+     "n": 30,
+     "wr": 56.7,
+     "net_R": 7.9,
+     "per": 0.262,
+     "timeouts": 0
+    }
+   }
+  },
+  "open_after_1.25R": {
+   "ALL": {
+    "n": 53,
+    "wr": 50.9,
+    "net_R": 6.8,
+    "per": 0.128,
+    "timeouts": 0
+   }
+  },
+  "open_touchok_1.0R": {
+   "ALL": {
+    "n": 54,
+    "wr": 50.0,
+    "net_R": -1.0,
+    "per": -0.018,
+    "timeouts": 0
+   }
+  },
+  "prevclose_touchok_1.25R": {
+   "ALL": {
+    "n": 58,
+    "wr": 50.0,
+    "net_R": 6.1,
+    "per": 0.106,
+    "timeouts": 0
+   }
+  },
+  "prevclose_after_1.25R": {
+   "ALL": {
+    "n": 57,
+    "wr": 50.9,
+    "net_R": 7.2,
+    "per": 0.125,
+    "timeouts": 0
+   }
+  },
+  "prevclose_touchok_1.0R": {
+   "ALL": {
+    "n": 58,
+    "wr": 53.4,
+    "net_R": 3.0,
+    "per": 0.051,
+    "timeouts": 0
+   }
+  }
+ }
+}

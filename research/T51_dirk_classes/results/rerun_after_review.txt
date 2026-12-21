@@ -1,0 +1,86 @@
+A1  pess ASIA: n=5162 wr=45.7 gross=-437.5 net=-618.7 per=-0.1199  LONDON: n=4761 wr=46.8 gross=-305.9 net=-457.0 per=-0.096  NEWYORK: n=3537 wr=46.6 gross=-239.5 net=-316.2 per=-0.0894  TOTAL: n=13460 wr=46.3 gross=-982.9 net=-1392.0 per=-0.1034
+A1  opt  ASIA: n=5236 wr=52.3 gross=232.6 net=61.3 per=0.0117  LONDON: n=4818 wr=53.5 gross=340.7 net=199.5 per=0.0414  NEWYORK: n=3581 wr=54.0 gross=282.5 net=210.8 per=0.0589  TOTAL: n=13635 wr=53.2 gross=855.8 net=471.7 per=0.0346
+A2  pess ASIA: n=5295 wr=45.7 gross=-458.5 net=-657.3 per=-0.1241  LONDON: n=4937 wr=45.6 gross=-437.7 net=-612.5 per=-0.1241  NEWYORK: n=4252 wr=45.4 gross=-386.4 net=-494.7 per=-0.1163  TOTAL: n=14484 wr=45.6 gross=-1282.7 net=-1764.5 per=-0.1218
+A2  opt  ASIA: n=5364 wr=54.4 gross=462.5 net=279.7 per=0.0521  LONDON: n=5003 wr=56.3 gross=634.0 net=477.5 per=0.0954  NEWYORK: n=4338 wr=58.3 gross=719.6 net=625.2 per=0.1441  TOTAL: n=14705 wr=56.2 gross=1816.0 net=1382.3 per=0.094
+I   pess ASIA: n=2025 wr=45.8 gross=-165.1 net=-236.2 per=-0.1166  LONDON: n=1960 wr=48.0 gross=-78.3 net=-140.5 per=-0.0717  NEWYORK: n=1463 wr=47.5 gross=-73.4 net=-104.8 per=-0.0716  TOTAL: n=5448 wr=47.1 gross=-316.8 net=-481.5 per=-0.0884
+I   opt  ASIA: n=2059 wr=52.9 gross=118.9 net=51.6 per=0.0251  LONDON: n=1982 wr=54.7 gross=187.3 net=129.0 per=0.0651  NEWYORK: n=1481 wr=55.3 gross=156.6 net=127.3 per=0.086  TOTAL: n=5522 wr=54.2 gross=462.8 net=307.9 per=0.0558
+C   pess ASIA: n=748 wr=15.2 gross=5.7 net=-32.7 per=-0.0438  LONDON: n=1287 wr=13.1 gross=-55.6 net=-122.1 per=-0.0949  NEWYORK: n=1737 wr=13.2 gross=-364.0 net=-432.3 per=-0.2489  TOTAL: n=3772 wr=13.5 gross=-413.9 net=-587.1 per=-0.1557
+C   opt  ASIA: n=748 wr=15.6 gross=17.9 net=-20.4 per=-0.0272  LONDON: n=1288 wr=13.5 gross=-24.9 net=-91.1 per=-0.0707  NEWYORK: n=1741 wr=15.0 gross=-236.7 net=-304.1 per=-0.1747  TOTAL: n=3777 wr=14.6 gross=-243.7 net=-415.6 per=-0.11
+E   pess ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=12 wr=60.0 gross=18.8 net=18.7 per=1.5586  TOTAL: n=12 wr=60.0 gross=18.8 net=18.7 per=1.5586
+E   opt  ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=12 wr=60.0 gross=18.8 net=18.7 per=1.5586  TOTAL: n=12 wr=60.0 gross=18.8 net=18.7 per=1.5586
+F   pess ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=6 wr=25.0 gross=8.8 net=8.7 per=1.4529  TOTAL: n=6 wr=25.0 gross=8.8 net=8.7 per=1.4529
+F   opt  ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=6 wr=25.0 gross=8.8 net=8.7 per=1.4529  TOTAL: n=6 wr=25.0 gross=8.8 net=8.7 per=1.4529
+E2  pess ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=20 wr=44.4 gross=21.9 net=21.6 per=1.0785  TOTAL: n=20 wr=44.4 gross=21.9 net=21.6 per=1.0785
+E2  opt  ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=20 wr=44.4 gross=21.9 net=21.6 per=1.0785  TOTAL: n=20 wr=44.4 gross=21.9 net=21.6 per=1.0785
+F2  pess ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=8 wr=16.7 gross=8.3 net=8.2 per=1.0223  TOTAL: n=8 wr=16.7 gross=8.3 net=8.2 per=1.0223
+F2  opt  ASIA: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 gross=0.0 net=0.0 per=0.0  NEWYORK: n=8 wr=16.7 gross=8.3 net=8.2 per=1.0223  TOTAL: n=8 wr=16.7 gross=8.3 net=8.2 per=1.0223
+H   pess ASIA: n=190 wr=29.8 gross=-13.8 net=-20.5 per=-0.1081  LONDON: n=266 wr=34.1 gross=11.9 net=3.9 per=0.0146  NEWYORK: n=152 wr=28.4 gross=-20.9 net=-24.9 per=-0.1641  TOTAL: n=608 wr=31.3 gross=-22.8 net=-41.6 per=-0.0684
+H   opt  ASIA: n=190 wr=30.4 gross=-10.8 net=-17.5 per=-0.0921  LONDON: n=266 wr=34.1 gross=11.9 net=3.9 per=0.0146  NEWYORK: n=152 wr=29.1 gross=-17.9 net=-21.9 per=-0.1441  TOTAL: n=608 wr=31.7 gross=-16.8 net=-35.5 per=-0.0584
+A1  pess ASIA: n=5038 wr=43.8 gross=-622.8 net=-802.8 per=-0.1594  LONDON: n=4659 wr=45.0 gross=-463.9 net=-614.3 per=-0.1318  NEWYORK: n=3491 wr=45.5 gross=-313.5 net=-390.0 per=-0.1117  TOTAL: n=13188 wr=44.7 gross=-1400.2 net=-1807.2 per=-0.137
+A1  opt  ASIA: n=5096 wr=49.6 gross=-42.4 net=-213.8 per=-0.0419  LONDON: n=4699 wr=51.0 gross=91.7 net=-49.9 per=-0.0106  NEWYORK: n=3531 wr=52.3 gross=164.5 net=92.6 per=0.0262  TOTAL: n=13326 wr=50.8 gross=213.7 net=-171.1 per=-0.0128
+A2  pess ASIA: n=5169 wr=43.8 gross=-642.6 net=-840.3 per=-0.1626  LONDON: n=4845 wr=44.0 gross=-583.7 net=-757.6 per=-0.1564  NEWYORK: n=4204 wr=44.1 gross=-498.4 net=-606.7 per=-0.1443  TOTAL: n=14218 wr=43.9 gross=-1724.8 net=-2204.6 per=-0.1551
+A2  opt  ASIA: n=5232 wr=51.9 gross=194.3 net=11.1 per=0.0021  LONDON: n=4899 wr=53.9 gross=385.9 net=228.8 per=0.0467  NEWYORK: n=4271 wr=56.3 gross=540.6 net=445.4 per=0.1043  TOTAL: n=14402 wr=53.9 gross=1120.8 net=685.4 per=0.0476
+I   pess ASIA: n=1971 wr=44.0 gross=-229.1 net=-299.4 per=-0.1519  LONDON: n=1918 wr=46.2 gross=-144.3 net=-206.1 per=-0.1075  NEWYORK: n=1444 wr=46.2 gross=-110.4 net=-141.8 per=-0.0982  TOTAL: n=5333 wr=45.4 gross=-483.8 net=-647.3 per=-0.1214
+I   opt  ASIA: n=2001 wr=50.7 gross=28.9 net=-37.8 per=-0.0189  LONDON: n=1937 wr=52.2 gross=84.3 net=25.8 per=0.0133  NEWYORK: n=1460 wr=53.9 gross=113.6 net=84.3 per=0.0577  TOTAL: n=5398 wr=52.1 gross=226.8 net=72.2 per=0.0134
+C   pess ASIA: n=741 wr=14.3 gross=-41.5 net=-79.7 per=-0.1076  LONDON: n=1282 wr=12.1 gross=-123.4 net=-190.2 per=-0.1483  NEWYORK: n=1736 wr=12.8 gross=-402.9 net=-471.5 per=-0.2716  TOTAL: n=3759 wr=12.8 gross=-567.9 net=-741.4 per=-0.1972
+C   opt  ASIA: n=741 wr=14.7 gross=-29.2 net=-67.4 per=-0.0909  LONDON: n=1283 wr=12.6 gross=-88.5 net=-155.0 per=-0.1208  NEWYORK: n=1740 wr=14.7 gross=-272.3 net=-339.8 per=-0.1953  TOTAL: n=3764 wr=14.0 gross=-390.0 net=-562.2 per=-0.1494
+H   pess ASIA: n=190 wr=29.8 gross=-13.8 net=-20.5 per=-0.1081  LONDON: n=266 wr=33.9 gross=11.4 net=3.4 per=0.0127  NEWYORK: n=152 wr=28.4 gross=-20.9 net=-24.9 per=-0.1641  TOTAL: n=608 wr=31.2 gross=-23.3 net=-42.1 per=-0.0693
+H   opt  ASIA: n=190 wr=30.4 gross=-10.8 net=-17.5 per=-0.0921  LONDON: n=266 wr=33.9 gross=11.4 net=3.4 per=0.0127  NEWYORK: n=152 wr=29.1 gross=-17.9 net=-21.9 per=-0.1441  TOTAL: n=608 wr=31.6 gross=-17.3 net=-36.0 per=-0.0593
+K    pess ASIA: n=22 wr=0.0 net=-10.9 per=-0.4955  LONDON: n=66 wr=4.1 net=-1.3 per=-0.0203  NEWYORK: n=27 wr=4.3 net=-7.0 per=-0.2602  TOTAL: n=115 wr=3.4 net=-19.3 per=-0.1675
+K    opt  ASIA: n=22 wr=0.0 net=-10.9 per=-0.4955  LONDON: n=66 wr=4.1 net=-1.3 per=-0.0203  NEWYORK: n=27 wr=4.3 net=-7.0 per=-0.2602  TOTAL: n=115 wr=3.4 net=-19.3 per=-0.1675
+K2   pess ASIA: n=17 wr=0.0 net=-5.7 per=-0.3358  LONDON: n=54 wr=5.0 net=11.7 per=0.2172  NEWYORK: n=17 wr=7.1 net=-1.2 per=-0.0697  TOTAL: n=88 wr=4.6 net=4.8 per=0.0549
+K2   opt  ASIA: n=17 wr=0.0 net=-5.7 per=-0.3358  LONDON: n=54 wr=5.0 net=11.7 per=0.2172  NEWYORK: n=17 wr=7.1 net=-1.2 per=-0.0697  TOTAL: n=88 wr=4.6 net=4.8 per=0.0549
+KM   pess ASIA: n=18 wr=0.0 net=-13.9 per=-0.772  LONDON: n=42 wr=0.0 net=-20.4 per=-0.4854  NEWYORK: n=18 wr=0.0 net=-11.2 per=-0.6236  TOTAL: n=78 wr=0.0 net=-45.5 per=-0.5834
+KM   opt  ASIA: n=18 wr=0.0 net=-13.9 per=-0.772  LONDON: n=42 wr=0.0 net=-20.4 per=-0.4854  NEWYORK: n=18 wr=0.0 net=-11.2 per=-0.6236  TOTAL: n=78 wr=0.0 net=-45.5 per=-0.5834
+KMB  pess ASIA: n=18 wr=0.0 net=-9.9 per=-0.5498  LONDON: n=42 wr=0.0 net=-10.4 per=-0.2481  NEWYORK: n=18 wr=0.0 net=-8.2 per=-0.457  TOTAL: n=78 wr=0.0 net=-28.5 per=-0.3659
+KMB  opt  ASIA: n=18 wr=0.0 net=-9.9 per=-0.5498  LONDON: n=42 wr=0.0 net=-10.4 per=-0.2481  NEWYORK: n=18 wr=0.0 net=-8.2 per=-0.457  TOTAL: n=78 wr=0.0 net=-28.5 per=-0.3659
+B1   pess ASIA: n=873 wr=49.7 net=-21.9 per=-0.0251  LONDON: n=622 wr=47.2 net=-44.3 per=-0.0712  NEWYORK: n=209 wr=49.3 net=-7.7 per=-0.0367  TOTAL: n=1704 wr=48.7 net=-73.9 per=-0.0434
+B1   opt  ASIA: n=873 wr=49.7 net=-21.9 per=-0.0251  LONDON: n=622 wr=47.3 net=-42.3 per=-0.068  NEWYORK: n=209 wr=49.8 net=-5.7 per=-0.027  TOTAL: n=1704 wr=48.8 net=-69.9 per=-0.041
+B2   pess ASIA: n=747 wr=31.7 net=-45.8 per=-0.0613  LONDON: n=529 wr=33.1 net=-11.7 per=-0.0221  NEWYORK: n=186 wr=35.1 net=5.9 per=0.0316  TOTAL: n=1462 wr=32.6 net=-51.6 per=-0.0353
+B2   opt  ASIA: n=747 wr=31.7 net=-45.8 per=-0.0613  LONDON: n=529 wr=33.3 net=-8.7 per=-0.0164  NEWYORK: n=186 wr=35.1 net=5.9 per=0.0316  TOTAL: n=1462 wr=32.7 net=-48.6 per=-0.0332
+D    pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=11 wr=0.0 net=-11.1 per=-1.0129  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=11 wr=0.0 net=-11.1 per=-1.0129
+D    opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=11 wr=63.6 net=7.3 per=0.6615  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=11 wr=63.6 net=7.3 per=0.6615
+L6   pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=183 wr=30.1 net=-24.3 per=-0.1329  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=183 wr=30.1 net=-24.3 per=-0.1329
+L6   opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=183 wr=30.1 net=-24.3 per=-0.1329  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=183 wr=30.1 net=-24.3 per=-0.1329
+LA   pess ASIA: n=191 wr=29.8 net=-27.1 per=-0.1417  LONDON: n=368 wr=36.8 net=26.6 per=0.0723  NEWYORK: n=117 wr=28.2 net=-20.7 per=-0.1767  TOTAL: n=676 wr=33.3 net=-21.1 per=-0.0313
+LA   opt  ASIA: n=191 wr=29.8 net=-27.1 per=-0.1417  LONDON: n=368 wr=36.8 net=26.6 per=0.0723  NEWYORK: n=117 wr=31.6 net=-8.5 per=-0.0727  TOTAL: n=676 wr=33.9 net=-9.0 per=-0.0133
+K_2R pess ASIA: n=23 wr=26.3 net=-4.8 per=-0.2088  LONDON: n=72 wr=30.2 net=-5.2 per=-0.0723  NEWYORK: n=37 wr=32.4 net=-1.6 per=-0.0423  TOTAL: n=132 wr=30.3 net=-11.6 per=-0.0877
+K_2R opt  ASIA: n=23 wr=26.3 net=-4.8 per=-0.2088  LONDON: n=72 wr=30.2 net=-5.2 per=-0.0723  NEWYORK: n=37 wr=32.4 net=-1.6 per=-0.0423  TOTAL: n=132 wr=30.3 net=-11.6 per=-0.0877
+K2_2R pess ASIA: n=18 wr=14.3 net=-8.7 per=-0.482  LONDON: n=57 wr=29.4 net=-4.9 per=-0.0851  NEWYORK: n=23 wr=28.6 net=-1.6 per=-0.0706  TOTAL: n=98 wr=26.7 net=-15.2 per=-0.1546
+K2_2R opt  ASIA: n=18 wr=14.3 net=-8.7 per=-0.482  LONDON: n=57 wr=29.4 net=-4.9 per=-0.0851  NEWYORK: n=23 wr=28.6 net=-1.6 per=-0.0706  TOTAL: n=98 wr=26.7 net=-15.2 per=-0.1546
+KM_2R pess ASIA: n=19 wr=12.5 net=-7.8 per=-0.4091  LONDON: n=47 wr=20.6 net=-9.8 per=-0.208  NEWYORK: n=25 wr=17.4 net=-9.0 per=-0.3605  TOTAL: n=91 wr=17.8 net=-26.6 per=-0.2919
+KM_2R opt  ASIA: n=19 wr=12.5 net=-7.8 per=-0.4091  LONDON: n=47 wr=20.6 net=-9.8 per=-0.208  NEWYORK: n=25 wr=17.4 net=-9.0 per=-0.3605  TOTAL: n=91 wr=17.8 net=-26.6 per=-0.2919
+L2   pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=185 wr=43.5 net=50.9 per=0.2752  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=185 wr=43.5 net=50.9 per=0.2752
+L2   opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=185 wr=43.5 net=50.9 per=0.2752  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=185 wr=43.5 net=50.9 per=0.2752
+K_2R pess ASIA: n=23 wr=26.3 net=-4.8 per=-0.2088  LONDON: n=72 wr=30.2 net=-5.2 per=-0.0723  NEWYORK: n=37 wr=32.4 net=-1.6 per=-0.0423  TOTAL: n=132 wr=30.3 net=-11.6 per=-0.0877
+K_2R opt  ASIA: n=23 wr=26.3 net=-4.8 per=-0.2088  LONDON: n=72 wr=30.2 net=-5.2 per=-0.0723  NEWYORK: n=37 wr=32.4 net=-1.6 per=-0.0423  TOTAL: n=132 wr=30.3 net=-11.6 per=-0.0877
+K2_2R pess ASIA: n=18 wr=14.3 net=-8.7 per=-0.482  LONDON: n=57 wr=29.4 net=-4.9 per=-0.0851  NEWYORK: n=23 wr=28.6 net=-1.6 per=-0.0706  TOTAL: n=98 wr=26.7 net=-15.2 per=-0.1546
+K2_2R opt  ASIA: n=18 wr=14.3 net=-8.7 per=-0.482  LONDON: n=57 wr=29.4 net=-4.9 per=-0.0851  NEWYORK: n=23 wr=28.6 net=-1.6 per=-0.0706  TOTAL: n=98 wr=26.7 net=-15.2 per=-0.1546
+KM_2R pess ASIA: n=19 wr=12.5 net=-7.8 per=-0.4091  LONDON: n=47 wr=20.6 net=-9.8 per=-0.208  NEWYORK: n=25 wr=17.4 net=-9.0 per=-0.3605  TOTAL: n=91 wr=17.8 net=-26.6 per=-0.2919
+KM_2R opt  ASIA: n=19 wr=12.5 net=-7.8 per=-0.4091  LONDON: n=47 wr=20.6 net=-9.8 per=-0.208  NEWYORK: n=25 wr=17.4 net=-9.0 per=-0.3605  TOTAL: n=91 wr=17.8 net=-26.6 per=-0.2919
+LA   pess ASIA: n=724 wr=29.0 net=-116.5 per=-0.1609  LONDON: n=1749 wr=32.1 net=-134.3 per=-0.0768  NEWYORK: n=929 wr=31.1 net=-85.4 per=-0.0919  TOTAL: n=3402 wr=31.2 net=-336.2 per=-0.0988
+LA   opt  ASIA: n=724 wr=29.0 net=-116.5 per=-0.1609  LONDON: n=1749 wr=32.1 net=-134.3 per=-0.0768  NEWYORK: n=929 wr=31.5 net=-73.2 per=-0.0788  TOTAL: n=3402 wr=31.3 net=-324.0 per=-0.0952
+L2   pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=885 wr=35.1 net=14.5 per=0.0164  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=885 wr=35.1 net=14.5 per=0.0164
+L2   opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=885 wr=35.1 net=14.5 per=0.0164  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=885 wr=35.1 net=14.5 per=0.0164
+K_SD    pess ASIA: n=23 wr=15.8 net=-8.5 per=-0.3701  LONDON: n=72 wr=17.2 net=-3.8 per=-0.0533  NEWYORK: n=37 wr=17.6 net=-3.0 per=-0.0814  TOTAL: n=132 wr=17.1 net=-15.4 per=-0.1164
+K_SD    opt  ASIA: n=23 wr=15.8 net=-8.5 per=-0.3701  LONDON: n=72 wr=17.2 net=-3.8 per=-0.0533  NEWYORK: n=37 wr=17.6 net=-3.0 per=-0.0814  TOTAL: n=132 wr=17.1 net=-15.4 per=-0.1164
+K2_SD   pess ASIA: n=18 wr=14.3 net=-7.6 per=-0.4223  LONDON: n=57 wr=17.8 net=2.6 per=0.0454  NEWYORK: n=23 wr=20.0 net=0.2 per=0.0067  TOTAL: n=98 wr=17.7 net=-4.9 per=-0.0496
+K2_SD   opt  ASIA: n=18 wr=14.3 net=-7.6 per=-0.4223  LONDON: n=57 wr=17.8 net=2.6 per=0.0454  NEWYORK: n=23 wr=20.0 net=0.2 per=0.0067  TOTAL: n=98 wr=17.7 net=-4.9 per=-0.0496
+K_SD_J  pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=3 wr=50.0 net=5.2 per=1.7181  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=3 wr=50.0 net=5.2 per=1.7181
+K_SD_J  opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=3 wr=50.0 net=5.2 per=1.7181  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=3 wr=50.0 net=5.2 per=1.7181
+K_SD_S  pess ASIA: n=16 wr=23.1 net=-2.1 per=-0.1311  LONDON: n=35 wr=20.7 net=-2.1 per=-0.059  NEWYORK: n=22 wr=25.0 net=5.6 per=0.2527  TOTAL: n=73 wr=22.6 net=1.4 per=0.0191
+K_SD_S  opt  ASIA: n=16 wr=23.1 net=-2.1 per=-0.1311  LONDON: n=35 wr=20.7 net=-2.1 per=-0.059  NEWYORK: n=22 wr=25.0 net=5.6 per=0.2527  TOTAL: n=73 wr=22.6 net=1.4 per=0.0191
+K_FULL  pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=1 wr=0.0 net=-0.1 per=-0.0786  NEWYORK: n=1 wr=0.0 net=-0.0 per=-0.0207  TOTAL: n=2 wr=0.0 net=-0.1 per=-0.0496
+K_FULL  opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=1 wr=0.0 net=-0.1 per=-0.0786  NEWYORK: n=1 wr=0.0 net=-0.0 per=-0.0207  TOTAL: n=2 wr=0.0 net=-0.1 per=-0.0496
+K_FULLM pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 net=0.0 per=0.0  NEWYORK: n=1 wr=0.0 net=-0.0 per=-0.0207  TOTAL: n=1 wr=0.0 net=-0.0 per=-0.0207
+K_FULLM opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=0 wr=0.0 net=0.0 per=0.0  NEWYORK: n=1 wr=0.0 net=-0.0 per=-0.0207  TOTAL: n=1 wr=0.0 net=-0.0 per=-0.0207
+L2X     pess ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=1 wr=0.0 net=-1.0 per=-1.021  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=1 wr=0.0 net=-1.0 per=-1.021
+L2X     opt  ASIA: n=0 wr=0.0 net=0.0 per=0.0  LONDON: n=1 wr=0.0 net=-1.0 per=-1.021  NEWYORK: n=0 wr=0.0 net=0.0 per=0.0  TOTAL: n=1 wr=0.0 net=-1.0 per=-1.021
+GC A1 1m pess: ASIA: {'n': 5046, 'wr': 43.0, 'gross': -712.4, 'net': -986.0, 'per': -0.1954}  LONDON: {'n': 4141, 'wr': 45.1, 'gross': -413.1, 'net': -610.9, 'per': -0.1475}  NEWYORK: {'n': 3433, 'wr': 46.7, 'gross': -231.7, 'net': -387.2, 'per': -0.1128}  TOTAL: {'n': 12620, 'wr': 44.7, 'gross': -1357.1, 'net': -1984.2, 'per': -0.1572
+GC A1 1m opt: ASIA: {'n': 5080, 'wr': 49.3, 'gross': -80.3, 'net': -332.2, 'per': -0.0654}  LONDON: {'n': 4172, 'wr': 51.5, 'gross': 114.2, 'net': -66.7, 'per': -0.016}  NEWYORK: {'n': 3456, 'wr': 52.6, 'gross': 173.3, 'net': 27.9, 'per': 0.0081}  TOTAL: {'n': 12708, 'wr': 50.9, 'gross': 207.2, 'net': -370.9, 'per': -0.0292
+GC B1 1m pess: ASIA: {'n': 581, 'wr': 47.0, 'gross': -31.3, 'net': -48.5, 'per': -0.0835}  LONDON: {'n': 484, 'wr': 50.8, 'gross': 6.2, 'net': -5.7, 'per': -0.0117}  NEWYORK: {'n': 288, 'wr': 51.3, 'gross': 8.1, 'net': 0.4, 'per': 0.0012}  TOTAL: {'n': 1353, 'wr': 49.3, 'gross': -17.0, 'net': -53.8, 'per': -0.0398
+GC B1 1m opt: ASIA: {'n': 581, 'wr': 47.0, 'gross': -31.3, 'net': -48.5, 'per': -0.0835}  LONDON: {'n': 484, 'wr': 50.8, 'gross': 6.2, 'net': -5.7, 'per': -0.0117}  NEWYORK: {'n': 288, 'wr': 51.3, 'gross': 8.1, 'net': 0.4, 'per': 0.0012}  TOTAL: {'n': 1353, 'wr': 49.3, 'gross': -17.0, 'net': -53.8, 'per': -0.0398
+GC A1 3m pess: ASIA: {'n': 1422, 'wr': 46.2, 'gross': -101.2, 'net': -154.4, 'per': -0.1086}  LONDON: {'n': 1150, 'wr': 47.0, 'gross': -74.5, 'net': -111.5, 'per': -0.097}  NEWYORK: {'n': 885, 'wr': 46.9, 'gross': -57.2, 'net': -87.8, 'per': -0.0992}  TOTAL: {'n': 3457, 'wr': 46.6, 'gross': -232.8, 'net': -353.6, 'per': -0.1023
+GC A1 3m opt: ASIA: {'n': 1435, 'wr': 54.1, 'gross': 115.7, 'net': 67.8, 'per': 0.0472}  LONDON: {'n': 1162, 'wr': 54.0, 'gross': 87.5, 'net': 54.0, 'per': 0.0465}  NEWYORK: {'n': 892, 'wr': 54.1, 'gross': 69.8, 'net': 41.6, 'per': 0.0467}  TOTAL: {'n': 3489, 'wr': 54.0, 'gross': 273.1, 'net': 163.5, 'per': 0.0469
+GC B1 3m pess: ASIA: {'n': 0}  LONDON: {'n': 0}  NEWYORK: {'n': 0}  TOTAL: {'n': 0
+GC B1 3m opt: ASIA: {'n': 0}  LONDON: {'n': 0}  NEWYORK: {'n': 0}  TOTAL: {'n': 0

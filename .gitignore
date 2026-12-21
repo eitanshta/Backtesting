@@ -21,3 +21,8 @@ dashboard/data/
 # research pickles (large, regenerable)
 research/brainstorm_2026-10-05/work/**/*.pkl
 research/T37/**/*.pkl
+# Trader class recordings/transcripts (18 GB, third-party material) — never committed
+Trader Classes /
+# IBKR historical tick pulls (T51) — local only; regenerate with research/T51_dirk_classes/fetch_cpi_ticks.py
+research/T51_dirk_classes/ticks/
+research/brainstorm_2026-10-05/work/regime/trades_*.csv

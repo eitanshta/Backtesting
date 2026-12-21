@@ -1,0 +1,2 @@
+side,entry,stop,tp,r,exit_px,outcome,exit_kind,rr,fill_dt,exit_dt,tag,market
+short,24531.75,24550.5,24494.25,18.75,24550.5,loss,stop,-1.0,2026-03-17 02:00:00,2026-03-17 02:20:00,L2X,LONDON

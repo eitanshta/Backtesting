@@ -1,0 +1,2497 @@
+{
+ "code": "422d803",
+ "data_first": "2020-01-01 18:00:00",
+ "data_last": "2026-10-01 19:47:00",
+ "cells": {
+  "N2_atr1": {
+   "sessions": {
+    "ALL": {
+     "n": 4249,
+     "wr": 50.3,
+     "loss_rate": 49.7,
+     "gross_R": 26.9,
+     "net_R": -22.0,
+     "net_per": -0.005,
+     "med_R_pts": 31.0,
+     "amb": 2,
+     "timeouts": 448
+    },
+    "ASIA": {
+     "n": 1380,
+     "wr": 50.5,
+     "loss_rate": 49.3,
+     "gross_R": 21.5,
+     "net_R": -0.1,
+     "net_per": -0.0,
+     "med_R_pts": 22.2,
+     "amb": 1,
+     "timeouts": 221
+    },
+    "LONDON": {
+     "n": 1482,
+     "wr": 51.1,
+     "loss_rate": 48.9,
+     "gross_R": 25.6,
+     "net_R": 6.6,
+     "net_per": 0.004,
+     "med_R_pts": 23.2,
+     "amb": 1,
+     "timeouts": 98
+    },
+    "NEWYORK": {
+     "n": 1387,
+     "wr": 49.2,
+     "loss_rate": 50.8,
+     "gross_R": -20.2,
+     "net_R": -28.5,
+     "net_per": -0.021,
+     "med_R_pts": 55.5,
+     "amb": 0,
+     "timeouts": 129
+    }
+   },
+   "nyam": {
+    "n": 994,
+    "wr": 50.6,
+    "loss_rate": 49.4,
+    "gross_R": 5.9,
+    "net_R": 0.5,
+    "net_per": 0.0,
+    "med_R_pts": 59.2,
+    "amb": 0,
+    "timeouts": 51
+   },
+   "nyam_IS": {
+    "n": 523,
+    "wr": 49.3,
+    "loss_rate": 50.7,
+    "gross_R": -11.6,
+    "net_R": -14.8,
+    "net_per": -0.028,
+    "med_R_pts": 53.0,
+    "amb": 0,
+    "timeouts": 24
+   },
+   "nyam_HO": {
+    "n": 471,
+    "wr": 52.0,
+    "loss_rate": 48.0,
+    "gross_R": 17.5,
+    "net_R": 15.3,
+    "net_per": 0.033,
+    "med_R_pts": 67.0,
+    "amb": 0,
+    "timeouts": 27
+   }
+  },
+  "N2_atr15": {
+   "sessions": {
+    "ALL": {
+     "n": 2430,
+     "wr": 49.0,
+     "loss_rate": 50.9,
+     "gross_R": -42.8,
+     "net_R": -65.8,
+     "net_per": -0.027,
+     "med_R_pts": 39.8,
+     "amb": 3,
+     "timeouts": 463
+    },
+    "ASIA": {
+     "n": 748,
+     "wr": 51.1,
+     "loss_rate": 48.5,
+     "gross_R": 17.3,
+     "net_R": 7.2,
+     "net_per": 0.01,
+     "med_R_pts": 25.2,
+     "amb": 0,
+     "timeouts": 200
+    },
+    "LONDON": {
+     "n": 853,
+     "wr": 47.5,
+     "loss_rate": 52.5,
+     "gross_R": -39.6,
+     "net_R": -48.3,
+     "net_per": -0.057,
+     "med_R_pts": 32.2,
+     "amb": 3,
+     "timeouts": 146
+    },
+    "NEWYORK": {
+     "n": 829,
+     "wr": 48.6,
+     "loss_rate": 51.4,
+     "gross_R": -20.5,
+     "net_R": -24.7,
+     "net_per": -0.03,
+     "med_R_pts": 64.5,
+     "amb": 0,
+     "timeouts": 117
+    }
+   },
+   "nyam": {
+    "n": 638,
+    "wr": 49.1,
+    "loss_rate": 50.9,
+    "gross_R": -17.6,
+    "net_R": -20.6,
+    "net_per": -0.032,
+    "med_R_pts": 66.0,
+    "amb": 0,
+    "timeouts": 47
+   },
+   "nyam_IS": {
+    "n": 336,
+    "wr": 49.4,
+    "loss_rate": 50.6,
+    "gross_R": -7.1,
+    "net_R": -8.9,
+    "net_per": -0.026,
+    "med_R_pts": 60.1,
+    "amb": 0,
+    "timeouts": 24
+   },
+   "nyam_HO": {
+    "n": 302,
+    "wr": 48.7,
+    "loss_rate": 51.3,
+    "gross_R": -10.4,
+    "net_R": -11.7,
+    "net_per": -0.039,
+    "med_R_pts": 75.0,
+    "amb": 0,
+    "timeouts": 23
+   }
+  },
+  "N2_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 4330,
+     "wr": 50.5,
+     "loss_rate": 49.4,
+     "gross_R": 5.3,
+     "net_R": -42.6,
+     "net_per": -0.01,
+     "med_R_pts": 32.8,
+     "amb": 4,
+     "timeouts": 601
+    },
+    "ASIA": {
+     "n": 1491,
+     "wr": 50.8,
+     "loss_rate": 49.0,
+     "gross_R": 13.1,
+     "net_R": -9.6,
+     "net_per": -0.006,
+     "med_R_pts": 22.8,
+     "amb": 1,
+     "timeouts": 272
+    },
+    "LONDON": {
+     "n": 1473,
+     "wr": 50.6,
+     "loss_rate": 49.4,
+     "gross_R": -3.1,
+     "net_R": -20.6,
+     "net_per": -0.014,
+     "med_R_pts": 26.8,
+     "amb": 2,
+     "timeouts": 128
+    },
+    "NEWYORK": {
+     "n": 1366,
+     "wr": 50.1,
+     "loss_rate": 49.9,
+     "gross_R": -4.7,
+     "net_R": -12.4,
+     "net_per": -0.009,
+     "med_R_pts": 62.5,
+     "amb": 1,
+     "timeouts": 201
+    }
+   },
+   "nyam": {
+    "n": 800,
+    "wr": 49.6,
+    "loss_rate": 50.4,
+    "gross_R": -2.8,
+    "net_R": -6.3,
+    "net_per": -0.008,
+    "med_R_pts": 75.9,
+    "amb": 0,
+    "timeouts": 102
+   },
+   "nyam_IS": {
+    "n": 412,
+    "wr": 49.0,
+    "loss_rate": 51.0,
+    "gross_R": -8.7,
+    "net_R": -10.8,
+    "net_per": -0.026,
+    "med_R_pts": 67.0,
+    "amb": 0,
+    "timeouts": 47
+   },
+   "nyam_HO": {
+    "n": 388,
+    "wr": 50.3,
+    "loss_rate": 49.7,
+    "gross_R": 5.9,
+    "net_R": 4.5,
+    "net_per": 0.012,
+    "med_R_pts": 88.9,
+    "amb": 0,
+    "timeouts": 55
+   }
+  },
+  "N2_fvg_brk": {
+   "sessions": {
+    "ALL": {
+     "n": 4257,
+     "wr": 50.9,
+     "loss_rate": 49.1,
+     "gross_R": 31.3,
+     "net_R": -15.0,
+     "net_per": -0.004,
+     "med_R_pts": 33.0,
+     "amb": 3,
+     "timeouts": 600
+    },
+    "ASIA": {
+     "n": 1448,
+     "wr": 51.1,
+     "loss_rate": 48.8,
+     "gross_R": 14.4,
+     "net_R": -7.4,
+     "net_per": -0.005,
+     "med_R_pts": 23.2,
+     "amb": 1,
+     "timeouts": 268
+    },
+    "LONDON": {
+     "n": 1454,
+     "wr": 50.6,
+     "loss_rate": 49.4,
+     "gross_R": -0.3,
+     "net_R": -17.4,
+     "net_per": -0.012,
+     "med_R_pts": 27.0,
+     "amb": 1,
+     "timeouts": 127
+    },
+    "NEWYORK": {
+     "n": 1355,
+     "wr": 50.9,
+     "loss_rate": 49.0,
+     "gross_R": 17.2,
+     "net_R": 9.7,
+     "net_per": 0.007,
+     "med_R_pts": 62.5,
+     "amb": 1,
+     "timeouts": 205
+    }
+   },
+   "nyam": {
+    "n": 779,
+    "wr": 50.1,
+    "loss_rate": 49.9,
+    "gross_R": 5.0,
+    "net_R": 1.6,
+    "net_per": 0.002,
+    "med_R_pts": 78.2,
+    "amb": 0,
+    "timeouts": 102
+   },
+   "nyam_IS": {
+    "n": 398,
+    "wr": 49.5,
+    "loss_rate": 50.5,
+    "gross_R": -4.6,
+    "net_R": -6.7,
+    "net_per": -0.017,
+    "med_R_pts": 68.2,
+    "amb": 0,
+    "timeouts": 48
+   },
+   "nyam_HO": {
+    "n": 381,
+    "wr": 50.7,
+    "loss_rate": 49.3,
+    "gross_R": 9.7,
+    "net_R": 8.3,
+    "net_per": 0.022,
+    "med_R_pts": 90.0,
+    "amb": 0,
+    "timeouts": 54
+   }
+  },
+  "N2_self05": {
+   "sessions": {
+    "ALL": {
+     "n": 2628,
+     "wr": 50.3,
+     "loss_rate": 49.6,
+     "gross_R": 20.1,
+     "net_R": -26.6,
+     "net_per": -0.01,
+     "med_R_pts": 20.0,
+     "amb": 5,
+     "timeouts": 162
+    },
+    "ASIA": {
+     "n": 803,
+     "wr": 50.6,
+     "loss_rate": 49.3,
+     "gross_R": 16.0,
+     "net_R": -4.5,
+     "net_per": -0.006,
+     "med_R_pts": 12.8,
+     "amb": 1,
+     "timeouts": 69
+    },
+    "LONDON": {
+     "n": 910,
+     "wr": 51.0,
+     "loss_rate": 49.0,
+     "gross_R": 13.6,
+     "net_R": -4.0,
+     "net_per": -0.004,
+     "med_R_pts": 15.8,
+     "amb": 4,
+     "timeouts": 50
+    },
+    "NEWYORK": {
+     "n": 915,
+     "wr": 49.5,
+     "loss_rate": 50.5,
+     "gross_R": -9.6,
+     "net_R": -18.0,
+     "net_per": -0.02,
+     "med_R_pts": 35.0,
+     "amb": 0,
+     "timeouts": 43
+    }
+   },
+   "nyam": {
+    "n": 582,
+    "wr": 49.3,
+    "loss_rate": 50.7,
+    "gross_R": -9.1,
+    "net_R": -13.6,
+    "net_per": -0.023,
+    "med_R_pts": 41.5,
+    "amb": 0,
+    "timeouts": 5
+   },
+   "nyam_IS": {
+    "n": 304,
+    "wr": 49.0,
+    "loss_rate": 51.0,
+    "gross_R": -6.6,
+    "net_R": -9.2,
+    "net_per": -0.03,
+    "med_R_pts": 35.6,
+    "amb": 0,
+    "timeouts": 2
+   },
+   "nyam_HO": {
+    "n": 278,
+    "wr": 49.6,
+    "loss_rate": 50.4,
+    "gross_R": -2.6,
+    "net_R": -4.4,
+    "net_per": -0.016,
+    "med_R_pts": 49.0,
+    "amb": 0,
+    "timeouts": 3
+   }
+  },
+  "N2_self1": {
+   "sessions": {
+    "ALL": {
+     "n": 1034,
+     "wr": 49.1,
+     "loss_rate": 50.8,
+     "gross_R": -11.8,
+     "net_R": -24.2,
+     "net_per": -0.023,
+     "med_R_pts": 31.8,
+     "amb": 2,
+     "timeouts": 128
+    },
+    "ASIA": {
+     "n": 265,
+     "wr": 51.7,
+     "loss_rate": 48.3,
+     "gross_R": 16.2,
+     "net_R": 11.5,
+     "net_per": 0.043,
+     "med_R_pts": 17.0,
+     "amb": 0,
+     "timeouts": 39
+    },
+    "LONDON": {
+     "n": 342,
+     "wr": 46.5,
+     "loss_rate": 53.2,
+     "gross_R": -24.9,
+     "net_R": -29.7,
+     "net_per": -0.087,
+     "med_R_pts": 24.5,
+     "amb": 2,
+     "timeouts": 60
+    },
+    "NEWYORK": {
+     "n": 427,
+     "wr": 49.6,
+     "loss_rate": 50.4,
+     "gross_R": -3.1,
+     "net_R": -6.0,
+     "net_per": -0.014,
+     "med_R_pts": 45.5,
+     "amb": 0,
+     "timeouts": 29
+    }
+   },
+   "nyam": {
+    "n": 323,
+    "wr": 50.2,
+    "loss_rate": 49.8,
+    "gross_R": -0.1,
+    "net_R": -2.1,
+    "net_per": -0.006,
+    "med_R_pts": 49.0,
+    "amb": 0,
+    "timeouts": 5
+   },
+   "nyam_IS": {
+    "n": 171,
+    "wr": 52.6,
+    "loss_rate": 47.4,
+    "gross_R": 8.4,
+    "net_R": 7.3,
+    "net_per": 0.043,
+    "med_R_pts": 42.2,
+    "amb": 0,
+    "timeouts": 2
+   },
+   "nyam_HO": {
+    "n": 152,
+    "wr": 47.4,
+    "loss_rate": 52.6,
+    "gross_R": -8.6,
+    "net_R": -9.4,
+    "net_per": -0.062,
+    "med_R_pts": 59.4,
+    "amb": 0,
+    "timeouts": 3
+   }
+  },
+  "N2_self05_or_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 4656,
+     "wr": 50.8,
+     "loss_rate": 49.1,
+     "gross_R": 44.6,
+     "net_R": -16.3,
+     "net_per": -0.004,
+     "med_R_pts": 28.2,
+     "amb": 2,
+     "timeouts": 456
+    },
+    "ASIA": {
+     "n": 1585,
+     "wr": 51.6,
+     "loss_rate": 48.3,
+     "gross_R": 43.2,
+     "net_R": 15.8,
+     "net_per": 0.01,
+     "med_R_pts": 20.0,
+     "amb": 0,
+     "timeouts": 237
+    },
+    "LONDON": {
+     "n": 1566,
+     "wr": 50.7,
+     "loss_rate": 49.3,
+     "gross_R": 7.2,
+     "net_R": -16.0,
+     "net_per": -0.01,
+     "med_R_pts": 22.9,
+     "amb": 2,
+     "timeouts": 89
+    },
+    "NEWYORK": {
+     "n": 1505,
+     "wr": 50.2,
+     "loss_rate": 49.8,
+     "gross_R": -5.8,
+     "net_R": -16.1,
+     "net_per": -0.011,
+     "med_R_pts": 49.8,
+     "amb": 0,
+     "timeouts": 130
+    }
+   },
+   "nyam": {
+    "n": 1024,
+    "wr": 49.5,
+    "loss_rate": 50.5,
+    "gross_R": -12.1,
+    "net_R": -18.4,
+    "net_per": -0.018,
+    "med_R_pts": 55.1,
+    "amb": 0,
+    "timeouts": 63
+   },
+   "nyam_IS": {
+    "n": 529,
+    "wr": 49.3,
+    "loss_rate": 50.7,
+    "gross_R": -9.4,
+    "net_R": -13.2,
+    "net_per": -0.025,
+    "med_R_pts": 47.8,
+    "amb": 0,
+    "timeouts": 29
+   },
+   "nyam_HO": {
+    "n": 495,
+    "wr": 49.7,
+    "loss_rate": 50.3,
+    "gross_R": -2.6,
+    "net_R": -5.2,
+    "net_per": -0.01,
+    "med_R_pts": 64.8,
+    "amb": 0,
+    "timeouts": 34
+   }
+  },
+  "N3_atr1": {
+   "sessions": {
+    "ALL": {
+     "n": 3613,
+     "wr": 49.8,
+     "loss_rate": 50.2,
+     "gross_R": -13.2,
+     "net_R": -55.5,
+     "net_per": -0.015,
+     "med_R_pts": 31.0,
+     "amb": 3,
+     "timeouts": 422
+    },
+    "ASIA": {
+     "n": 1149,
+     "wr": 50.4,
+     "loss_rate": 49.6,
+     "gross_R": 10.5,
+     "net_R": -8.3,
+     "net_per": -0.007,
+     "med_R_pts": 21.5,
+     "amb": 1,
+     "timeouts": 204
+    },
+    "LONDON": {
+     "n": 1283,
+     "wr": 49.8,
+     "loss_rate": 50.2,
+     "gross_R": -12.1,
+     "net_R": -28.5,
+     "net_per": -0.022,
+     "med_R_pts": 23.8,
+     "amb": 2,
+     "timeouts": 94
+    },
+    "NEWYORK": {
+     "n": 1181,
+     "wr": 49.3,
+     "loss_rate": 50.7,
+     "gross_R": -11.6,
+     "net_R": -18.7,
+     "net_per": -0.016,
+     "med_R_pts": 56.5,
+     "amb": 0,
+     "timeouts": 124
+    }
+   },
+   "nyam": {
+    "n": 823,
+    "wr": 50.5,
+    "loss_rate": 49.5,
+    "gross_R": 5.8,
+    "net_R": 1.4,
+    "net_per": 0.002,
+    "med_R_pts": 60.5,
+    "amb": 0,
+    "timeouts": 40
+   },
+   "nyam_IS": {
+    "n": 437,
+    "wr": 49.0,
+    "loss_rate": 51.0,
+    "gross_R": -13.9,
+    "net_R": -16.6,
+    "net_per": -0.038,
+    "med_R_pts": 54.8,
+    "amb": 0,
+    "timeouts": 20
+   },
+   "nyam_HO": {
+    "n": 386,
+    "wr": 52.3,
+    "loss_rate": 47.7,
+    "gross_R": 19.7,
+    "net_R": 18.0,
+    "net_per": 0.047,
+    "med_R_pts": 68.9,
+    "amb": 0,
+    "timeouts": 20
+   }
+  },
+  "N3_atr15": {
+   "sessions": {
+    "ALL": {
+     "n": 1868,
+     "wr": 48.7,
+     "loss_rate": 51.2,
+     "gross_R": -61.5,
+     "net_R": -79.1,
+     "net_per": -0.042,
+     "med_R_pts": 40.5,
+     "amb": 2,
+     "timeouts": 385
+    },
+    "ASIA": {
+     "n": 562,
+     "wr": 50.2,
+     "loss_rate": 49.6,
+     "gross_R": -5.8,
+     "net_R": -13.7,
+     "net_per": -0.024,
+     "med_R_pts": 24.9,
+     "amb": 0,
+     "timeouts": 168
+    },
+    "LONDON": {
+     "n": 643,
+     "wr": 46.7,
+     "loss_rate": 53.3,
+     "gross_R": -47.4,
+     "net_R": -53.9,
+     "net_per": -0.084,
+     "med_R_pts": 33.0,
+     "amb": 2,
+     "timeouts": 121
+    },
+    "NEWYORK": {
+     "n": 663,
+     "wr": 49.5,
+     "loss_rate": 50.5,
+     "gross_R": -8.3,
+     "net_R": -11.6,
+     "net_per": -0.017,
+     "med_R_pts": 66.8,
+     "amb": 0,
+     "timeouts": 96
+    }
+   },
+   "nyam": {
+    "n": 510,
+    "wr": 49.8,
+    "loss_rate": 50.2,
+    "gross_R": -5.5,
+    "net_R": -7.9,
+    "net_per": -0.015,
+    "med_R_pts": 69.0,
+    "amb": 0,
+    "timeouts": 35
+   },
+   "nyam_IS": {
+    "n": 273,
+    "wr": 49.8,
+    "loss_rate": 50.2,
+    "gross_R": -4.5,
+    "net_R": -5.8,
+    "net_per": -0.021,
+    "med_R_pts": 64.0,
+    "amb": 0,
+    "timeouts": 18
+   },
+   "nyam_HO": {
+    "n": 237,
+    "wr": 49.8,
+    "loss_rate": 50.2,
+    "gross_R": -1.0,
+    "net_R": -2.0,
+    "net_per": -0.009,
+    "med_R_pts": 75.8,
+    "amb": 0,
+    "timeouts": 17
+   }
+  },
+  "N3_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 3709,
+     "wr": 50.1,
+     "loss_rate": 49.8,
+     "gross_R": -6.1,
+     "net_R": -47.4,
+     "net_per": -0.013,
+     "med_R_pts": 32.8,
+     "amb": 2,
+     "timeouts": 585
+    },
+    "ASIA": {
+     "n": 1262,
+     "wr": 49.2,
+     "loss_rate": 50.6,
+     "gross_R": -25.7,
+     "net_R": -45.5,
+     "net_per": -0.036,
+     "med_R_pts": 22.5,
+     "amb": 1,
+     "timeouts": 249
+    },
+    "LONDON": {
+     "n": 1305,
+     "wr": 50.7,
+     "loss_rate": 49.3,
+     "gross_R": 2.0,
+     "net_R": -13.2,
+     "net_per": -0.01,
+     "med_R_pts": 27.0,
+     "amb": 1,
+     "timeouts": 152
+    },
+    "NEWYORK": {
+     "n": 1142,
+     "wr": 50.6,
+     "loss_rate": 49.3,
+     "gross_R": 17.6,
+     "net_R": 11.3,
+     "net_per": 0.01,
+     "med_R_pts": 62.5,
+     "amb": 0,
+     "timeouts": 184
+    }
+   },
+   "nyam": {
+    "n": 641,
+    "wr": 50.7,
+    "loss_rate": 49.3,
+    "gross_R": 10.6,
+    "net_R": 7.8,
+    "net_per": 0.012,
+    "med_R_pts": 76.0,
+    "amb": 0,
+    "timeouts": 86
+   },
+   "nyam_IS": {
+    "n": 326,
+    "wr": 50.0,
+    "loss_rate": 50.0,
+    "gross_R": -1.8,
+    "net_R": -3.5,
+    "net_per": -0.011,
+    "med_R_pts": 66.9,
+    "amb": 0,
+    "timeouts": 39
+   },
+   "nyam_HO": {
+    "n": 315,
+    "wr": 51.4,
+    "loss_rate": 48.6,
+    "gross_R": 12.4,
+    "net_R": 11.3,
+    "net_per": 0.036,
+    "med_R_pts": 88.5,
+    "amb": 0,
+    "timeouts": 47
+   }
+  },
+  "N3_fvg_brk": {
+   "sessions": {
+    "ALL": {
+     "n": 3599,
+     "wr": 50.5,
+     "loss_rate": 49.4,
+     "gross_R": 21.4,
+     "net_R": -17.8,
+     "net_per": -0.005,
+     "med_R_pts": 33.0,
+     "amb": 2,
+     "timeouts": 583
+    },
+    "ASIA": {
+     "n": 1198,
+     "wr": 49.9,
+     "loss_rate": 49.9,
+     "gross_R": -8.8,
+     "net_R": -27.3,
+     "net_per": -0.023,
+     "med_R_pts": 22.9,
+     "amb": 1,
+     "timeouts": 242
+    },
+    "LONDON": {
+     "n": 1277,
+     "wr": 50.6,
+     "loss_rate": 49.4,
+     "gross_R": 3.1,
+     "net_R": -11.4,
+     "net_per": -0.009,
+     "med_R_pts": 27.2,
+     "amb": 1,
+     "timeouts": 148
+    },
+    "NEWYORK": {
+     "n": 1124,
+     "wr": 51.1,
+     "loss_rate": 48.8,
+     "gross_R": 27.1,
+     "net_R": 21.0,
+     "net_per": 0.019,
+     "med_R_pts": 62.9,
+     "amb": 0,
+     "timeouts": 193
+    }
+   },
+   "nyam": {
+    "n": 621,
+    "wr": 51.0,
+    "loss_rate": 49.0,
+    "gross_R": 14.6,
+    "net_R": 12.0,
+    "net_per": 0.019,
+    "med_R_pts": 79.2,
+    "amb": 0,
+    "timeouts": 87
+   },
+   "nyam_IS": {
+    "n": 313,
+    "wr": 50.5,
+    "loss_rate": 49.5,
+    "gross_R": 0.5,
+    "net_R": -1.1,
+    "net_per": -0.003,
+    "med_R_pts": 68.0,
+    "amb": 0,
+    "timeouts": 41
+   },
+   "nyam_HO": {
+    "n": 308,
+    "wr": 51.6,
+    "loss_rate": 48.4,
+    "gross_R": 14.1,
+    "net_R": 13.1,
+    "net_per": 0.042,
+    "med_R_pts": 90.1,
+    "amb": 0,
+    "timeouts": 46
+   }
+  },
+  "N3_self05": {
+   "sessions": {
+    "ALL": {
+     "n": 2067,
+     "wr": 50.2,
+     "loss_rate": 49.8,
+     "gross_R": 2.6,
+     "net_R": -32.7,
+     "net_per": -0.016,
+     "med_R_pts": 20.5,
+     "amb": 3,
+     "timeouts": 157
+    },
+    "ASIA": {
+     "n": 618,
+     "wr": 50.8,
+     "loss_rate": 49.0,
+     "gross_R": 13.2,
+     "net_R": -2.2,
+     "net_per": -0.004,
+     "med_R_pts": 13.2,
+     "amb": 0,
+     "timeouts": 64
+    },
+    "LONDON": {
+     "n": 726,
+     "wr": 50.8,
+     "loss_rate": 49.2,
+     "gross_R": 4.9,
+     "net_R": -8.4,
+     "net_per": -0.012,
+     "med_R_pts": 16.1,
+     "amb": 3,
+     "timeouts": 54
+    },
+    "NEWYORK": {
+     "n": 723,
+     "wr": 49.0,
+     "loss_rate": 51.0,
+     "gross_R": -15.4,
+     "net_R": -22.0,
+     "net_per": -0.03,
+     "med_R_pts": 35.2,
+     "amb": 0,
+     "timeouts": 39
+    }
+   },
+   "nyam": {
+    "n": 448,
+    "wr": 50.0,
+    "loss_rate": 50.0,
+    "gross_R": 0.4,
+    "net_R": -2.9,
+    "net_per": -0.006,
+    "med_R_pts": 43.2,
+    "amb": 0,
+    "timeouts": 3
+   },
+   "nyam_IS": {
+    "n": 237,
+    "wr": 50.2,
+    "loss_rate": 49.8,
+    "gross_R": 1.4,
+    "net_R": -0.6,
+    "net_per": -0.003,
+    "med_R_pts": 35.8,
+    "amb": 0,
+    "timeouts": 1
+   },
+   "nyam_HO": {
+    "n": 211,
+    "wr": 49.8,
+    "loss_rate": 50.2,
+    "gross_R": -1.0,
+    "net_R": -2.2,
+    "net_per": -0.01,
+    "med_R_pts": 49.8,
+    "amb": 0,
+    "timeouts": 2
+   }
+  },
+  "N3_self1": {
+   "sessions": {
+    "ALL": {
+     "n": 800,
+     "wr": 48.6,
+     "loss_rate": 51.1,
+     "gross_R": -15.7,
+     "net_R": -25.2,
+     "net_per": -0.031,
+     "med_R_pts": 32.8,
+     "amb": 2,
+     "timeouts": 115
+    },
+    "ASIA": {
+     "n": 201,
+     "wr": 50.7,
+     "loss_rate": 48.8,
+     "gross_R": 9.7,
+     "net_R": 6.0,
+     "net_per": 0.03,
+     "med_R_pts": 17.8,
+     "amb": 0,
+     "timeouts": 36
+    },
+    "LONDON": {
+     "n": 265,
+     "wr": 46.8,
+     "loss_rate": 52.8,
+     "gross_R": -19.7,
+     "net_R": -23.3,
+     "net_per": -0.088,
+     "med_R_pts": 25.5,
+     "amb": 2,
+     "timeouts": 53
+    },
+    "NEWYORK": {
+     "n": 334,
+     "wr": 48.8,
+     "loss_rate": 51.2,
+     "gross_R": -5.7,
+     "net_R": -8.0,
+     "net_per": -0.024,
+     "med_R_pts": 45.9,
+     "amb": 0,
+     "timeouts": 26
+    }
+   },
+   "nyam": {
+    "n": 257,
+    "wr": 49.4,
+    "loss_rate": 50.6,
+    "gross_R": -2.6,
+    "net_R": -4.2,
+    "net_per": -0.016,
+    "med_R_pts": 48.8,
+    "amb": 0,
+    "timeouts": 3
+   },
+   "nyam_IS": {
+    "n": 138,
+    "wr": 51.4,
+    "loss_rate": 48.6,
+    "gross_R": 4.4,
+    "net_R": 3.4,
+    "net_per": 0.025,
+    "med_R_pts": 41.9,
+    "amb": 0,
+    "timeouts": 1
+   },
+   "nyam_HO": {
+    "n": 119,
+    "wr": 47.1,
+    "loss_rate": 52.9,
+    "gross_R": -7.0,
+    "net_R": -7.6,
+    "net_per": -0.064,
+    "med_R_pts": 58.2,
+    "amb": 0,
+    "timeouts": 2
+   }
+  },
+  "N3_self05_or_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 4126,
+     "wr": 50.7,
+     "loss_rate": 49.2,
+     "gross_R": 32.8,
+     "net_R": -21.1,
+     "net_per": -0.005,
+     "med_R_pts": 28.2,
+     "amb": 2,
+     "timeouts": 471
+    },
+    "ASIA": {
+     "n": 1393,
+     "wr": 50.0,
+     "loss_rate": 49.9,
+     "gross_R": -8.8,
+     "net_R": -33.8,
+     "net_per": -0.024,
+     "med_R_pts": 19.8,
+     "amb": 0,
+     "timeouts": 222
+    },
+    "LONDON": {
+     "n": 1420,
+     "wr": 50.7,
+     "loss_rate": 49.3,
+     "gross_R": 8.8,
+     "net_R": -11.2,
+     "net_per": -0.008,
+     "med_R_pts": 23.5,
+     "amb": 2,
+     "timeouts": 118
+    },
+    "NEWYORK": {
+     "n": 1313,
+     "wr": 51.4,
+     "loss_rate": 48.5,
+     "gross_R": 32.8,
+     "net_R": 23.9,
+     "net_per": 0.018,
+     "med_R_pts": 49.2,
+     "amb": 0,
+     "timeouts": 131
+    }
+   },
+   "nyam": {
+    "n": 834,
+    "wr": 51.3,
+    "loss_rate": 48.7,
+    "gross_R": 19.2,
+    "net_R": 14.2,
+    "net_per": 0.017,
+    "med_R_pts": 55.8,
+    "amb": 0,
+    "timeouts": 57
+   },
+   "nyam_IS": {
+    "n": 432,
+    "wr": 51.2,
+    "loss_rate": 48.8,
+    "gross_R": 7.0,
+    "net_R": 4.0,
+    "net_per": 0.009,
+    "med_R_pts": 47.2,
+    "amb": 0,
+    "timeouts": 26
+   },
+   "nyam_HO": {
+    "n": 402,
+    "wr": 51.5,
+    "loss_rate": 48.5,
+    "gross_R": 12.2,
+    "net_R": 10.2,
+    "net_per": 0.025,
+    "med_R_pts": 66.5,
+    "amb": 0,
+    "timeouts": 31
+   }
+  },
+  "N5_atr1": {
+   "sessions": {
+    "ALL": {
+     "n": 2739,
+     "wr": 49.4,
+     "loss_rate": 50.5,
+     "gross_R": -39.8,
+     "net_R": -71.5,
+     "net_per": -0.026,
+     "med_R_pts": 31.5,
+     "amb": 2,
+     "timeouts": 365
+    },
+    "ASIA": {
+     "n": 830,
+     "wr": 49.6,
+     "loss_rate": 50.2,
+     "gross_R": -2.5,
+     "net_R": -16.2,
+     "net_per": -0.02,
+     "med_R_pts": 21.0,
+     "amb": 0,
+     "timeouts": 163
+    },
+    "LONDON": {
+     "n": 992,
+     "wr": 49.9,
+     "loss_rate": 50.1,
+     "gross_R": -8.7,
+     "net_R": -21.0,
+     "net_per": -0.021,
+     "med_R_pts": 25.0,
+     "amb": 2,
+     "timeouts": 104
+    },
+    "NEWYORK": {
+     "n": 917,
+     "wr": 48.7,
+     "loss_rate": 51.3,
+     "gross_R": -28.7,
+     "net_R": -34.3,
+     "net_per": -0.037,
+     "med_R_pts": 56.5,
+     "amb": 0,
+     "timeouts": 98
+    }
+   },
+   "nyam": {
+    "n": 629,
+    "wr": 49.8,
+    "loss_rate": 50.2,
+    "gross_R": -6.2,
+    "net_R": -9.6,
+    "net_per": -0.015,
+    "med_R_pts": 61.0,
+    "amb": 0,
+    "timeouts": 32
+   },
+   "nyam_IS": {
+    "n": 348,
+    "wr": 48.3,
+    "loss_rate": 51.7,
+    "gross_R": -16.9,
+    "net_R": -19.1,
+    "net_per": -0.055,
+    "med_R_pts": 56.2,
+    "amb": 0,
+    "timeouts": 17
+   },
+   "nyam_HO": {
+    "n": 281,
+    "wr": 51.6,
+    "loss_rate": 48.4,
+    "gross_R": 10.8,
+    "net_R": 9.5,
+    "net_per": 0.034,
+    "med_R_pts": 70.0,
+    "amb": 0,
+    "timeouts": 15
+   }
+  },
+  "N5_atr15": {
+   "sessions": {
+    "ALL": {
+     "n": 1279,
+     "wr": 48.8,
+     "loss_rate": 51.1,
+     "gross_R": -35.1,
+     "net_R": -46.8,
+     "net_per": -0.037,
+     "med_R_pts": 42.2,
+     "amb": 3,
+     "timeouts": 271
+    },
+    "ASIA": {
+     "n": 355,
+     "wr": 50.7,
+     "loss_rate": 49.0,
+     "gross_R": -1.2,
+     "net_R": -6.1,
+     "net_per": -0.017,
+     "med_R_pts": 24.8,
+     "amb": 0,
+     "timeouts": 108
+    },
+    "LONDON": {
+     "n": 445,
+     "wr": 47.9,
+     "loss_rate": 52.1,
+     "gross_R": -18.0,
+     "net_R": -22.4,
+     "net_per": -0.05,
+     "med_R_pts": 33.5,
+     "amb": 2,
+     "timeouts": 99
+    },
+    "NEWYORK": {
+     "n": 479,
+     "wr": 48.2,
+     "loss_rate": 51.8,
+     "gross_R": -16.0,
+     "net_R": -18.3,
+     "net_per": -0.038,
+     "med_R_pts": 68.0,
+     "amb": 1,
+     "timeouts": 64
+    }
+   },
+   "nyam": {
+    "n": 379,
+    "wr": 48.3,
+    "loss_rate": 51.7,
+    "gross_R": -14.4,
+    "net_R": -16.2,
+    "net_per": -0.043,
+    "med_R_pts": 69.8,
+    "amb": 0,
+    "timeouts": 24
+   },
+   "nyam_IS": {
+    "n": 213,
+    "wr": 47.9,
+    "loss_rate": 52.1,
+    "gross_R": -12.4,
+    "net_R": -13.4,
+    "net_per": -0.063,
+    "med_R_pts": 66.0,
+    "amb": 0,
+    "timeouts": 14
+   },
+   "nyam_HO": {
+    "n": 166,
+    "wr": 48.8,
+    "loss_rate": 51.2,
+    "gross_R": -2.1,
+    "net_R": -2.8,
+    "net_per": -0.017,
+    "med_R_pts": 74.8,
+    "amb": 0,
+    "timeouts": 10
+   }
+  },
+  "N5_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 2776,
+     "wr": 49.8,
+     "loss_rate": 50.1,
+     "gross_R": -23.9,
+     "net_R": -54.7,
+     "net_per": -0.02,
+     "med_R_pts": 33.2,
+     "amb": 3,
+     "timeouts": 488
+    },
+    "ASIA": {
+     "n": 919,
+     "wr": 49.1,
+     "loss_rate": 50.7,
+     "gross_R": -24.1,
+     "net_R": -39.2,
+     "net_per": -0.043,
+     "med_R_pts": 21.5,
+     "amb": 1,
+     "timeouts": 186
+    },
+    "LONDON": {
+     "n": 996,
+     "wr": 50.6,
+     "loss_rate": 49.4,
+     "gross_R": 0.3,
+     "net_R": -10.8,
+     "net_per": -0.011,
+     "med_R_pts": 28.8,
+     "amb": 2,
+     "timeouts": 150
+    },
+    "NEWYORK": {
+     "n": 861,
+     "wr": 49.6,
+     "loss_rate": 50.3,
+     "gross_R": -0.0,
+     "net_R": -4.7,
+     "net_per": -0.006,
+     "med_R_pts": 62.0,
+     "amb": 0,
+     "timeouts": 152
+    }
+   },
+   "nyam": {
+    "n": 470,
+    "wr": 48.5,
+    "loss_rate": 51.5,
+    "gross_R": -6.3,
+    "net_R": -8.3,
+    "net_per": -0.018,
+    "med_R_pts": 76.4,
+    "amb": 0,
+    "timeouts": 66
+   },
+   "nyam_IS": {
+    "n": 248,
+    "wr": 47.2,
+    "loss_rate": 52.8,
+    "gross_R": -14.5,
+    "net_R": -15.8,
+    "net_per": -0.064,
+    "med_R_pts": 67.0,
+    "amb": 0,
+    "timeouts": 32
+   },
+   "nyam_HO": {
+    "n": 222,
+    "wr": 50.0,
+    "loss_rate": 50.0,
+    "gross_R": 8.3,
+    "net_R": 7.5,
+    "net_per": 0.034,
+    "med_R_pts": 90.0,
+    "amb": 0,
+    "timeouts": 34
+   },
+   "nyam_BE": {
+    "n": 470,
+    "wr": 31.9,
+    "loss_rate": 35.1,
+    "gross_R": -12.6,
+    "net_R": -14.8,
+    "net_per": -0.032,
+    "med_R_pts": 76.4,
+    "amb": 0,
+    "timeouts": 31
+   },
+   "nyam_null_coinflip": {
+    "n": 470,
+    "wr": 52.8,
+    "loss_rate": 47.2,
+    "gross_R": 19.5,
+    "net_R": 17.5,
+    "net_per": 0.037,
+    "med_R_pts": 76.4,
+    "amb": 0,
+    "timeouts": 66
+   },
+   "nyam_by_year": {
+    "2020": {
+     "n": 84,
+     "wr": 52.4,
+     "loss_rate": 47.6,
+     "gross_R": 5.9,
+     "net_R": 5.4,
+     "net_per": 0.064,
+     "med_R_pts": 58.0,
+     "amb": 0,
+     "timeouts": 6
+    },
+    "2021": {
+     "n": 71,
+     "wr": 46.5,
+     "loss_rate": 53.5,
+     "gross_R": -5.6,
+     "net_R": -6.0,
+     "net_per": -0.084,
+     "med_R_pts": 59.0,
+     "amb": 0,
+     "timeouts": 14
+    },
+    "2022": {
+     "n": 62,
+     "wr": 46.8,
+     "loss_rate": 53.2,
+     "gross_R": -6.6,
+     "net_R": -6.8,
+     "net_per": -0.11,
+     "med_R_pts": 103.8,
+     "amb": 0,
+     "timeouts": 8
+    },
+    "2023": {
+     "n": 68,
+     "wr": 39.7,
+     "loss_rate": 60.3,
+     "gross_R": -13.8,
+     "net_R": -14.2,
+     "net_per": -0.209,
+     "med_R_pts": 61.0,
+     "amb": 0,
+     "timeouts": 11
+    },
+    "2024": {
+     "n": 55,
+     "wr": 45.5,
+     "loss_rate": 54.5,
+     "gross_R": -3.2,
+     "net_R": -3.4,
+     "net_per": -0.061,
+     "med_R_pts": 73.2,
+     "amb": 0,
+     "timeouts": 6
+    },
+    "2025": {
+     "n": 76,
+     "wr": 63.2,
+     "loss_rate": 36.8,
+     "gross_R": 26.7,
+     "net_R": 26.5,
+     "net_per": 0.349,
+     "med_R_pts": 95.1,
+     "amb": 0,
+     "timeouts": 9
+    },
+    "2026": {
+     "n": 54,
+     "wr": 40.7,
+     "loss_rate": 59.3,
+     "gross_R": -9.8,
+     "net_R": -9.9,
+     "net_per": -0.183,
+     "med_R_pts": 128.1,
+     "amb": 0,
+     "timeouts": 12
+    }
+   },
+   "sessions_IS": {
+    "ALL": {
+     "n": 1338,
+     "wr": 50.4,
+     "loss_rate": 49.6,
+     "gross_R": -8.6,
+     "net_R": -24.8,
+     "net_per": -0.019,
+     "med_R_pts": 29.8,
+     "amb": 0,
+     "timeouts": 244
+    },
+    "ASIA": {
+     "n": 437,
+     "wr": 50.1,
+     "loss_rate": 49.7,
+     "gross_R": -5.6,
+     "net_R": -13.3,
+     "net_per": -0.03,
+     "med_R_pts": 19.5,
+     "amb": 0,
+     "timeouts": 99
+    },
+    "LONDON": {
+     "n": 486,
+     "wr": 50.2,
+     "loss_rate": 49.8,
+     "gross_R": -6.7,
+     "net_R": -12.7,
+     "net_per": -0.026,
+     "med_R_pts": 25.9,
+     "amb": 0,
+     "timeouts": 73
+    },
+    "NEWYORK": {
+     "n": 415,
+     "wr": 50.8,
+     "loss_rate": 49.2,
+     "gross_R": 3.6,
+     "net_R": 1.2,
+     "net_per": 0.003,
+     "med_R_pts": 57.2,
+     "amb": 0,
+     "timeouts": 72
+    }
+   },
+   "sessions_HO": {
+    "ALL": {
+     "n": 1438,
+     "wr": 49.2,
+     "loss_rate": 50.6,
+     "gross_R": -15.3,
+     "net_R": -29.9,
+     "net_per": -0.021,
+     "med_R_pts": 36.9,
+     "amb": 3,
+     "timeouts": 244
+    },
+    "ASIA": {
+     "n": 482,
+     "wr": 48.1,
+     "loss_rate": 51.7,
+     "gross_R": -18.5,
+     "net_R": -25.9,
+     "net_per": -0.054,
+     "med_R_pts": 24.5,
+     "amb": 1,
+     "timeouts": 87
+    },
+    "LONDON": {
+     "n": 510,
+     "wr": 51.0,
+     "loss_rate": 49.0,
+     "gross_R": 6.9,
+     "net_R": 1.9,
+     "net_per": 0.004,
+     "med_R_pts": 32.2,
+     "amb": 2,
+     "timeouts": 77
+    },
+    "NEWYORK": {
+     "n": 446,
+     "wr": 48.4,
+     "loss_rate": 51.3,
+     "gross_R": -3.6,
+     "net_R": -5.9,
+     "net_per": -0.013,
+     "med_R_pts": 67.1,
+     "amb": 0,
+     "timeouts": 80
+    }
+   },
+   "video_months_nyam": {
+    "2025-06": {
+     "n": 6,
+     "wr": 50.0,
+     "loss_rate": 50.0,
+     "gross_R": 0.0,
+     "net_R": -0.0,
+     "net_per": -0.003,
+     "med_R_pts": 98.8,
+     "amb": 0,
+     "timeouts": 0
+    },
+    "2025-08": {
+     "n": 4,
+     "wr": 50.0,
+     "loss_rate": 50.0,
+     "gross_R": 0.9,
+     "net_R": 0.9,
+     "net_per": 0.219,
+     "med_R_pts": 96.9,
+     "amb": 0,
+     "timeouts": 2
+    }
+   },
+   "months_ge70pct": {
+    "months": 81,
+    "ge70": 14,
+    "median_month_wr": 50.0
+   }
+  },
+  "N5_fvg_brk": {
+   "sessions": {
+    "ALL": {
+     "n": 2651,
+     "wr": 50.2,
+     "loss_rate": 49.6,
+     "gross_R": 1.1,
+     "net_R": -27.8,
+     "net_per": -0.01,
+     "med_R_pts": 33.8,
+     "amb": 3,
+     "timeouts": 474
+    },
+    "ASIA": {
+     "n": 851,
+     "wr": 49.8,
+     "loss_rate": 49.9,
+     "gross_R": -10.4,
+     "net_R": -24.1,
+     "net_per": -0.028,
+     "med_R_pts": 21.8,
+     "amb": 1,
+     "timeouts": 177
+    },
+    "LONDON": {
+     "n": 961,
+     "wr": 50.4,
+     "loss_rate": 49.6,
+     "gross_R": -2.7,
+     "net_R": -13.3,
+     "net_per": -0.014,
+     "med_R_pts": 28.8,
+     "amb": 2,
+     "timeouts": 141
+    },
+    "NEWYORK": {
+     "n": 839,
+     "wr": 50.5,
+     "loss_rate": 49.3,
+     "gross_R": 14.2,
+     "net_R": 9.6,
+     "net_per": 0.011,
+     "med_R_pts": 62.2,
+     "amb": 0,
+     "timeouts": 156
+    }
+   },
+   "nyam": {
+    "n": 453,
+    "wr": 49.0,
+    "loss_rate": 51.0,
+    "gross_R": -1.7,
+    "net_R": -3.6,
+    "net_per": -0.008,
+    "med_R_pts": 78.8,
+    "amb": 0,
+    "timeouts": 66
+   },
+   "nyam_IS": {
+    "n": 237,
+    "wr": 47.3,
+    "loss_rate": 52.7,
+    "gross_R": -14.4,
+    "net_R": -15.6,
+    "net_per": -0.066,
+    "med_R_pts": 68.0,
+    "amb": 0,
+    "timeouts": 33
+   },
+   "nyam_HO": {
+    "n": 216,
+    "wr": 50.9,
+    "loss_rate": 49.1,
+    "gross_R": 12.8,
+    "net_R": 12.1,
+    "net_per": 0.056,
+    "med_R_pts": 93.1,
+    "amb": 0,
+    "timeouts": 33
+   }
+  },
+  "N5_self05": {
+   "sessions": {
+    "ALL": {
+     "n": 1429,
+     "wr": 48.8,
+     "loss_rate": 51.2,
+     "gross_R": -37.0,
+     "net_R": -60.5,
+     "net_per": -0.042,
+     "med_R_pts": 22.2,
+     "amb": 1,
+     "timeouts": 126
+    },
+    "ASIA": {
+     "n": 389,
+     "wr": 50.6,
+     "loss_rate": 49.1,
+     "gross_R": 4.8,
+     "net_R": -4.7,
+     "net_per": -0.012,
+     "med_R_pts": 13.5,
+     "amb": 0,
+     "timeouts": 47
+    },
+    "LONDON": {
+     "n": 514,
+     "wr": 49.2,
+     "loss_rate": 50.8,
+     "gross_R": -12.8,
+     "net_R": -22.0,
+     "net_per": -0.043,
+     "med_R_pts": 17.2,
+     "amb": 1,
+     "timeouts": 49
+    },
+    "NEWYORK": {
+     "n": 526,
+     "wr": 47.0,
+     "loss_rate": 53.0,
+     "gross_R": -28.9,
+     "net_R": -33.8,
+     "net_per": -0.064,
+     "med_R_pts": 36.2,
+     "amb": 0,
+     "timeouts": 30
+    }
+   },
+   "nyam": {
+    "n": 319,
+    "wr": 47.0,
+    "loss_rate": 53.0,
+    "gross_R": -17.7,
+    "net_R": -20.0,
+    "net_per": -0.063,
+    "med_R_pts": 42.0,
+    "amb": 0,
+    "timeouts": 2
+   },
+   "nyam_IS": {
+    "n": 174,
+    "wr": 48.9,
+    "loss_rate": 51.1,
+    "gross_R": -3.6,
+    "net_R": -5.1,
+    "net_per": -0.029,
+    "med_R_pts": 36.5,
+    "amb": 0,
+    "timeouts": 1
+   },
+   "nyam_HO": {
+    "n": 145,
+    "wr": 44.8,
+    "loss_rate": 55.2,
+    "gross_R": -14.1,
+    "net_R": -15.0,
+    "net_per": -0.103,
+    "med_R_pts": 49.0,
+    "amb": 0,
+    "timeouts": 1
+   }
+  },
+  "N5_self1": {
+   "sessions": {
+    "ALL": {
+     "n": 565,
+     "wr": 48.0,
+     "loss_rate": 51.7,
+     "gross_R": -23.7,
+     "net_R": -30.1,
+     "net_per": -0.053,
+     "med_R_pts": 35.8,
+     "amb": 0,
+     "timeouts": 90
+    },
+    "ASIA": {
+     "n": 128,
+     "wr": 50.8,
+     "loss_rate": 48.4,
+     "gross_R": 4.8,
+     "net_R": 2.5,
+     "net_per": 0.02,
+     "med_R_pts": 20.8,
+     "amb": 0,
+     "timeouts": 26
+    },
+    "LONDON": {
+     "n": 200,
+     "wr": 49.0,
+     "loss_rate": 50.5,
+     "gross_R": -9.2,
+     "net_R": -11.7,
+     "net_per": -0.059,
+     "med_R_pts": 28.1,
+     "amb": 0,
+     "timeouts": 49
+    },
+    "NEWYORK": {
+     "n": 237,
+     "wr": 45.6,
+     "loss_rate": 54.4,
+     "gross_R": -19.3,
+     "net_R": -20.9,
+     "net_per": -0.088,
+     "med_R_pts": 45.8,
+     "amb": 0,
+     "timeouts": 15
+    }
+   },
+   "nyam": {
+    "n": 189,
+    "wr": 45.0,
+    "loss_rate": 55.0,
+    "gross_R": -17.7,
+    "net_R": -18.9,
+    "net_per": -0.1,
+    "med_R_pts": 47.0,
+    "amb": 0,
+    "timeouts": 2
+   },
+   "nyam_IS": {
+    "n": 102,
+    "wr": 48.0,
+    "loss_rate": 52.0,
+    "gross_R": -3.6,
+    "net_R": -4.4,
+    "net_per": -0.043,
+    "med_R_pts": 41.9,
+    "amb": 0,
+    "timeouts": 1
+   },
+   "nyam_HO": {
+    "n": 87,
+    "wr": 41.4,
+    "loss_rate": 58.6,
+    "gross_R": -14.1,
+    "net_R": -14.6,
+    "net_per": -0.167,
+    "med_R_pts": 56.0,
+    "amb": 0,
+    "timeouts": 1
+   }
+  },
+  "N5_self05_or_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 3239,
+     "wr": 48.8,
+     "loss_rate": 51.1,
+     "gross_R": -86.1,
+     "net_R": -128.2,
+     "net_per": -0.04,
+     "med_R_pts": 29.0,
+     "amb": 0,
+     "timeouts": 427
+    },
+    "ASIA": {
+     "n": 1046,
+     "wr": 49.0,
+     "loss_rate": 50.8,
+     "gross_R": -26.0,
+     "net_R": -45.4,
+     "net_per": -0.043,
+     "med_R_pts": 19.2,
+     "amb": 0,
+     "timeouts": 174
+    },
+    "LONDON": {
+     "n": 1139,
+     "wr": 49.3,
+     "loss_rate": 50.7,
+     "gross_R": -24.1,
+     "net_R": -39.6,
+     "net_per": -0.035,
+     "med_R_pts": 24.5,
+     "amb": 0,
+     "timeouts": 127
+    },
+    "NEWYORK": {
+     "n": 1054,
+     "wr": 48.1,
+     "loss_rate": 51.8,
+     "gross_R": -35.9,
+     "net_R": -43.1,
+     "net_per": -0.041,
+     "med_R_pts": 49.2,
+     "amb": 0,
+     "timeouts": 126
+    }
+   },
+   "nyam": {
+    "n": 634,
+    "wr": 48.1,
+    "loss_rate": 51.9,
+    "gross_R": -20.2,
+    "net_R": -23.9,
+    "net_per": -0.038,
+    "med_R_pts": 58.1,
+    "amb": 0,
+    "timeouts": 51
+   },
+   "nyam_IS": {
+    "n": 339,
+    "wr": 48.7,
+    "loss_rate": 51.3,
+    "gross_R": -10.2,
+    "net_R": -12.5,
+    "net_per": -0.037,
+    "med_R_pts": 47.2,
+    "amb": 0,
+    "timeouts": 25
+   },
+   "nyam_HO": {
+    "n": 295,
+    "wr": 47.5,
+    "loss_rate": 52.5,
+    "gross_R": -10.0,
+    "net_R": -11.5,
+    "net_per": -0.039,
+    "med_R_pts": 68.8,
+    "amb": 0,
+    "timeouts": 26
+   }
+  },
+  "N10_atr1": {
+   "sessions": {
+    "ALL": {
+     "n": 1705,
+     "wr": 49.5,
+     "loss_rate": 50.4,
+     "gross_R": -33.9,
+     "net_R": -52.8,
+     "net_per": -0.031,
+     "med_R_pts": 33.5,
+     "amb": 3,
+     "timeouts": 269
+    },
+    "ASIA": {
+     "n": 462,
+     "wr": 47.4,
+     "loss_rate": 52.4,
+     "gross_R": -17.4,
+     "net_R": -25.1,
+     "net_per": -0.054,
+     "med_R_pts": 21.5,
+     "amb": 0,
+     "timeouts": 105
+    },
+    "LONDON": {
+     "n": 653,
+     "wr": 50.2,
+     "loss_rate": 49.8,
+     "gross_R": -9.3,
+     "net_R": -16.9,
+     "net_per": -0.026,
+     "med_R_pts": 27.0,
+     "amb": 3,
+     "timeouts": 100
+    },
+    "NEWYORK": {
+     "n": 590,
+     "wr": 50.3,
+     "loss_rate": 49.7,
+     "gross_R": -7.2,
+     "net_R": -10.7,
+     "net_per": -0.018,
+     "med_R_pts": 57.0,
+     "amb": 0,
+     "timeouts": 64
+    }
+   },
+   "nyam": {
+    "n": 423,
+    "wr": 50.8,
+    "loss_rate": 49.2,
+    "gross_R": 4.3,
+    "net_R": 2.1,
+    "net_per": 0.005,
+    "med_R_pts": 61.5,
+    "amb": 0,
+    "timeouts": 26
+   },
+   "nyam_IS": {
+    "n": 224,
+    "wr": 52.2,
+    "loss_rate": 47.8,
+    "gross_R": 6.6,
+    "net_R": 5.4,
+    "net_per": 0.024,
+    "med_R_pts": 56.6,
+    "amb": 0,
+    "timeouts": 15
+   },
+   "nyam_HO": {
+    "n": 199,
+    "wr": 49.2,
+    "loss_rate": 50.8,
+    "gross_R": -2.3,
+    "net_R": -3.3,
+    "net_per": -0.016,
+    "med_R_pts": 68.2,
+    "amb": 0,
+    "timeouts": 11
+   }
+  },
+  "N10_atr15": {
+   "sessions": {
+    "ALL": {
+     "n": 716,
+     "wr": 48.7,
+     "loss_rate": 51.1,
+     "gross_R": -25.2,
+     "net_R": -31.4,
+     "net_per": -0.044,
+     "med_R_pts": 47.4,
+     "amb": 1,
+     "timeouts": 171
+    },
+    "ASIA": {
+     "n": 172,
+     "wr": 49.4,
+     "loss_rate": 50.0,
+     "gross_R": -4.5,
+     "net_R": -6.8,
+     "net_per": -0.04,
+     "med_R_pts": 26.8,
+     "amb": 0,
+     "timeouts": 61
+    },
+    "LONDON": {
+     "n": 251,
+     "wr": 48.6,
+     "loss_rate": 51.4,
+     "gross_R": -11.4,
+     "net_R": -13.8,
+     "net_per": -0.055,
+     "med_R_pts": 35.5,
+     "amb": 0,
+     "timeouts": 70
+    },
+    "NEWYORK": {
+     "n": 293,
+     "wr": 48.5,
+     "loss_rate": 51.5,
+     "gross_R": -9.3,
+     "net_R": -10.7,
+     "net_per": -0.037,
+     "med_R_pts": 71.2,
+     "amb": 1,
+     "timeouts": 40
+    }
+   },
+   "nyam": {
+    "n": 244,
+    "wr": 48.8,
+    "loss_rate": 51.2,
+    "gross_R": -7.0,
+    "net_R": -8.1,
+    "net_per": -0.033,
+    "med_R_pts": 73.5,
+    "amb": 0,
+    "timeouts": 18
+   },
+   "nyam_IS": {
+    "n": 128,
+    "wr": 50.8,
+    "loss_rate": 49.2,
+    "gross_R": -1.1,
+    "net_R": -1.7,
+    "net_per": -0.013,
+    "med_R_pts": 70.8,
+    "amb": 0,
+    "timeouts": 10
+   },
+   "nyam_HO": {
+    "n": 116,
+    "wr": 46.6,
+    "loss_rate": 53.4,
+    "gross_R": -5.9,
+    "net_R": -6.4,
+    "net_per": -0.055,
+    "med_R_pts": 77.0,
+    "amb": 0,
+    "timeouts": 8
+   }
+  },
+  "N10_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 1621,
+     "wr": 50.2,
+     "loss_rate": 49.7,
+     "gross_R": -8.5,
+     "net_R": -25.5,
+     "net_per": -0.016,
+     "med_R_pts": 34.8,
+     "amb": 3,
+     "timeouts": 327
+    },
+    "ASIA": {
+     "n": 470,
+     "wr": 48.3,
+     "loss_rate": 51.3,
+     "gross_R": -17.9,
+     "net_R": -25.1,
+     "net_per": -0.054,
+     "med_R_pts": 22.5,
+     "amb": 1,
+     "timeouts": 96
+    },
+    "LONDON": {
+     "n": 621,
+     "wr": 52.2,
+     "loss_rate": 47.8,
+     "gross_R": 14.6,
+     "net_R": 7.8,
+     "net_per": 0.013,
+     "med_R_pts": 29.2,
+     "amb": 2,
+     "timeouts": 123
+    },
+    "NEWYORK": {
+     "n": 530,
+     "wr": 49.4,
+     "loss_rate": 50.4,
+     "gross_R": -5.2,
+     "net_R": -8.2,
+     "net_per": -0.015,
+     "med_R_pts": 62.6,
+     "amb": 0,
+     "timeouts": 108
+    }
+   },
+   "nyam": {
+    "n": 303,
+    "wr": 50.8,
+    "loss_rate": 49.2,
+    "gross_R": 6.7,
+    "net_R": 5.4,
+    "net_per": 0.018,
+    "med_R_pts": 74.0,
+    "amb": 0,
+    "timeouts": 42
+   },
+   "nyam_IS": {
+    "n": 158,
+    "wr": 50.0,
+    "loss_rate": 50.0,
+    "gross_R": -1.0,
+    "net_R": -1.8,
+    "net_per": -0.011,
+    "med_R_pts": 63.6,
+    "amb": 0,
+    "timeouts": 20
+   },
+   "nyam_HO": {
+    "n": 145,
+    "wr": 51.7,
+    "loss_rate": 48.3,
+    "gross_R": 7.7,
+    "net_R": 7.2,
+    "net_per": 0.05,
+    "med_R_pts": 91.0,
+    "amb": 0,
+    "timeouts": 22
+   }
+  },
+  "N10_fvg_brk": {
+   "sessions": {
+    "ALL": {
+     "n": 1503,
+     "wr": 50.5,
+     "loss_rate": 49.3,
+     "gross_R": 2.9,
+     "net_R": -12.5,
+     "net_per": -0.008,
+     "med_R_pts": 35.8,
+     "amb": 3,
+     "timeouts": 305
+    },
+    "ASIA": {
+     "n": 422,
+     "wr": 48.6,
+     "loss_rate": 50.9,
+     "gross_R": -14.4,
+     "net_R": -20.8,
+     "net_per": -0.049,
+     "med_R_pts": 22.6,
+     "amb": 1,
+     "timeouts": 90
+    },
+    "LONDON": {
+     "n": 576,
+     "wr": 51.9,
+     "loss_rate": 48.1,
+     "gross_R": 12.3,
+     "net_R": 6.2,
+     "net_per": 0.011,
+     "med_R_pts": 29.2,
+     "amb": 2,
+     "timeouts": 107
+    },
+    "NEWYORK": {
+     "n": 505,
+     "wr": 50.5,
+     "loss_rate": 49.3,
+     "gross_R": 4.9,
+     "net_R": 2.1,
+     "net_per": 0.004,
+     "med_R_pts": 63.5,
+     "amb": 0,
+     "timeouts": 108
+    }
+   },
+   "nyam": {
+    "n": 287,
+    "wr": 51.9,
+    "loss_rate": 48.1,
+    "gross_R": 12.7,
+    "net_R": 11.5,
+    "net_per": 0.04,
+    "med_R_pts": 77.0,
+    "amb": 0,
+    "timeouts": 42
+   },
+   "nyam_IS": {
+    "n": 149,
+    "wr": 49.7,
+    "loss_rate": 50.3,
+    "gross_R": -2.0,
+    "net_R": -2.7,
+    "net_per": -0.018,
+    "med_R_pts": 64.2,
+    "amb": 0,
+    "timeouts": 20
+   },
+   "nyam_HO": {
+    "n": 138,
+    "wr": 54.3,
+    "loss_rate": 45.7,
+    "gross_R": 14.7,
+    "net_R": 14.3,
+    "net_per": 0.103,
+    "med_R_pts": 96.6,
+    "amb": 0,
+    "timeouts": 22
+   }
+  },
+  "N10_self05": {
+   "sessions": {
+    "ALL": {
+     "n": 806,
+     "wr": 47.6,
+     "loss_rate": 52.2,
+     "gross_R": -35.3,
+     "net_R": -48.1,
+     "net_per": -0.06,
+     "med_R_pts": 24.8,
+     "amb": 0,
+     "timeouts": 81
+    },
+    "ASIA": {
+     "n": 205,
+     "wr": 49.8,
+     "loss_rate": 49.8,
+     "gross_R": 3.2,
+     "net_R": -1.6,
+     "net_per": -0.008,
+     "med_R_pts": 14.2,
+     "amb": 0,
+     "timeouts": 28
+    },
+    "LONDON": {
+     "n": 288,
+     "wr": 49.0,
+     "loss_rate": 51.0,
+     "gross_R": -9.5,
+     "net_R": -14.5,
+     "net_per": -0.05,
+     "med_R_pts": 18.8,
+     "amb": 0,
+     "timeouts": 37
+    },
+    "NEWYORK": {
+     "n": 313,
+     "wr": 45.0,
+     "loss_rate": 55.0,
+     "gross_R": -29.0,
+     "net_R": -31.9,
+     "net_per": -0.102,
+     "med_R_pts": 37.0,
+     "amb": 0,
+     "timeouts": 16
+    }
+   },
+   "nyam": {
+    "n": 214,
+    "wr": 46.3,
+    "loss_rate": 53.7,
+    "gross_R": -14.7,
+    "net_R": -16.3,
+    "net_per": -0.076,
+    "med_R_pts": 41.0,
+    "amb": 0,
+    "timeouts": 2
+   },
+   "nyam_IS": {
+    "n": 113,
+    "wr": 48.7,
+    "loss_rate": 51.3,
+    "gross_R": -2.6,
+    "net_R": -3.6,
+    "net_per": -0.032,
+    "med_R_pts": 36.2,
+    "amb": 0,
+    "timeouts": 1
+   },
+   "nyam_HO": {
+    "n": 101,
+    "wr": 43.6,
+    "loss_rate": 56.4,
+    "gross_R": -12.1,
+    "net_R": -12.7,
+    "net_per": -0.126,
+    "med_R_pts": 47.8,
+    "amb": 0,
+    "timeouts": 1
+   }
+  },
+  "N10_self1": {
+   "sessions": {
+    "ALL": {
+     "n": 312,
+     "wr": 47.4,
+     "loss_rate": 51.9,
+     "gross_R": -11.2,
+     "net_R": -14.5,
+     "net_per": -0.047,
+     "med_R_pts": 37.1,
+     "amb": 0,
+     "timeouts": 52
+    },
+    "ASIA": {
+     "n": 66,
+     "wr": 50.0,
+     "loss_rate": 48.5,
+     "gross_R": 6.3,
+     "net_R": 5.2,
+     "net_per": 0.079,
+     "med_R_pts": 24.0,
+     "amb": 0,
+     "timeouts": 16
+    },
+    "LONDON": {
+     "n": 101,
+     "wr": 51.5,
+     "loss_rate": 47.5,
+     "gross_R": 0.3,
+     "net_R": -0.9,
+     "net_per": -0.009,
+     "med_R_pts": 28.2,
+     "amb": 0,
+     "timeouts": 29
+    },
+    "NEWYORK": {
+     "n": 145,
+     "wr": 43.4,
+     "loss_rate": 56.6,
+     "gross_R": -17.8,
+     "net_R": -18.9,
+     "net_per": -0.13,
+     "med_R_pts": 44.5,
+     "amb": 0,
+     "timeouts": 7
+    }
+   },
+   "nyam": {
+    "n": 122,
+    "wr": 42.6,
+    "loss_rate": 57.4,
+    "gross_R": -16.7,
+    "net_R": -17.5,
+    "net_per": -0.144,
+    "med_R_pts": 45.8,
+    "amb": 0,
+    "timeouts": 2
+   },
+   "nyam_IS": {
+    "n": 63,
+    "wr": 44.4,
+    "loss_rate": 55.6,
+    "gross_R": -6.6,
+    "net_R": -7.1,
+    "net_per": -0.113,
+    "med_R_pts": 40.2,
+    "amb": 0,
+    "timeouts": 1
+   },
+   "nyam_HO": {
+    "n": 59,
+    "wr": 40.7,
+    "loss_rate": 59.3,
+    "gross_R": -10.1,
+    "net_R": -10.4,
+    "net_per": -0.177,
+    "med_R_pts": 49.8,
+    "amb": 0,
+    "timeouts": 1
+   }
+  },
+  "N10_self05_or_fvg": {
+   "sessions": {
+    "ALL": {
+     "n": 2001,
+     "wr": 48.6,
+     "loss_rate": 51.2,
+     "gross_R": -62.1,
+     "net_R": -87.2,
+     "net_per": -0.044,
+     "med_R_pts": 30.5,
+     "amb": 1,
+     "timeouts": 312
+    },
+    "ASIA": {
+     "n": 569,
+     "wr": 47.5,
+     "loss_rate": 52.0,
+     "gross_R": -25.8,
+     "net_R": -36.0,
+     "net_per": -0.063,
+     "med_R_pts": 20.8,
+     "amb": 0,
+     "timeouts": 98
+    },
+    "LONDON": {
+     "n": 743,
+     "wr": 50.9,
+     "loss_rate": 49.1,
+     "gross_R": 0.0,
+     "net_R": -9.8,
+     "net_per": -0.013,
+     "med_R_pts": 25.0,
+     "amb": 1,
+     "timeouts": 117
+    },
+    "NEWYORK": {
+     "n": 689,
+     "wr": 47.2,
+     "loss_rate": 52.7,
+     "gross_R": -36.3,
+     "net_R": -41.3,
+     "net_per": -0.06,
+     "med_R_pts": 48.8,
+     "amb": 0,
+     "timeouts": 97
+    }
+   },
+   "nyam": {
+    "n": 433,
+    "wr": 49.4,
+    "loss_rate": 50.6,
+    "gross_R": -4.5,
+    "net_R": -7.1,
+    "net_per": -0.016,
+    "med_R_pts": 54.5,
+    "amb": 0,
+    "timeouts": 34
+   },
+   "nyam_IS": {
+    "n": 225,
+    "wr": 50.7,
+    "loss_rate": 49.3,
+    "gross_R": 2.0,
+    "net_R": 0.5,
+    "net_per": 0.002,
+    "med_R_pts": 45.0,
+    "amb": 0,
+    "timeouts": 17
+   },
+   "nyam_HO": {
+    "n": 208,
+    "wr": 48.1,
+    "loss_rate": 51.9,
+    "gross_R": -6.6,
+    "net_R": -7.6,
+    "net_per": -0.036,
+    "med_R_pts": 68.0,
+    "amb": 0,
+    "timeouts": 17
+   }
+  }
+ }
+}

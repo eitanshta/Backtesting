@@ -79,6 +79,33 @@ below are non-negotiable; each exists because it was violated and caused a real 
   (report.txt + events.jsonl + trades.csv + config.json). Use `scripts/analyze.py`
   (`--compare`) to compare configs / runs / versions.
 
+## Setup & data (a fresh clone has NO data)
+- `data/*.csv` is git-ignored — bar files are shared out of band (Drive zip). Put them in `data/` as
+  real files (not symlinks). Minimum set:
+  - `NQ_1m_10yr.csv` (to 2026-05-31) + `NQ_1m_oos.csv` (to 2026-10-01) — the RULE 4 window, stitched by
+    `scripts/bar_window.py` `load_window`. Never run on `NQ_1m_10yr.csv` alone (silently short window).
+  - `NQ_1m_3mo.csv` — the anchor test; without it the anchor tests SKIP (not fail) — check for skips.
+  - `ES_1m_2020_2026-10.csv` — cross-instrument checks. Optional 12-month files (`6E/6J/GC/CL/...`) for T50-style sanity.
+- `python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then
+  `.venv/bin/python -m pytest -q tests` (run on `tests/`; root `pytest` trips on `scripts/ib_smoke_test.py`).
+- Tick data is not in the repo (purchased months lost; T51 IBKR tick pulls are local-only, see
+  `research/T51_dirk_classes/fetch_cpi_ticks.py`). Tick-dependent checks need TWS/IBKR access.
+- Bars from **2026-10-02 on are the fresh reserve** — no research run may load them, ever, without the owner's go.
+
+## Working alongside the owner (second researcher / other agent)
+- Work on your own branch; open a PR or hand back a summary. Don't push to `main`.
+- Don't change `config/current.yaml`, `config/trader_ict_asia_london.yaml`, or add an S-version to
+  `docs/VERSIONS.md` / `scripts/version_report.py` — those record the OWNER's adopted strategy. Put your
+  candidates in new config files and your results under `research/<your-prefix>_<topic>/` (PREREG.md before
+  the run, REPORT.md after, small results committed).
+- `STRATEGY_VERSION` bumps still apply (RULE 1) on your branch; add a suffix (e.g. `0.56.0+ab1`) so your run
+  stamps never collide with the owner's.
+- **Never run `scripts/paper_sim.py`, `scripts/paper_bot.py` or anything that connects to IBKR** unless it is
+  your own TWS/account. These place or simulate orders against a live session.
+- `research/T*/` test numbers and `research/IDEAS.md` are the owner's ledger — read them before proposing an
+  idea (most obvious ideas have been tested; see START_HERE §0 and the memory-style lessons in §6).
+- The "Fable subagent manages" workflow in START_HERE §5 is the owner's setup — optional for you.
+
 ## Conventions
 - End git commit messages with the Co-Authored-By trailer (see global ~/.claude/CLAUDE.md).
 - The anchor test (`tests/test_sim_engine.py`, +211.0R / 3930 trades) must stay green —

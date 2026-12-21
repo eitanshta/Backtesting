@@ -1,0 +1,2 @@
+side,entry,stop,tp,r,exit_px,outcome,exit_kind,rr,fill_dt,exit_dt,tag,market
+long,25580.25,25580.25,25726.5,19.0,25580.25,loss,stop_be,0.0,2025-11-12 09:59:00,2025-11-12 10:20:00,K_FULLM,NEWYORK
