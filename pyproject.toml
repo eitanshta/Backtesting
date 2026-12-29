@@ -1,0 +1,40 @@
+[project]
+name = "backtesting"
+version = "0.0.0"  # not a package; the strategy version is STRATEGY_VERSION in src/version.py
+description = "NQ futures backtesting and paper trading"
+requires-python = ">=3.14.2,<3.15"
+# Exact pins: a numeric library upgrade can change backtest results, so move one only on purpose.
+dependencies = [
+    "backtrader==1.9.78.123",
+    "alpaca-py==0.43.4",
+    "pandas==3.0.3",
+    "numpy==2.4.6",
+    "pyyaml==6.0.3",
+    "pytz==2026.2",
+    "python-dotenv==1.2.2",
+    "ib_async==2.1.0",
+    "databento==0.79.0",
+    "matplotlib==3.11.1",
+    "scipy==1.17.1",
+    "scikit-learn==1.8.0",
+    "joblib==1.5.3",
+    "yfinance==1.4.0",
+    "pyarrow==24.0.0",
+    "hmmlearn==0.3.3",
+    "TA-Lib==0.8.1",
+]
+
+[dependency-groups]
+dev = ["pytest==9.0.3"]
+# "Trader Classes /_pipeline" (transcripts and charts of class recordings). Skip: poetry install --without classes
+classes = [
+    "torch==2.15.0",
+    "torchaudio==2.11.1",
+    "speechbrain==1.1.2",
+    "mlx-whisper==0.4.3",
+    "opencv-python-headless==4.14.0.94",
+    "soundfile==0.14.0",
+]
+
+[tool.poetry]
+package-mode = false

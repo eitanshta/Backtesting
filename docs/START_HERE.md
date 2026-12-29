@@ -184,6 +184,9 @@ The edge is small and lives in the setup selection (gap + session + hourly sweep
 
 ## 4. Standard checks — how to run them
 
+Python 3.14, one `.venv` built by `poetry install` from `poetry.lock`; it also runs `Trader Classes /_pipeline`.
+Since 3.12 `sum()` rounds floats more exactly, so a total on a rounding edge can print 0.1 apart from a 3.11 report.
+
 ```bash
 # the engine still pins to its anchor (241 tests; run on tests/ — `pytest -q` at the root trips on scripts/ib_smoke_test.py)
 .venv/bin/python -m pytest -q tests

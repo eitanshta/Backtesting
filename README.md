@@ -14,9 +14,9 @@ IBKR. One engine drives the backtest and the live simulation.
 ## Setup
 
 ```bash
-python3.11 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # 208 tests, anchor green
+# Python 3.14 only; Poetry builds .venv from poetry.lock (add --without classes to skip the 1 GB of audio/AI packages)
+poetry env use python3.14 && poetry install
+.venv/bin/python -m pytest -q tests    # anchor green
 ```
 
 Data lives under `data/` (git-ignored): `NQ_1m_10yr.csv` (to 2026-05-31) stitched with
