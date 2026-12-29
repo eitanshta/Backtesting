@@ -1,3 +1,4 @@
+# Python 3.14. The pinned set is pyproject.toml + poetry.lock (`poetry install`); this loose list is kept for reference.
 backtrader==1.9.78.123
 alpaca-py>=0.30.0
 pandas>=2.0.0

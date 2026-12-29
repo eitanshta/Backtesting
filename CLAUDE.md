@@ -86,7 +86,8 @@ below are non-negotiable; each exists because it was violated and caused a real 
     `scripts/bar_window.py` `load_window`. Never run on `NQ_1m_10yr.csv` alone (silently short window).
   - `NQ_1m_3mo.csv` — the anchor test; without it the anchor tests SKIP (not fail) — check for skips.
   - `ES_1m_2020_2026-10.csv` — cross-instrument checks. Optional 12-month files (`6E/6J/GC/CL/...`) for T50-style sanity.
-- `python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then
+- **Python 3.14** (one `.venv`, pinned by `pyproject.toml` + `poetry.lock`): `poetry env use python3.14 && poetry install`
+  (`--without classes` skips the class-recording packages), then
   `.venv/bin/python -m pytest -q tests` (run on `tests/`; root `pytest` trips on `scripts/ib_smoke_test.py`).
 - Tick data is not in the repo (purchased months lost; T51 IBKR tick pulls are local-only, see
   `research/T51_dirk_classes/fetch_cpi_ticks.py`). Tick-dependent checks need TWS/IBKR access.
